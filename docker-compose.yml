@@ -21,7 +21,7 @@
 #   dev    COMPANY_MODE=development COMPANY_BUILD_TARGET=dev \
 #          NODE_ENV=development docker compose --profile dev up --build --watch
 #
-# `make docker-up [self|cloud|console]` and `make docker-dev [self|cloud|console]` set that whole
+# `make docker-up` (prod) and `make docker-dev` (dev) set that whole
 # environment for you — they are the supported entry points, because a Compose file
 # cannot switch a service's build target from a profile.
 #
@@ -82,15 +82,10 @@ x-api-environment: &api-environment
   # localhost:3000 stays trusted for direct access.
   BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://dash.company.localhost}
   BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://dash.company.localhost,http://localhost:3000,http://127.0.0.1:3000}
-  # --- Environment (self | cloud | console) --------------------------------
-  # `self` is the self-hosted platform, `cloud` is Company Cloud and
-  # `console` is Company Console (the cloud-side fleet manager). All three
-  # run the exact same images and services: the environment only changes runtime
-  # behaviour (IS_CLOUD and COMPANY_PRODUCT), never the container
-  # topology. Selected by the Makefile:
-  #   make docker-up self | make docker-up cloud | make docker-up console
-  COMPANY_FLAVOR: ${COMPANY_FLAVOR:-selfhosted}
-  COMPANY_PRODUCT: ${COMPANY_PRODUCT:-self}
+  # --- Runtime environment -------------------------------------------------
+  # Single image and stack. Makefile sets the mode-specific values.
+  COMPANY_FLAVOR: ${COMPANY_FLAVOR:-company}
+  COMPANY_PRODUCT: ${COMPANY_PRODUCT:-company}
   IS_CLOUD: ${IS_CLOUD:-false}
   # Browser-facing origin of the API, used for the WebSocket connection.
   NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
@@ -189,8 +184,7 @@ services:
         # Baked into the browser bundle: origin used for the WebSocket connection.
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
         COMPANY_VERSION: ${COMPANY_VERSION:-latest}
-    # The same image as `api`: the edition (self | cloud | console) picks the tag,
-    # the role decides what the container runs.
+    # Same image as `api`; role decides what the container runs.
     image: ${COMPANY_IMAGE:-ghcr.io/skygenesisenterprise/company}:${COMPANY_VERSION:-latest}
     container_name: company-client
     restart: unless-stopped
@@ -292,8 +286,8 @@ services:
       target: ${COMPANY_BUILD_TARGET:-platform}
       args:
         COMPANY_VERSION: ${COMPANY_VERSION:-latest}
-        COMPANY_FLAVOR: ${COMPANY_FLAVOR:-selfhosted}
-        COMPANY_PRODUCT: ${COMPANY_PRODUCT:-self}
+        COMPANY_FLAVOR: ${COMPANY_FLAVOR:-company}
+        COMPANY_PRODUCT: ${COMPANY_PRODUCT:-company}
     image: ${COMPANY_IMAGE:-ghcr.io/skygenesisenterprise/company}:${COMPANY_VERSION:-latest}
     container_name: company-api
     restart: unless-stopped

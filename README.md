@@ -222,11 +222,10 @@ missing, short or well-known secret.
 
 ```bash
 make docker-env      # creates .env with generated secrets
-make docker-up       # build and start the cloud stack
+make docker-up       # build and start the prod stack
 ```
 
-`make docker-up` builds the image and starts the production profile. The
-direct Compose equivalent is `docker compose --profile prod up -d --build`. The
+`make docker-up` builds and starts the production profile (single image, `client` + `api` roles). The direct Compose equivalent is `docker compose --profile prod up -d --build`. The
 services require a profile, so a plain `docker compose up` starts nothing.
 
 | Service | URL / Port | Notes |
@@ -293,7 +292,7 @@ containers. The runtime role is selected by `COMPANY_ROLE`:
 | `migrate` | Runs migrations as a one-shot job and exits |
 | `healthcheck` | Probes the selected role for Docker health checks |
 
-This repository's Makefile targets the cloud product only (`COMPANY_FLAVOR=cloud`, `COMPANY_PRODUCT=cloud`, `IS_CLOUD=true`) to match the deployed company website architecture.
+The Makefile uses a single image (`ghcr.io/skygenesisenterprise/company`) for both services/roles. `docker-up` runs the prod profile; `docker-dev` runs the dev profile with hot reload.
 
 ### Configuration
 
@@ -364,7 +363,7 @@ make restart
 
 | Symptom | First place to look |
 | --- | --- |
-| `docker compose up` starts nothing | Compose services require a profile; use `make docker-up self` or `docker compose --profile prod up -d --build`. |
+| `docker compose up` starts nothing | Compose services require a profile; use `make docker-up` (prod) or `make docker-dev` (dev). |
 | The API refuses to start | Missing or weak `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, or `BETTER_AUTH_SECRET` in `.env`. |
 | The dashboard loads but auth/WebSockets fail | Check `NEXT_PUBLIC_API_URL`, `BETTER_AUTH_URL` and `BETTER_AUTH_TRUSTED_ORIGINS`; the browser API URL is baked in at build time. |
 | A port is already in use | Check `COMPANY_PORT`, `COMPANY_DASH_PORT`, `COMPANY_API_PORT`, 80, 443 and 8080. |

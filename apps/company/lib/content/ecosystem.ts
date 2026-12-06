@@ -74,7 +74,7 @@ export const productCategories: NavCategory[] = [
 		href: "/products/compute-infrastructure",
 		products: [
 			{
-				name: "ZenthCloud",
+				name: "Company Cloud",
 				description: "Cloud infrastructure platform",
 				family: "Zenth",
 			},
@@ -239,7 +239,7 @@ export type CataloguedProject = {
  */
 export const featuredProjectNames = [
 	"Notploy",
-	"ZenthCloud",
+	"Company Cloud",
 	"Aether Identity",
 	"Aether Mail",
 	"Giteria",
@@ -413,7 +413,7 @@ export const solutionPatterns: SolutionPattern[] = [
 		title: "Infrastructure management",
 		description:
 			"Cloud capacity, container tooling and an infrastructure operating system, for teams that run their own workloads.",
-		productNames: ["ZenthCloud", "Nocker", "OblivionOS"],
+		productNames: ["Company Cloud", "Nocker", "OblivionOS"],
 		href: "/solutions/enterprise",
 		relationship: "Documented solution path",
 	},

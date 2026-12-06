@@ -1,12 +1,11 @@
-# Company Cloud — developer & operator interface.
+# Company — developer & operator interface.
 #
 # A thin layer over the tools that already exist in the repository (pnpm,
 # docker, docker compose). No build or deployment logic is duplicated here:
 # every target calls the underlying tool directly.
 #
-# This Makefile targets the Company Cloud website/platform stack only:
-# the public website (client), the API/control plane, PostgreSQL, Redis and
-# Traefik as defined in docker-compose.yml.
+# This Makefile targets the Company website/platform stack:
+# website (client), API/control plane, PostgreSQL, Redis and Traefik.
 #
 #   make help
 
@@ -15,12 +14,12 @@ SHELL := /bin/bash
 
 # --- Configuration ----------------------------------------------------------
 # COMPANY_VERSION is the image tag consumed by Compose (`latest` by default).
-# COMPANY_REGISTRY / COMPANY_IMAGE identify where the cloud image is pulled
-# from or pushed to. COMPANY_PORT / COMPANY_API_PORT are intentionally not set
-# here so docker-compose.yml resolves them from .env or its own defaults.
+# COMPANY_IMAGE is the single image used by both client and api roles.
+# COMPANY_PORT / COMPANY_API_PORT are intentionally not set here so
+# docker-compose.yml resolves them from .env or its own defaults.
 COMPANY_VERSION  ?= latest
 COMPANY_REGISTRY ?= ghcr.io/skygenesisenterprise
-COMPANY_IMAGE    ?= $(COMPANY_REGISTRY)/company-cloud
+COMPANY_IMAGE    ?= $(COMPANY_REGISTRY)/company
 
 PNPM    ?= pnpm
 COMPOSE ?= docker compose
@@ -31,12 +30,11 @@ APP_VERSION   := $(shell node -p "require('./apps/company/package.json').version
 IMAGE_VERSION ?= v$(APP_VERSION)
 GIT_SHA       := $(shell git rev-parse --short HEAD 2>/dev/null || echo dev)
 
-# --- Cloud environment ------------------------------------------------------
-# Fixed to the cloud product. This repository's Makefile intentionally does not
-# expose self-hosted/console product selection.
-override COMPANY_FLAVOR  := cloud
-override COMPANY_PRODUCT := cloud
-override IS_CLOUD        := true
+# --- Runtime environment ----------------------------------------------------
+# Single product/image. These values are exported for Compose/runtime config.
+override COMPANY_FLAVOR  := company
+override COMPANY_PRODUCT := company
+override IS_CLOUD        := false
 
 # Exported to Compose so image tags and runtime variables stay in sync.
 COMPOSE_ENV = \
@@ -53,8 +51,8 @@ COMPOSE_ENV_DEV = \
 	COMPANY_FLAVOR=$(COMPANY_FLAVOR) \
 	COMPANY_PRODUCT=$(COMPANY_PRODUCT) \
 	IS_CLOUD=$(IS_CLOUD) \
-	COMPANY_IMAGE=$(COMPANY_IMAGE)-dev \
-	COMPANY_VERSION=$(COMPANY_VERSION) \
+	COMPANY_IMAGE=$(COMPANY_IMAGE) \
+	COMPANY_VERSION=dev \
 	COMPANY_BUILD_TARGET=dev \
 	COMPANY_MODE=development \
 	COMPANY_RUN_MIGRATIONS=1 \
@@ -84,18 +82,18 @@ IMAGE_PLATFORM_FLAG = $(if $(COMPANY_PLATFORMS),--platform $(COMPANY_PLATFORMS),
 # Help
 # ---------------------------------------------------------------------------
 help: ## Show this help
-	@echo "Company Cloud — available commands:"
+	@echo "Company — available commands:"
 	@echo ""
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 	@echo ""
-	@echo "Product:   cloud (fixed)"
+	@echo "Image (dev): $(COMPANY_IMAGE):dev"
 	@echo "Image:     $(COMPANY_IMAGE):$(IMAGE_VERSION) (also :latest, :sha-$(GIT_SHA))"
 	@echo "Consumed:  $(COMPANY_IMAGE):$(COMPANY_VERSION)"
 	@echo ""
 	@echo "Examples:  make docker-env                  # create .env with generated secrets"
-	@echo "           make docker-up                   # build and start the cloud stack"
-	@echo "           make docker-dev                  # run the cloud stack with hot reload"
+	@echo "           make docker-up                   # build/start prod stack (single image)"
+	@echo "           make docker-dev                  # run dev stack with hot reload (single image)"
 	@echo "           make docker-logs SERVICE=api     # follow API logs"
 	@echo "           make migrate                     # apply database migrations once"
 	@echo "           make image-build                 # build local image tags"
@@ -106,7 +104,7 @@ help: ## Show this help
 deps: ## Install workspace dependencies (pnpm install --frozen-lockfile)
 	$(PNPM) install --frozen-lockfile
 
-install: docker-env ## Create .env (if missing) and start the cloud stack
+install: docker-env ## Create .env (if missing) and start the prod stack
 	@$(MAKE) docker-up
 
 dev: ## Run the website in development mode on the host (pnpm web:dev)
@@ -138,19 +136,19 @@ format-and-lint-fix: ## Apply Biome lint/format fixes
 docker-env: ## Create .env from .env.example with generated secrets (if missing)
 	@node -e 'const fs=require("node:fs"),crypto=require("node:crypto");const keys=["POSTGRES_PASSWORD","REDIS_PASSWORD","BETTER_AUTH_SECRET"];const exists=fs.existsSync(".env");let text=exists?fs.readFileSync(".env","utf8"):fs.readFileSync(".env.example","utf8");let changed=!exists;for(const key of keys){const re=new RegExp("^"+key+"=(.*)$$","m");const m=text.match(re);const value=crypto.randomBytes(32).toString("hex");if(!m){text+=(text.endsWith("\n")?"":"\n")+key+"="+value+"\n";changed=true;}else if(!m[1].trim()){text=text.replace(re,key+"="+value);changed=true;}}if(changed){fs.writeFileSync(".env",text);console.log(exists?"==> .env updated with missing generated secrets":"==> .env created from .env.example with generated secrets");}else{console.log("==> .env already exists");}'
 
-docker-build: ## Build the cloud client and API images
-	@echo "==> building cloud image=$(COMPANY_IMAGE)"
+docker-build: ## Build the client and API images
+	@echo "==> building image=$(COMPANY_IMAGE)"
 	$(COMPOSE_BUILD)
 
-docker-up: ## Build and start the cloud stack (prod profile)
-	@echo "==> starting cloud image=$(COMPANY_IMAGE):$(COMPANY_VERSION)"
+docker-up: ## Build and start the prod stack
+	@echo "==> starting image=$(COMPANY_IMAGE):$(COMPANY_VERSION)"
 	$(COMPOSE_UP)
 
-docker-down: ## Stop the cloud stack (volumes are preserved)
-	@echo "==> stopping cloud stack (data volumes preserved)"
+docker-down: ## Stop the stack (volumes are preserved)
+	@echo "==> stopping stack (data volumes preserved)"
 	$(COMPOSE_DOWN)
 
-docker-restart: ## Restart the cloud stack without rebuilding
+docker-restart: ## Restart the stack without rebuilding
 	$(COMPOSE_RESTART)
 
 docker-logs: ## Follow logs (optionally: make docker-logs SERVICE=api)
@@ -160,14 +158,14 @@ docker-logs: ## Follow logs (optionally: make docker-logs SERVICE=api)
 		$(COMPOSE_LOGS); \
 	fi
 
-docker-ps: ## Show cloud stack status
+docker-ps: ## Show stack status
 	$(COMPOSE_PS)
 
 docker-config: docker-env ## Validate and print the resolved Compose configuration
 	$(COMPOSE_CONFIG)
 
-docker-dev: docker-env ## Run the cloud stack with hot reload (dev profile)
-	@echo "==> starting cloud dev image=$(COMPANY_IMAGE)-dev:$(COMPANY_VERSION)"
+docker-dev: docker-env ## Run the dev stack with hot reload
+	@echo "==> starting dev image=$(COMPANY_IMAGE):dev"
 	$(COMPOSE_DEV)
 
 migrate: ## Apply database migrations once (one-off API run)
@@ -181,7 +179,7 @@ image-tags: ## Print local image tags
 	@echo $(COMPANY_IMAGE):latest
 	@echo $(COMPANY_IMAGE):sha-$(GIT_SHA)
 
-image-build: ## Build the local cloud image (tags: v<version>, latest, sha-<sha>)
+image-build: ## Build the local image (tags: v<version>, latest, sha-<sha>)
 	@echo "==> building $(COMPANY_IMAGE) version=$(IMAGE_VERSION) sha=$(GIT_SHA)"
 	$(DOCKER) buildx build \
 		--file Dockerfile \
@@ -191,10 +189,10 @@ image-build: ## Build the local cloud image (tags: v<version>, latest, sha-<sha>
 		--build-arg COMPANY_PRODUCT=$(COMPANY_PRODUCT) \
 		$(IMAGE_PLATFORM_FLAG) $(IMAGE_TAGS) --load .
 
-image-pull: ## Pull the published cloud image
+image-pull: ## Pull the published image
 	$(DOCKER) pull $(COMPANY_IMAGE):$(COMPANY_VERSION)
 
-image-push: ## Push local cloud image tags (docker login first)
+image-push: ## Push local image tags (docker login first)
 	@for tag in $(COMPANY_IMAGE):$(IMAGE_VERSION) $(COMPANY_IMAGE):latest $(COMPANY_IMAGE):sha-$(GIT_SHA); do \
 		echo "==> pushing $$tag"; \
 		$(DOCKER) push "$$tag" || exit 1; \
@@ -221,7 +219,7 @@ restore: ## Restore a SQL dump: make restore FILE=backups/company-<date>.sql
 	@echo "==> restored $(FILE)"
 
 doctor: ## Check local Docker/config health
-	@echo "Company Cloud Doctor"
+	@echo "Company Doctor"
 	@echo "===================="
 	@echo ""
 	@echo "System:"
@@ -236,7 +234,7 @@ doctor: ## Check local Docker/config health
 	@grep -qE '^BETTER_AUTH_SECRET=.{32,}' .env 2>/dev/null && echo "✓ BETTER_AUTH_SECRET looks strong" || echo "✗ BETTER_AUTH_SECRET missing or too short"
 	@echo ""
 	@echo "Product:"
-	@echo "  cloud — $(COMPANY_IMAGE):$(COMPANY_VERSION)"
+	@echo "  image — $(COMPANY_IMAGE):$(COMPANY_VERSION)"
 	@echo ""
 	@echo "Runtime:"
 	@$(COMPOSE_PS) 2>&1 | tail -10
@@ -244,7 +242,7 @@ doctor: ## Check local Docker/config health
 	@echo "Storage:"
 	@docker volume ls | grep company && echo "✓ Company volumes present" || echo "✗ No company volumes found"
 
-update: ## Pull latest revision and restart the cloud stack
+update: ## Pull latest revision and restart the stack
 	@git pull
 	@$(MAKE) docker-up
 
