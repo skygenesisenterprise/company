@@ -20,8 +20,8 @@ const __dirname = fileURLToPath(new URL(".", import.meta.url));
 // design system's React hit a null dispatcher (`Cannot read properties of null
 // (reading 'useId')`).
 const turbopackAliases = {
-	"@zenthcloud/status": "../../packages/status/src",
-	"@zenthcloud/server": "../../packages/server/src",
+	"@company/status": "../../packages/status/src",
+	"@company/server": "../../packages/server/src",
 	react: "./node_modules/react",
 	"react-dom": "./node_modules/react-dom",
 };
@@ -29,8 +29,8 @@ const turbopackAliases = {
 // Webpack (production build) takes absolute paths and pins React explicitly.
 const webpackAliases = {
 	...turbopackAliases,
-	"@zenthcloud/status": path.resolve(__dirname, "../../packages/status/src"),
-	"@zenthcloud/server": path.resolve(__dirname, "../../packages/server/src"),
+	"@company/status": path.resolve(__dirname, "../../packages/status/src"),
+	"@company/server": path.resolve(__dirname, "../../packages/server/src"),
 	react: path.resolve(__dirname, "node_modules/react"),
 	"react-dom": path.resolve(__dirname, "node_modules/react-dom"),
 };
@@ -51,7 +51,7 @@ const nextConfig = {
 	typescript: {
 		ignoreBuildErrors: true,
 	},
-	transpilePackages: ["@zenthcloud/server", "@zenthcloud/status"],
+	transpilePackages: ["@notploy/server", "@notploy/status"],
 	/**
 	 * The client container only serves the frontend: every `/api/*` call is proxied
 	 * to the API service (GROUP 4), which owns authentication, tRPC/OpenAPI, the
@@ -65,10 +65,10 @@ const nextConfig = {
 	 */
 	async rewrites() {
 		// The API service uses this same Next config for its own route handlers.
-		// Applying the client proxy there rewrites `/api/*` to `http://api:4000`
-		// again, so every request loops back into the same server until the socket
-		// is reset (and `/api/health` never answers).
-		if (process.env.ZENTHCLOUD_ROLE === "api") return [];
+		// In production the rewrite below is baked into .next/routes-manifest.json
+		// at build time, so the api role strips it before Next starts (server.ts).
+		// This runtime check covers `next dev`, which reads this file on boot.
+		if (process.env.NOTPLOY_ROLE === "api") return [];
 
 		const apiInternalUrl = process.env.API_INTERNAL_URL ?? "http://api:4000";
 		return {
@@ -94,26 +94,24 @@ const nextConfig = {
 				},
 			}),
 	async headers() {
-		// A custom Cache-Control header in development breaks Next's own dev
-		// caching, so Next warns on boot when it finds one. The immutable policy
-		// is a production concern: production chunks are content-hashed and safe
-		// to cache forever, while development chunks are rebuilt on every edit.
-		const staticCacheHeaders = isDevelopment
-			? []
-			: [
-					{
-						source: "/_next/static/:path*",
-						headers: [
-							{
-								key: "Cache-Control",
-								value: "public, max-age=31536000, immutable",
-							},
-						],
-					},
-				];
-
 		return [
-			...staticCacheHeaders,
+			{
+				source: "/_next/static/:path*",
+				headers: [
+					{
+						// Production chunks are content-hashed and safe to cache
+						// forever. Development chunks are rebuilt on every edit:
+						// caching them as immutable makes the browser serve a
+						// stale chunk whose module factories no longer exist
+						// ("module factory is not available" HMR error).
+						key: "Cache-Control",
+						value:
+							process.env.NODE_ENV === "development"
+								? "no-store, must-revalidate"
+								: "public, max-age=31536000, immutable",
+					},
+				],
+			},
 			{
 				// Apply security headers to all routes
 				source: "/:path*",

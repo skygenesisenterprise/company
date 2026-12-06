@@ -1,243 +1,104 @@
-# Company — developer & operator interface.
+# Company Cloud — developer & operator interface.
 #
 # A thin layer over the tools that already exist in the repository (pnpm,
 # docker, docker compose). No build or deployment logic is duplicated here:
-# every target just calls the corresponding tool or package script.
+# every target calls the underlying tool directly.
 #
-# Two families of products, addressed the same way — by name, on the command line:
-#
-#   editions  self | cloud | console   the platform stack (postgres, redis, client, api)
-#
-# So `make docker-up self` starts the self-hosted platform, `make docker-up main`
-# starts the Discord bot, and `make docker-dev player` runs the same product with
-# its development mode. The selected product is remembered in `.make-product`, so
-# `make docker-down` stops exactly what was started last.
+# This Makefile targets the Company Cloud website/platform stack only:
+# the public website (client), the API/control plane, PostgreSQL, Redis and
+# Traefik as defined in docker-compose.yml.
 #
 #   make help
 
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-# --- Selectable configuration ---------------------------------------------
-# COMPANY_VERSION is the image tag that is *consumed* (what Compose runs):
-# `latest` by default, `v1.3.0` to pin a published release.
-# COMPANY_REGISTRY is the registry images are pulled from/pushed to.
-# COMPANY_PORT and COMPANY_API_PORT are left unset on purpose so
-# docker-compose.yml keeps resolving them from .env (or from their defaults); pass
-# COMPANY_PORT=8080 to override.
-#
-# The product (self | cloud | console | a bot) is deliberately NOT one of them: it
-# can only be chosen with a make goal, never by editing this file or .env — see
-# "Inline product flag" below. The flavor variables it implies are derived below
-# and must not be set by hand.
-COMPANY_VERSION ?= latest
+# --- Configuration ----------------------------------------------------------
+# COMPANY_VERSION is the image tag consumed by Compose (`latest` by default).
+# COMPANY_REGISTRY / COMPANY_IMAGE identify where the cloud image is pulled
+# from or pushed to. COMPANY_PORT / COMPANY_API_PORT are intentionally not set
+# here so docker-compose.yml resolves them from .env or its own defaults.
+COMPANY_VERSION  ?= latest
 COMPANY_REGISTRY ?= ghcr.io/skygenesisenterprise
-# Image of the standalone status page (separate product, not part of the stack).
-STATUS_IMAGE ?= $(COMPANY_REGISTRY)/company-status
+COMPANY_IMAGE    ?= $(COMPANY_REGISTRY)/company-cloud
 
-PNPM ?= pnpm
+PNPM    ?= pnpm
 COMPOSE ?= docker compose
-DOCKER ?= docker
+DOCKER  ?= docker
 
-# Version the *local* build is tagged with: `v<major>.<minor>.<patch>`, the same
-# shape docker-publish.yml publishes. Override to reproduce a specific release.
-APP_VERSION := $(shell node -p "require('./apps/company/package.json').version" 2>/dev/null || echo 0.0.0)
+# Local build version tag: v<major>.<minor>.<patch> from the website package.
+APP_VERSION   := $(shell node -p "require('./apps/company/package.json').version" 2>/dev/null || echo 0.0.0)
 IMAGE_VERSION ?= v$(APP_VERSION)
-GIT_SHA := $(shell git rev-parse --short HEAD 2>/dev/null || echo dev)
+GIT_SHA       := $(shell git rev-parse --short HEAD 2>/dev/null || echo dev)
 
-# --- Products ---------------------------------------------------------------
-PLATFORM_EDITIONS := self cloud console
-BOTS := main protect logger automation player guild-center
-PRODUCTS := $(PLATFORM_EDITIONS) $(BOTS)
-
-# Bot directory and GHCR image, exactly as docker-publish.yml publishes them.
-# `guild-center` lives in bot/guild today (the workflow resolves the same fallback).
-BOT_DIR_main := bot/main
-BOT_DIR_protect := bot/protect
-BOT_DIR_logger := bot/logger
-BOT_DIR_automation := bot/automation
-BOT_DIR_player := bot/player
-BOT_DIR_guild-center := bot/guild
-
-BOT_IMAGE_main := astron
-BOT_IMAGE_protect := astron-protect
-BOT_IMAGE_logger := astron-logger
-BOT_IMAGE_automation := astron-automation
-BOT_IMAGE_player := astron-player
-BOT_IMAGE_guild-center := guild-center
-
-# --- Inline product flag ----------------------------------------------------
-# Select the product for one invocation, without editing .env or exporting
-# anything. Works with docker-build, docker-up, docker-dev and the image targets:
-#
-#   make docker-up self        # self-hosted platform (default)
-#   make docker-up cloud       # Company Cloud
-#   make docker-up console     # Company Console
-#   make docker-up main        # the main Discord bot
-#   make docker-dev player     # the player bot, in development mode
-#
-# GNU make itself rejects `make docker-dev --self` (`--self` is parsed as an
-# unknown make option before any recipe runs), hence the `--` separator or the
-# bare word. Editions build the root Dockerfile; bots build their own context.
-#
-# --- Remembered product -----------------------------------------------------
-# Each build records the product in PRODUCT_STATE, so a later command reuses the
-# product that was built last:
-#
-#   make docker-up self   # build a fresh image + start the platform
-#   make docker-up main   # build a fresh image + start the main bot
-#   make docker-down      # stop the product started last (volumes are kept)
-#
-# Precedence: inline product flag > the product recorded by the last build > self.
-PRODUCT_STATE := .make-product
-
-GOAL_PRODUCT := $(firstword $(filter $(PRODUCTS),$(patsubst --%,%,$(MAKECMDGOALS))))
-
-ifneq ($(GOAL_PRODUCT),)
-SELECTED_PRODUCT := $(GOAL_PRODUCT)
-else ifneq ($(wildcard $(PRODUCT_STATE)),)
-SELECTED_PRODUCT := $(shell cat $(PRODUCT_STATE))
-else
-SELECTED_PRODUCT := self
-endif
-
-# Empty for an edition, `bot/<dir>` for a bot: this single variable routes every
-# compose/docker command below.
-BOT_DIR := $(BOT_DIR_$(SELECTED_PRODUCT))
-
-# COMPANY_FLAVOR / IS_CLOUD are derived: refuse a direct assignment
-# instead of silently running an environment that was not selected.
-ifneq ($(filter $(origin COMPANY_FLAVOR),command line environment),)
-$(warning COMPANY_FLAVOR is derived from the product — use 'make <goal> <product>' instead; ignoring 'COMPANY_FLAVOR=$(COMPANY_FLAVOR)')
-endif
-ifneq ($(filter $(origin IS_CLOUD),command line environment),)
-$(warning IS_CLOUD is derived from the product — use 'make <goal> <product>' instead; ignoring 'IS_CLOUD=$(IS_CLOUD)')
-endif
-
-# `override` so the selection cannot be bypassed by a command-line assignment.
-#
-# Console is the cloud-side fleet manager: a hosted deployment (IS_CLOUD) whose
-# product is stated explicitly, which is exactly what the entitlements resolver in
-# packages/server expects (`COMPANY_PRODUCT` wins over every hint).
-ifeq ($(SELECTED_PRODUCT),console)
-override COMPANY_FLAVOR := console
-override COMPANY_PRODUCT := console
-override IS_CLOUD := true
-override COMPANY_IMAGE := $(COMPANY_REGISTRY)/company-console
-else ifeq ($(SELECTED_PRODUCT),cloud)
-override COMPANY_FLAVOR := cloud
+# --- Cloud environment ------------------------------------------------------
+# Fixed to the cloud product. This repository's Makefile intentionally does not
+# expose self-hosted/console product selection.
+override COMPANY_FLAVOR  := cloud
 override COMPANY_PRODUCT := cloud
-override IS_CLOUD := true
-override COMPANY_IMAGE := $(COMPANY_REGISTRY)/company-cloud
-else ifeq ($(SELECTED_PRODUCT),self)
-override COMPANY_FLAVOR := selfhosted
-override COMPANY_PRODUCT := self
-override IS_CLOUD := false
-override COMPANY_IMAGE := $(COMPANY_REGISTRY)/company
-else
-# A bot carries no platform flavor; these stay at their self-hosted defaults so
-# the exported environment is always complete.
-override COMPANY_FLAVOR := selfhosted
-override COMPANY_PRODUCT := self
-override IS_CLOUD := false
-endif
+override IS_CLOUD        := true
 
-# The single image of the selected product — one per edition, one per bot, never
-# one per service.
-ifneq ($(BOT_DIR),)
-IMAGE_NAME := $(COMPANY_REGISTRY)/$(BOT_IMAGE_$(SELECTED_PRODUCT))
-else
-IMAGE_NAME := $(COMPANY_IMAGE)
-endif
+# Exported to Compose so image tags and runtime variables stay in sync.
+COMPOSE_ENV = \
+	COMPANY_FLAVOR=$(COMPANY_FLAVOR) \
+	COMPANY_PRODUCT=$(COMPANY_PRODUCT) \
+	IS_CLOUD=$(IS_CLOUD) \
+	COMPANY_IMAGE=$(COMPANY_IMAGE) \
+	COMPANY_VERSION=$(COMPANY_VERSION) \
+	COMPANY_MODE=production \
+	NODE_ENV=production
 
-PRODUCT_WORD := $(SELECTED_PRODUCT)
+# Development profile: same services, dev image target, hot reload.
+COMPOSE_ENV_DEV = \
+	COMPANY_FLAVOR=$(COMPANY_FLAVOR) \
+	COMPANY_PRODUCT=$(COMPANY_PRODUCT) \
+	IS_CLOUD=$(IS_CLOUD) \
+	COMPANY_IMAGE=$(COMPANY_IMAGE)-dev \
+	COMPANY_VERSION=$(COMPANY_VERSION) \
+	COMPANY_BUILD_TARGET=dev \
+	COMPANY_MODE=development \
+	COMPANY_RUN_MIGRATIONS=1 \
+	NODE_ENV=development
 
-# Exported to every compose invocation so image tags and runtime variables stay in
-# sync with the selected product.
-COMPOSE_ENV = COMPANY_FLAVOR=$(COMPANY_FLAVOR) COMPANY_PRODUCT=$(COMPANY_PRODUCT) IS_CLOUD=$(IS_CLOUD) COMPANY_IMAGE=$(COMPANY_IMAGE) COMPANY_VERSION=$(COMPANY_VERSION) STATUS_IMAGE=$(STATUS_IMAGE) COMPANY_MODE=production NODE_ENV=production
-
-# Development environment: same four services and the same single image, built
-# from the `dev` target (sources + dependencies), with in-container dev servers.
-# A Compose file cannot switch a service's build target from a profile, so the
-# target is passed here rather than duplicated as `api-dev` / `client-dev`
-# services. The dev image gets its own tag so it never overwrites a production one.
-COMPOSE_ENV_DEV = COMPANY_FLAVOR=$(COMPANY_FLAVOR) COMPANY_PRODUCT=$(COMPANY_PRODUCT) IS_CLOUD=$(IS_CLOUD) COMPANY_IMAGE=$(COMPANY_IMAGE)-dev COMPANY_VERSION=$(COMPANY_VERSION) STATUS_IMAGE=$(STATUS_IMAGE) COMPANY_BUILD_TARGET=dev COMPANY_MODE=development COMPANY_RUN_MIGRATIONS=1 NODE_ENV=development
-
-# Bots keep their own Compose file, their own Redis and their own volumes. The
-# image reference is the published GHCR one; `build:` in those files still works
-# for a local build (`make docker-dev main`).
-COMPOSE_ENV_BOT = ASTRON_BOT_IMAGE=$(IMAGE_NAME) ASTRON_BOT_VERSION=$(IMAGE_VERSION) COMPANY_VERSION=$(COMPANY_VERSION) NODE_ENV=production
-COMPOSE_ENV_BOT_DEV = ASTRON_BOT_IMAGE=$(IMAGE_NAME)-dev ASTRON_BOT_VERSION=$(IMAGE_VERSION) COMPANY_VERSION=$(COMPANY_VERSION) NODE_ENV=development
-
-# Both profiles are named on `down`/`ps`/`logs` so the mode that is not active is
-# still inspected and never left behind.
 COMPOSE_ALL_PROFILES = --profile prod --profile dev
 
-# --- Command routing --------------------------------------------------------
-# An edition drives the root Compose stack; a bot drives its own Compose file.
-ifeq ($(BOT_DIR),)
-COMPOSE_UP = $(COMPOSE_ENV) $(COMPOSE) --profile prod up -d --build
-COMPOSE_DEV = $(COMPOSE_ENV_DEV) $(COMPOSE) --profile dev up --build --watch
-COMPOSE_BUILD = $(COMPOSE_ENV) $(COMPOSE) --profile prod build client api
-COMPOSE_DOWN = $(COMPOSE) $(COMPOSE_ALL_PROFILES) down --remove-orphans --timeout 15
-COMPOSE_PS = $(COMPOSE) $(COMPOSE_ALL_PROFILES) ps -a
-COMPOSE_LOGS = $(COMPOSE) $(COMPOSE_ALL_PROFILES) logs -f
+COMPOSE_UP      = $(COMPOSE_ENV) $(COMPOSE) --profile prod up -d --build
+COMPOSE_DEV     = $(COMPOSE_ENV_DEV) $(COMPOSE) --profile dev up --build --watch
+COMPOSE_BUILD   = $(COMPOSE_ENV) $(COMPOSE) --profile prod build client api
+COMPOSE_DOWN    = $(COMPOSE) $(COMPOSE_ALL_PROFILES) down --remove-orphans --timeout 15
+COMPOSE_PS      = $(COMPOSE) $(COMPOSE_ALL_PROFILES) ps -a
+COMPOSE_LOGS    = $(COMPOSE) $(COMPOSE_ALL_PROFILES) logs -f
 COMPOSE_RESTART = $(COMPOSE_ENV) $(COMPOSE) --profile prod restart
-COMPOSE_CONFIG = $(COMPOSE_ENV) $(COMPOSE) $(COMPOSE_ALL_PROFILES) config
-else
-COMPOSE_UP = $(COMPOSE_ENV_BOT) $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml up -d --build
-COMPOSE_DEV = $(COMPOSE_ENV_BOT_DEV) $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml up --build
-COMPOSE_BUILD = $(COMPOSE_ENV_BOT) $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml build
-COMPOSE_DOWN = $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml down --remove-orphans --timeout 15
-COMPOSE_PS = $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml ps -a
-COMPOSE_LOGS = $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml logs -f
-COMPOSE_RESTART = $(COMPOSE_ENV_BOT) $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml restart
-COMPOSE_CONFIG = $(COMPOSE_ENV_BOT) $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml config
-endif
+COMPOSE_CONFIG  = $(COMPOSE_ENV) $(COMPOSE) $(COMPOSE_ALL_PROFILES) config
 
-# Local image tags: the same three docker-publish.yml produces (version, latest,
-# sha-<commit>), so `make image-build self` then `make image-push self` reproduces
-# a release. The version tag is immutable when published, which is why `latest`
-# and the sha tag exist next to it.
-IMAGE_TAGS = -t $(IMAGE_NAME):$(IMAGE_VERSION) -t $(IMAGE_NAME):latest -t $(IMAGE_NAME):sha-$(GIT_SHA)
+IMAGE_TAGS         = -t $(COMPANY_IMAGE):$(IMAGE_VERSION) -t $(COMPANY_IMAGE):latest -t $(COMPANY_IMAGE):sha-$(GIT_SHA)
 IMAGE_PLATFORM_FLAG = $(if $(COMPANY_PLATFORMS),--platform $(COMPANY_PLATFORMS),)
 
-.PHONY: help install deps dev build test test-bots check-bots typecheck lint \
-        docker-build docker-up docker-down docker-restart docker-logs docker-ps docker-config docker-dev docker-env \
-        image-build image-pull image-push image-inspect image-tags \
+.PHONY: help deps install dev build test typecheck lint format-and-lint-fix \
+        docker-env docker-build docker-up docker-down docker-restart docker-logs docker-ps docker-config docker-dev \
+        image-tags image-build image-pull image-push image-inspect \
         migrate backup restore doctor update clean \
-        $(PRODUCTS) $(addprefix --,$(PRODUCTS))
-
-# No-op goals that only carry the product flag (see GOAL_PRODUCT above). They
-# exist so `make docker-build cloud` / `make docker-up main` / `make docker-dev --
-# --self` have a rule to satisfy while the real target reads the product from
-# MAKECMDGOALS.
-$(PRODUCTS) $(addprefix --,$(PRODUCTS)):
-	@:
+        logs restart status
 
 # ---------------------------------------------------------------------------
 # Help
 # ---------------------------------------------------------------------------
 help: ## Show this help
-	@echo "Company — available commands:"
+	@echo "Company Cloud — available commands:"
 	@echo ""
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
-		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
+		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 	@echo ""
-	@echo "Products:  editions: $(PLATFORM_EDITIONS)"
-	@echo "           bots:     $(BOTS)"
-	@echo "Selected:  $(PRODUCT_WORD)$$(test -f $(PRODUCT_STATE) && echo ' (saved by the last build)')"
-	@echo "Image:     $(IMAGE_NAME):$(IMAGE_VERSION) (also :latest, :sha-$(GIT_SHA))"
-	@echo "Consumed:  $(IMAGE_NAME):$(COMPANY_VERSION)"
+	@echo "Product:   cloud (fixed)"
+	@echo "Image:     $(COMPANY_IMAGE):$(IMAGE_VERSION) (also :latest, :sha-$(GIT_SHA))"
+	@echo "Consumed:  $(COMPANY_IMAGE):$(COMPANY_VERSION)"
 	@echo ""
-	@echo "Examples:  make docker-up self              # build + start the self-hosted platform"
-	@echo "           make docker-up cloud             # Company Cloud"
-	@echo "           make docker-up console           # Company Console"
-	@echo "           make docker-up main              # the main Discord bot"
-	@echo "           make docker-dev player           # the player bot, hot-reloading sources"
-	@echo "           make docker-up                   # restart what was built last, no rebuild"
-	@echo "           make image-build console         # tag the local edition image v<version>/latest/sha"
-	@echo "           make image-pull self             # pull the published edition image"
+	@echo "Examples:  make docker-env                  # create .env with generated secrets"
+	@echo "           make docker-up                   # build and start the cloud stack"
+	@echo "           make docker-dev                  # run the cloud stack with hot reload"
+	@echo "           make docker-logs SERVICE=api     # follow API logs"
+	@echo "           make migrate                     # apply database migrations once"
+	@echo "           make image-build                 # build local image tags"
 
 # ---------------------------------------------------------------------------
 # Local development (host toolchain)
@@ -245,116 +106,83 @@ help: ## Show this help
 deps: ## Install workspace dependencies (pnpm install --frozen-lockfile)
 	$(PNPM) install --frozen-lockfile
 
-dev: ## Run the app in development mode on the host (pnpm dev)
-	$(PNPM) dev
-
-build: ## Build the workspace (pnpm build)
-	$(PNPM) build
-
-test: ## Run the test suites (pnpm test)
-	$(PNPM) test
-
-test-bots: ## Run the Discord framework test suite
-	node --test packages/discord-framework/test/*.test.js
-
-check-bots: ## Check that each bot owns its catalogue and uses the framework
-	node scripts/check-bots.mjs
-
-typecheck: ## Type-check the workspace (pnpm typecheck)
-	$(PNPM) typecheck
-
-lint: ## Lint/format check (pnpm lint)
-	$(PNPM) lint
-
-# ---------------------------------------------------------------------------
-# Docker — editions (postgres, redis, client, api) and bots (bot, redis)
-#
-#   prod profile: postgres, redis, api (node dist/server.mjs), client (next start)
-#   dev profile:  the same four services, built from the `dev` target: api runs
-#                 `tsx server/server.ts`, client runs `next dev`, both with watch.
-#
-# `client` and `api` share one image and differ only by COMPANY_ROLE.
-# They publish COMPANY_PORT (3000) and COMPANY_API_PORT (4000)
-# in both profiles, so the two modes are mutually exclusive — `make docker-down`
-# stops either. PostgreSQL and Redis are never published.
-#
-# A bot runs from bot/<dir>/docker-compose.yml with its own Redis, volumes and
-# network: bots are independent products, exactly as they are published.
-# ---------------------------------------------------------------------------
-install: ## Create .env from the template (if missing) and start the selected product
-	@test -f .env || { cp .env.example .env; echo "==> .env created from .env.example — set POSTGRES_PASSWORD, REDIS_PASSWORD and BETTER_AUTH_SECRET, then re-run"; exit 1; }
+install: docker-env ## Create .env (if missing) and start the cloud stack
 	@$(MAKE) docker-up
 
-# Compose interpolates the whole file before starting a service, so an empty
-# POSTGRES_PASSWORD, REDIS_PASSWORD or BETTER_AUTH_SECRET stops `docker-dev` on
-# a fresh clone. Generate them once into the untracked `.env` instead of asking
-# for three manual edits; the template itself keeps its empty values.
-docker-env:
-	@if [ ! -f .env ]; then \
-		node -e 'const fs=require("node:fs"),crypto=require("node:crypto");const keys=["POSTGRES_PASSWORD","REDIS_PASSWORD","BETTER_AUTH_SECRET"];let text=fs.readFileSync(".env.example","utf8");for(const key of keys){text=text.replace(new RegExp("^"+key+"=.*$$","m"),key+"="+crypto.randomBytes(32).toString("hex"))}fs.writeFileSync(".env",text)'; \
-		echo "==> .env created from .env.example with generated secrets"; \
-	fi
+dev: ## Run the website in development mode on the host (pnpm web:dev)
+	$(PNPM) web:dev
 
-docker-build: ## Build the image of the selected product (add: self | cloud | console | a bot)
-	@echo "==> building product=$(PRODUCT_WORD) image=$(IMAGE_NAME)"
+build: ## Build workspace packages (pnpm build)
+	$(PNPM) build
+
+test: ## Run website tests
+	$(PNPM) --filter @company/website test
+
+typecheck: ## Type-check the workspace
+	$(PNPM) typecheck
+
+lint: ## Lint/format check
+	$(PNPM) lint
+
+format-and-lint-fix: ## Apply Biome lint/format fixes
+	$(PNPM) format-and-lint:fix
+
+# ---------------------------------------------------------------------------
+# Docker — cloud stack (postgres, redis, traefik, client, api)
+#
+# prod profile: production image targets (client + api roles)
+# dev profile:  development image target with hot reload/watch
+#
+# PostgreSQL and Redis are internal-only. The website and API are published.
+# ---------------------------------------------------------------------------
+docker-env: ## Create .env from .env.example with generated secrets (if missing)
+	@node -e 'const fs=require("node:fs"),crypto=require("node:crypto");const keys=["POSTGRES_PASSWORD","REDIS_PASSWORD","BETTER_AUTH_SECRET"];const exists=fs.existsSync(".env");let text=exists?fs.readFileSync(".env","utf8"):fs.readFileSync(".env.example","utf8");let changed=!exists;for(const key of keys){const re=new RegExp("^"+key+"=(.*)$$","m");const m=text.match(re);const value=crypto.randomBytes(32).toString("hex");if(!m){text+=(text.endsWith("\n")?"":"\n")+key+"="+value+"\n";changed=true;}else if(!m[1].trim()){text=text.replace(re,key+"="+value);changed=true;}}if(changed){fs.writeFileSync(".env",text);console.log(exists?"==> .env updated with missing generated secrets":"==> .env created from .env.example with generated secrets");}else{console.log("==> .env already exists");}'
+
+docker-build: ## Build the cloud client and API images
+	@echo "==> building cloud image=$(COMPANY_IMAGE)"
 	$(COMPOSE_BUILD)
-	@printf '%s\n' '$(PRODUCT_WORD)' > $(PRODUCT_STATE)
 
-docker-up: ## Start the selected product in the prod profile (add: self | cloud | console | a bot)
-	@echo "==> starting product=$(PRODUCT_WORD) image=$(IMAGE_NAME):$(COMPANY_VERSION)"
+docker-up: ## Build and start the cloud stack (prod profile)
+	@echo "==> starting cloud image=$(COMPANY_IMAGE):$(COMPANY_VERSION)"
 	$(COMPOSE_UP)
 
-ifneq ($(GOAL_PRODUCT),)
-docker-up: docker-build
-endif
-
-docker-down: ## Stop the selected product (volumes are preserved)
-	@echo "==> stopping $(PRODUCT_WORD) (data volumes preserved)"
+docker-down: ## Stop the cloud stack (volumes are preserved)
+	@echo "==> stopping cloud stack (data volumes preserved)"
 	$(COMPOSE_DOWN)
 
-docker-restart: ## Restart the selected product without rebuilding
+docker-restart: ## Restart the cloud stack without rebuilding
 	$(COMPOSE_RESTART)
 
-docker-logs: ## Follow the logs (optionally: make docker-logs SERVICE=api)
+docker-logs: ## Follow logs (optionally: make docker-logs SERVICE=api)
 	@if [ -n "$(SERVICE)" ]; then \
 		$(COMPOSE_LOGS) $(SERVICE); \
 	else \
 		$(COMPOSE_LOGS); \
 	fi
 
-docker-ps: ## Show the status of the selected product
+docker-ps: ## Show cloud stack status
 	$(COMPOSE_PS)
 
 docker-config: docker-env ## Validate and print the resolved Compose configuration
 	$(COMPOSE_CONFIG)
 
-docker-dev: docker-env ## Run the selected product with hot reload (add: self | cloud | console | a bot)
-	@echo "==> starting product=$(PRODUCT_WORD) image=$(IMAGE_NAME) (development mode)"
+docker-dev: docker-env ## Run the cloud stack with hot reload (dev profile)
+	@echo "==> starting cloud dev image=$(COMPANY_IMAGE)-dev:$(COMPANY_VERSION)"
 	$(COMPOSE_DEV)
-	@printf '%s\n' '$(PRODUCT_WORD)' > $(PRODUCT_STATE)
 
-migrate: ## Apply the database migrations once (one-off run of the `api` service)
+migrate: ## Apply database migrations once (one-off API run)
 	$(COMPOSE_ENV) $(COMPOSE) --profile prod run --rm api migrate
 
 # ---------------------------------------------------------------------------
-# Images — the same lifecycle as .github/workflows/docker-publish.yml, locally
-#
-#   editions: company, company-cloud, company-console
-#   bots:     astron, astron-protect, astron-logger, astron-automation,
-#             astron-player, guild-center
-#
-# `image-build` produces the three tags a release carries and loads them locally,
-# so `make docker-up <product>` runs exactly what a release would ship. Nothing
-# leaves the machine unless `image-push` is asked for.
+# Images
 # ---------------------------------------------------------------------------
-image-tags: ## Print the local image tags of the selected product
-	@echo $(IMAGE_NAME):$(IMAGE_VERSION)
-	@echo $(IMAGE_NAME):latest
-	@echo $(IMAGE_NAME):sha-$(GIT_SHA)
+image-tags: ## Print local image tags
+	@echo $(COMPANY_IMAGE):$(IMAGE_VERSION)
+	@echo $(COMPANY_IMAGE):latest
+	@echo $(COMPANY_IMAGE):sha-$(GIT_SHA)
 
-image-build: ## Build the selected product's image locally (tags: v<version>, latest, sha-<sha>)
-ifeq ($(BOT_DIR),)
-	@echo "==> building $(IMAGE_NAME) — edition=$(PRODUCT_WORD) version=$(IMAGE_VERSION) sha=$(GIT_SHA)"
+image-build: ## Build the local cloud image (tags: v<version>, latest, sha-<sha>)
+	@echo "==> building $(COMPANY_IMAGE) version=$(IMAGE_VERSION) sha=$(GIT_SHA)"
 	$(DOCKER) buildx build \
 		--file Dockerfile \
 		--target platform \
@@ -362,48 +190,39 @@ ifeq ($(BOT_DIR),)
 		--build-arg COMPANY_FLAVOR=$(COMPANY_FLAVOR) \
 		--build-arg COMPANY_PRODUCT=$(COMPANY_PRODUCT) \
 		$(IMAGE_PLATFORM_FLAG) $(IMAGE_TAGS) --load .
-else
-	@test -f $(BOT_DIR)/Dockerfile || { echo "==> $(BOT_DIR)/Dockerfile does not exist yet; nothing to build for '$(PRODUCT_WORD)'"; exit 1; }
-	@echo "==> building $(IMAGE_NAME) — bot=$(PRODUCT_WORD) version=$(IMAGE_VERSION) sha=$(GIT_SHA)"
-	# Context is the repository root: every bot image embeds the shared
-	# packages/discord-framework next to its own catalogue.
-	$(DOCKER) buildx build \
-		--file $(BOT_DIR)/Dockerfile \
-		$(IMAGE_PLATFORM_FLAG) $(IMAGE_TAGS) --load .
-endif
 
-image-pull: ## Pull the published image of the selected product
-	$(DOCKER) pull $(IMAGE_NAME):$(COMPANY_VERSION)
+image-pull: ## Pull the published cloud image
+	$(DOCKER) pull $(COMPANY_IMAGE):$(COMPANY_VERSION)
 
-image-push: ## Push the local image tags of the selected product (docker login first)
-	@for tag in $(IMAGE_NAME):$(IMAGE_VERSION) $(IMAGE_NAME):latest $(IMAGE_NAME):sha-$(GIT_SHA); do \
+image-push: ## Push local cloud image tags (docker login first)
+	@for tag in $(COMPANY_IMAGE):$(IMAGE_VERSION) $(COMPANY_IMAGE):latest $(COMPANY_IMAGE):sha-$(GIT_SHA); do \
 		echo "==> pushing $$tag"; \
 		$(DOCKER) push "$$tag" || exit 1; \
 	done
 
-image-inspect: ## Show the local image, its tags and OCI labels
+image-inspect: ## Show local image details and labels
 	$(DOCKER) image inspect \
 		--format 'id={{.Id}}{{"\n"}}tags={{.RepoTags}}{{"\n"}}labels={{json .Config.Labels}}' \
-		$(IMAGE_NAME):$(IMAGE_VERSION)
+		$(COMPANY_IMAGE):$(IMAGE_VERSION)
 
 # ---------------------------------------------------------------------------
 # Operations
 # ---------------------------------------------------------------------------
-backup: ## Dump the database into ./backups (SQL file, timestamped)
+backup: ## Dump PostgreSQL into ./backups/<timestamp>.sql
 	@mkdir -p backups
 	@$(COMPOSE) --profile prod exec -T postgres sh -c 'pg_dump -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"' \
 		> backups/company-$(shell date +%Y%m%d_%H%M%S).sql
 	@echo "==> backup written to backups/"
 
-restore: ## Restore a dump: make restore FILE=backups/company-<date>.sql
+restore: ## Restore a SQL dump: make restore FILE=backups/company-<date>.sql
 	@test -n "$(FILE)" || { echo "usage: make restore FILE=backups/company-<date>.sql"; exit 1; }
 	@test -f "$(FILE)" || { echo "==> $(FILE) not found"; exit 1; }
 	@$(COMPOSE) --profile prod exec -T postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"' < $(FILE)
 	@echo "==> restored $(FILE)"
 
-doctor: ## Check installation health
-	@echo "Company Doctor"
-	@echo "==============="
+doctor: ## Check local Docker/config health
+	@echo "Company Cloud Doctor"
+	@echo "===================="
 	@echo ""
 	@echo "System:"
 	@command -v docker >/dev/null 2>&1 && echo "✓ Docker" || echo "✗ Docker missing"
@@ -411,23 +230,25 @@ doctor: ## Check installation health
 	@docker buildx version >/dev/null 2>&1 && echo "✓ Docker Buildx" || echo "✗ Docker Buildx missing"
 	@echo ""
 	@echo "Configuration:"
-	@test -f .env && echo "✓ .env exists" || echo "✗ .env missing"
+	@test -f .env && echo "✓ .env exists" || echo "✗ .env missing (run: make docker-env)"
+	@grep -qE '^POSTGRES_PASSWORD=.+' .env 2>/dev/null && echo "✓ POSTGRES_PASSWORD set" || echo "✗ POSTGRES_PASSWORD missing"
+	@grep -qE '^REDIS_PASSWORD=.+' .env 2>/dev/null && echo "✓ REDIS_PASSWORD set" || echo "✗ REDIS_PASSWORD missing"
 	@grep -qE '^BETTER_AUTH_SECRET=.{32,}' .env 2>/dev/null && echo "✓ BETTER_AUTH_SECRET looks strong" || echo "✗ BETTER_AUTH_SECRET missing or too short"
 	@echo ""
 	@echo "Product:"
-	@echo "  $(PRODUCT_WORD) — $(IMAGE_NAME):$(COMPANY_VERSION)"
+	@echo "  cloud — $(COMPANY_IMAGE):$(COMPANY_VERSION)"
 	@echo ""
 	@echo "Runtime:"
-	@$(COMPOSE_PS) 2>&1 | tail -5
+	@$(COMPOSE_PS) 2>&1 | tail -10
 	@echo ""
 	@echo "Storage:"
-	@docker volume ls | grep company && echo "✓ Company volumes present" || echo "✗ No volumes found"
+	@docker volume ls | grep company && echo "✓ Company volumes present" || echo "✗ No company volumes found"
 
-update: ## Pull the latest revision and rebuild the selected product
+update: ## Pull latest revision and restart the cloud stack
 	@git pull
 	@$(MAKE) docker-up
 
-clean: ## Remove local build artifacts (.next, dist, tsbuildinfo, saved product)
-	rm -rf apps/*/.next apps/*/dist packages/*/dist web/*/.next web/*/dist
+clean: ## Remove local build artifacts
+	rm -rf apps/*/.next apps/*/dist packages/*/dist
 	find . -name '*.tsbuildinfo' -not -path './node_modules/*' -delete
-	rm -f $(PRODUCT_STATE)
+	rm -f .make-product
