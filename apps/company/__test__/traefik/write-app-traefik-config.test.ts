@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { writeAppTraefikConfig } from "@notploy/server/utils/traefik/application";
+import { writeAppTraefikConfig } from "@company/server/utils/traefik/application";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -9,10 +9,10 @@ const mocks = vi.hoisted(() => ({
 	writeFileRemote: vi.fn(),
 }));
 
-vi.mock("@notploy/server/utils/process/execAsync", async (importOriginal) => {
+vi.mock("@company/server/utils/process/execAsync", async (importOriginal) => {
 	const actual =
 		await importOriginal<
-			typeof import("@notploy/server/utils/process/execAsync")
+			typeof import("@company/server/utils/process/execAsync")
 		>();
 	return {
 		...actual,

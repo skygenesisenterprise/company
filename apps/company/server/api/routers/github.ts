@@ -8,8 +8,8 @@ import {
 	haveGithubRequirements,
 	updateGithub,
 	updateGitProvider,
-} from "@notploy/server";
-import { db } from "@notploy/server/db";
+} from "@company/server";
+import { db } from "@company/server/db";
 import { TRPCError } from "@trpc/server";
 import {
 	createTRPCRouter,

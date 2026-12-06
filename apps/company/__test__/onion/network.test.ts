@@ -1,4 +1,4 @@
-import { pickOnionNetwork } from "@notploy/server/services/onion";
+import { pickOnionNetwork } from "@company/server/services/onion";
 import { describe, expect, it } from "vitest";
 
 describe("pickOnionNetwork", () => {

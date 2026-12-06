@@ -3,7 +3,7 @@ import {
 	getCloudDnsConfig,
 	resetCloudDnsCache,
 	selectZoneId,
-} from "@notploy/server/services/cloud-domain-dns";
+} from "@company/server/services/cloud-domain-dns";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const TOKEN = "cf-sentinel-token-value";

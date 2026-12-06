@@ -5,7 +5,7 @@ import {
 	createRouterConfig,
 	type ApplicationNested,
 	type Domain,
-} from "@notploy/server";
+} from "@company/server";
 import { describe, expect, test } from "vitest";
 
 const app = {

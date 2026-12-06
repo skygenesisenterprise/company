@@ -1,9 +1,9 @@
-import { getAccessibleServerIds } from "@notploy/server";
+import { getAccessibleServerIds } from "@company/server";
 import {
 	checkServiceAccess,
 	findMemberByUserId,
 	hasPermission,
-} from "@notploy/server/services/permission";
+} from "@company/server/services/permission";
 
 type WssUser = { id: string } | null | undefined;
 type WssSession = { activeOrganizationId?: string | null } | null | undefined;

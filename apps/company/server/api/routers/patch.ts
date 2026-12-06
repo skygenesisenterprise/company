@@ -12,8 +12,8 @@ import {
 	readPatchRepoDirectory,
 	readPatchRepoFile,
 	updatePatch,
-} from "@notploy/server";
-import { checkServicePermissionAndAccess } from "@notploy/server/services/permission";
+} from "@company/server";
+import { checkServicePermissionAndAccess } from "@company/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import {

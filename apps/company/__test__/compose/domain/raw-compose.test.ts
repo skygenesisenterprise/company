@@ -1,10 +1,10 @@
-import { addDomainToCompose } from "@notploy/server/utils/docker/domain";
-import { execAsyncRemote } from "@notploy/server/utils/process/execAsync";
+import { addDomainToCompose } from "@company/server/utils/docker/domain";
+import { execAsyncRemote } from "@company/server/utils/process/execAsync";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@notploy/server/utils/process/execAsync", async (importOriginal) => ({
+vi.mock("@company/server/utils/process/execAsync", async (importOriginal) => ({
 	...(await importOriginal<
-		typeof import("@notploy/server/utils/process/execAsync")
+		typeof import("@company/server/utils/process/execAsync")
 	>()),
 	execAsyncRemote: vi.fn(),
 }));

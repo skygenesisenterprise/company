@@ -1,18 +1,18 @@
-import type { Compose, ComposeSpecification } from "@notploy/server";
+import type { Compose, ComposeSpecification } from "@company/server";
 import {
 	applyServiceNetworks,
 	declareUsedNetworksInRoot,
 	isolatedNetworkName,
 	resolveServiceNetworks,
-} from "@notploy/server";
-import { db } from "@notploy/server/db";
-import { getRemoteDocker } from "@notploy/server/utils/servers/remote-docker";
+} from "@company/server";
+import { db } from "@company/server/db";
+import { getRemoteDocker } from "@company/server/utils/servers/remote-docker";
 import { beforeEach, expect, test, vi } from "vitest";
 import { parse } from "yaml";
 
 // `resolveServiceNetworks` reaches the daemon to make sure a service's dedicated
 // network exists, so the Docker client is stubbed for the isolation cases.
-vi.mock("@notploy/server/utils/servers/remote-docker", () => ({
+vi.mock("@company/server/utils/servers/remote-docker", () => ({
 	getRemoteDocker: vi.fn(),
 }));
 

@@ -7,7 +7,7 @@ import {
 	isManagedCloud,
 	recordAdvancedStats,
 	validateRequest,
-} from "@notploy/server";
+} from "@company/server";
 import { quote } from "shell-quote";
 import { WebSocketServer } from "ws";
 import { canAccessDockerOverWss } from "./authorize";

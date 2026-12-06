@@ -4,19 +4,19 @@ import { promisify } from "node:util";
 
 const execAsync = promisify(exec);
 
-import { setupDirectories } from "@notploy/server/setup/config-paths";
-import { initializePostgres } from "@notploy/server/setup/postgres-setup";
+import { setupDirectories } from "@company/server/setup/config-paths";
+import { initializePostgres } from "@company/server/setup/postgres-setup";
 import {
 	initializeNetwork,
 	initializeSwarm,
-} from "@notploy/server/setup/setup";
+} from "@company/server/setup/setup";
 import {
 	createDefaultMiddlewares,
 	createDefaultServerTraefikConfig,
 	createDefaultTraefikConfig,
 	initializeStandaloneTraefik,
 	TRAEFIK_VERSION,
-} from "@notploy/server/setup/traefik-setup";
+} from "@company/server/setup/traefik-setup";
 
 (async () => {
 	try {

@@ -1,6 +1,6 @@
-import type { Compose } from "@notploy/server/services/compose";
-import type { Domain } from "@notploy/server/services/domain";
-import { addDomainToCompose } from "@notploy/server/utils/docker/domain";
+import type { Compose } from "@company/server/services/compose";
+import type { Domain } from "@company/server/services/domain";
+import { addDomainToCompose } from "@company/server/utils/docker/domain";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // With sourceType "raw", addDomainToCompose parses compose.composeFile

@@ -1,0 +1,1686 @@
+{
+ "url": "https://www.microsoft.com/fr-be",
+ "at": "2026-11-20T11:10:55.077Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.78,
+    0.42,
+    0.67,
+    0.48
+   ],
+   "motion": {
+    "elements": 54,
+    "css": 0,
+    "transitions": 54,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 3417,
+     "screens": 3.8,
+     "words": 591,
+     "img": 20,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 0,
+     "horizontalOverflow": 32,
+     "overflowCulprits": [
+      "img (+1432px)",
+      "span.store-pricing (+790px)",
+      "h2 (+1312px)"
+     ],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 11,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "Hero-Featured-Surface-Laptop-SnapdragonX2-13-2Ed",
+      "Hero-Featured-Surface-Pro-SnapdragonX2-12-2Ed-Vi",
+      "Card-Feature-Surface-Mouse-2Ed-Platinum-Homepage",
+      "Content-Card-M365-Icon-Bounce-Premium?resMode=sh",
+      "Xbox-Controller-Valentine-CP?resMode=sharp2&op_u",
+      "455251-Card-Feature-Xbox-Game-Pass?resMode=sharp",
+      "Card-Horizontal-Microsoft-Edge-Landscape?resMode",
+      "Card-Feature-Surface-Laptop-13-2Ed-Pro-12-2Ed-Sn"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "La puissance d’un PC, la portabilité d'une tablette",
+     "words": 8,
+     "chars": 51,
+     "lines": 2,
+     "size": 48,
+     "vw": 3.3,
+     "font": "Segoe UI Variable Display",
+     "weight": 500,
+     "tracking": -0.025,
+     "leading": 1.17,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "right",
+     "widthRatio": 0.41,
+     "top": 305,
+     "tag": "h2",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Voyez les choses en grand, voyagez léger",
+     "words": 7,
+     "lines": 2,
+     "size": 48,
+     "font": "Segoe UI Variable Text"
+    },
+    "headings": [
+     {
+      "text": "La puissance d’un PC, la portabilité d'une tablette",
+      "words": 8,
+      "chars": 51,
+      "lines": 2,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Segoe UI Variable Display",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.41,
+      "top": 305,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Voyez les choses en grand, voyagez léger",
+      "words": 7,
+      "chars": 40,
+      "lines": 2,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Segoe UI Variable Text",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 317,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Microsoft Edge",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Segoe UI Variable Display",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 1750,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Pour les entreprises",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Segoe UI Variable Display",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2158,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 4,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Segoe UI Variable Text",
+       "share": 0.47,
+       "mono": false
+      },
+      {
+       "family": "Segoe UI",
+       "share": 0.44,
+       "mono": false
+      },
+      {
+       "family": "Segoe UI Variable Display",
+       "share": 0.09,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      20,
+      32,
+      48
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "Segoe UI Variable Text",
+      "size": 16,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": -0.03,
+      "contrast": 12.2
+     },
+     "measureChars": 108,
+     "max": {
+      "size": 48,
+      "vw": 3.3,
+      "font": "Segoe UI Variable Text",
+      "text": "Voyez les choses en grand, voyagez léger"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.1,
+     "smallText": 45
+    },
+    "eyebrows": [
+     {
+      "text": "Nouveau",
+      "above": "La puissance d’un PC, la portabilité d'u",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 271
+     },
+     {
+      "text": "Nouveau",
+      "above": "Voyez les choses en grand, voyagez léger",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 283
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#fefffe",
+     "bodyBgHsl": {
+      "h": 120,
+      "s": 1,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#e7e2f6",
+       "top": 136,
+       "hsl": {
+        "h": 255,
+        "s": 0.53,
+        "l": 0.93
+       }
+      },
+      {
+       "color": "#fefffe",
+       "top": 1581,
+       "hsl": {
+        "h": 120,
+        "s": 1,
+        "l": 1
+       }
+      },
+      {
+       "color": "#dceef8",
+       "top": 2110,
+       "hsl": {
+        "h": 201,
+        "s": 0.67,
+        "l": 0.92
+       }
+      },
+      {
+       "color": "#f2f3f3",
+       "top": 2956,
+       "hsl": {
+        "h": 180,
+        "s": 0.04,
+        "l": 0.95
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#16253c",
+       "share": 0.36
+      },
+      {
+       "color": "#616161",
+       "share": 0.29
+      },
+      {
+       "color": "#010100",
+       "share": 0.16
+      },
+      {
+       "color": "#0f1626",
+       "share": 0.09
+      },
+      {
+       "color": "#fefffe",
+       "share": 0.05
+      }
+     ],
+     "button": {
+      "bg": "#0078d4",
+      "hsl": {
+       "h": 206,
+       "s": 1,
+       "l": 0.42
+      },
+      "fg": "#fefffe"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 14,
+     "inHero": 5,
+     "radius": 8,
+     "height": 40,
+     "withShadow": 11,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Accepter",
+      "Refuser",
+      "Gérer les cookies",
+      "Acheter",
+      "Acheter"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 9,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "store-card-feature#card-feature-oc1f34 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+      "store-card-feature#card-feature-oc9262 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+      "store-card-feature#card-feature-oc1f34 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+      "store-card-feature#card-feature-oc1f34 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px"
+     ],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 8,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 9,
+     "boxRadius": 24,
+     "squareMedia": 2,
+     "roundedMedia": 9,
+     "mediaRadius": 16,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.63
+     }
+    ],
+    "nav": {
+     "links": 10,
+     "fixed": false,
+     "height": 54,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "segoeui",
+     "segoe ui variable text",
+     "segoe ui variable display",
+     "fabricmdl2icons"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 3417,
+    "margins": {
+     "left": 41,
+     "right": 80
+    },
+    "sections": [
+     {
+      "sel": "div.universalheader.aem-GridColumn",
+      "tag": "div",
+      "top": 0,
+      "height": 134,
+      "words": 105,
+      "media": 0,
+      "middle": 24,
+      "heading": null,
+      "left": 120,
+      "right": 72,
+      "textLeft": 120,
+      "textRight": 80,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.layout-container.responsivegrid",
+      "tag": "div",
+      "top": 136,
+      "height": 2772,
+      "words": 347,
+      "media": 13,
+      "middle": 776,
+      "heading": {
+       "text": "Voyez les choses en grand, voyagez léger",
+       "size": 48,
+       "tag": "h1"
+      },
+      "left": 24,
+      "right": 0,
+      "textLeft": 24,
+      "textRight": -1235,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.universalfooter.aem-GridColumn",
+      "tag": "div",
+      "top": 2956,
+      "height": 461,
+      "words": 155,
+      "media": 0,
+      "middle": 35,
+      "heading": {
+       "text": "Nouveautés",
+       "size": 15,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 72,
+      "textLeft": 72,
+      "textRight": 72,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Voyez les choses en grand, voyagez léger",
+      "size": 48,
+      "top": 317,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 96,
+      "n": 5
+     },
+     {
+      "x": 425,
+      "n": 4
+     },
+     {
+      "x": 753,
+      "n": 4
+     },
+     {
+      "x": 1081,
+      "n": 4
+     },
+     {
+      "x": 24,
+      "n": 1
+     },
+     {
+      "x": 72,
+      "n": 1
+     },
+     {
+      "x": 663,
+      "n": 1
+     },
+     {
+      "x": 2136,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 21,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.07,
+    "voidBox": {
+     "x": 0,
+     "y": 720,
+     "w": 720,
+     "h": 120
+    }
+   },
+   "app": null,
+   "consoleErrors": [
+    "TypeError: Cannot read properties of undefined (reading 'querySelectorAllDeep')\n    at HTMLDocument.<anonymous> (https://www.microsoft.com/msonecloudapi/assets/reimaginesharedbody.js:6:105)"
+   ]
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    0.93,
+    0.41,
+    0.7,
+    0.64,
+    0.64,
+    0.73,
+    0.59,
+    0.63
+   ],
+   "motion": {
+    "elements": 54,
+    "css": 0,
+    "transitions": 54,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 7866,
+     "screens": 7.7,
+     "words": 572,
+     "img": 20,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 0,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 11,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "Hero-Featured-Surface-Laptop-SnapdragonX2-13-2Ed",
+      "Feature-Surface-Pro-SnapdragonX2-12-2Ed-Violet-A",
+      "Card-Feature-Surface-Mouse-2Ed-Platinum-Homepage",
+      "Content-Card-M365-Icon-Bounce-Premium?resMode=sh",
+      "Xbox-Controller-Valentine-CP?resMode=sharp2&op_u",
+      "455251-Card-Feature-Xbox-Game-Pass?resMode=sharp",
+      "Card-Horizontal-Microsoft-Edge-Landscape?resMode",
+      "Card-Feature-Surface-Laptop-13-2Ed-Pro-12-2Ed-Sn"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "La puissance d’un PC, la portabilité d'une tablette",
+     "words": 8,
+     "chars": 51,
+     "lines": 2,
+     "size": 32,
+     "vw": 4.2,
+     "font": "Segoe UI Variable Display",
+     "weight": 500,
+     "tracking": -0.025,
+     "leading": 1.25,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.83,
+     "top": 820,
+     "tag": "h2",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Voyez les choses en grand, voyagez léger",
+     "words": 7,
+     "lines": 1,
+     "size": 32,
+     "font": "Segoe UI Variable Text"
+    },
+    "headings": [
+     {
+      "text": "La puissance d’un PC, la portabilité d'une tablette",
+      "words": 8,
+      "chars": 51,
+      "lines": 2,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Segoe UI Variable Display",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 820,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Voyez les choses en grand, voyagez léger",
+      "words": 7,
+      "chars": 40,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Segoe UI Variable Text",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.83,
+      "top": 860,
+      "tag": "h1",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 2,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 7,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Segoe UI Variable Text",
+       "share": 0.48,
+       "mono": false
+      },
+      {
+       "family": "Segoe UI",
+       "share": 0.42,
+       "mono": false
+      },
+      {
+       "family": "Segoe UI Variable Display",
+       "share": 0.1,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      24,
+      32
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "Segoe UI Variable Text",
+      "size": 16,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": -0.03,
+      "contrast": 12.2
+     },
+     "measureChars": 93,
+     "max": {
+      "size": 32,
+      "vw": 4.2,
+      "font": "Segoe UI Variable Text",
+      "text": "Voyez les choses en grand, voyagez léger"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.1,
+     "smallText": 45
+    },
+    "eyebrows": [
+     {
+      "text": "Nouveau",
+      "above": "La puissance d’un PC, la portabilité d'u",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 786
+     },
+     {
+      "text": "Nouveau",
+      "above": "Voyez les choses en grand, voyagez léger",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 826
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#fefffe",
+     "bodyBgHsl": {
+      "h": 120,
+      "s": 1,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#e7e2f6",
+       "top": 318,
+       "hsl": {
+        "h": 255,
+        "s": 0.53,
+        "l": 0.93
+       }
+      },
+      {
+       "color": "#fefffe",
+       "top": 1513,
+       "hsl": {
+        "h": 120,
+        "s": 1,
+        "l": 1
+       }
+      },
+      {
+       "color": "#dceef8",
+       "top": 4567,
+       "hsl": {
+        "h": 201,
+        "s": 0.67,
+        "l": 0.92
+       }
+      },
+      {
+       "color": "#f2f3f3",
+       "top": 7032,
+       "hsl": {
+        "h": 180,
+        "s": 0.04,
+        "l": 0.95
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#16253c",
+       "share": 0.38
+      },
+      {
+       "color": "#616161",
+       "share": 0.3
+      },
+      {
+       "color": "#010100",
+       "share": 0.16
+      },
+      {
+       "color": "#0f1626",
+       "share": 0.09
+      },
+      {
+       "color": "#fefffe",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#0078d4",
+      "hsl": {
+       "h": 206,
+       "s": 1,
+       "l": 0.42
+      },
+      "fg": "#fefffe"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 14,
+     "inHero": 5,
+     "radius": 8,
+     "height": 40,
+     "withShadow": 11,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Accepter",
+      "Refuser",
+      "Gérer les cookies",
+      "Acheter",
+      "Acheter"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 9,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "store-card-feature#card-feature-oc1f34 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+      "store-card-feature#card-feature-oc9262 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+      "store-card-feature#card-feature-oc1f34 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+      "store-card-feature#card-feature-oc1f34 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px"
+     ],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 1,
+     "hairlineSamples": [
+      "div.uhf-header-l0 738px"
+     ],
+     "outlinedBoxes": 8,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 9,
+     "boxRadius": 16,
+     "squareMedia": 2,
+     "roundedMedia": 9,
+     "mediaRadius": 8,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.42
+     }
+    ],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 54,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "segoeui",
+     "segoe ui variable text",
+     "segoe ui variable display",
+     "fabricmdl2icons"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 7866,
+    "margins": {
+     "left": 24,
+     "right": 24
+    },
+    "sections": [
+     {
+      "sel": "div.universalheader.aem-GridColumn",
+      "tag": "div",
+      "top": 0,
+      "height": 318,
+      "words": 86,
+      "media": 0,
+      "middle": 31,
+      "heading": null,
+      "left": 15,
+      "right": 19,
+      "textLeft": 77,
+      "textRight": 27,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.layout-container.responsivegrid",
+      "tag": "div",
+      "top": 318,
+      "height": 6690,
+      "words": 347,
+      "media": 13,
+      "middle": 646,
+      "heading": {
+       "text": "Voyez les choses en grand, voyagez léger",
+       "size": 32,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 72,
+      "textLeft": -712,
+      "textRight": 82,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.universalfooter.aem-GridColumn",
+      "tag": "div",
+      "top": 7032,
+      "height": 834,
+      "words": 155,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Nouveautés",
+       "size": 15,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 24,
+      "textLeft": 24,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Voyez les choses en grand, voyagez léger",
+      "size": 32,
+      "top": 860,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 80,
+      "n": 17
+     },
+     {
+      "x": 64,
+      "n": 2
+     },
+     {
+      "x": 327,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 20,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": [
+    "TypeError: Cannot read properties of undefined (reading 'querySelectorAllDeep')\n    at HTMLDocument.<anonymous> (https://www.microsoft.com/msonecloudapi/assets/reimaginesharedbody.js:6:105)"
+   ]
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 9,
+   "filled": [
+    0.77,
+    0.38,
+    0.52,
+    0.7,
+    0.7,
+    0.72,
+    0.51,
+    0.48,
+    0.67
+   ],
+   "motion": {
+    "elements": 54,
+    "css": 0,
+    "transitions": 54,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 7510,
+     "screens": 8.9,
+     "words": 491,
+     "img": 20,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 0,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 11,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "Hero-Featured-Surface-Laptop-SnapdragonX2-13-2Ed",
+      "Feature-Surface-Pro-SnapdragonX2-12-2Ed-Violet-A",
+      "Card-Feature-Surface-Mouse-2Ed-Platinum-Homepage",
+      "Content-Card-M365-Icon-Bounce-Premium?resMode=sh",
+      "Xbox-Controller-Valentine-CP?resMode=sharp2&op_u",
+      "455251-Card-Feature-Xbox-Game-Pass?resMode=sharp",
+      "Card-Horizontal-Microsoft-Edge-Landscape?resMode",
+      "Card-Feature-Surface-Laptop-13-2Ed-Pro-12-2Ed-Sn"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "La puissance d’un PC, la portabilité d'une tablette",
+     "words": 8,
+     "chars": 51,
+     "lines": 3,
+     "size": 32,
+     "vw": 8.2,
+     "font": "Segoe UI Variable Display",
+     "weight": 500,
+     "tracking": -0.025,
+     "leading": 1.25,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.84,
+     "top": 335,
+     "tag": "h2",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Voyez les choses en grand, voyagez léger",
+     "words": 7,
+     "lines": 2,
+     "size": 32,
+     "font": "Segoe UI Variable Text"
+    },
+    "headings": [
+     {
+      "text": "Voyez les choses en grand, voyagez léger",
+      "words": 7,
+      "chars": 40,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Segoe UI Variable Text",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.84,
+      "top": 335,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "La puissance d’un PC, la portabilité d'une tablette",
+      "words": 8,
+      "chars": 51,
+      "lines": 3,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Segoe UI Variable Display",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.84,
+      "top": 335,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Microsoft Edge",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Segoe UI Variable Display",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.84,
+      "top": 3288,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Pour les entreprises",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Segoe UI Variable Display",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 3580,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 4,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Segoe UI Variable Text",
+       "share": 0.56,
+       "mono": false
+      },
+      {
+       "family": "Segoe UI",
+       "share": 0.33,
+       "mono": false
+      },
+      {
+       "family": "Segoe UI Variable Display",
+       "share": 0.11,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      24,
+      32
+     ],
+     "sizeCount": 8,
+     "notLoaded": [],
+     "body": {
+      "font": "Segoe UI Variable Text",
+      "size": 16,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": -0.03,
+      "contrast": 12.2
+     },
+     "measureChars": 41,
+     "max": {
+      "size": 32,
+      "vw": 8.2,
+      "font": "Segoe UI Variable Text",
+      "text": "Voyez les choses en grand, voyagez léger"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.1,
+     "smallText": 45
+    },
+    "eyebrows": [
+     {
+      "text": "Nouveau",
+      "above": "Voyez les choses en grand, voyagez léger",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 301
+     },
+     {
+      "text": "Nouveau",
+      "above": "La puissance d’un PC, la portabilité d'u",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 301
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#fefffe",
+     "bodyBgHsl": {
+      "h": 120,
+      "s": 1,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#e7e2f6",
+       "top": 54,
+       "hsl": {
+        "h": 255,
+        "s": 0.53,
+        "l": 0.93
+       }
+      },
+      {
+       "color": "#fefffe",
+       "top": 1196,
+       "hsl": {
+        "h": 120,
+        "s": 1,
+        "l": 1
+       }
+      },
+      {
+       "color": "#dceef8",
+       "top": 3548,
+       "hsl": {
+        "h": 201,
+        "s": 0.67,
+        "l": 0.92
+       }
+      },
+      {
+       "color": "#f2f3f3",
+       "top": 5475,
+       "hsl": {
+        "h": 180,
+        "s": 0.04,
+        "l": 0.95
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#16253c",
+       "share": 0.44
+      },
+      {
+       "color": "#616161",
+       "share": 0.35
+      },
+      {
+       "color": "#0f1626",
+       "share": 0.1
+      },
+      {
+       "color": "#fefffe",
+       "share": 0.07
+      },
+      {
+       "color": "#010100",
+       "share": 0.04
+      }
+     ],
+     "button": {
+      "bg": "#0078d4",
+      "hsl": {
+       "h": 206,
+       "s": 1,
+       "l": 0.42
+      },
+      "fg": "#fefffe"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 11,
+     "inHero": 2,
+     "radius": 8,
+     "height": 40,
+     "withShadow": 11,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Acheter",
+      "Acheter"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 9,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "store-card-feature#card-feature-oc1f34 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+      "store-card-feature#card-feature-oc9262 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+      "store-card-feature#card-feature-oc1f34 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+      "store-card-feature#card-feature-oc1f34 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px"
+     ],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 1,
+     "hairlineSamples": [
+      "div.uhf-header-l0 360px"
+     ],
+     "outlinedBoxes": 8,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 9,
+     "boxRadius": 16,
+     "squareMedia": 2,
+     "roundedMedia": 9,
+     "mediaRadius": 8,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.26
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": false,
+     "height": 54,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "segoeui",
+     "segoe ui variable text",
+     "segoe ui variable display",
+     "fabricmdl2icons"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 7510,
+    "margins": {
+     "left": 16,
+     "right": 24
+    },
+    "sections": [
+     {
+      "sel": "div.layout-container.responsivegrid",
+      "tag": "div",
+      "top": 54,
+      "height": 5397,
+      "words": 347,
+      "media": 13,
+      "middle": 316,
+      "heading": {
+       "text": "Voyez les choses en grand, voyagez léger",
+       "size": 32,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 21,
+      "textLeft": -382,
+      "textRight": 21,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.universalfooter.aem-GridColumn",
+      "tag": "div",
+      "top": 5475,
+      "height": 2035,
+      "words": 155,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Nouveautés",
+       "size": 15,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 61,
+      "textLeft": 24,
+      "textRight": 61,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Voyez les choses en grand, voyagez léger",
+      "size": 32,
+      "top": 335,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 32,
+      "n": 17
+     },
+     {
+      "x": 16,
+      "n": 2
+     },
+     {
+      "x": 138,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 20,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": [
+    "TypeError: Cannot read properties of undefined (reading 'querySelectorAllDeep')\n    at HTMLDocument.<anonymous> (https://www.microsoft.com/msonecloudapi/assets/reimaginesharedbody.js:6:105)"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "2 eyebrow/kicker label(s) above headings: \"Nouveau\" above \"La puissance d’un PC, la portabilité d'u\"; \"Nouveau\" above \"Voyez les choses en grand, voyagez léger\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 1440,
+   "message": "9 box-shadow(s) on elements at rest: store-card-feature#card-feature-oc1f34 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px | store-card-feature#card-feature-oc9262 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px | store-card-feature#card-feature-oc1f34 → rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars).",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "button-fx",
+   "width": 1440,
+   "message": "Buttons with shadow/glow.",
+   "fix": "Flat fill, one colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "8 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-count",
+   "width": 1440,
+   "message": "3 typefaces in use (Segoe UI Variable Text, Segoe UI, Segoe UI Variable Display).",
+   "fix": "Two at most.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "measure",
+   "width": 1440,
+   "message": "Longest paragraph runs about 108 characters per line.",
+   "fix": "Cap paragraphs at 45–75 characters (max-width: 60ch).",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "45 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "overflow",
+   "width": 1440,
+   "message": "Page scrolls sideways by 32px at 1440px. Widest offenders: img (+1432px), span.store-pricing (+790px), h2 (+1312px).",
+   "fix": "Constrain the element that is wider than the viewport (max-width: 100%, or overflow: clip on its section)."
+  },
+  {
+   "level": "WARN",
+   "id": "font-not-dealt",
+   "width": 1440,
+   "message": "The sheet dealt Jost and Jost, but the page renders Segoe UI Variable Text, Segoe UI.",
+   "fix": "Load the dealt face (the link on the sheet) and put it first in font-family. A build that falls back to a default face lands on the default look."
+  },
+  {
+   "level": "WARN",
+   "id": "off-centre",
+   "width": 1440,
+   "message": "The margins differ: 41px on the left, 80px on the right, at 1440px.",
+   "fix": "Put the navigation and the content on one pair of margins; check for padding on one side only, a scrollbar gutter, or a header on another inset than the page."
+  },
+  {
+   "level": "WARN",
+   "id": "hairline",
+   "width": 768,
+   "message": "1 thin rule(s)/divider line(s): div.uhf-header-l0 738px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"La puissance d’un PC, la portabilité d'une table\" → 3 lines (8 words, 32px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/home/liam/Bureau/enterprise/company/.taste-skill/reference-microsoft/desktop-fold.jpg",
+   "pages": [
+    "/home/liam/Bureau/enterprise/company/.taste-skill/reference-microsoft/desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/home/liam/Bureau/enterprise/company/.taste-skill/reference-microsoft/tablet-fold.jpg",
+   "pages": [
+    "/home/liam/Bureau/enterprise/company/.taste-skill/reference-microsoft/tablet-page-01.jpg",
+    "/home/liam/Bureau/enterprise/company/.taste-skill/reference-microsoft/tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/home/liam/Bureau/enterprise/company/.taste-skill/reference-microsoft/mobile-fold.jpg",
+   "pages": [
+    "/home/liam/Bureau/enterprise/company/.taste-skill/reference-microsoft/mobile-page-01.jpg",
+    "/home/liam/Bureau/enterprise/company/.taste-skill/reference-microsoft/mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

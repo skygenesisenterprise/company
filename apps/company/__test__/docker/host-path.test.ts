@@ -1,4 +1,4 @@
-import { mapPathToHostTree } from "@notploy/server/utils/docker/host-path";
+import { mapPathToHostTree } from "@company/server/utils/docker/host-path";
 import { describe, expect, it } from "vitest";
 
 const BASE_PATH = "/etc/notploy";

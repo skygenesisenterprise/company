@@ -7,11 +7,11 @@ const appMocks = vi.hoisted(() => ({
 	removeDomain: vi.fn(),
 }));
 
-vi.mock("@notploy/server/services/application", () => ({
+vi.mock("@company/server/services/application", () => ({
 	findApplicationById: appMocks.findApplicationById,
 }));
 
-vi.mock("@notploy/server/utils/traefik/domain", () => ({
+vi.mock("@company/server/utils/traefik/domain", () => ({
 	manageDomain: appMocks.manageDomain,
 	removeDomain: appMocks.removeDomain,
 }));
@@ -36,7 +36,7 @@ const mocks = vi.hoisted(() => {
 	return { db, findFirst, insert, insertReturning, update, updateReturning };
 });
 
-vi.mock("@notploy/server/db", () => ({
+vi.mock("@company/server/db", () => ({
 	db: mocks.db,
 	dbUrl: "postgres://mock:mock@localhost:5432/mock",
 }));
@@ -50,7 +50,7 @@ import {
 	releaseCloudDomain,
 	toCloudDomainLabel,
 	toCloudDomainView,
-} from "@notploy/server/services/cloud-domain";
+} from "@company/server/services/cloud-domain";
 
 const reserved = {
 	cloudDomainId: "cloud-1",

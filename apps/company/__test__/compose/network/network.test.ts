@@ -1,10 +1,10 @@
-import type { ComposeSpecification } from "@notploy/server";
+import type { ComposeSpecification } from "@company/server";
 import {
 	addSuffixToAllNetworks,
 	addSuffixToNetworksRoot,
 	addSuffixToServiceNetworks,
 	generateRandomHash,
-} from "@notploy/server";
+} from "@company/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 

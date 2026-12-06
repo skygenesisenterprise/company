@@ -1,0 +1,3181 @@
+{
+ "url": "https://www.cloudflare.com/",
+ "at": "2026-11-20T11:10:53.388Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    0.92,
+    0.92,
+    0.92,
+    0.95,
+    0.92,
+    0.94,
+    0.94,
+    0.95
+   ],
+   "motion": {
+    "elements": 325,
+    "css": 244,
+    "transitions": 11,
+    "scripted": 70,
+    "videos": 1,
+    "playingVideos": 1
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 7012,
+     "screens": 7.8,
+     "words": 1557,
+     "img": 5,
+     "video": 1,
+     "canvas": 0,
+     "svg": 248,
+     "sections": 18,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 1,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hero-poster.avif",
+      "globe.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Everything we learned from powering 20% of the Internet—yours by default",
+     "words": 11,
+     "chars": 72,
+     "lines": 2,
+     "size": 56,
+     "vw": 3.9,
+     "font": "STK Bureau Sans",
+     "weight": 500,
+     "tracking": -0.025,
+     "leading": 0.99,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.75,
+     "top": 289,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Everything we learned from powering 20% of the Internet—yours by default",
+     "words": 11,
+     "lines": 2,
+     "size": 56,
+     "font": "STK Bureau Sans"
+    },
+    "headings": [
+     {
+      "text": "Everything we learned from powering 20% of the Internet—yours by default",
+      "words": 11,
+      "chars": 72,
+      "lines": 2,
+      "size": 56,
+      "vw": 3.9,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.99,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 289,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Region: Earth",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 48,
+      "vw": 3.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.2,
+      "top": 892,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Cloudflare powers 45% of the Fortune 500",
+      "words": 7,
+      "chars": 40,
+      "lines": 1,
+      "size": 48,
+      "vw": 3.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.6,
+      "top": 1827,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "“ For Shopify, the real challenge is not about how many different pieces of complex technology we can use but the opposite. Cloudflare helps us find a simple way to achieve something very complex that",
+      "words": 40,
+      "chars": 228,
+      "lines": 5,
+      "size": 32,
+      "vw": 2.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.52,
+      "top": 2163,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Why choose Cloudflare",
+      "words": 3,
+      "chars": 21,
+      "lines": 1,
+      "size": 56,
+      "vw": 3.9,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 2736,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Fighting infra with “cloud”",
+      "words": 4,
+      "chars": 27,
+      "lines": 2,
+      "size": 48,
+      "vw": 3.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 2984,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Shipping with Cloudflare",
+      "words": 3,
+      "chars": 24,
+      "lines": 2,
+      "size": 48,
+      "vw": 3.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.19,
+      "top": 2984,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Pay only when your code runs",
+      "words": 6,
+      "chars": 28,
+      "lines": 1,
+      "size": 56,
+      "vw": 3.9,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 3547,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Free",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.11,
+      "top": 4085,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Paid",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.09,
+      "top": 4085,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$0",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 4147,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$20",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 4147,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$200",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.05,
+      "top": 4147,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Custom",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.08,
+      "top": 4147,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$0",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 4203,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$7",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 4203,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Custom",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.08,
+      "top": 4203,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Tailored to your team",
+      "words": 4,
+      "chars": 21,
+      "lines": 1,
+      "size": 48,
+      "vw": 3.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 4544,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Build without boundaries",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 56,
+      "vw": 3.9,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.99,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.47,
+      "top": 5705,
+      "tag": "h1",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 19,
+     "maxLines": 5,
+     "over2Lines": 1,
+     "statements": 0,
+     "centered": 9,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "STK Bureau Sans",
+       "share": 0.92,
+       "mono": false
+      },
+      {
+       "family": "Apercu Mono Pro",
+       "share": 0.08,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      19,
+      32,
+      48,
+      56
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "STK Bureau Sans",
+      "size": 16,
+      "leading": 1.2,
+      "weight": 400,
+      "tracking": -0.002,
+      "contrast": 14.9
+     },
+     "measureChars": 109,
+     "max": {
+      "size": 56,
+      "vw": 3.9,
+      "font": "STK Bureau Sans",
+      "text": "Everything we learned from powering 20% "
+     },
+     "monoShare": 0.08,
+     "monoProseShare": 0.08,
+     "monoFamilies": [
+      "Apercu Mono Pro"
+     ],
+     "monoSamples": [
+      "1ms",
+      "free",
+      "free",
+      "free",
+      "free",
+      "free"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.14,
+     "smallText": 5
+    },
+    "eyebrows": [
+     {
+      "text": "Bandwidth usage alert",
+      "above": "Pay only when your code runs",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 3535
+     },
+     {
+      "text": "Billed monthly · scales to thousands",
+      "above": "Paid",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 3997
+     },
+     {
+      "text": "for pro websites",
+      "above": "$20",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4104
+     },
+     {
+      "text": "for mission-critical",
+      "above": "Custom",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4104
+     },
+     {
+      "text": "for teams under 50",
+      "above": "$0",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4159
+     },
+     {
+      "text": "or $25/mo billed monthly",
+      "above": "$7",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 4183
+     },
+     {
+      "text": "Billed annually",
+      "above": "Custom",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 4183
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#fffefe",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 1,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#fffefe",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 1,
+        "l": 1
+       }
+      },
+      {
+       "color": "#ff5f1e",
+       "top": 80,
+       "hsl": {
+        "h": 17,
+        "s": 1,
+        "l": 0.56
+       }
+      },
+      {
+       "color": "#fdfcfd",
+       "top": 1970,
+       "hsl": {
+        "h": 300,
+        "s": 0.2,
+        "l": 0.99
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#262727",
+       "share": 0.4
+      },
+      {
+       "color": "#fffefe",
+       "share": 0.24
+      },
+      {
+       "color": "#737372",
+       "share": 0.12
+      },
+      {
+       "color": "#fe5f1e",
+       "share": 0.06
+      },
+      {
+       "color": "#ff5f1e",
+       "share": 0.05
+      }
+     ],
+     "button": {
+      "bg": "#fffefe",
+      "hsl": {
+       "h": 0,
+       "s": 1,
+       "l": 1
+      },
+      "fg": "#fffefe"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 19,
+     "inHero": 7,
+     "radius": "pill",
+     "height": 38,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Login",
+      "Contact sales",
+      "Start building",
+      "Start building for free",
+      "Cookie Preferences"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 10,
+     "shadowOverlay": 1,
+     "shadowSamples": [
+      "div.md:shadow-stack.bg-accent-100 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.keyframe-container.bg-background-200 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "img.absolute.bottom-0 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.text-light-foreground.shadow-stack → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 1,
+     "scrims": 0,
+     "gradientSamples": [
+      "span.absolute.inset-y-0 → radial-gradient(55% 70% at 0% 28%, rgba(255, 150, 80, 0.2), rgba(0, 0, 0, 0) 70%), radial-gradient(55% 70% at "
+     ],
+     "gradientText": 0,
+     "hairlines": 19,
+     "hairlineSamples": [
+      "div.border-border-100.relative 1198px",
+      "div.text-foreground-200.relative 599px",
+      "div.grid.grid-cols-1 1198px",
+      "div.flex.h-full 300px",
+      "div.flex.h-full 300px"
+     ],
+     "outlinedBoxes": 17,
+     "dashed": 48,
+     "blurred": 22,
+     "roundedBoxes": 13,
+     "boxRadius": 8,
+     "squareMedia": 1,
+     "roundedMedia": 3,
+     "mediaRadius": 16,
+     "textShadow": 3,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": true,
+       "rounded": false,
+       "top": 1504
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "svg",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 0.79
+     },
+     {
+      "type": "video",
+      "ratio": 0.79
+     }
+    ],
+    "nav": {
+     "links": 9,
+     "fixed": true,
+     "height": 72,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "apercu mono pro",
+     "stk bureau sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 7012,
+    "margins": {
+     "left": 138,
+     "right": 62
+    },
+    "sections": [
+     {
+      "sel": "div.bg-background-100.absolute",
+      "tag": "div",
+      "top": 0,
+      "height": 7012,
+      "words": 0,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.absolute.top-0",
+      "tag": "div",
+      "top": 0,
+      "height": 7012,
+      "words": 0,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "main#main-content.relative.w-full",
+      "tag": "main",
+      "top": 0,
+      "height": 6112,
+      "words": 940,
+      "media": 14,
+      "middle": 9744,
+      "heading": {
+       "text": "Everything we learned from powering 20% of the Int",
+       "size": 56,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": -544,
+      "textRight": -10101,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.overflow-x-clip",
+      "tag": "div",
+      "top": 6112,
+      "height": 900,
+      "words": 101,
+      "media": 0,
+      "middle": 134,
+      "heading": null,
+      "left": 33,
+      "right": 33,
+      "textLeft": 33,
+      "textRight": 33,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Everything we learned from powering 20% of the Internet—yours by default",
+      "size": 56,
+      "top": 289,
+      "firstScreen": true
+     },
+     {
+      "text": "Build without boundaries",
+      "size": 56,
+      "top": 5705,
+      "firstScreen": false
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 153,
+      "n": 8
+     },
+     {
+      "x": 249,
+      "n": 5
+     },
+     {
+      "x": 544,
+      "n": 4
+     },
+     {
+      "x": 556,
+      "n": 3
+     },
+     {
+      "x": 953,
+      "n": 3
+     },
+     {
+      "x": 287,
+      "n": 2
+     },
+     {
+      "x": 409,
+      "n": 2
+     },
+     {
+      "x": 453,
+      "n": 2
+     },
+     {
+      "x": 465,
+      "n": 2
+     },
+     {
+      "x": 512,
+      "n": 2
+     },
+     {
+      "x": 673,
+      "n": 2
+     },
+     {
+      "x": 738,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 53,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    0.8,
+    0.56,
+    0.51,
+    0.44,
+    0.68,
+    0.41,
+    0.63,
+    0.17
+   ],
+   "motion": {
+    "elements": 345,
+    "css": 245,
+    "transitions": 27,
+    "scripted": 73,
+    "videos": 1,
+    "playingVideos": 1
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 8171,
+     "screens": 8,
+     "words": 1496,
+     "img": 4,
+     "video": 1,
+     "canvas": 0,
+     "svg": 248,
+     "sections": 18,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 1,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hero-poster.avif",
+      "globe.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Everything we learned from powering 20% of the Internet—yours by default",
+     "words": 11,
+     "chars": 72,
+     "lines": 3,
+     "size": 56,
+     "vw": 7.3,
+     "font": "STK Bureau Sans",
+     "weight": 500,
+     "tracking": -0.025,
+     "leading": 0.99,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.94,
+     "top": 261,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Everything we learned from powering 20% of the Internet—yours by default",
+     "words": 11,
+     "lines": 3,
+     "size": 56,
+     "font": "STK Bureau Sans"
+    },
+    "headings": [
+     {
+      "text": "Everything we learned from powering 20% of the Internet—yours by default",
+      "words": 11,
+      "chars": 72,
+      "lines": 3,
+      "size": 56,
+      "vw": 7.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.99,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 261,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Region: Earth",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 48,
+      "vw": 6.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.37,
+      "top": 860,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Cloudflare powers 45% of the Fortune 500",
+      "words": 7,
+      "chars": 40,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 1802,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "“ For the future AI economy, we need more new knowledge investment, not less. A robust information supply chain will accelerate the AI economy, and we're working to build it with all parties, from AI ",
+      "words": 52,
+      "chars": 298,
+      "lines": 12,
+      "size": 29.4,
+      "vw": 3.8,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 2130,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Why choose Cloudflare",
+      "words": 3,
+      "chars": 21,
+      "lines": 1,
+      "size": 56,
+      "vw": 7.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 2727,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Fighting infra with “cloud”",
+      "words": 4,
+      "chars": 27,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 2943,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Shipping with Cloudflare",
+      "words": 3,
+      "chars": 24,
+      "lines": 3,
+      "size": 48,
+      "vw": 6.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.35,
+      "top": 2943,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Pay only when your code runs",
+      "words": 6,
+      "chars": 28,
+      "lines": 1,
+      "size": 56,
+      "vw": 7.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 3474,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Free",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.21,
+      "top": 3979,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$20",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.07,
+      "top": 4058,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$0",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.05,
+      "top": 4077,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$200",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.09,
+      "top": 4077,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Custom",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.14,
+      "top": 4077,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$0",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.05,
+      "top": 4080,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$7",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.04,
+      "top": 4080,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Custom",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.14,
+      "top": 4080,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Paid",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 4366,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Tailored to your team",
+      "words": 4,
+      "chars": 21,
+      "lines": 1,
+      "size": 48,
+      "vw": 6.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 4793,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Build without boundaries",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 56,
+      "vw": 7.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.99,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 6365,
+      "tag": "h1",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 19,
+     "maxLines": 12,
+     "over2Lines": 3,
+     "statements": 0,
+     "centered": 9,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "STK Bureau Sans",
+       "share": 0.92,
+       "mono": false
+      },
+      {
+       "family": "Apercu Mono Pro",
+       "share": 0.08,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      19,
+      29,
+      32,
+      48,
+      56
+     ],
+     "sizeCount": 10,
+     "notLoaded": [],
+     "body": {
+      "font": "STK Bureau Sans",
+      "size": 16,
+      "leading": 1.2,
+      "weight": 400,
+      "tracking": -0.002,
+      "contrast": 14.9
+     },
+     "measureChars": 38,
+     "max": {
+      "size": 56,
+      "vw": 7.3,
+      "font": "STK Bureau Sans",
+      "text": "Everything we learned from powering 20% "
+     },
+     "monoShare": 0.08,
+     "monoProseShare": 0.08,
+     "monoFamilies": [
+      "Apercu Mono Pro"
+     ],
+     "monoSamples": [
+      "1ms",
+      "free",
+      "free",
+      "free",
+      "free",
+      "free"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.14,
+     "smallText": 8
+    },
+    "eyebrows": [
+     {
+      "text": "STATUS: UNRESOLVED",
+      "above": "Fighting infra with “cloud”",
+      "upper": true,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 2918
+     },
+     {
+      "text": "for pro websites",
+      "above": "$20",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4014
+     },
+     {
+      "text": "for teams under 50",
+      "above": "$0",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4036
+     },
+     {
+      "text": "scales with headcount",
+      "above": "$200",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4036
+     },
+     {
+      "text": "for full-featured SASE",
+      "above": "Custom",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4036
+     },
+     {
+      "text": "for teams under 50",
+      "above": "$0",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4036
+     },
+     {
+      "text": "scales with headcount",
+      "above": "$7",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4036
+     },
+     {
+      "text": "for full-featured SASE",
+      "above": "Custom",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4036
+     },
+     {
+      "text": "See Free plan",
+      "above": "Paid",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 16,
+      "top": 4331
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#fffefe",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 1,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#fffefe",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 1,
+        "l": 1
+       }
+      },
+      {
+       "color": "#ff5f1e",
+       "top": 80,
+       "hsl": {
+        "h": 17,
+        "s": 1,
+        "l": 0.56
+       }
+      },
+      {
+       "color": "#fdfcfd",
+       "top": 1993,
+       "hsl": {
+        "h": 300,
+        "s": 0.2,
+        "l": 0.99
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#262727",
+       "share": 0.42
+      },
+      {
+       "color": "#fffefe",
+       "share": 0.25
+      },
+      {
+       "color": "#737372",
+       "share": 0.12
+      },
+      {
+       "color": "#fe5f1e",
+       "share": 0.07
+      },
+      {
+       "color": "#ff5f1e",
+       "share": 0.05
+      }
+     ],
+     "button": {
+      "bg": "#ff5f1e",
+      "hsl": {
+       "h": 17,
+       "s": 1,
+       "l": 0.56
+      },
+      "fg": "#fffefe"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 15,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 38,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Contact sales",
+      "Start building",
+      "Start building for free"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 10,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "span.bg-foreground-100.text-background-100 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.md:shadow-stack.bg-accent-100 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.keyframe-container.bg-background-200 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.text-light-foreground.shadow-stack → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 2,
+     "scrims": 1,
+     "gradientSamples": [
+      "span.absolute.inset-y-0 → radial-gradient(55% 70% at 0% 28%, rgba(255, 150, 80, 0.2), rgba(0, 0, 0, 0) 70%), radial-gradient(55% 70% at ",
+      "span.absolute.inset-y-0 → radial-gradient(55% 70% at 0% 28%, rgba(255, 150, 80, 0.2), rgba(0, 0, 0, 0) 70%), radial-gradient(55% 70% at "
+     ],
+     "gradientText": 0,
+     "hairlines": 20,
+     "hairlineSamples": [
+      "div.bg-background-100.p-6 245px",
+      "div.bg-background-100.p-6 245px",
+      "div.border-border-100.relative 766px",
+      "div.text-foreground-200.relative 367px",
+      "div.grid.grid-cols-1 766px"
+     ],
+     "outlinedBoxes": 17,
+     "dashed": 48,
+     "blurred": 22,
+     "roundedBoxes": 13,
+     "boxRadius": 8,
+     "squareMedia": 1,
+     "roundedMedia": 3,
+     "mediaRadius": 16,
+     "textShadow": 3,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": true,
+       "rounded": false,
+       "top": 1472
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "svg",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 0.69
+     },
+     {
+      "type": "video",
+      "ratio": 0.69
+     }
+    ],
+    "nav": {
+     "links": 9,
+     "fixed": true,
+     "height": 72,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "apercu mono pro",
+     "stk bureau sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 8171,
+    "margins": {
+     "left": 17,
+     "right": 34
+    },
+    "sections": [
+     {
+      "sel": "div.bg-background-100.absolute",
+      "tag": "div",
+      "top": 0,
+      "height": 8171,
+      "words": 0,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.absolute.top-0",
+      "tag": "div",
+      "top": 0,
+      "height": 8171,
+      "words": 0,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "main#main-content.relative.w-full",
+      "tag": "main",
+      "top": 0,
+      "height": 6772,
+      "words": 923,
+      "media": 10,
+      "middle": 10493,
+      "heading": {
+       "text": "Everything we learned from powering 20% of the Int",
+       "size": 56,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": -466,
+      "textRight": -10851,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.overflow-x-clip",
+      "tag": "div",
+      "top": 6772,
+      "height": 1398,
+      "words": 105,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 17,
+      "right": 17,
+      "textLeft": 17,
+      "textRight": 17,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Everything we learned from powering 20% of the Internet—yours by default",
+      "size": 56,
+      "top": 261,
+      "firstScreen": true
+     },
+     {
+      "text": "Build without boundaries",
+      "size": 56,
+      "top": 6365,
+      "firstScreen": false
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "Enter",
+      "side": "right",
+      "px": 15
+     }
+    ],
+    "edges": [
+     {
+      "x": 41,
+      "n": 12
+     },
+     {
+      "x": 73,
+      "n": 12
+     },
+     {
+      "x": 270,
+      "n": 5
+     },
+     {
+      "x": 162,
+      "n": 4
+     },
+     {
+      "x": 228,
+      "n": 4
+     },
+     {
+      "x": 117,
+      "n": 3
+     },
+     {
+      "x": 151,
+      "n": 3
+     },
+     {
+      "x": 211,
+      "n": 3
+     },
+     {
+      "x": 244,
+      "n": 3
+     },
+     {
+      "x": 295,
+      "n": 3
+     },
+     {
+      "x": 134,
+      "n": 2
+     },
+     {
+      "x": 180,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 65,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": [
+    "SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input\n    at https://www.cloudflare.com/static/z/s.js?z=JTdCJTIyZXhlY3V0ZWQlMjIlM0ElNUIlNUQlMkMlMjJ0JTIyJTNBJTIyQ2xvdWRmbGFyZSUzQSUyMEJ1aWxkJTIwZm9yJTIwdGhlJTIwYWdlbnQlMjBlcmElMjIlMkMlMjJ4JTIyJTNBMC43ODg5OTA5ODU0MDUwNjk0JTJD"
+   ]
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.73,
+    0.46,
+    0.38,
+    0.3,
+    0.58,
+    0.43,
+    0.42,
+    0.34,
+    0.41,
+    0.81,
+    0.28,
+    0.16
+   ],
+   "motion": {
+    "elements": 144,
+    "css": 48,
+    "transitions": 11,
+    "scripted": 85,
+    "videos": 1,
+    "playingVideos": 1
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 10017,
+     "screens": 11.9,
+     "words": 1466,
+     "img": 4,
+     "video": 1,
+     "canvas": 0,
+     "svg": 248,
+     "sections": 18,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 1,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hero-poster.avif",
+      "globe.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Everything we learned from powering 20% of the Internet—yours by default",
+     "words": 11,
+     "chars": 72,
+     "lines": 5,
+     "size": 40,
+     "vw": 10.3,
+     "font": "STK Bureau Sans",
+     "weight": 600,
+     "tracking": -0.025,
+     "leading": 0.99,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.86,
+     "top": 150,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Everything we learned from powering 20% of the Internet—yours by default",
+     "words": 11,
+     "lines": 5,
+     "size": 40,
+     "font": "STK Bureau Sans"
+    },
+    "headings": [
+     {
+      "text": "Everything we learned from powering 20% of the Internet—yours by default",
+      "words": 11,
+      "chars": 72,
+      "lines": 5,
+      "size": 40,
+      "vw": 10.3,
+      "font": "STK Bureau Sans",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 0.99,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.86,
+      "top": 150,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Region: Earth",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.47,
+      "top": 792,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Cloudflare powers 45% of the Fortune 500",
+      "words": 7,
+      "chars": 40,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 2050,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Why choose Cloudflare",
+      "words": 3,
+      "chars": 21,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 3109,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Fighting infra with “cloud”",
+      "words": 4,
+      "chars": 27,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.66,
+      "top": 3304,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Shipping with Cloudflare",
+      "words": 3,
+      "chars": 24,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.48,
+      "top": 3703,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Pay only when your code runs",
+      "words": 6,
+      "chars": 28,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 4285,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Free",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 4913,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$0",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 4965,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$0",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 4981,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$20",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.14,
+      "top": 5253,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$7",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 5269,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Paid",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 5288,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Custom",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.28,
+      "top": 5556,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "$200",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 5560,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Custom",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.28,
+      "top": 5836,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Tailored to your team",
+      "words": 4,
+      "chars": 21,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 6288,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Build without boundaries",
+      "words": 3,
+      "chars": 24,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "STK Bureau Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.99,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 7858,
+      "tag": "h1",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 18,
+     "maxLines": 5,
+     "over2Lines": 1,
+     "statements": 0,
+     "centered": 8,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "STK Bureau Sans",
+       "share": 0.92,
+       "mono": false
+      },
+      {
+       "family": "Apercu Mono Pro",
+       "share": 0.08,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      21,
+      32,
+      40
+     ],
+     "sizeCount": 8,
+     "notLoaded": [],
+     "body": {
+      "font": "STK Bureau Sans",
+      "size": 16,
+      "leading": 1.2,
+      "weight": 400,
+      "tracking": -0.002,
+      "contrast": 14.9
+     },
+     "measureChars": 40,
+     "max": {
+      "size": 40,
+      "vw": 10.3,
+      "font": "STK Bureau Sans",
+      "text": "Everything we learned from powering 20% "
+     },
+     "monoShare": 0.08,
+     "monoProseShare": 0.08,
+     "monoFamilies": [
+      "Apercu Mono Pro"
+     ],
+     "monoSamples": [
+      "1ms",
+      "free",
+      "free",
+      "free",
+      "free",
+      "free"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.12,
+     "smallText": 7
+    },
+    "eyebrows": [
+     {
+      "text": "STATUS: UNRESOLVED",
+      "above": "Fighting infra with “cloud”",
+      "upper": true,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 3283
+     },
+     {
+      "text": "MPLS circuit down",
+      "above": "Shipping with Cloudflare",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 3668
+     },
+     {
+      "text": "Paid",
+      "above": "Free",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13.6,
+      "top": 4855
+     },
+     {
+      "text": "No credit card needed",
+      "above": "$0",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4949
+     },
+     {
+      "text": "scales with headcount",
+      "above": "$20",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 5226
+     },
+     {
+      "text": "scales with headcount",
+      "above": "$7",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 5226
+     },
+     {
+      "text": "/mo billed annually",
+      "above": "Paid",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 5268
+     },
+     {
+      "text": "for small business",
+      "above": "Custom",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 5517
+     },
+     {
+      "text": "for small business",
+      "above": "$200",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 5517
+     },
+     {
+      "text": "for mission-critical",
+      "above": "Custom",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 5793
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#fffefe",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 1,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#fffefe",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 1,
+        "l": 1
+       }
+      },
+      {
+       "color": "#ff5f1e",
+       "top": 56,
+       "hsl": {
+        "h": 17,
+        "s": 1,
+        "l": 0.56
+       }
+      },
+      {
+       "color": "#fdfcfd",
+       "top": 2211,
+       "hsl": {
+        "h": 300,
+        "s": 0.2,
+        "l": 0.99
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#262727",
+       "share": 0.4
+      },
+      {
+       "color": "#fffefe",
+       "share": 0.24
+      },
+      {
+       "color": "#737372",
+       "share": 0.14
+      },
+      {
+       "color": "#fe5f1e",
+       "share": 0.07
+      },
+      {
+       "color": "#ff5f1e",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#fffefe",
+      "hsl": {
+       "h": 0,
+       "s": 1,
+       "l": 1
+      },
+      "fg": "#1e1e1f"
+     },
+     "lowContrast": [
+      {
+       "text": "Your site",
+       "ratio": 3,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#ff5f1e",
+       "bg": "#fffefe"
+      },
+      {
+       "text": "Then $7 per active user",
+       "ratio": 3,
+       "need": 4.5,
+       "size": 18,
+       "fg": "#ff5f1e",
+       "bg": "#fffefe"
+      },
+      {
+       "text": "Paid",
+       "ratio": 3,
+       "need": 4.5,
+       "size": 13.6,
+       "fg": "#ff5f1e",
+       "bg": "#fffefe"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 13,
+     "inHero": 1,
+     "radius": "pill",
+     "height": 38,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Start building for free"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 7,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "div.keyframe-container.bg-background-200 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.text-light-foreground.shadow-stack → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "button.flex.w-fit → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.shadow-stack.bg-accent-100 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 2,
+     "scrims": 1,
+     "gradientSamples": [
+      "span.absolute.inset-y-0 → radial-gradient(55% 70% at 0% 28%, rgba(255, 150, 80, 0.2), rgba(0, 0, 0, 0) 70%), radial-gradient(55% 70% at ",
+      "span.absolute.inset-y-0 → radial-gradient(55% 70% at 0% 28%, rgba(255, 150, 80, 0.2), rgba(0, 0, 0, 0) 70%), radial-gradient(55% 70% at "
+     ],
+     "gradientText": 0,
+     "hairlines": 17,
+     "hairlineSamples": [
+      "div.md:shadow-stack.bg-accent-100 382px",
+      "div.bg-background-100.p-6 356px",
+      "div.bg-background-100.p-6 356px",
+      "div.border-border-100.relative 412px",
+      "div.text-foreground-200.relative 356px"
+     ],
+     "outlinedBoxes": 21,
+     "dashed": 48,
+     "blurred": 20,
+     "roundedBoxes": 12,
+     "boxRadius": 8,
+     "squareMedia": 2,
+     "roundedMedia": 2,
+     "mediaRadius": 12,
+     "textShadow": 3,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.78
+     },
+     {
+      "type": "video",
+      "ratio": 0.78
+     },
+     {
+      "type": "svg",
+      "ratio": 0.09
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": false,
+     "height": 54,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "apercu mono pro",
+     "stk bureau sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 10017,
+    "margins": {
+     "left": 17,
+     "right": 14
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.relative.w-full",
+      "tag": "main",
+      "top": 0,
+      "height": 8584,
+      "words": 966,
+      "media": 16,
+      "middle": 10729,
+      "heading": {
+       "text": "Everything we learned from powering 20% of the Int",
+       "size": 40,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": -608,
+      "textRight": -11086,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.overflow-x-clip",
+      "tag": "div",
+      "top": 8584,
+      "height": 1433,
+      "words": 105,
+      "media": 2,
+      "middle": 0,
+      "heading": null,
+      "left": 17,
+      "right": 17,
+      "textLeft": 17,
+      "textRight": 18,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Everything we learned from powering 20% of the Internet—yours by default",
+      "size": 40,
+      "top": 150,
+      "firstScreen": true
+     },
+     {
+      "text": "Build without boundaries",
+      "size": 40,
+      "top": 7858,
+      "firstScreen": false
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "need",
+      "side": "right",
+      "px": 14
+     },
+     {
+      "text": "tools",
+      "side": "right",
+      "px": 13
+     },
+     {
+      "text": "Bandwidth usage alert",
+      "side": "right",
+      "px": 14
+     },
+     {
+      "text": "Updated 11.20.26, 12:11",
+      "side": "right",
+      "px": 14
+     }
+    ],
+    "edges": [
+     {
+      "x": 41,
+      "n": 13
+     },
+     {
+      "x": 65,
+      "n": 10
+     },
+     {
+      "x": 154,
+      "n": 5
+     },
+     {
+      "x": 25,
+      "n": 4
+     },
+     {
+      "x": 300,
+      "n": 4
+     },
+     {
+      "x": 128,
+      "n": 3
+     },
+     {
+      "x": 193,
+      "n": 3
+     },
+     {
+      "x": 204,
+      "n": 3
+     },
+     {
+      "x": 98,
+      "n": 2
+     },
+     {
+      "x": 113,
+      "n": 2
+     },
+     {
+      "x": 168,
+      "n": 2
+     },
+     {
+      "x": 181,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 67,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": [
+    "SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input\n    at https://www.cloudflare.com/static/z/s.js?z=JTdCJTIyZXhlY3V0ZWQlMjIlM0ElNUIlNUQlMkMlMjJ0JTIyJTNBJTIyQ2xvdWRmbGFyZSUzQSUyMEJ1aWxkJTIwZm9yJTIwdGhlJTIwYWdlbnQlMjBlcmElMjIlMkMlMjJ4JTIyJTNBMC41MDU4OTgxOTU2NTU1MjE3JTJD"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "1 headline(s) wrap past two lines at 1440px: \"“ For Shopify, the real challenge is not about h\" → 5 lines (40 words, 32px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "hero-words",
+   "width": 1440,
+   "message": "Hero headline is 11 words (\"Everything we learned from powering 20% of the Internet—your\"). Gallery median is 5.",
+   "fix": "Say the one thing. Move the rest to the supporting line.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "7 eyebrow/kicker label(s) above headings: \"Bandwidth usage alert\" above \"Pay only when your code runs\"; \"Billed monthly · scales to thousands\" above \"Paid\"; \"for pro websites\" above \"$20\"; \"for mission-critical\" above \"Custom\"; \"for teams under 50\" above \"$0\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "mono",
+   "width": 1440,
+   "message": "Monospace type outside code: Apercu Mono Pro — e.g. \"1ms\", \"free\", \"free\", \"free\"",
+   "fix": "Set it in the text face. Monospace is for literal code inside <pre>/<code> only.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "1 gradient fill(s): span.absolute.inset-y-0 → radial-gradient(55% 70% at 0% 28%, rgba(255, 150, 80, 0.2), rgba(0, 0, 0, 0) 70%), radial-gradient(55% 70% at ",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 1440,
+   "message": "10 box-shadow(s) on elements at rest: div.md:shadow-stack.bg-accent-100 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0 | div.keyframe-container.bg-background-200 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0 | img.absolute.bottom-0 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars).",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "text-shadow",
+   "width": 1440,
+   "message": "3 text-shadow(s).",
+   "fix": "Remove; fix legibility with a scrim or a different crop.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "19 thin rule(s)/divider line(s): div.border-border-100.relative 1198px | div.text-foreground-200.relative 599px | div.grid.grid-cols-1 1198px | div.flex.h-full 300px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "17 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "dashed",
+   "width": 1440,
+   "message": "48 dashed/dotted border(s).",
+   "fix": "Remove unless it is a real drop zone.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "glass",
+   "width": 1440,
+   "message": "22 backdrop-blur surfaces.",
+   "fix": "One blurred sticky bar at most; glass cards are a tell.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "icon-cards",
+   "width": 1440,
+   "message": "1 row(s) of identical cards each topped with a small icon (3 cards).",
+   "fix": "Replace with one composed section from the direction: a narrative split, a list set in large type, or real imagery per item.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "side-scroll",
+   "width": 1440,
+   "message": "1 row(s) scroll sideways with content past their edge.",
+   "fix": "Jurors and most visitors read a row cut at the edge as clipped, not as scrollable. Wrap it onto more lines, or end it inside the grid.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "measure",
+   "width": 1440,
+   "message": "Longest paragraph runs about 109 characters per line.",
+   "fix": "Cap paragraphs at 45–75 characters (max-width: 60ch)."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "5 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "late-title",
+   "width": 1440,
+   "message": "The title is not readable 1.2s after the page loaded (something lies over it).",
+   "fix": "Put the headline in the HTML, painted on the first frame; the load sequence only adds arrival and is settled by 1.2s (references/motion.md, \"Load sequence in 1.2 seconds\"). No preloader, no gate, no waiting for the load event."
+  },
+  {
+   "level": "FAIL",
+   "id": "off-centre",
+   "width": 1440,
+   "message": "The page sits off-centre: its content comes to 138px from the left edge but only to 62px from the right, at 1440px.",
+   "fix": "Give the page one pair of equal margins. Check the wrapper for a max-width without margin-inline: auto, a grid with an empty last column, or padding on one side only. If one side is meant to hold air, it must still be closed by something that reaches the margin (a picture, the navigation's last item, a figure)."
+  },
+  {
+   "level": "WARN",
+   "id": "many-h1",
+   "width": 1440,
+   "message": "2 h1 elements.",
+   "fix": "One h1 per page; section titles are h2.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "ragged-edges",
+   "width": 1440,
+   "message": "Left-aligned text starts at 12 different lines (153px, 249px, 544px, 556px, 953px, 287px, 409px); the three most used hold only 32% of it.",
+   "fix": "Pick two or three anchor lines from the grid and start every heading and paragraph on one of them.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 1440,
+   "message": "Large text lies under another element at some scroll position: \"Everything we learned from powering 20% of the I\" (screen 1, 100% hidden); \"Region: Earth\" (screen 2, 100% hidden); \"Cloudflare powers 45% of the Fortune 500\" (screen 3, 100% hidden); \"For\" (screen 3, 100% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 768,
+   "message": "3 headline(s) wrap past two lines at 768px: \"Everything we learned from powering 20% of the I\" → 3 lines (11 words, 56px); \"“ For the future AI economy, we need more new kn\" → 12 lines (52 words, 29.4px); \"Shipping with Cloudflare\" → 3 lines (3 words, 48px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 32px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 768,
+   "message": "10 different font sizes (12, 13, 14, 16, 18, 19, 29, 32, 48, 56).",
+   "fix": "A page needs about five: display, heading, lead, body, small."
+  },
+  {
+   "level": "WARN",
+   "id": "off-centre",
+   "width": 768,
+   "message": "The margins differ: 17px on the left, 34px on the right, at 768px.",
+   "fix": "Put the navigation and the content on one pair of margins; check for padding on one side only, a scrollbar gutter, or a header on another inset than the page."
+  },
+  {
+   "level": "FAIL",
+   "id": "edge-text",
+   "width": 768,
+   "message": "1 text block(s) sit within 16px of the screen edge: \"Enter\" (15px from the right)",
+   "fix": "Keep text inside the page margin (16–32px or more). Only display type deliberately bled past the edge may touch it."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"Everything we learned from powering 20% of the I\" → 5 lines (11 words, 40px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "contrast",
+   "width": 390,
+   "message": "Low-contrast text: \"Your site\" 3:1 needs 4.5:1; \"Then $7 per active user\" 3:1 needs 4.5:1; \"Paid\" 3:1 needs 4.5:1",
+   "fix": "Darken or lighten the text colour."
+  },
+  {
+   "level": "WARN",
+   "id": "edge-text",
+   "width": 390,
+   "message": "4 text block(s) sit 12–15px from the phone's edge: \"need\" (14px); \"tools\" (13px); \"Bandwidth usage alert\" (14px)",
+   "fix": "The page margin is 16–20px on a phone; the header and the corner labels sit on it too."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/home/liam/Bureau/enterprise/company/.taste-skill/reference-cloudflare/desktop-fold.jpg",
+   "pages": [
+    "/home/liam/Bureau/enterprise/company/.taste-skill/reference-cloudflare/desktop-page-01.jpg",
+    "/home/liam/Bureau/enterprise/company/.taste-skill/reference-cloudflare/desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/home/liam/Bureau/enterprise/company/.taste-skill/reference-cloudflare/tablet-fold.jpg",
+   "pages": [
+    "/home/liam/Bureau/enterprise/company/.taste-skill/reference-cloudflare/tablet-page-01.jpg",
+    "/home/liam/Bureau/enterprise/company/.taste-skill/reference-cloudflare/tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/home/liam/Bureau/enterprise/company/.taste-skill/reference-cloudflare/mobile-fold.jpg",
+   "pages": [
+    "/home/liam/Bureau/enterprise/company/.taste-skill/reference-cloudflare/mobile-page-01.jpg",
+    "/home/liam/Bureau/enterprise/company/.taste-skill/reference-cloudflare/mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

@@ -3,7 +3,7 @@ import {
 	getGatewayErrorPageConfig,
 	renderGatewayErrorPage,
 	safeHttpUrl,
-} from "@notploy/server";
+} from "@company/server";
 import { describe, expect, test } from "vitest";
 
 const config = getGatewayErrorPageConfig({

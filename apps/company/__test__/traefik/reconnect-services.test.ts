@@ -1,4 +1,4 @@
-import { reconnectServicesToTraefik } from "@notploy/server/services/settings";
+import { reconnectServicesToTraefik } from "@company/server/services/settings";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
 	execAsyncRemote: vi.fn(),
 }));
 
-vi.mock("@notploy/server/db", () => ({
+vi.mock("@company/server/db", () => ({
 	db: {
 		query: {
 			compose: {
@@ -17,7 +17,7 @@ vi.mock("@notploy/server/db", () => ({
 	},
 }));
 
-vi.mock("@notploy/server/utils/process/execAsync", () => ({
+vi.mock("@company/server/utils/process/execAsync", () => ({
 	execAsync: mocks.execAsync,
 	execAsyncRemote: mocks.execAsyncRemote,
 }));

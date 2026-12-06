@@ -17,9 +17,9 @@ import {
 	syncDomainToInternalDns,
 	updateDomainById,
 	validateDomain,
-} from "@notploy/server";
-import { checkServicePermissionAndAccess } from "@notploy/server/services/permission";
-import { getDomainRequirements } from "@notploy/server/utils/domain-scope";
+} from "@company/server";
+import { checkServicePermissionAndAccess } from "@company/server/services/permission";
+import { getDomainRequirements } from "@company/server/utils/domain-scope";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import {

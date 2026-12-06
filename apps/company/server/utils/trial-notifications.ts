@@ -1,6 +1,6 @@
-import { db } from "@notploy/server/db";
-import TrialExpiringEmail from "@notploy/server/emails/emails/trial-expiring";
-import { sendEmail } from "@notploy/server/verification/send-verification-email";
+import { db } from "@company/server/db";
+import TrialExpiringEmail from "@company/server/emails/emails/trial-expiring";
+import { sendEmail } from "@company/server/verification/send-verification-email";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { eq } from "drizzle-orm";

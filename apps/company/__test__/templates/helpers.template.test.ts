@@ -1,5 +1,5 @@
-import type { Schema } from "@notploy/server/templates";
-import { processValue } from "@notploy/server/templates/processors";
+import type { Schema } from "@company/server/templates";
+import { processValue } from "@company/server/templates/processors";
 import { describe, expect, it } from "vitest";
 
 describe("helpers functions", () => {

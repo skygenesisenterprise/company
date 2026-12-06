@@ -1,7 +1,7 @@
 import {
 	buildGatewayErrorsEnv,
 	getGatewayErrorsImage,
-} from "@notploy/server";
+} from "@company/server";
 import { describe, expect, test } from "vitest";
 
 const dockerWithImage = (image: string) =>

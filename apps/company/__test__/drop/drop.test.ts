@@ -1,14 +1,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { ApplicationNested } from "@notploy/server";
-import { unzipDrop } from "@notploy/server";
-import { paths } from "@notploy/server/constants";
+import type { ApplicationNested } from "@company/server";
+import { unzipDrop } from "@company/server";
+import { paths } from "@company/server/constants";
 import AdmZip from "adm-zip";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 const OUTPUT_BASE = "./__test__/drop/zips/output";
 const { APPLICATIONS_PATH } = paths();
-vi.mock("@notploy/server/constants", async (importOriginal) => {
+vi.mock("@company/server/constants", async (importOriginal) => {
 	const actual = await importOriginal();
 	return {
 		// @ts-ignore

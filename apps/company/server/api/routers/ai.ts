@@ -1,15 +1,15 @@
-import { IS_CLOUD } from "@notploy/server/constants";
+import { IS_CLOUD } from "@company/server/constants";
 import {
 	apiCreateAi,
 	apiSaveAiCustomProviders,
 	apiUpdateAi,
 	deploySuggestionSchema,
-} from "@notploy/server/db/schema/ai";
+} from "@company/server/db/schema/ai";
 import {
 	createDomain,
 	createMount,
 	findEnvironmentById,
-} from "@notploy/server/index";
+} from "@company/server/index";
 import {
 	deleteAiSettings,
 	findAiSettingById,
@@ -21,23 +21,23 @@ import {
 	suggestVariants,
 	testAiConnectionForSetting,
 	toAiSettingView,
-} from "@notploy/server/services/ai";
-import { createComposeByTemplate } from "@notploy/server/services/compose";
-import { validateDeploymentTarget } from "@notploy/server/services/deployment-target";
+} from "@company/server/services/ai";
+import { createComposeByTemplate } from "@company/server/services/compose";
+import { validateDeploymentTarget } from "@company/server/services/deployment-target";
 import {
 	addNewService,
 	checkServiceAccess,
-} from "@notploy/server/services/permission";
-import { findProjectById } from "@notploy/server/services/project";
+} from "@company/server/services/permission";
+import { findProjectById } from "@company/server/services/project";
 import {
 	getAiProviderLabel,
 	getModelCapabilities,
 	resolveAiProviderId,
-} from "@notploy/server/utils/ai/contracts";
+} from "@company/server/utils/ai/contracts";
 import {
 	generateAiText,
 	normalizeAiError,
-} from "@notploy/server/utils/ai/runtime";
+} from "@company/server/utils/ai/runtime";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { slugify } from "@/lib/slug";

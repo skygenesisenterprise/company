@@ -1,14 +1,14 @@
-import * as adminService from "@notploy/server/services/admin";
-import * as applicationService from "@notploy/server/services/application";
-import { deployApplication } from "@notploy/server/services/application";
-import * as deploymentService from "@notploy/server/services/deployment";
-import * as builders from "@notploy/server/utils/builders";
-import * as notifications from "@notploy/server/utils/notifications/build-success";
-import * as execProcess from "@notploy/server/utils/process/execAsync";
-import * as gitProvider from "@notploy/server/utils/providers/git";
+import * as adminService from "@company/server/services/admin";
+import * as applicationService from "@company/server/services/application";
+import { deployApplication } from "@company/server/services/application";
+import * as deploymentService from "@company/server/services/deployment";
+import * as builders from "@company/server/utils/builders";
+import * as notifications from "@company/server/utils/notifications/build-success";
+import * as execProcess from "@company/server/utils/process/execAsync";
+import * as gitProvider from "@company/server/utils/providers/git";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@notploy/server/db", () => {
+vi.mock("@company/server/db", () => {
 	const createChainableMock = (): any => {
 		const chain = {
 			set: vi.fn(() => chain),
@@ -44,10 +44,10 @@ vi.mock("@notploy/server/db", () => {
 	};
 });
 
-vi.mock("@notploy/server/services/application", async () => {
+vi.mock("@company/server/services/application", async () => {
 	const actual = await vi.importActual<
-		typeof import("@notploy/server/services/application")
-	>("@notploy/server/services/application");
+		typeof import("@company/server/services/application")
+	>("@company/server/services/application");
 	return {
 		...actual,
 		findApplicationById: vi.fn(),
@@ -55,35 +55,35 @@ vi.mock("@notploy/server/services/application", async () => {
 	};
 });
 
-vi.mock("@notploy/server/services/admin", () => ({
+vi.mock("@company/server/services/admin", () => ({
 	getNotployUrl: vi.fn(),
 }));
 
-vi.mock("@notploy/server/services/deployment", () => ({
+vi.mock("@company/server/services/deployment", () => ({
 	createDeployment: vi.fn(),
 	updateDeploymentStatus: vi.fn(),
 	updateDeployment: vi.fn(),
 }));
 
-vi.mock("@notploy/server/utils/providers/git", async () => {
+vi.mock("@company/server/utils/providers/git", async () => {
 	const actual = await vi.importActual<
-		typeof import("@notploy/server/utils/providers/git")
-	>("@notploy/server/utils/providers/git");
+		typeof import("@company/server/utils/providers/git")
+	>("@company/server/utils/providers/git");
 	return {
 		...actual,
 		getGitCommitInfo: vi.fn(),
 	};
 });
 
-vi.mock("@notploy/server/utils/process/execAsync", () => ({
+vi.mock("@company/server/utils/process/execAsync", () => ({
 	execAsync: vi.fn(),
 	ExecError: class ExecError extends Error {},
 }));
 
-vi.mock("@notploy/server/utils/builders", async () => {
+vi.mock("@company/server/utils/builders", async () => {
 	const actual = await vi.importActual<
-		typeof import("@notploy/server/utils/builders")
-	>("@notploy/server/utils/builders");
+		typeof import("@company/server/utils/builders")
+	>("@company/server/utils/builders");
 	return {
 		...actual,
 		mechanizeDockerContainer: vi.fn(),
@@ -91,20 +91,20 @@ vi.mock("@notploy/server/utils/builders", async () => {
 	};
 });
 
-vi.mock("@notploy/server/utils/notifications/build-success", () => ({
+vi.mock("@company/server/utils/notifications/build-success", () => ({
 	sendBuildSuccessNotifications: vi.fn(),
 }));
 
-vi.mock("@notploy/server/utils/notifications/build-error", () => ({
+vi.mock("@company/server/utils/notifications/build-error", () => ({
 	sendBuildErrorNotifications: vi.fn(),
 }));
 
-vi.mock("@notploy/server/services/rollbacks", () => ({
+vi.mock("@company/server/services/rollbacks", () => ({
 	createRollback: vi.fn(),
 }));
 
-import { db } from "@notploy/server/db";
-import { cloneGitRepository } from "@notploy/server/utils/providers/git";
+import { db } from "@company/server/db";
+import { cloneGitRepository } from "@company/server/utils/providers/git";
 
 const createMockApplication = (overrides = {}) => ({
 	applicationId: "test-app-id",

@@ -1,7 +1,7 @@
 import {
 	getConfiguredProduct,
 	getPublicWhitelabelingConfig,
-} from "@notploy/server";
+} from "@company/server";
 import NextDocument, {
 	type DocumentContext,
 	type DocumentInitialProps,

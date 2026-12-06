@@ -7,8 +7,8 @@ const mockHasPermission = vi.hoisted(() => vi.fn());
 const mockCreateGithub = vi.hoisted(() => vi.fn());
 const mockOctokitRequest = vi.hoisted(() => vi.fn());
 
-vi.mock("@notploy/server", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("@notploy/server")>();
+vi.mock("@company/server", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@company/server")>();
 	return {
 		...actual,
 		validateRequest: mockValidateRequest,
@@ -16,7 +16,7 @@ vi.mock("@notploy/server", async (importOriginal) => {
 	};
 });
 
-vi.mock("@notploy/server/services/permission", () => ({
+vi.mock("@company/server/services/permission", () => ({
 	hasPermission: mockHasPermission,
 }));
 

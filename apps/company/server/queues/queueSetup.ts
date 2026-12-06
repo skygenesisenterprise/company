@@ -1,9 +1,9 @@
-import { getRedis, IS_CLOUD, isRedisEnabled } from "@notploy/server";
-import { db } from "@notploy/server/db";
+import { getRedis, IS_CLOUD, isRedisEnabled } from "@company/server";
+import { db } from "@company/server/db";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@notploy/server/utils/process/execAsync";
+} from "@company/server/utils/process/execAsync";
 import { BullMqQueue } from "./bullmq-queue";
 import { resolveBuildsConcurrency } from "./concurrency";
 import { processDeploymentJob } from "./deployments-queue";

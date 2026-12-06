@@ -7,8 +7,8 @@ import {
 	IS_CLOUD,
 	removeDestinationById,
 	updateDestinationById,
-} from "@notploy/server";
-import { db } from "@notploy/server/db";
+} from "@company/server";
+import { db } from "@company/server/db";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
 import { quote } from "shell-quote";

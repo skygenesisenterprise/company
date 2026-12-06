@@ -51,7 +51,7 @@ const nextConfig = {
 	typescript: {
 		ignoreBuildErrors: true,
 	},
-	transpilePackages: ["@notploy/server", "@notploy/status"],
+	transpilePackages: ["@company/server", "@company/status", "@company/server", "@company/status"],
 	/**
 	 * The client container only serves the frontend: every `/api/*` call is proxied
 	 * to the API service (GROUP 4), which owns authentication, tRPC/OpenAPI, the

@@ -1,4 +1,4 @@
-import { addNotployNetworkToRoot } from "@notploy/server";
+import { addNotployNetworkToRoot } from "@company/server";
 import { describe, expect, it } from "vitest";
 
 describe("addNotployNetworkToRoot", () => {

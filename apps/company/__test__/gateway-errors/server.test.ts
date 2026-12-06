@@ -2,7 +2,7 @@ import type { AddressInfo } from "node:net";
 import {
 	startGatewayErrorsServer,
 	type GatewayErrorLogRecord,
-} from "@notploy/server";
+} from "@company/server";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 const now = () => new Date("2026-10-29T12:34:56.789Z");

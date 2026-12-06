@@ -10,8 +10,8 @@ import {
 	latencyBucketIndex,
 	mergeHistograms,
 	percentileFromHistogram,
-} from "@notploy/server/utils/traffic/aggregate";
-import type { TrafficHttpEvent } from "@notploy/server/utils/traffic/parse";
+} from "@company/server/utils/traffic/aggregate";
+import type { TrafficHttpEvent } from "@company/server/utils/traffic/parse";
 import { describe, expect, it } from "vitest";
 
 const event = (overrides: Partial<TrafficHttpEvent> = {}): TrafficHttpEvent => ({

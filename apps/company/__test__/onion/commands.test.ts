@@ -1,5 +1,5 @@
 import { parse, quote } from "shell-quote";
-import { getOnionServicePaths } from "@notploy/server/utils/onion/config";
+import { getOnionServicePaths } from "@company/server/utils/onion/config";
 import {
 	assertDockerNetworkName,
 	getInspectOnionNetworkCommand,
@@ -10,7 +10,7 @@ import {
 	getRestartOnionServiceCommand,
 	getStartOnionServiceCommand,
 	getStopOnionServiceCommand,
-} from "@notploy/server/utils/onion/commands";
+} from "@company/server/utils/onion/commands";
 import { describe, expect, it } from "vitest";
 
 const paths = getOnionServicePaths("abc123");

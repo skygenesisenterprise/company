@@ -1,4 +1,4 @@
-import { cloneGitRepository } from "@notploy/server/utils/providers/git";
+import { cloneGitRepository } from "@company/server/utils/providers/git";
 import { parse, quote } from "shell-quote";
 import { describe, expect, it } from "vitest";
 

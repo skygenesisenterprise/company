@@ -1,5 +1,5 @@
-import { db } from "@notploy/server/db";
-import { IS_CLOUD, sendInvitationEmail } from "@notploy/server/index";
+import { db } from "@company/server/db";
+import { IS_CLOUD, sendInvitationEmail } from "@company/server/index";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, exists } from "drizzle-orm";
 import { nanoid } from "nanoid";

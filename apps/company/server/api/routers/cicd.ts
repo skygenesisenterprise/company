@@ -8,8 +8,8 @@ import {
 	readDeploymentLogs,
 	resolveCicdTarget,
 	toGithubDeploymentStatus,
-} from "@notploy/server";
-import { db } from "@notploy/server/db";
+} from "@company/server";
+import { db } from "@company/server/db";
 import {
 	apiCicdDeploy,
 	apiCicdDeploymentId,
@@ -23,7 +23,7 @@ import {
 	deployments,
 	environments,
 	projects,
-} from "@notploy/server/db/schema";
+} from "@company/server/db/schema";
 import {
 	assertCicdTarget,
 	buildCicdApiKeyMetadata,
@@ -31,16 +31,16 @@ import {
 	type CicdTokenScope,
 	parseCicdTokenScope,
 	resolveCicdActions,
-} from "@notploy/server/lib/cicd-scope";
-import { findApplicationById } from "@notploy/server/services/application";
-import { findDeploymentById } from "@notploy/server/services/deployment";
+} from "@company/server/lib/cicd-scope";
+import { findApplicationById } from "@company/server/services/application";
+import { findDeploymentById } from "@company/server/services/deployment";
 import {
 	checkPermission,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
 	type PermissionCtx,
-} from "@notploy/server/services/permission";
-import { createApiKey } from "@notploy/server/services/user";
+} from "@company/server/services/permission";
+import { createApiKey } from "@company/server/services/user";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, inArray, like } from "drizzle-orm";
 import { nanoid } from "nanoid";

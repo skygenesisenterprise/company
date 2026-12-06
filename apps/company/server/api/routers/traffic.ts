@@ -7,7 +7,7 @@ import {
 	TrafficServiceError,
 	updateTrafficProperty,
 	upsertTrafficSource,
-} from "@notploy/server";
+} from "@company/server";
 import {
 	getAudienceReport,
 	getHttpReport,
@@ -17,7 +17,7 @@ import {
 	listTrafficPlatforms,
 	resolveTrafficRange,
 	TrafficRangeError,
-} from "@notploy/server/services/traffic-analytics";
+} from "@company/server/services/traffic-analytics";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { createTRPCRouter, withPermission } from "../trpc";

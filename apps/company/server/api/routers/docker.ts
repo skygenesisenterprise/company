@@ -21,9 +21,9 @@ import {
 	readContainerFile,
 	uploadFileToContainer,
 	writeContainerFile,
-} from "@notploy/server";
-import { db } from "@notploy/server/db";
-import { checkPermission } from "@notploy/server/services/permission";
+} from "@company/server";
+import { db } from "@company/server/db";
+import { checkPermission } from "@company/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";

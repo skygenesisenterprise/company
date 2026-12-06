@@ -2,21 +2,21 @@ import {
 	getIdentityProviderHealth,
 	listIdentityProviderDescriptors,
 	normalizeTrustedOrigin,
-} from "@notploy/server";
-import { IS_CLOUD } from "@notploy/server/constants";
-import { db } from "@notploy/server/db";
-import { ssoProvider, user } from "@notploy/server/db/schema";
-import { ssoProviderBodySchema } from "@notploy/server/db/schema/sso";
+} from "@company/server";
+import { IS_CLOUD } from "@company/server/constants";
+import { db } from "@company/server/db";
+import { ssoProvider, user } from "@company/server/db/schema";
+import { ssoProviderBodySchema } from "@company/server/db/schema/sso";
 import {
 	getOrganizationOwnerId,
 	requestToHeaders,
-} from "@notploy/server/index";
-import { auth } from "@notploy/server/lib/auth";
-import { invalidateTrustedOriginsCache } from "@notploy/server/services/admin";
+} from "@company/server/index";
+import { auth } from "@company/server/lib/auth";
+import { invalidateTrustedOriginsCache } from "@company/server/services/admin";
 import {
 	getWebServerSettings,
 	updateWebServerSettings,
-} from "@notploy/server/services/web-server-settings";
+} from "@company/server/services/web-server-settings";
 import { TRPCError } from "@trpc/server";
 import { and, asc, eq, isNotNull } from "drizzle-orm";
 import { nanoid } from "nanoid";

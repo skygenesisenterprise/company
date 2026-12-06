@@ -4,13 +4,13 @@ import {
 	createHmac,
 	randomBytes,
 } from "node:crypto";
-import { betterAuthSecret } from "@notploy/server/lib/auth-secret";
+import { betterAuthSecret } from "@company/server/lib/auth-secret";
 import {
 	decryptValue,
 	encryptValue,
 	exportEncryptionKeys,
 	isEncrypted,
-} from "@notploy/server/lib/encryption";
+} from "@company/server/lib/encryption";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 describe("encryptValue / decryptValue", () => {
@@ -65,7 +65,7 @@ describe("dedicated ENCRYPTION_KEY", () => {
 	const loadWithEncryptionKey = async (key: string) => {
 		vi.stubEnv("ENCRYPTION_KEY", key);
 		vi.resetModules();
-		return await import("@notploy/server/lib/encryption");
+		return await import("@company/server/lib/encryption");
 	};
 
 	it("encrypts with the dedicated key when set", async () => {
@@ -175,7 +175,7 @@ describe("Dokploy-encrypted values (migration compatibility)", () => {
 		);
 		vi.stubEnv("ENCRYPTION_KEY", "my-dedicated-key");
 		vi.resetModules();
-		const withKey = await import("@notploy/server/lib/encryption");
+		const withKey = await import("@company/server/lib/encryption");
 
 		expect(withKey.decryptValue(fromDokploy)).toBe("KEY=value");
 	});

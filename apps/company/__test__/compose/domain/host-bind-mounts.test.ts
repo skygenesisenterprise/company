@@ -1,19 +1,19 @@
 import { parse } from "yaml";
 import { describe, expect, it, vi } from "vitest";
 
-import { toDockerHostPath } from "@notploy/server/utils/docker/host-path";
+import { toDockerHostPath } from "@company/server/utils/docker/host-path";
 
 // Simulate a development stack whose configuration tree lives in a Docker
 // volume: every container path handed to the daemon is rebased under the
 // volume's host directory.
-vi.mock("@notploy/server/utils/docker/host-path", async (importOriginal) => ({
+vi.mock("@company/server/utils/docker/host-path", async (importOriginal) => ({
 	...(await importOriginal<
-		typeof import("@notploy/server/utils/docker/host-path")
+		typeof import("@company/server/utils/docker/host-path")
 	>()),
 	toDockerHostPath: vi.fn(async (containerPath: string) => `/host-tree${containerPath}`),
 }));
 
-import { writeDomainsToCompose } from "@notploy/server/utils/docker/domain";
+import { writeDomainsToCompose } from "@company/server/utils/docker/domain";
 
 const baseCompose = {
 	appName: "my-app",

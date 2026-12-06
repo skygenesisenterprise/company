@@ -1,4 +1,4 @@
-import { updateGitea } from "@notploy/server";
+import { updateGitea } from "@company/server";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { findGitea, type Gitea, redirectWithError } from "./helper";
 

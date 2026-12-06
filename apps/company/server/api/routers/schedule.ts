@@ -3,28 +3,28 @@ import {
 	isExternalJobsEnabled,
 	removeScheduleJob,
 	scheduleJob,
-} from "@notploy/server";
-import { db } from "@notploy/server/db";
-import { deployments } from "@notploy/server/db/schema/deployment";
+} from "@company/server";
+import { db } from "@company/server/db";
+import { deployments } from "@company/server/db/schema/deployment";
 import {
 	createScheduleSchema,
 	schedules,
 	updateScheduleSchema,
-} from "@notploy/server/db/schema/schedule";
-import { runCommand } from "@notploy/server/index";
+} from "@company/server/db/schema/schedule";
+import { runCommand } from "@company/server/index";
 import {
 	checkPermission,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@notploy/server/services/permission";
+} from "@company/server/services/permission";
 import {
 	assertHostScheduleAccess,
 	createSchedule,
 	deleteSchedule,
 	findScheduleById,
 	updateSchedule,
-} from "@notploy/server/services/schedule";
-import { findServerById } from "@notploy/server/services/server";
+} from "@company/server/services/schedule";
+import { findServerById } from "@company/server/services/server";
 import { TRPCError } from "@trpc/server";
 import { asc, desc, eq } from "drizzle-orm";
 import { z } from "zod";

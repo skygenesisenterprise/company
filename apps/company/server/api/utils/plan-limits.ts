@@ -1,10 +1,10 @@
-import { db } from "@notploy/server/db";
+import { db } from "@company/server/db";
 import {
 	environments,
 	member,
 	organization,
 	schedules,
-} from "@notploy/server/db/schema";
+} from "@company/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { getCurrentPlan, getCurrentPlanForUser } from "@/server/utils/billing";

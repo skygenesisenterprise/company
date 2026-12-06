@@ -2,7 +2,7 @@ import {
 	findPortConflict,
 	isValidPortNumber,
 	normalizePortMappings,
-} from "@notploy/server/utils/network/ports";
+} from "@company/server/utils/network/ports";
 import { describe, expect, it } from "vitest";
 
 describe("isValidPortNumber", () => {

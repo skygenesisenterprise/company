@@ -5,13 +5,13 @@ vi.mock("node:fs", () => ({
 	default: fs,
 }));
 
-import type { FileConfig } from "@notploy/server";
+import type { FileConfig } from "@company/server";
 import {
 	createDefaultServerTraefikConfig,
 	loadOrCreateConfig,
 	updateServerTraefik,
-} from "@notploy/server";
-import type { webServerSettings } from "@notploy/server/db/schema";
+} from "@company/server";
+import type { webServerSettings } from "@company/server/db/schema";
 import { beforeEach, expect, test, vi } from "vitest";
 
 type WebServerSettings = typeof webServerSettings.$inferSelect;

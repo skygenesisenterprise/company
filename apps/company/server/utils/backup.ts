@@ -2,7 +2,7 @@ import {
 	type BackupScheduleList,
 	isExternalJobsEnabled,
 	removeScheduleBackup,
-} from "@notploy/server/index";
+} from "@company/server/index";
 
 type QueueJob =
 	| {

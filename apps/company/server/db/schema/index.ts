@@ -1,1 +1,1 @@
-export * from "@notploy/server/db/schema";
+export * from "@company/server/db/schema";

@@ -50,11 +50,11 @@ let quota = {
 	memoryReservation: null as string | null,
 };
 
-vi.mock("@notploy/server/services/permission", () => ({
+vi.mock("@company/server/services/permission", () => ({
 	checkServiceAccess: vi.fn(() => Promise.resolve()),
 }));
 
-vi.mock("@notploy/server/db", () => ({
+vi.mock("@company/server/db", () => ({
 	db: {
 		execute: vi.fn(),
 		query: {
@@ -65,16 +65,16 @@ vi.mock("@notploy/server/db", () => ({
 	},
 }));
 
-const { db } = await import("@notploy/server/db");
+const { db } = await import("@company/server/db");
 const { checkServiceAccess } = await import(
-	"@notploy/server/services/permission"
+	"@company/server/services/permission"
 );
 const {
 	assertServiceMoveAllowed,
 	previewServiceMove,
-} = await import("@notploy/server/services/service-move");
+} = await import("@company/server/services/service-move");
 const { ProjectQuotaExceededError } = await import(
-	"@notploy/server/services/project-quota"
+	"@company/server/services/project-quota"
 );
 
 const ctx = {

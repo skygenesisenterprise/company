@@ -1,12 +1,12 @@
-import { findOwner } from "@notploy/server";
-import { db } from "@notploy/server/db";
+import { findOwner } from "@company/server";
+import { db } from "@company/server/db";
 import {
 	securityKey,
 	securityKeyBackupCode,
 	securityKeyLoginRequest,
 	twoFactor,
 	user,
-} from "@notploy/server/db/schema";
+} from "@company/server/db/schema";
 import { eq } from "drizzle-orm";
 
 /**

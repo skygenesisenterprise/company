@@ -18,7 +18,7 @@ import {
 	ObservabilityError,
 	PROMETHEUS_STALE_THRESHOLD_SECONDS,
 	validateObservabilityBackendUrl,
-} from "@notploy/server/services/observability/index";
+} from "@company/server/services/observability/index";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { createTRPCRouter, withPermission } from "@/server/api/trpc";

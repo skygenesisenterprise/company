@@ -4,8 +4,8 @@ import {
 	MAX_AUDIENCE_EVENTS_PER_REQUEST,
 	MAX_AUDIENCE_PAYLOAD_BYTES,
 	normalizeAudienceEvents,
-} from "@notploy/server/utils/traffic/audience";
-import { isAudienceOriginAllowed } from "@notploy/server/services/traffic";
+} from "@company/server/utils/traffic/audience";
+import { isAudienceOriginAllowed } from "@company/server/services/traffic";
 import { describe, expect, it } from "vitest";
 
 const pageview = (overrides: Record<string, unknown> = {}) => ({

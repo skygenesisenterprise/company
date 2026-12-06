@@ -3,7 +3,7 @@ import {
 	memberRole,
 	ownerRole,
 	statements,
-} from "@notploy/server/lib/access-control";
+} from "@company/server/lib/access-control";
 import { describe, expect, it } from "vitest";
 
 /**

@@ -11,7 +11,7 @@ import {
 	resolvePropertyId,
 	statusClassOf,
 	stripQueryAndHash,
-} from "@notploy/server/utils/traffic/parse";
+} from "@company/server/utils/traffic/parse";
 import { describe, expect, it } from "vitest";
 
 const traefikLine = (overrides: Record<string, unknown> = {}) =>

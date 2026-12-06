@@ -8,7 +8,7 @@ import {
 	updateApplicationStatus,
 	updateCompose,
 	updatePreviewDeployment,
-} from "@notploy/server";
+} from "@company/server";
 import type { InMemoryJob } from "./in-memory-queue";
 
 /**

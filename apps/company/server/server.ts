@@ -19,7 +19,7 @@ import {
 	startTrafficCollector,
 	validateInstallation,
 	writeGatewayErrorsConfig,
-} from "@notploy/server";
+} from "@company/server";
 import { config } from "dotenv";
 import next from "next";
 import packageInfo from "../package.json";

@@ -1,4 +1,4 @@
-import { VALID_HOSTNAME_REGEX } from "@notploy/server";
+import { VALID_HOSTNAME_REGEX } from "@company/server";
 import { describe, expect, it } from "vitest";
 
 describe("VALID_HOSTNAME_REGEX", () => {

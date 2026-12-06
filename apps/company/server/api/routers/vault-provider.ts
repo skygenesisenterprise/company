@@ -17,8 +17,8 @@ import {
 	updateVaultProvider,
 	updateVaultSecret,
 	type VaultSecretRecord,
-} from "@notploy/server";
-import { findMemberByUserId } from "@notploy/server/services/permission";
+} from "@company/server";
+import { findMemberByUserId } from "@company/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { audit } from "@/server/api/utils/audit";
 import {

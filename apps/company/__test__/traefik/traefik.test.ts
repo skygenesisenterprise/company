@@ -1,5 +1,5 @@
-import type { ApplicationNested, Domain, Redirect } from "@notploy/server";
-import { createRouterConfig } from "@notploy/server";
+import type { ApplicationNested, Domain, Redirect } from "@company/server";
+import { createRouterConfig } from "@company/server";
 import { expect, test } from "vitest";
 
 const baseApp: ApplicationNested = {

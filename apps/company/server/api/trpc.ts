@@ -8,16 +8,16 @@
  */
 
 // import { getServerAuthSession } from "@/server/auth";
-import { db } from "@notploy/server/db";
-import type { statements } from "@notploy/server/lib/access-control";
+import { db } from "@company/server/db";
+import type { statements } from "@company/server/lib/access-control";
 import {
 	type CicdAction,
 	type CicdTokenScope,
 	cicdScopeAllows,
 	parseCicdTokenScope,
-} from "@notploy/server/lib/cicd-scope";
-import { validateRequest, type RequestApiKey } from "@notploy/server/lib/auth";
-import { checkPermission } from "@notploy/server/services/permission";
+} from "@company/server/lib/cicd-scope";
+import { validateRequest, type RequestApiKey } from "@company/server/lib/auth";
+import { checkPermission } from "@company/server/services/permission";
 import type { OpenApiMeta } from "@notploy/trpc-openapi";
 import { initTRPC, TRPCError } from "@trpc/server";
 import type { CreateNextContextOptions } from "@trpc/server/adapters/next";

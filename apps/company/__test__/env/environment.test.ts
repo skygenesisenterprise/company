@@ -1,7 +1,7 @@
 import {
 	prepareEnvironmentVariables,
 	prepareEnvironmentVariablesForShell,
-} from "@notploy/server/index";
+} from "@company/server/index";
 import { describe, expect, it } from "vitest";
 
 const projectEnv = `

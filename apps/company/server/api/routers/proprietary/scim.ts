@@ -1,7 +1,7 @@
-import { db } from "@notploy/server/db";
-import { scimProvider } from "@notploy/server/db/schema";
-import { requestToHeaders } from "@notploy/server/index";
-import { auth } from "@notploy/server/lib/auth";
+import { db } from "@company/server/db";
+import { scimProvider } from "@company/server/db/schema";
+import { requestToHeaders } from "@company/server/index";
+import { auth } from "@company/server/lib/auth";
 import { TRPCError } from "@trpc/server";
 import { and, asc, eq } from "drizzle-orm";
 import { z } from "zod";

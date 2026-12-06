@@ -35,16 +35,16 @@ import {
 	updateDeploymentStatus,
 	writeConfig,
 	writeConfigRemote,
-} from "@notploy/server";
-import { db } from "@notploy/server/db";
-import { canEditDeployGitSource } from "@notploy/server/services/git-provider";
+} from "@company/server";
+import { db } from "@company/server/db";
+import { canEditDeployGitSource } from "@company/server/services/git-provider";
 import {
 	addNewService,
 	checkServiceAccess,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@notploy/server/services/permission";
-import { assertServiceMoveAllowed } from "@notploy/server/services/service-move";
+} from "@company/server/services/permission";
+import { assertServiceMoveAllowed } from "@company/server/services/service-move";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";

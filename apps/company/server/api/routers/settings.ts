@@ -54,13 +54,13 @@ import {
 	writeMainConfig,
 	writeTraefikConfigInPath,
 	writeTraefikSetup,
-} from "@notploy/server";
-import { db } from "@notploy/server/db";
-import { checkPermission } from "@notploy/server/services/permission";
+} from "@company/server";
+import { db } from "@company/server/db";
+import { checkPermission } from "@company/server/services/permission";
 import {
 	isValidIpAddress,
 	sortIpCandidates,
-} from "@notploy/server/utils/ip-address";
+} from "@company/server/utils/ip-address";
 import { generateOpenApiDocument } from "@notploy/trpc-openapi";
 import { TRPCError } from "@trpc/server";
 import { eq, sql } from "drizzle-orm";

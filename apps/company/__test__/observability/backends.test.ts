@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createGrafanaClient } from "@notploy/server/services/observability/grafana-client";
+import { createGrafanaClient } from "@company/server/services/observability/grafana-client";
 import {
 	createPrometheusClient,
 	PROMETHEUS_STALE_THRESHOLD_SECONDS,
-} from "@notploy/server/services/observability/prometheus-client";
-import { isFreshSample } from "@notploy/server/services/observability/types";
+} from "@company/server/services/observability/prometheus-client";
+import { isFreshSample } from "@company/server/services/observability/types";
 
 const jsonResponse = (body: unknown, status = 200) =>
 	new Response(JSON.stringify(body), {

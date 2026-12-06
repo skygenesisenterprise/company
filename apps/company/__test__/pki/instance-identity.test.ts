@@ -5,25 +5,25 @@ import path from "node:path";
 import {
 	getInstallation,
 	validateInstallation,
-} from "@notploy/server/services/instance-identity";
+} from "@company/server/services/instance-identity";
 import {
 	evaluateCapabilities,
 	hasCapability,
-} from "@notploy/server/utils/pki/capabilities";
+} from "@company/server/utils/pki/capabilities";
 import {
 	ENTITLEMENT_TOKEN_PREFIX,
 	signEntitlement,
 	verifyEntitlementForInstance,
 	verifyEntitlementToken,
-} from "@notploy/server/utils/pki/entitlement";
+} from "@company/server/utils/pki/entitlement";
 import {
 	generateLocalInstanceIdentity,
 	identityFiles,
 	loadInstanceIdentity,
 	rotateLocalInstanceIdentity,
 	writeEntitlementToken,
-} from "@notploy/server/utils/pki/instance";
-import type { EntitlementPayload } from "@notploy/server/utils/pki/types";
+} from "@company/server/utils/pki/instance";
+import type { EntitlementPayload } from "@company/server/utils/pki/types";
 import { afterEach, describe, expect, it } from "vitest";
 
 const tempDirs: string[] = [];

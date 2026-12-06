@@ -1,5 +1,5 @@
-import type { ComposeSpecification } from "@notploy/server";
-import { addSuffixToAllProperties } from "@notploy/server";
+import type { ComposeSpecification } from "@company/server";
+import { addSuffixToAllProperties } from "@company/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 

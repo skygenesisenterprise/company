@@ -33,7 +33,7 @@ const okResponse = (releases: unknown[]) =>
  */
 const importFresh = async () => {
 	vi.resetModules();
-	return await import("@notploy/server/services/settings");
+	return await import("@company/server/services/settings");
 };
 
 describe("update check", () => {
@@ -47,7 +47,7 @@ describe("update check", () => {
 
 	afterEach(() => {
 		vi.useRealTimers();
-		vi.doUnmock("@notploy/server/utils/process/execAsync");
+		vi.doUnmock("@company/server/utils/process/execAsync");
 		vi.unstubAllGlobals();
 		vi.restoreAllMocks();
 	});
@@ -509,14 +509,14 @@ describe("update check", () => {
 				.fn()
 				.mockResolvedValueOnce({ stdout: "service\n", stderr: "" })
 				.mockResolvedValueOnce({ stdout: "", stderr: "" });
-			vi.doMock("@notploy/server/utils/process/execAsync", () => ({
+			vi.doMock("@company/server/utils/process/execAsync", () => ({
 				execAsync,
 				execAsyncRemote: vi.fn(),
 			}));
 
 			vi.resetModules();
 			const { reloadDockerResource } = await import(
-				"@notploy/server/services/settings"
+				"@company/server/services/settings"
 			);
 
 			await reloadDockerResource("notploy", undefined, "0.30.7");
@@ -530,14 +530,14 @@ describe("update check", () => {
 	describe("updateNotployServices", () => {
 		it("pulls the image first and moves both swarm roles together", async () => {
 			const execAsync = vi.fn().mockResolvedValue({ stdout: "", stderr: "" });
-			vi.doMock("@notploy/server/utils/process/execAsync", () => ({
+			vi.doMock("@company/server/utils/process/execAsync", () => ({
 				execAsync,
 				execAsyncRemote: vi.fn(),
 			}));
 
 			vi.resetModules();
 			const { updateNotployServices } = await import(
-				"@notploy/server/services/settings"
+				"@company/server/services/settings"
 			);
 
 			await updateNotployServices("0.30.7");
@@ -557,14 +557,14 @@ describe("update check", () => {
 
 		it("refuses to pull an arbitrary tag", async () => {
 			const execAsync = vi.fn();
-			vi.doMock("@notploy/server/utils/process/execAsync", () => ({
+			vi.doMock("@company/server/utils/process/execAsync", () => ({
 				execAsync,
 				execAsyncRemote: vi.fn(),
 			}));
 
 			vi.resetModules();
 			const { updateNotployServices } = await import(
-				"@notploy/server/services/settings"
+				"@company/server/services/settings"
 			);
 
 			await expect(updateNotployServices("latest; rm -rf /")).rejects.toThrow(

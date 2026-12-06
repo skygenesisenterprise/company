@@ -3,9 +3,9 @@ import {
 	findUserById,
 	IS_CLOUD,
 	updateUser,
-} from "@notploy/server";
-import { db } from "@notploy/server/db";
-import { member, organization } from "@notploy/server/db/schema";
+} from "@company/server";
+import { db } from "@company/server/db";
+import { member, organization } from "@company/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import Stripe from "stripe";

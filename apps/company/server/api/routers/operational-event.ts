@@ -1,5 +1,5 @@
-import { db } from "@notploy/server/db";
-import { operationalEvents } from "@notploy/server/db/schema";
+import { db } from "@company/server/db";
+import { operationalEvents } from "@company/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import {
 	and,

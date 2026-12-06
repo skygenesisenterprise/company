@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { getCreateEnvFileCommand } from "@notploy/server/utils/builders/compose";
+import { getCreateEnvFileCommand } from "@company/server/utils/builders/compose";
 import { afterEach, describe, expect, it } from "vitest";
 
 // Regression coverage for https://github.com/skygenesisenterprise/notploy/issues/4694 —

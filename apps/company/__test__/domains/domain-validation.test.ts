@@ -2,7 +2,7 @@ import os from "node:os";
 import {
 	getServerIpCandidates,
 	validateDomain,
-} from "@notploy/server/services/domain";
+} from "@company/server/services/domain";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -21,19 +21,19 @@ vi.mock("node:dns", () => ({
 	},
 }));
 
-vi.mock("@notploy/server/utils/process/execAsync", () => ({
+vi.mock("@company/server/utils/process/execAsync", () => ({
 	execAsyncRemote: mocks.execAsyncRemote,
 }));
 
-vi.mock("@notploy/server/services/server", () => ({
+vi.mock("@company/server/services/server", () => ({
 	findServerById: mocks.findServerById,
 }));
 
-vi.mock("@notploy/server/services/web-server-settings", () => ({
+vi.mock("@company/server/services/web-server-settings", () => ({
 	getWebServerSettings: mocks.getWebServerSettings,
 }));
 
-vi.mock("@notploy/server/wss/utils", () => ({
+vi.mock("@company/server/wss/utils", () => ({
 	getPublicIpWithFallback: mocks.getPublicIpWithFallback,
 }));
 

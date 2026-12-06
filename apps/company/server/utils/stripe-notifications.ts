@@ -1,6 +1,6 @@
-import InvoiceNotificationEmail from "@notploy/server/emails/emails/invoice-notification";
-import PaymentFailedEmail from "@notploy/server/emails/emails/payment-failed";
-import { sendEmail } from "@notploy/server/verification/send-verification-email";
+import InvoiceNotificationEmail from "@company/server/emails/emails/invoice-notification";
+import PaymentFailedEmail from "@company/server/emails/emails/payment-failed";
+import { sendEmail } from "@company/server/verification/send-verification-email";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import type Stripe from "stripe";

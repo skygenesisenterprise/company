@@ -2,8 +2,8 @@ import {
 	IS_CLOUD,
 	transferService,
 	validateDeploymentTarget,
-} from "@notploy/server";
-import { checkServicePermissionAndAccess } from "@notploy/server/services/permission";
+} from "@company/server";
+import { checkServicePermissionAndAccess } from "@company/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 import { audit } from "@/server/api/utils/audit";

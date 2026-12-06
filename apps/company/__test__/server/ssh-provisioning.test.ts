@@ -10,7 +10,7 @@ import {
 	connectSsh,
 	parsePrivilegeProbe,
 	verifyKeyBasedConnection,
-} from "@notploy/server/utils/ssh";
+} from "@company/server/utils/ssh";
 
 interface FakeStream extends EventEmitter {
 	stderr: EventEmitter;

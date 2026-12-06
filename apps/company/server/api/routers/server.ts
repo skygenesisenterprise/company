@@ -23,10 +23,10 @@ import {
 	setupMonitoring,
 	updateServerById,
 	verifySshKeyConnection,
-} from "@notploy/server";
-import { db } from "@notploy/server/db";
-import { findMemberByUserId } from "@notploy/server/services/permission";
-import { getWebServerSettings } from "@notploy/server/services/web-server-settings";
+} from "@company/server";
+import { db } from "@company/server/db";
+import { findMemberByUserId } from "@company/server/services/permission";
+import { getWebServerSettings } from "@company/server/services/web-server-settings";
 import { TRPCError } from "@trpc/server";
 import { observable } from "@trpc/server/observable";
 import { and, desc, eq, getTableColumns, isNotNull, sql } from "drizzle-orm";

@@ -3,7 +3,7 @@ import {
 	findServerById,
 	getBuildCache,
 	getDockerDiskUsage,
-} from "@notploy/server";
+} from "@company/server";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";

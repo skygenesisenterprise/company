@@ -1,17 +1,17 @@
-import type { Compose, ComposeSpecification } from "@notploy/server";
+import type { Compose, ComposeSpecification } from "@company/server";
 import {
 	addAppNameToPreventCollision,
 	addSuffixToAllProperties,
-} from "@notploy/server";
-import { addDomainToCompose } from "@notploy/server/utils/docker/domain";
-import { execAsyncRemote } from "@notploy/server/utils/process/execAsync";
+} from "@company/server";
+import { addDomainToCompose } from "@company/server/utils/docker/domain";
+import { execAsyncRemote } from "@company/server/utils/process/execAsync";
 import { expect, test, vi } from "vitest";
 import { stringify } from "yaml";
 import composeSpec from "../../../components/shared/compose-spec.json";
 
-vi.mock("@notploy/server/utils/process/execAsync", async (importOriginal) => ({
+vi.mock("@company/server/utils/process/execAsync", async (importOriginal) => ({
 	...(await importOriginal<
-		typeof import("@notploy/server/utils/process/execAsync")
+		typeof import("@company/server/utils/process/execAsync")
 	>()),
 	execAsyncRemote: vi.fn(),
 }));

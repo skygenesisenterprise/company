@@ -11,7 +11,7 @@ import {
 	toPublicCertificate,
 	updateCertificate,
 	validateCertificate,
-} from "@notploy/server";
+} from "@company/server";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { createTRPCRouter, withPermission } from "@/server/api/trpc";

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const findMany = vi.fn();
 
-vi.mock("@notploy/server/db", () => {
+vi.mock("@company/server/db", () => {
 	// Notploy-managed secrets are read with the core `db.select()` builder; the
 	// chain resolves to an empty list, matching an install with no managed secret.
 	type MockChain = {
@@ -32,17 +32,17 @@ vi.mock("@notploy/server/db", () => {
 	};
 });
 
-import { prepareEnvironmentVariables } from "@notploy/server/utils/docker/utils";
+import { prepareEnvironmentVariables } from "@company/server/utils/docker/utils";
 import {
 	resolveVaultReferences,
 	withResolvedVaultRefs,
-} from "@notploy/server/utils/vault";
-import { azureClient } from "@notploy/server/utils/vault/azure";
-import { dopplerClient } from "@notploy/server/utils/vault/doppler";
-import { hashicorpClient } from "@notploy/server/utils/vault/hashicorp";
-import { infisicalClient } from "@notploy/server/utils/vault/infisical";
-import { phaseClient } from "@notploy/server/utils/vault/phase";
-import { scalewayClient } from "@notploy/server/utils/vault/scaleway";
+} from "@company/server/utils/vault";
+import { azureClient } from "@company/server/utils/vault/azure";
+import { dopplerClient } from "@company/server/utils/vault/doppler";
+import { hashicorpClient } from "@company/server/utils/vault/hashicorp";
+import { infisicalClient } from "@company/server/utils/vault/infisical";
+import { phaseClient } from "@company/server/utils/vault/phase";
+import { scalewayClient } from "@company/server/utils/vault/scaleway";
 
 const mockFetch = vi.fn();
 global.fetch = mockFetch as typeof fetch;

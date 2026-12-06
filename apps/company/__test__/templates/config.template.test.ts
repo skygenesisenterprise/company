@@ -1,6 +1,6 @@
-import type { Schema } from "@notploy/server/templates";
-import type { CompleteTemplate } from "@notploy/server/templates/processors";
-import { processTemplate } from "@notploy/server/templates/processors";
+import type { Schema } from "@company/server/templates";
+import type { CompleteTemplate } from "@company/server/templates/processors";
+import { processTemplate } from "@company/server/templates/processors";
 import { describe, expect, it } from "vitest";
 
 describe("processTemplate", () => {

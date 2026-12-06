@@ -1,5 +1,5 @@
-import type { Registry } from "@notploy/server";
-import { getRegistryTag } from "@notploy/server";
+import type { Registry } from "@company/server";
+import { getRegistryTag } from "@company/server";
 import { describe, expect, it } from "vitest";
 
 describe("getRegistryTag", () => {

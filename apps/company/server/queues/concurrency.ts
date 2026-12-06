@@ -1,6 +1,6 @@
-import { db } from "@notploy/server/db";
-import { server } from "@notploy/server/db/schema";
-import { getWebServerSettings } from "@notploy/server/services/web-server-settings";
+import { db } from "@company/server/db";
+import { server } from "@company/server/db/schema";
+import { getWebServerSettings } from "@company/server/services/web-server-settings";
 import { eq } from "drizzle-orm";
 import { LOCAL_PARTITION } from "./in-memory-queue";
 

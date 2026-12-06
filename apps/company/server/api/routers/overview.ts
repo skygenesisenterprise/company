@@ -2,11 +2,11 @@ import {
 	getAllBackupsForOrganization,
 	getAllDomainsForOrganization,
 	getAllServicesForOrganization,
-} from "@notploy/server";
+} from "@company/server";
 import {
 	findMemberByUserId,
 	hasPermission,
-} from "@notploy/server/services/permission";
+} from "@company/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, protectedProcedure, withPermission } from "../trpc";
 

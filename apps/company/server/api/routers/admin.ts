@@ -3,7 +3,7 @@ import {
 	isManagedCloud,
 	setupWebMonitoring,
 	updateWebServerSettings,
-} from "@notploy/server";
+} from "@company/server";
 import { TRPCError } from "@trpc/server";
 import { apiUpdateWebServerMonitoring } from "@/server/db/schema";
 import { adminProcedure, createTRPCRouter } from "../trpc";

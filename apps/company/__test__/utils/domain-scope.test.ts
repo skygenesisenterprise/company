@@ -1,4 +1,4 @@
-import { getDomainRequirements } from "@notploy/server";
+import { getDomainRequirements } from "@company/server";
 import { describe, expect, it } from "vitest";
 
 describe("getDomainRequirements", () => {
