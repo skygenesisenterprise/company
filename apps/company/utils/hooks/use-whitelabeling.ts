@@ -5,11 +5,15 @@ import { api } from "@/utils/api";
  * Requires the user to be logged in.
  */
 export function useWhitelabeling() {
-	const { data, ...rest } = api.whitelabeling.get.useQuery(undefined, {
-		staleTime: 5 * 60 * 1000,
-		refetchOnWindowFocus: false,
-	});
-	return { config: data ?? null, ...rest };
+	try {
+		const { data, ...rest } = api.whitelabeling.get.useQuery(undefined, {
+			staleTime: 5 * 60 * 1000,
+			refetchOnWindowFocus: false,
+		});
+		return { config: data ?? null, ...rest };
+	} catch {
+		return { config: null };
+	}
 }
 
 /**
@@ -17,9 +21,13 @@ export function useWhitelabeling() {
  * Only for unauthenticated pages (login, register, error, invitation, password reset).
  */
 export function useWhitelabelingPublic() {
-	const { data, ...rest } = api.whitelabeling.getPublic.useQuery(undefined, {
-		staleTime: 5 * 60 * 1000,
-		refetchOnWindowFocus: false,
-	});
-	return { config: data ?? null, ...rest };
+	try {
+		const { data, ...rest } = api.whitelabeling.getPublic.useQuery(undefined, {
+			staleTime: 5 * 60 * 1000,
+			refetchOnWindowFocus: false,
+		});
+		return { config: data ?? null, ...rest };
+	} catch {
+		return { config: null };
+	}
 }

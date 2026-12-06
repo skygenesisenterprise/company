@@ -20,7 +20,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *, [data-zenth-mode="dark"], [data-zenth-mode="dark"] *));
 
-@source "../app";
+@source "../pages";
 @source "../components";
 @source "../lib";
 

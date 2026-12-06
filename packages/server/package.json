@@ -10,6 +10,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./index": "./src/index.ts",
     "./auth/random-password": "./src/auth/random-password.ts",
     "./constants": "./src/constants/index.ts",
     "./constants/index": "./src/constants/index.ts",

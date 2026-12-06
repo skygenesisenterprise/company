@@ -14,13 +14,21 @@ import {
  */
 export function useAppName(): string {
 	const { config } = useWhitelabeling();
-	const { data: product } = api.settings.getProduct.useQuery();
-	return config?.appName || productBrandName(product);
+	try {
+		const { data: product } = api.settings.getProduct.useQuery();
+		return config?.appName || productBrandName(product);
+	} catch {
+		return config?.appName || "Company";
+	}
 }
 
 /** Same as {@link useAppName}, for unauthenticated pages (error, reset, login…). */
 export function useAppNamePublic(): string {
 	const { config } = useWhitelabelingPublic();
-	const { data: product } = api.settings.getProduct.useQuery();
-	return config?.appName || productBrandName(product);
+	try {
+		const { data: product } = api.settings.getProduct.useQuery();
+		return config?.appName || productBrandName(product);
+	} catch {
+		return config?.appName || "Company";
+	}
 }
