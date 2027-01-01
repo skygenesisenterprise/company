@@ -1,0 +1,13 @@
+{
+	"title": "Secrets Providers",
+	"pages": [
+		"hashicorp",
+		"infisical",
+		"aws",
+		"aws-parameter-store",
+		"doppler",
+		"azure",
+		"scaleway",
+		"phase"
+	]
+}

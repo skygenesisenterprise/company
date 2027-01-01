@@ -1,0 +1,100 @@
+---
+full: true
+title: Notploy API
+description: Access Notploy operations over HTTP through the OpenAPI-compatible API layer.
+---
+
+The Notploy API exposes the server procedures through an OpenAPI-compatible HTTP handler. The handler is `createOpenApiNextHandler` from `@notploy/trpc-openapi`, mounted in the Next.js catch-all route `pages/api/[...trpc].ts` and authenticated by `validateRequest` from `@notploy/server`.
+
+## Base URL
+
+The API base URL is your Notploy URL followed by `/api`:
+
+```text
+http://<notploy-host>:3000/api
+```
+
+Example for a local instance:
+
+```text
+http://localhost:3000/api
+```
+
+Each procedure is addressed by its namespace and name, for example `/api/project.all` or `/api/application.create`. The generated reference pages in this section list the operations from the maintained OpenAPI specification.
+
+## Authentication
+
+The API handler accepts two credential types:
+
+1. **API key** in the `x-api-key` header. This is the documented method.
+2. **Bearer token** in `Authorization: Bearer <token>`. The server accepts it as a compatibility path for CI/CD clients, especially GitHub Actions.
+
+If no API key or bearer token is present, the handler falls back to the Better Auth session cookie. Requests without a valid credential receive `401`.
+
+```bash
+curl -X GET \
+  'https://notploy.example.com/api/project.all' \
+  -H 'accept: application/json' \
+  -H 'x-api-key: YOUR_API_KEY'
+```
+
+See [Authentication](/docs/api/authentication) for API key creation and request context rules.
+
+## Authorization
+
+The API does not use a separate permission system. Every procedure checks the permissions of the authenticated identity:
+
+- For an API key, the identity is the key owner's membership in the organization stored in the key's `metadata.organizationId`. The organization role comes from `member.role`.
+- API keys are organization-scoped credentials. They never receive instance-level administrator privileges, even when the key owner is an instance administrator.
+- A key without a resolvable organization cannot authenticate.
+- Procedures expose permissions through `withPermission(resource, action)`. The rules live in `@notploy/server/services/permission.ts` and `lib/access-control.ts`.
+
+See [API keys and permissions](/docs/api/permissions).
+
+## Request limits
+
+The API catch-all route enforces body size limits before the procedure runs:
+
+| Limit | Default | Environment variable |
+| --- | --- | --- |
+| JSON body size | 10 MiB | `OPENAPI_MAX_JSON_BODY_SIZE` |
+| Multipart upload size | 1 GiB | `OPENAPI_MAX_UPLOAD_SIZE` |
+
+- A multipart request without a numeric `Content-Length` header returns `411` with `{ "message": "Content-Length required" }`.
+- A request above the limit returns `413` with `{ "message": "Payload too large" }`.
+- The handler runs with `bodyParser: false`. Do not add another parser in front of it.
+
+## Health endpoint
+
+The public health endpoint is outside the API procedure namespace:
+
+| Request | Behavior |
+| --- | --- |
+| `GET /api/health` | Always returns `200` while the process serves HTTP; includes `ok: true`. |
+| `GET /api/health?ready=1` | Returns `200` when the control plane is ready, otherwise `503` with `ok: false`. |
+
+Responses use `Cache-Control: no-store` and do not expose component names or internal diagnostics.
+
+## Swagger UI
+
+Administrators with the `api` read permission can open `/swagger`. The page loads the OpenAPI document from `settings.getOpenApiDocument` and sends the `x-api-key` value entered in Swagger UI.
+
+## API sections
+
+| Page | Covers |
+| --- | --- |
+| [Authentication](/docs/api/authentication) | API key headers, session fallback and request identity |
+| [API keys and permissions](/docs/api/permissions) | Key creation fields, organization scope and permission checks |
+| [CI/CD tokens](/docs/api/cicd-tokens) | Scoped deployment tokens and the `cicd` procedures |
+| [Requests and responses](/docs/api/conventions) | Paths, methods, input placement, body limits and rate limiting |
+| [Errors](/docs/api/errors) | Error response shape, status codes and common causes |
+| [Webhooks and callbacks](/docs/api/webhooks) | Provider callbacks, deploy webhooks and health routes |
+| [Examples](/docs/api/examples) | Verified request examples |
+| [Troubleshooting](/docs/api/troubleshooting) | Diagnose authentication, payload and compatibility errors |
+| Generated reference | Per-namespace procedures, parameters and schemas |
+
+## Related documentation
+
+- [TypeScript SDK](/docs/sdk)
+- [CLI](/docs/cli)
+- [Core](/docs/core)

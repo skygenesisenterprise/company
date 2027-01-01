@@ -1,0 +1,35 @@
+---
+title: Project
+description: A guide to using the Notploy CLI to manage projects
+---
+
+The `project` group is used to create and manage projects.
+
+## Requirements
+
+You need to be [authenticated](/docs/cli/authentication) with the Notploy CLI.
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| `notploy project all` | List all projects. |
+| `notploy project one --projectId <id>` | Get information about a project. |
+| `notploy project search` | Search projects (for example with `--name` or `--q`). |
+| `notploy project create --name <name>` | Create a new project. Accepts `--description` and `--env`. |
+| `notploy project update --projectId <id>` | Update a project. |
+| `notploy project duplicate --sourceEnvironmentId <id> --name <name>` | Duplicate an environment and its services into a new project, or into the same project with `--duplicateInSameProject`. |
+| `notploy project remove --projectId <id>` | Delete a project. |
+
+## Examples
+
+```bash
+# List all projects
+notploy project all
+
+# Create a project
+notploy project create --name "my-project" --description "My first project"
+
+# Get a project as JSON
+notploy project one --projectId abc123 --json
+```

@@ -1,0 +1,59 @@
+---
+title: Zero Downtime
+description: Learn how to configure zero downtime deployments in Notploy.
+---
+
+Notploy allows you to configure zero downtime deployments, which means that you can deploy your application without any downtime.
+
+By default Notploy updates applications with the `start-first` order (the new container starts before the old one stops). But without a health check, Docker Swarm considers the new container ready as soon as it starts, so traffic can reach it while your application is still initializing, and that leads to a Bad Gateway. Adding a health check lets Docker Swarm wait until the new container is healthy before switching traffic.
+
+## Steps to configure Zero Downtime Deployments
+
+Let's suppose we have a NodeJS application that has a health check route `/health` that returns a 200 status code and running in the port 3000.
+
+1. In your application is necessary to have a `Path` or `Health Route` to be able to achieve zero downtime deployments eg. in the case of a NodeJS app you can have a route `/health` that returns a 200 status code.
+2. Open the application, go to the **Settings** tab and scroll to the **Deploy** section. In the **Swarm** card you'll find the Swarm settings.
+3. There are a couple options that you can use, in this case we will focus on `Health check`.
+4. Click **Health check** and fill in the form. Make sure the API Route exists in your application:
+
+| Field | Value |
+| :---- | :---- |
+| **Test** | One argument per row: `CMD`, `curl`, `-f`, `http://localhost:3000/health`. You can also paste a JSON array such as `["CMD", "curl", "-f", "http://localhost:3000/health"]`. |
+| **Interval** | `30` (seconds) |
+| **Timeout** | `10` (seconds) |
+| **Start period** | `30` (seconds) |
+| **Retries** | `3` |
+
+Durations are entered in seconds. Notploy converts them to the nanoseconds Docker expects.
+
+## Example
+
+1. We will use this example [Github Repo](https://github.com/skygenesisenterprise/notploy/swarm-test)
+2. It Have a endpoint called `health` [endpoint](https://github.com/skygenesisenterprise/notploy/swarm-test/blob/main/index.js#L20) which is the one that will tell us if our application is healthy.
+3. For testing purpose I've added a sleep to simulate the delay between the deployments and you can see the bad gateway error.
+
+1. **Use Git Provider in Your Application**:
+   - Repository: `https://github.com/skygenesisenterprise/notploy/swarm-test`
+   - Branch: `main`
+   - Build path: `/`
+
+If you want to test that there is no zero downtime yet, you can simply deploy the application and then create another deployment and while doing the deployment reload the page in the path /health and you will see that a bad gateway will appear.
+
+Now open the application's **Settings** tab, go to the **Deploy** section and, in the **Swarm** card, click **Health check**.
+
+Use these values and click save:
+
+- **Test**: `CMD`, `curl`, `-f`, `http://localhost:3000/health` (one argument per row)
+- **Interval**: `30`
+- **Timeout**: `10`
+- **Start period**: `30`
+- **Retries**: `3`
+
+This configuration basically tells to Docker to do:
+
+Make a request inside the container to http://localhost:3000/health every 30 seconds, and also makes 3 retries before switching to the new container.
+
+Redeploy the application to apply the health check.
+
+that would be all, Now you have Zero Downtime Deployments 🎊.
+

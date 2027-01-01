@@ -1,0 +1,29 @@
+---
+title: Registry
+description: 'Configure your registry settings to store your images and artifacts.'
+---
+
+<IntegrationHero provider="registry" />
+
+
+Notploy offers a UI to connect to any Docker Registry. Registries are used to pull private images and to push the images Notploy builds.
+
+## Adding a Registry
+
+Go to **Settings → Registries** and click **Add registry**. Fill the form with the following details:
+
+- **Name**: A name for your registry, e.g. `my-registry`.
+- **Registry host**: The hostname of your registry, without `https://` or a path, e.g. `ghcr.io` or `registry.example.com:5000`. Leave it **empty for Docker Hub**.
+- **Username**: The username used to connect to your registry.
+- **Password**: The password or access token used to connect to your registry.
+
+Under **Advanced**:
+
+- **Image prefix** (optional): Prepended to images pushed to this registry, e.g. `my-org` turns `my-app:latest` into `my-org/my-app:latest`. Useful when using the Cluster feature.
+- **Server** (self-hosted; on Notploy Cloud this field is outside **Advanced**): The server where `docker login` runs. Defaults to the Notploy server.
+
+Click **Test** to check the credentials, then **Add registry** to save it.
+
+This approach allows you to authenticate and store your credentials on the machine,
+making it convenient when using multiple applications. You won't need to provide credentials
+for each one individually. It also enables seamless login to remote servers.

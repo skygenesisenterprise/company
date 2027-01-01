@@ -1,0 +1,39 @@
+---
+title: Environment
+description: A guide to using the Notploy CLI to manage environments
+---
+
+The `environment` group is used to manage the environments of a project (for example production and staging). Applications and databases are created inside an environment, so you need an `environmentId` to create them.
+
+## Requirements
+
+You need to be [authenticated](/docs/cli/authentication) with the Notploy CLI.
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| `notploy environment by-project-id --projectId <id>` | List the environments of a project. |
+| `notploy environment one --environmentId <id>` | Get the details of an environment. |
+| `notploy environment search` | Search environments. |
+| `notploy environment create --name <name> --projectId <id>` | Create a new environment in a project. |
+| `notploy environment update --environmentId <id>` | Update an environment. Accepts `--name`, `--description` and `--env`. |
+| `notploy environment duplicate --environmentId <id> --name <name>` | Duplicate an environment. |
+| `notploy environment remove --environmentId <id>` | Delete an environment. |
+
+## Examples
+
+```bash
+# List the environments of a project
+notploy environment by-project-id --projectId abc123
+
+# Create a staging environment
+notploy environment create --name staging --projectId abc123
+
+# Set the shared variables of an environment
+notploy environment update --environmentId env123 --env "$(cat .env)"
+```
+
+## Service environment variables
+
+To set the environment variables of a single service, use the `save-environment` command of its group, for example `notploy application save-environment` or `notploy postgres save-environment`. See [Application](/docs/cli/application#environment-variables).

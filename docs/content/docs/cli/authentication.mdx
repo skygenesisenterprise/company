@@ -1,0 +1,81 @@
+---
+title: Authentication
+description: Create an API key and authenticate the Notploy CLI with the auth command, profiles or environment variables.
+---
+
+The Notploy CLI authenticates with an API key. You need the URL of your Notploy instance and an API key created in the dashboard.
+
+## Create an API key
+
+Owners and admins can always create API keys. Other members need the API permission. See [Permissions](/docs/core/permissions).
+
+1. Open **Profile** and find the **API keys** section.
+2. Select **Add API key**.
+3. Choose a name, an optional prefix, an expiration date, the organization and optional rate limits.
+4. Save the key and copy it when it is shown. Notploy shows it only once.
+
+## Authenticate with a command
+
+```bash
+notploy auth --url https://notploy.example.com --token "YOUR_API_KEY"
+```
+
+`auth` validates the credentials against `user.get` before saving them. Use `--no-verify` only when you intentionally want to store a key that cannot be checked yet.
+
+```bash
+notploy auth --url http://localhost:3000 --token dev-key --no-verify
+```
+
+| Option | Purpose |
+| --- | --- |
+| `-u, --url <url>` | URL of the Notploy server |
+| `-t, --token <token>` | API key from the dashboard |
+| `--no-verify` | Save credentials without validating them |
+| `--no-input` | Do not prompt; fail if a value is missing |
+| `--json` | Output machine-readable JSON |
+
+The command stores the URL and key in the user-level configuration file. See [Profiles](/docs/cli/profiles#configuration-location) for the path.
+
+## Environment variables
+
+Environment variables are the preferred method for CI and temporary shells:
+
+```bash
+export NOTPLOY_URL="https://notploy.example.com"
+export NOTPLOY_API_KEY="YOUR_API_KEY"
+```
+
+`NOTPLOY_AUTH_TOKEN` is accepted as a legacy fallback for `NOTPLOY_API_KEY`. Environment variables take priority over stored profiles.
+
+## `.env` file
+
+The CLI loads `.env` from the current working directory when `NOTPLOY_NO_DOTENV` is not set. Shell variables already set take priority over `.env` values.
+
+```env
+NOTPLOY_URL="https://notploy.example.com"
+NOTPLOY_API_KEY="YOUR_API_KEY"
+```
+
+Do not commit `.env` files.
+
+## Verify credentials
+
+```bash
+notploy auth status --verify --json
+notploy doctor
+```
+
+`auth status` shows the resolved profile, URL, credential source and a redacted token. It never prints the full key.
+
+## Rotate a key
+
+1. Create a new key in the dashboard.
+2. Authenticate again or update the profile.
+3. Run `notploy doctor` to verify.
+4. Revoke the old key.
+
+## Related documentation
+
+- [Profiles](/docs/cli/profiles)
+- [API authentication](/docs/api#authentication)
+- [SDK authentication](/docs/sdk/authentication)

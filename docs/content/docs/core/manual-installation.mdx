@@ -1,0 +1,558 @@
+---
+title: 'Manual Installation'
+description: 'Learn how to manually install Notploy on your server.'
+---
+
+If you wish to customize the Notploy installation on your server, you can set several environment variables. Some are read by the installation script, others by the `notploy` container itself (add them to the `docker service create` command, or later with `docker service update --env-add NAME=value notploy`).
+
+**Installation script**
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `ADVERTISE_ADDR` | Auto-detected | IP address the Docker Swarm manager advertises. |
+| `NOTPLOY_VERSION` | Latest stable | Version to install (`latest`, `canary`, or a release tag). |
+| `DOCKER_SWARM_INIT_ARGS` | — | Extra arguments for `docker swarm init`, e.g. a custom address pool. |
+| `ENDPOINT_MODE` | — | Set to `dnsrr` on kernels without IPVS support. |
+
+**Notploy container**
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PORT` | `3000` | Port the Notploy web server listens on inside the container. Useful to avoid conflicts with other services. |
+| `HOST` | `0.0.0.0` | Address the Notploy web server binds to. |
+| `RELEASE_TAG` | `latest` | Docker Hub tag of the Notploy image (`latest`, `canary`, `feature`, etc.). |
+| `DATABASE_URL` | — | Connection string of the PostgreSQL database. When unset, Notploy builds it from `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_DB` and `POSTGRES_PASSWORD_FILE`. |
+| `BETTER_AUTH_SECRET` / `BETTER_AUTH_SECRET_FILE` | — | Secret used to sign sessions. The install script stores it as the `notploy_auth_secret` Docker secret and passes `BETTER_AUTH_SECRET_FILE`. If neither is set, Notploy falls back to an insecure built-in default. Don't change it on an existing installation without following [Rotate the Auth Secret](/docs/core/troubleshooting/instance#rotate-the-auth-secret). |
+| `ENCRYPTION_KEY` / `ENCRYPTION_KEY_FILE` | Derived from the auth secret | Dedicated key used to encrypt sensitive values stored in the database. |
+| `BETTER_AUTH_URL` | — | Public URL of the Notploy panel, e.g. `https://notploy.example.com`. Used as the origin of the links in password reset and email verification emails. When unset, Notploy uses the panel domain from its web server settings, or `http://<server-ip>:3000`. |
+| `NOTPLOY_HEADLESS` | `false` | Set to `true` to run Notploy without the web interface: only the API (`/api`) is served and UI requests return `404`. See [Headless Mode](/docs/core/headless). |
+| `TRAEFIK_PORT` | `80` | HTTP port Notploy publishes for Traefik. |
+| `TRAEFIK_SSL_PORT` | `443` | HTTPS port Notploy publishes for Traefik. |
+| `TRAEFIK_HTTP3_PORT` | `443` | UDP port Notploy publishes for Traefik's HTTP/3 traffic and advertises on the `websecure` entry point. |
+| `TRAEFIK_VERSION` | `3.8.3` | Traefik image version Notploy uses when it creates the Traefik container. |
+| `NOTPLOY_DOCKER_HOST` / `NOTPLOY_DOCKER_PORT` | Local Docker socket | Connect Notploy to a Docker daemon over TCP instead of the local socket. |
+| `NOTPLOY_DOCKER_API_VERSION` | Auto-negotiated | Pin the Docker Engine API version Notploy uses. |
+| `TZ` | — | Timezone of the Notploy container. |
+| `POSTGRES_WAIT_TIMEOUT` | `120000` | Time in milliseconds Notploy waits at startup for PostgreSQL to accept connections. After that, the container exits. |
+| `POSTGRES_WAIT_RETRY` | `2000` | Time in milliseconds between connection attempts while Notploy waits for PostgreSQL. |
+
+## Installation Script
+
+Here is a simplified, readable version of the official installation script at [`notploy.com/install.sh`](https://notploy.com/install.sh). It runs the same steps in the same order, without the progress output and the install log. Use it to see what the installer does, or as a starting point for your own script. Run it as root on a Linux server that is not a container, with ports 80, 443 and 3000 free. It reads the same variables as the official script (`NOTPLOY_VERSION`, `ADVERTISE_ADDR`, `DOCKER_SWARM_INIT_ARGS` and `ENDPOINT_MODE`), and `update` as the first argument updates an existing installation.
+
+<Callout type='info'>
+  The official script changes with new releases. If something here differs from it, the [official script](https://notploy.com/install.sh) is the reference.
+</Callout>
+
+```bash
+#!/bin/bash
+
+# Docker version to install and maintain
+DOCKER_VERSION="28.5.0"
+
+detect_version() {
+    local version="${NOTPLOY_VERSION}"
+
+    # If no version specified, get latest stable version from GitHub releases
+    if [ -z "$version" ]; then
+        version=$(curl -fsSL --connect-timeout 10 -o /dev/null -w '%{url_effective}\n' \
+            https://github.com/skygenesisenterprise/notploy/notploy/releases/latest 2>/dev/null | \
+            sed 's#.*/tag/##')
+
+        # Accept only values that look like a release tag (e.g. v0.31.13)
+        case "$version" in
+            v[0-9]*) ;;
+            *) version="latest" ;;
+        esac
+    fi
+
+    echo "$version"
+}
+
+is_proxmox_lxc() {
+    if [ -n "$container" ] && [ "$container" = "lxc" ]; then
+        return 0
+    fi
+    if grep -q "container=lxc" /proc/1/environ 2>/dev/null; then
+        return 0
+    fi
+    return 1
+}
+
+get_ip() {
+    local ip=""
+
+    # Try IPv4 first, then IPv6
+    for flag in -4 -6; do
+        for url in https://ifconfig.io https://icanhazip.com https://ipecho.net/plain; do
+            if [ -z "$ip" ]; then
+                ip=$(curl $flag -s --connect-timeout 5 $url 2>/dev/null)
+            fi
+        done
+    done
+
+    echo "$ip"
+}
+
+get_private_ip() {
+    # First private (RFC1918) IP of a real interface, skipping Docker-created ones
+    ip -o -4 addr show scope global \
+        | awk '$2 !~ /^(docker|br-|veth)/ {print $4}' \
+        | cut -d/ -f1 \
+        | grep -E "^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)" \
+        | head -n1
+}
+
+install_traefik_boot_service() {
+    # Starts notploy-traefik if Docker failed to start it after a reboot
+    [ -d /run/systemd/system ] || return 0
+    cat > /etc/systemd/system/notploy-traefik.service <<'EOF'
+[Unit]
+Description=Start notploy-traefik when Docker failed to start it
+After=docker.service
+Requisite=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for i in $$(seq 1 90); do [ -z "$$(docker inspect -f "{{.State.Error}}" notploy-traefik 2>/dev/null)" ] && exit 0; docker start notploy-traefik >/dev/null 2>&1 && exit 0; sleep 2; done; exit 1'
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    cat > /etc/systemd/system/notploy-traefik.timer <<'EOF'
+[Unit]
+Description=Check notploy-traefik every minute
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+
+[Install]
+WantedBy=timers.target
+EOF
+    systemctl daemon-reload
+    systemctl enable notploy-traefik.service
+    systemctl enable --now notploy-traefik.timer
+}
+
+install_notploy() {
+    VERSION_TAG=$(detect_version)
+    DOCKER_IMAGE="notploy/notploy:${VERSION_TAG}"
+    echo "Installing Notploy version: ${VERSION_TAG}"
+
+    if [ "$(id -u)" != "0" ]; then
+        echo "This script must be run as root" >&2
+        exit 1
+    fi
+
+    # check if is Mac OS
+    if [ "$(uname)" = "Darwin" ]; then
+        echo "This script must be run on Linux" >&2
+        exit 1
+    fi
+
+    # check if is running inside a container
+    if [ -f /.dockerenv ]; then
+        echo "This script must be run on Linux" >&2
+        exit 1
+    fi
+
+    # check if something is running on ports 80, 443 and 3000
+    for port in 80 443 3000; do
+        if ss -tulnp | grep ":$port " >/dev/null; then
+            echo "Error: something is already running on port $port" >&2
+            echo "Notploy needs ports 80, 443 and 3000. Stop the service using port $port and try again." >&2
+            exit 1
+        fi
+    done
+
+    if command -v docker >/dev/null 2>&1; then
+        echo "Docker already installed"
+    else
+        # If the pinned version isn't available (e.g. Ubuntu 26.04), install the latest Docker
+        if ! curl -sSL https://get.docker.com | sh -s -- --version $DOCKER_VERSION; then
+            curl -sSL https://get.docker.com | sh
+        fi
+        if ! command -v docker >/dev/null 2>&1; then
+            echo "Docker installation failed. Install Docker manually and run this script again." >&2
+            exit 1
+        fi
+        # Hold docker packages to prevent unintended upgrades (apt-based distros only)
+        if command -v apt-mark >/dev/null 2>&1; then
+            apt-mark hold docker-ce docker-ce-cli docker-ce-rootless-extras
+        fi
+    fi
+
+    # Kernels without IPVS support and Proxmox LXC containers need DNSRR endpoint mode
+    endpoint_mode=""
+    if [ "$ENDPOINT_MODE" = "dnsrr" ] || is_proxmox_lxc; then
+        endpoint_mode="--endpoint-mode dnsrr"
+    fi
+
+    docker swarm leave --force 2>/dev/null
+
+    # Prefer a private IP, fall back to the public IP
+    advertise_addr="${ADVERTISE_ADDR:-$(get_private_ip)}"
+    if [ -z "$advertise_addr" ]; then
+        advertise_addr=$(get_ip)
+    fi
+    if [ -z "$advertise_addr" ]; then
+        echo "Error: Could not determine the server IP address. Set ADVERTISE_ADDR and try again." >&2
+        exit 1
+    fi
+    echo "Using advertise address: $advertise_addr"
+
+    # DOCKER_SWARM_INIT_ARGS: optional extra arguments, e.g. a custom address pool
+    if ! docker swarm init --advertise-addr $advertise_addr ${DOCKER_SWARM_INIT_ARGS:-}; then
+        echo "Error: Failed to initialize Docker Swarm" >&2
+        exit 1
+    fi
+
+    docker network rm -f notploy-network 2>/dev/null
+    docker network create --driver overlay --attachable notploy-network
+
+    mkdir -p /etc/notploy
+    chmod 755 /etc/notploy
+
+    # Generate the Postgres password and the auth secret, stored as Docker secrets
+    POSTGRES_PASSWORD=$(openssl rand -base64 32 | tr -d "=+/" | cut -c1-32)
+    echo "$POSTGRES_PASSWORD" | docker secret create notploy_postgres_password - 2>/dev/null || true
+
+    AUTH_SECRET=$(openssl rand -hex 32)
+    echo "$AUTH_SECRET" | docker secret create notploy_auth_secret - 2>/dev/null || true
+
+    existing_db=0
+    docker volume inspect notploy-postgres >/dev/null 2>&1 && existing_db=1
+
+    docker service create \
+      --name notploy-postgres \
+      --constraint 'node.role==manager' \
+      --network notploy-network \
+      --env POSTGRES_USER=notploy \
+      --env POSTGRES_DB=notploy \
+      --secret source=notploy_postgres_password,target=/run/secrets/postgres_password \
+      --env POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
+      --mount type=volume,source=notploy-postgres,target=/var/lib/postgresql/data \
+      $endpoint_mode \
+      postgres:16
+
+    # A reused database volume keeps its old password: set it to the current secret
+    if [ "$existing_db" = 1 ]; then
+        i=0
+        until docker exec "$(docker ps -q -f name=notploy-postgres)" pg_isready -q -U notploy >/dev/null 2>&1 || [ "$i" -ge 30 ]; do
+            i=$((i + 1))
+            sleep 2
+        done
+        docker exec "$(docker ps -q -f name=notploy-postgres)" sh -c 'psql -U notploy -d notploy -c "ALTER USER notploy WITH PASSWORD '\''$(cat /run/secrets/postgres_password)'\''"'
+    fi
+
+    # Release tags use RELEASE_TAG=latest; canary and feature tags pass their own tag
+    release_tag_env=""
+    case "$VERSION_TAG" in
+        v[0-9]*.[0-9]*.[0-9]*) release_tag_env="-e RELEASE_TAG=latest" ;;
+        latest) ;;
+        *) release_tag_env="-e RELEASE_TAG=$VERSION_TAG" ;;
+    esac
+
+    docker service create \
+      --name notploy \
+      --replicas 1 \
+      --network notploy-network \
+      --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
+      --mount type=bind,source=/etc/notploy,target=/etc/notploy \
+      --mount type=volume,source=notploy,target=/root/.docker \
+      --secret source=notploy_postgres_password,target=/run/secrets/postgres_password \
+      --secret source=notploy_auth_secret,target=/run/secrets/notploy_auth_secret \
+      --publish published=3000,target=3000,mode=host \
+      --update-parallelism 1 \
+      --update-order stop-first \
+      --constraint 'node.role == manager' \
+      $endpoint_mode \
+      $release_tag_env \
+      -e POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
+      -e BETTER_AUTH_SECRET_FILE=/run/secrets/notploy_auth_secret \
+      $DOCKER_IMAGE
+
+    sleep 4
+
+    docker run -d \
+        --name notploy-traefik \
+        --restart always \
+        --network notploy-network \
+        -v /etc/notploy/traefik/traefik.yml:/etc/traefik/traefik.yml \
+        -v /etc/notploy/traefik/dynamic:/etc/notploy/traefik/dynamic \
+        -v /var/run/docker.sock:/var/run/docker.sock:ro \
+        -p 80:80/tcp \
+        -p 443:443/tcp \
+        -p 443:443/udp \
+        traefik:v3.8.3
+
+    install_traefik_boot_service
+
+    public_ip="${ADVERTISE_ADDR:-$(get_ip)}"
+    case "$public_ip" in
+        *:*) public_ip="[${public_ip}]" ;; # IPv6
+    esac
+
+    echo ""
+    echo "Congratulations, Notploy is installed!"
+    echo "Wait 15 seconds for the server to start"
+    echo "Please go to http://${public_ip}:3000"
+}
+
+update_notploy() {
+    VERSION_TAG=$(detect_version)
+    DOCKER_IMAGE="notploy/notploy:${VERSION_TAG}"
+    echo "Updating Notploy to version: ${VERSION_TAG}"
+
+    docker pull $DOCKER_IMAGE
+    docker service update --image $DOCKER_IMAGE notploy
+
+    install_traefik_boot_service
+
+    echo "Notploy has been updated to version: ${VERSION_TAG}"
+}
+
+# Main script execution
+if [ "$1" = "update" ]; then
+    update_notploy
+else
+    install_notploy
+fi
+```
+
+The script:
+
+1. Resolves the Notploy version to install (the latest stable release, unless `NOTPLOY_VERSION` is set).
+2. Checks that it runs as root on Linux, outside a container, and that ports 80, 443 and 3000 are free.
+3. Installs Docker 28.5.0 if Docker is missing (falling back to the latest Docker when that version isn't available) and holds the Docker packages on apt-based distributions.
+4. Initializes a Docker Swarm, advertising a private IP if the server has one, and creates the `notploy-network` overlay network.
+5. Generates the Postgres password and the auth secret and stores them as Docker secrets.
+6. Creates the `notploy-postgres` and `notploy` services and the `notploy-traefik` container.
+7. Installs the `notploy-traefik` systemd timer, which starts Traefik if Docker fails to start it after a reboot.
+
+## Customize install 
+#### Customize swarm advertise address
+
+The --advertise-addr parameter in the docker swarm init command specifies the IP address or interface that the Docker Swarm manager node should advertise to other nodes in the Swarm. This address is used by other nodes to communicate with the manager.
+
+By default, the script auto-detects the server IP address (the installer at `notploy.com/install.sh` prefers a private RFC1918 address and falls back to the public IP). However, you might need to customize this address based on your network configuration, especially if your server has multiple network interfaces or if you're setting up Swarm in a private network.
+
+To customize it, set the `ADVERTISE_ADDR` environment variable when running the script:
+
+```bash
+curl -sSL https://notploy.com/install.sh | sudo ADVERTISE_ADDR=192.168.1.100 sh
+```
+
+:warning: This IP address should be accessible to all nodes that will join the Swarm.
+
+
+## Proxmox LXC Considerations
+
+If you're installing Notploy in a Proxmox LXC container, the installation script automatically detects the environment and adds `--endpoint-mode dnsrr` to Docker services for compatibility. 
+
+For manual installations in LXC, add this flag to your service creation commands:
+
+```bash
+docker service create \
+  --name notploy-postgres \
+  --endpoint-mode dnsrr \
+  # ... rest of the configuration
+```
+
+<Callout type='warn'>
+  **Note:** The `--endpoint-mode dnsrr` flag is required for Docker services to work properly in Proxmox LXC containers due to networking limitations.
+</Callout>
+
+## Existing Docker Swarm
+
+If you already have a Docker Swarm running on your server, do **not** use the installation script — it forces the node to leave the current swarm (`docker swarm leave --force`) and re-initializes it, which would disrupt your existing services.
+
+Instead, run the following steps on a **manager** node. They replicate exactly what the install script does, minus the swarm initialization:
+
+```bash
+# 1. Create the network
+docker network create --driver overlay --attachable notploy-network
+
+# 2. Create the config directory
+mkdir -p /etc/notploy
+chmod 755 /etc/notploy
+
+# 3. Create the secrets (Postgres password + auth secret)
+openssl rand -base64 32 | tr -d "=+/" | cut -c1-32 | docker secret create notploy_postgres_password -
+openssl rand -hex 32 | docker secret create notploy_auth_secret -
+
+# 4. Create the Postgres service
+docker service create \
+  --name notploy-postgres \
+  --constraint 'node.role==manager' \
+  --network notploy-network \
+  --env POSTGRES_USER=notploy \
+  --env POSTGRES_DB=notploy \
+  --secret source=notploy_postgres_password,target=/run/secrets/postgres_password \
+  --env POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
+  --mount type=volume,source=notploy-postgres,target=/var/lib/postgresql/data \
+  postgres:16
+
+# 5. Create the Notploy service
+docker service create \
+  --name notploy \
+  --replicas 1 \
+  --network notploy-network \
+  --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
+  --mount type=bind,source=/etc/notploy,target=/etc/notploy \
+  --mount type=volume,source=notploy,target=/root/.docker \
+  --secret source=notploy_postgres_password,target=/run/secrets/postgres_password \
+  --secret source=notploy_auth_secret,target=/run/secrets/notploy_auth_secret \
+  --publish published=3000,target=3000,mode=host \
+  --update-parallelism 1 \
+  --update-order stop-first \
+  --constraint 'node.role == manager' \
+  -e POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
+  -e BETTER_AUTH_SECRET_FILE=/run/secrets/notploy_auth_secret \
+  notploy/notploy:latest
+
+# 6. Create the Traefik container
+# Notploy generates the Traefik configuration in /etc/notploy/traefik
+# on first boot, so give it a few seconds to start
+sleep 10
+
+docker run -d \
+  --name notploy-traefik \
+  --restart always \
+  -v /etc/notploy/traefik/traefik.yml:/etc/traefik/traefik.yml \
+  -v /etc/notploy/traefik/dynamic:/etc/notploy/traefik/dynamic \
+  -v /var/run/docker.sock:/var/run/docker.sock:ro \
+  -p 80:80/tcp \
+  -p 443:443/tcp \
+  -p 443:443/udp \
+  traefik:v3.8.3
+
+docker network connect notploy-network notploy-traefik
+```
+
+Once everything is running, open `http://<your-server-ip>:3000` to access the Notploy UI.
+
+<Callout type='warn'>
+  Ports **80**, **443**, and **3000** must be free. If your existing swarm already runs a reverse proxy bound to 80/443, you will need to free those ports or adjust the published ports of the `notploy-traefik` container — Notploy manages its own Traefik instance to route the domains of the applications you deploy.
+</Callout>
+
+<Callout type='info'>
+  **Using your own Postgres?** You can skip step 4 and point Notploy to an existing database instead: replace the `POSTGRES_PASSWORD_FILE` env var (and the `notploy_postgres_password` secret) on the `notploy` service with `-e DATABASE_URL=postgres://user:password@host:5432/dbname`. By default Notploy connects to `notploy-postgres:5432` with user and database `notploy`; these defaults can also be overridden individually with `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, and `POSTGRES_DB`.
+</Callout>
+
+## Setup Notploy Timezone
+
+To setup the timezone of Notploy, you can use the following command:
+
+```bash
+docker service update --env-add TZ=America/New_York notploy
+```
+
+
+
+## Manual Upgrade
+
+To upgrade Notploy manually, you can use the following command:
+
+```bash
+curl -sSL https://notploy.com/install.sh | sh -s update
+```
+
+### Version-Specific Installation & Updates
+
+The installation script automatically detects the latest stable version from GitHub. You can also specify a particular version:
+
+**Install a Specific Version (Recommended):**
+
+Every [Notploy release](https://github.com/skygenesisenterprise/notploy/notploy/releases) includes its own `install.sh` as a release asset, which installs exactly that version with the setup it expects. Just replace the version tag in the URL with the one you want:
+
+```bash
+curl -sL https://github.com/skygenesisenterprise/notploy/notploy/releases/download/v0.31.13/install.sh | sh
+```
+
+<Callout type='info'>
+  This is the recommended way to install older versions of Notploy. The main script at `notploy.com/install.sh` always targets the latest release, so its setup may not be compatible with older versions.
+</Callout>
+
+**Install/Update to Canary (Development):**
+```bash
+export NOTPLOY_VERSION=canary && curl -sSL https://notploy.com/install.sh | sh
+```
+
+**Install/Update to Latest Stable:**
+```bash
+export NOTPLOY_VERSION=latest && curl -sSL https://notploy.com/install.sh | sh
+```
+
+**Auto-detect Latest Stable (Default):**
+```bash
+curl -sSL https://notploy.com/install.sh | sh
+```
+
+Alternatively, you can use `bash -s` for inline version specification:
+
+```bash
+NOTPLOY_VERSION=canary bash -s < <(curl -sSL https://notploy.com/install.sh)
+```
+
+### Additional Environment Variables
+
+**Custom Docker Swarm Network Configuration:**
+```bash
+export DOCKER_SWARM_INIT_ARGS="--default-addr-pool 172.20.0.0/16 --default-addr-pool-mask-length 24"
+curl -sSL https://notploy.com/install.sh | sh
+```
+
+**Manual Advertise Address:**
+```bash
+curl -sSL https://notploy.com/install.sh | sudo ADVERTISE_ADDR=192.168.1.100 sh
+```
+
+Note: if you run the installer with `sudo`, pass the variable inline as shown above. Using `export` beforehand won't work because `sudo` resets the environment before executing the script.
+
+## Updating Traefik
+
+Notploy does not update the Traefik container automatically when you upgrade. This is intentional to avoid unexpected downtime for your services. Instead, you can check the Traefik version and update it from the dashboard:
+
+- **Notploy server**: go to **Infrastructure**, open the **Notploy Server**, open the **Traefik** menu in the server header and click **Check Version**.
+- **Remote servers**: go to **Infrastructure**, open the server, open the **Traefik** menu in the server header and click **Check Version**.
+
+The dialog shows the running Traefik version and the version recommended by your Notploy release. The recommended version is updated in new Notploy releases. Updating is optional: when Traefik is older than the recommended version, you can click **Update**. Notploy downloads the new image first, then recreates Traefik with the same environment variables, port mappings and networks, and puts the previous container back if the new one fails to start. Your applications may be unreachable for a few seconds during the update.
+
+`traefik.yml`, the dynamic configuration and `acme.json` are mounted from the host, so they are kept too. Changes made to the `notploy-traefik` container outside Notploy, such as extra volume mounts, labels, static IPs or ports bound to a specific host IP, are not carried over.
+
+<Callout type='info'>
+  The update is only offered when Traefik is running the official image and is older than the recommended version. Start a stopped Traefik with **Reload** first. A custom Traefik image is never updated by Notploy.
+</Callout>
+
+### Updating Traefik manually
+
+To update Traefik yourself, for example to a different version:
+
+1. Remove the existing Traefik container.
+2. Create a new container with the desired Traefik image version and the same configuration.
+3. Connect the new container to the Notploy network.
+
+Example (replace `v3.8.3` with the version you want):
+
+```bash
+docker rm -f notploy-traefik
+
+docker run -d \
+  --name notploy-traefik \
+  --restart always \
+  -v /etc/notploy/traefik/traefik.yml:/etc/traefik/traefik.yml \
+  -v /etc/notploy/traefik/dynamic:/etc/notploy/traefik/dynamic \
+  -v /var/run/docker.sock:/var/run/docker.sock:ro \
+  -p 80:80/tcp \
+  -p 443:443/tcp \
+  -p 443:443/udp \
+  traefik:v3.8.3
+
+docker network connect notploy-network notploy-traefik
+```
+
+<Callout type='warn'>
+  **Breaking changes:** Some Traefik versions introduce breaking changes that may not be compatible with the configuration and structure Notploy uses. Before upgrading, check the [Traefik release notes](https://github.com/traefik/traefik/releases) and [Notploy releases](https://github.com/skygenesisenterprise/notploy/notploy/releases) for any announced breaking changes. Using an incompatible version can cause routing issues (e.g. 404s for applications using domains).
+</Callout>

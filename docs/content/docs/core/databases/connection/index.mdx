@@ -1,0 +1,32 @@
+---
+title: Connection
+description: "Learn how to connect to your database using Notploy."
+---
+
+This section explains how to configure database access for applications in Notploy, including both internal connections within your network and external connections accessible over the internet.
+
+Open the database. The **Connection** tab has two cards.
+
+### Internal connection
+
+Used for connecting to the database from other services in Notploy, without exposing the database to the internet.
+
+- **Host**: The internal hostname of the database (its app name).
+- **Port**: The port inside the container.
+- **User**, **Database** and **Password**.
+- **URL**: The full connection string to use from other services.
+
+### Public access
+
+Makes the database reachable from the internet, for remote management or external applications.
+
+1. Enter a **Port** that isn't used by another service on the server.
+2. Click **Save**.
+3. Notploy shows the public **URL**, which you can use from any database management tool, like phpMyAdmin, MySQL Workbench, PgAdmin, etc.
+
+Clear the port and save to stop exposing the database.
+
+### Important Note
+
+For security reasons, the internal connection should be used for applications running within the same network or environment to prevent unauthorized access. Public access should only be used when necessary and with proper security measures in place, such as VPNs or IP whitelisting.
+

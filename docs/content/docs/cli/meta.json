@@ -1,0 +1,22 @@
+{
+	"title": "CLI",
+	"description": "Command-line interface for managing Notploy from your terminal",
+	"icon": "SquareTerminal",
+	"root": true,
+	"pages": [
+		"---Get Started---",
+		"index",
+		"authentication",
+		"profiles",
+		"---Commands---",
+		"application",
+		"databases",
+		"project",
+		"environment",
+		"doctor",
+		"server-info",
+		"cloud",
+		"---Automation---",
+		"automation"
+	]
+}

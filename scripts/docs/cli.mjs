@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Documentation synchronization for Company.
+ * Documentation synchronization for Notploy.
  *
  *   node scripts/docs/cli.mjs check [--only <groups>] [--changed] [--base <ref>] [--json]
  *   node scripts/docs/cli.mjs generate [--only <groups>] [--json]
@@ -18,6 +18,7 @@ import { dirname, join, resolve } from "node:path";
 import { diffSpecs, loadSpecFile, validateSpec } from "./lib/api.mjs";
 import { groupsForChangedFiles } from "./lib/change-detection.mjs";
 import { Diagnostics } from "./lib/diagnostics.mjs";
+import { validateImages } from "./lib/images.mjs";
 import { collectRedirectSources, collectRoutes, validateInternalLinks } from "./lib/links.mjs";
 import { applyGeneratedRegion, parseGeneratedRegions } from "./lib/mdx.mjs";
 import { CONFIG_PATH, CONTENT_ROOT, DOCS_ROOT, REPO_ROOT, fromRepo, repoPath } from "./lib/paths.mjs";
@@ -48,6 +49,7 @@ const ALL_GROUPS = [
 	"templates",
 	"regions",
 	"links",
+	"images",
 	"mapping",
 ];
 
@@ -250,7 +252,7 @@ function loadCliGroups(config, diagnostics) {
 				"no command groups parsed from the generated CLI",
 				{
 					file: config.sources.cliCommands,
-					hint: "Run 'pnpm --filter @company/cli run generate'.",
+					hint: "Run 'pnpm --filter @notploy/cli run generate'.",
 				},
 			);
 		}
@@ -571,7 +573,7 @@ function checkCliHelp(config, groups, diagnostics) {
 	if (top.status !== 0) {
 		diagnostics.warning(
 			"cli.help-unavailable",
-			`company --help failed: ${(top.stderr || top.stdout || "").trim().split("\n")[0]}`,
+			`notploy --help failed: ${(top.stderr || top.stdout || "").trim().split("\n")[0]}`,
 		);
 		return;
 	}
@@ -579,7 +581,7 @@ function checkCliHelp(config, groups, diagnostics) {
 		if (!new RegExp(`\\b${group.name}\\b`).test(top.stdout)) {
 			diagnostics.error(
 				"cli.help-mismatch",
-				`documented group "${group.name}" does not appear in company --help`,
+				`documented group "${group.name}" does not appear in notploy --help`,
 				{ file: config.sources.cliCommands },
 			);
 		}
@@ -592,7 +594,7 @@ function checkCliHelp(config, groups, diagnostics) {
 		if (result.status !== 0) {
 			diagnostics.warning(
 				"cli.help-unavailable",
-				`company ${group.name} ${command.action} --help failed`,
+				`notploy ${group.name} ${command.action} --help failed`,
 			);
 			continue;
 		}
@@ -606,7 +608,7 @@ function checkCliHelp(config, groups, diagnostics) {
 			if (!documented.has(match[1])) {
 				diagnostics.error(
 					"cli.help-mismatch",
-					`"${match[1]}" is offered by company ${group.name} ${command.action} but not documented`,
+					`"${match[1]}" is offered by notploy ${group.name} ${command.action} but not documented`,
 					{ file: "web/apps/docs/content/docs/cli" },
 				);
 			}
@@ -625,6 +627,12 @@ async function checkLinks(config, diagnostics) {
 		redirects,
 	});
 	for (const issue of issues) diagnostics.add(issue.severity, issue.code, issue.message, issue);
+}
+
+function checkImages(diagnostics) {
+	for (const issue of validateImages({ contentRoot: CONTENT_ROOT })) {
+		diagnostics.add(issue.severity, issue.code, issue.message, issue);
+	}
 }
 
 function checkMapping(config, namespaces, groups, spec, templates, diagnostics) {
@@ -977,6 +985,9 @@ async function run(options) {
 	if (shouldRun(options, groups, "links")) {
 		await checkLinks(config, diagnostics);
 	}
+	if (shouldRun(options, groups, "images")) {
+		checkImages(diagnostics);
+	}
 	if (shouldRun(options, groups, "mapping")) {
 		checkMapping(config, namespaces, cliGroups, spec, templates, diagnostics);
 	}
@@ -1086,7 +1097,7 @@ async function runCoverage({ options, config, namespaces, groups, templates, dia
 }
 
 function printHelp() {
-	console.log(`Company documentation sync
+	console.log(`Notploy documentation sync
 
 Usage:
   node scripts/docs/cli.mjs check [options]

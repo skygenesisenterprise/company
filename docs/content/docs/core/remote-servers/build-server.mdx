@@ -1,0 +1,113 @@
+---
+title: Build Server
+description: "Learn how to configure a custom build server to compile your applications separately from your deployment servers."
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+Build servers allow you to separate the build process from your deployment servers. This is particularly useful when you want to compile your applications on a dedicated server with more resources, or when you want to keep your deployment servers lightweight.
+
+<Callout type="info">
+  Build servers are currently **only available for Applications**. This feature is not supported for Docker Compose deployments.
+</Callout>
+
+## Overview
+
+A **Build Server** is a remote server dedicated to building and compiling your applications. Instead of building your application on the deployment server, Notploy will:
+
+1. Connect to the build server
+2. Clone your repository and build your application
+3. Create a Docker image
+4. Push the image to a registry
+5. Deploy the image to your deployment server
+
+This approach offers several benefits:
+- **Resource Optimization**: Use powerful build servers without paying for expensive deployment servers
+- **Security**: Keep your source code and build process separate from production
+- **Flexibility**: Build once, deploy to multiple servers
+- **Performance**: Dedicated build resources mean faster builds
+
+## Prerequisites
+
+Before setting up a build server, ensure you have:
+
+1. A Notploy instance running
+2. A remote server for builds (VPS, cloud instance, or dedicated server)
+3. SSH access to the build server
+4. Docker installed on the build server (or use Notploy's automatic setup)
+5. A Docker registry to store your built images (Docker Hub, GitHub Container Registry, etc.)
+
+<Callout type="info">
+  You can use the same SSH key you created for deploy servers, or create a dedicated one for build servers.
+</Callout>
+
+## Setting Up a Build Server
+
+### Step 1: Add a New Server
+
+Go to **Infrastructure** and click **+** (Add server) in the server list. In the **New server** dialog, set **Type** to **Build**. Then either:
+
+- **Run a command** (recommended): enter a name, click **Generate command** and run it on the server as root. Keep **Run setup on connect** on to install everything automatically.
+- **Manual (SSH)**: fill in the **Name**, **SSH key**, **IP address**, **Port** (default `22`) and **Username** (usually `root` or a user with passwordless `sudo`), then click **Create**.
+
+See [Deploy Server](/docs/core/remote-servers/instructions#add-the-server) for both flows in detail.
+
+<Callout type="warn">
+  Make sure your build server has enough disk space for Docker images. Build processes can consume significant storage. To prevent disk space issues, you can:
+  - Keep **Docker cleanup** enabled on the server (it is on by default) to remove unused images daily
+  - Create a **Scheduled Job** to periodically clean up Docker images (e.g., `docker image prune -af`)
+</Callout>
+
+### Step 2: Set Up the Build Server
+
+If the setup didn't run on connect, open the server in **Infrastructure**, open the ⋯ menu in the header and click **Setup server**:
+
+1. On the **1. Setup** tab, click **Setup server**. A window shows the commands being executed on the server.
+2. Once the setup finishes, open the **2. Check** tab and verify that every item is green. See [Validate](/docs/core/remote-servers/validate).
+
+<Callout type="info">
+  The build server setup only installs build dependencies and tools. No Docker containers or active processes are deployed. The following tools are installed: **Nixpacks**, **Docker**, **Railpack**, and **Heroku Buildpacks**.
+</Callout>
+
+## Using a Build Server
+
+### Configure an Application to Use a Build Server
+
+After creating the application:
+
+1. Add a Docker registry (Docker Hub, GHCR, etc.) in **Settings → Registries**, if you don't have one yet.
+2. Open the application and go to the **Build** tab.
+3. In the **Build server** card, choose:
+   - **Server**: the build server to use.
+   - **Registry**: the registry where the built image is pushed.
+4. Click **Save**.
+
+Set both back to **None** to build on the deployment server again.
+
+<Callout type="info">
+  A registry is required when using build servers because the built image needs to be stored somewhere accessible to your deployment servers.
+</Callout>
+
+### Build Process Flow
+
+When you deploy an application with a custom build server:
+
+1. **Build Phase**:
+   - Notploy connects to your build server via SSH
+   - Clones your repository on the build server
+   - Builds the Docker image on the build server
+   - Pushes the image to your configured registry
+
+2. **Deploy Phase**:
+   - Notploy connects to your deployment server(s)
+   - Pulls the built image from the registry
+   - Deploys the container on your deployment server(s)
+
+<Callout type="info">
+  After the build image is pushed to the registry, allow a few moments for your deployment server(s) to pull and cache the image before it becomes available for deployment.
+</Callout>
+
+## Docker Registry Configuration
+
+Build servers require a Docker registry to store built images. For detailed instructions on configuring a registry, see the [Docker Registry](/docs/core/registry) guide.
+

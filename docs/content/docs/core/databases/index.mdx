@@ -1,0 +1,111 @@
+---
+title: Databases
+description: "Discover how to create and backup databases easily with Notploy, supporting a variety of database systems."
+---
+
+Notploy simplifies the process of creating and managing databases, offering robust options for both setup and backups.
+
+## Database Support
+
+Notploy currently supports a range of popular database systems, ensuring compatibility and flexibility for your projects:
+
+- **Postgres**: Robust, SQL-compliant and highly reliable.
+- **MySQL**: Widely used relational database known for its performance and flexibility.
+- **MariaDB**: A fork of MySQL with additional features and improved performance.
+- **MongoDB**: A NoSQL database known for its high scalability and flexibility.
+- **Redis**: An in-memory key-value store often used as a database, cache, and message broker.
+- **libSQL**: An open-source fork of SQLite (sqld) that can be accessed over the network, with optional replica nodes.
+
+### Default images
+
+When you create a database, Notploy fills in the **Docker image** with these defaults. You can change it in the create dialog or later in **Settings → Deploy → Image & command**.
+
+| Database | Default image |
+| --- | --- |
+| Postgres | `postgres:18` |
+| MySQL | `mysql:8` |
+| MariaDB | `mariadb:11` |
+| MongoDB | `mongo:8` |
+| Redis | `redis:8` |
+| libSQL | `ghcr.io/tursodatabase/libsql-server:v0.24.32` |
+
+### MongoDB replica sets
+
+When you create a MongoDB database you can turn on **Replica sets**. Notploy then starts MongoDB as a single-node replica set named `rs0`. Use it when your application needs transactions or change streams.
+
+## Service panel
+
+Click a database on the project canvas to open its service panel. The header has a terminal button, a **More actions** menu and the **Deploy** button. Press `Esc` to close it, or `Cmd/Ctrl + J` to search for any service, project or page.
+
+Tabs: **Connection**, **Logs**, **Monitoring**, **Environment**, **Settings** (sections Deploy, Volumes, Networking, Danger zone) and **Backups**.
+
+## Connection
+
+**Internal connection** shows the Host, Port, User, Database and URL to use from other services. **Public access** lets you set an external **Port** to reach the database from outside the server. See [Connection](/docs/core/databases/connection).
+
+## Environment
+
+If you need to assign environment variables to your application, you can do so here.
+
+In case you need to use a multiline variable, you can wrap it in double quotes just like this `'"here_is_my_private_key"'`.
+
+## Monitoring
+
+Shows CPU, Memory, Network and Disk I/O charts for your database, read from the metrics stored by the monitoring agent, so you can see history even if you weren't on the page. Use the range selector to choose `Last hour` (default), `Last 12 hours`, `Last 24 hours`, `Last 7 days` or `Last 30 days`.
+
+If the monitoring agent isn't running, the tab shows **Monitoring is not set up** with a **Deploy agent** button. See [Monitoring](/docs/core/monitoring) for how the agent works.
+
+<Callout type="info">
+  On self-hosted Notploy, the Monitoring tab isn't shown for services that run on a remote server.
+</Callout>
+
+## Backups
+
+We offer automated backups for your databases, ensuring that you can recover your data quickly and easily in case of any issues, you can setup a S3 Destinations in settings to store your backups. See [Backups](/docs/core/databases/backups) for details.
+
+The Backups tab is available for Postgres, MySQL, MariaDB, MongoDB and libSQL. Redis does not have database backups.
+
+## Logs
+
+View the live logs of your running database to check whether it is reporting errors. The log viewer has:
+
+- **Filter logs**: search box that only shows lines containing the text.
+- **Line count**: how many lines to load: `100` (default), `300`, `500`, `1000` or `5000`, or type a custom number.
+- **Since**: `All time` (default), `Last hour`, `Last 6 hours`, `Last 24 hours`, `Last 7 days` or `Last 30 days`. The same menu has a switch to show or hide timestamps.
+- **Type**: filter by detected level: `Info`, `Success`, `Warning`, `Debug` or `Error`.
+- **Pause / Resume**: stop the live stream while you read; new lines are buffered and shown when you resume.
+- **Copy** and **Download**: copy the filtered lines to the clipboard or download them as a `.log.txt` file.
+- **Analyze logs with AI**: send the filtered lines to one of your AI providers for a summary of the problem. See [AI](/docs/core/ai).
+
+## File Explorer
+
+To browse the file system of your database's running container, go to **Infrastructure** → server → **Docker → Containers**, open the actions menu of the container and click `Browse Files`. You can navigate directories, preview and edit text files, download or delete files, and use `Upload File` to add new ones. Named volumes can be browsed the same way from **Docker → Volumes**.
+
+Files outside persistent volumes are usually ephemeral and can disappear after a restart or a new deployment. The file explorer requires access to the Docker section.
+
+## Settings
+
+- **Deploy**:
+  - **Image & command**: the **Docker Image**, and an optional start **Command** and **Arguments**.
+  - **Swarm**: replicas, registry and Swarm settings (not for libSQL). See [Advanced](/docs/core/applications/advanced#swarm-settings).
+  - **Resources**: memory (MB) and CPU limits and reservations, shared memory and ulimits. See [Resources](/docs/core/applications/advanced#resources).
+- **Volumes**: storage that persists across deployments.
+- **Networking**: attach the database to custom networks. See [Networks](/docs/core/networks).
+- **Danger zone**: **Rebuild database** deletes all data and volumes and starts from a clean state. This can't be undone.
+
+### Enabling Redis Persistence (AOF)
+
+A Redis database runs with Redis' default persistence (RDB snapshots, no append-only file). To enable the AOF, override the start command in **Settings → Deploy → Image & command**.
+
+- **Command**: `/bin/sh`
+- **Arguments** (one entry each): `-c`, then `redis-server --requirepass "$REDIS_PASSWORD" --appendonly yes --save 3600 1`
+
+The `REDIS_PASSWORD` environment variable is set by Notploy, so the command can reference it instead of containing the password.
+
+Click **Deploy** after saving to apply the new command. To confirm:
+
+```bash
+redis-cli -a "$REDIS_PASSWORD" config get appendonly
+# 1) "appendonly"
+# 2) "yes"
+```

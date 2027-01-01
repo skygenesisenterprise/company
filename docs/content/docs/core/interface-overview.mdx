@@ -1,0 +1,84 @@
+---
+title: Interface overview
+description: How the Notploy dashboard is organized and which sections hold each setting.
+---
+
+The Notploy dashboard is organized into sections that depend on the edition (Self or Cloud), your role and your permissions. Entries you cannot use are hidden. The dashboard has a sidebar, a top header with the organization and organization-wide actions, and a user account menu.
+
+This page describes the sections, their purpose and where settings belong. It does not list visual positions, because the layout changes with the viewport.
+
+## Main sections
+
+The labels and routes below come from the dashboard navigation configuration.
+
+| Section | Purpose | Typical actions |
+| --- | --- | --- |
+| Home | Overview page after sign-in | Open projects and recent activity |
+| Monitoring | Server and container metrics | Inspect CPU, memory, disk and network usage |
+| Projects | Organize services in projects and environments | Create projects, applications, databases and Compose stacks |
+| Deployments | View deployments across services | Inspect status, logs and history |
+| Schedules | Scheduled jobs and backup schedules | Create and inspect jobs |
+| Servers | Infrastructure server inventory | Add and manage local and remote servers |
+| Docker | Docker resources on a server | Inspect containers, images and volumes |
+| Swarm | Docker Swarm nodes and services | Inspect and manage cluster state |
+| Networks | Docker networks | Create networks and attach services |
+| Object Storage | S3-compatible backup destinations | Configure destinations and inspect storage |
+| Instance Settings | Settings of the Notploy instance itself | Domain, certificates, maintenance and cleanup |
+| Traefik | Reverse proxy configuration | Read and edit Traefik files and middleware |
+| DNS Providers | DNS provider integrations | Connect Cloudflare, Route 53 and other providers |
+| SSL/TLS Certificates | Certificate inventory | Inspect certificate status and conflicts |
+| Secrets | External secrets providers | Connect Vault, Infisical, Doppler and others |
+| Single Sign-On | OIDC and SAML providers | Configure SSO for users and applications |
+| Sessions | Active account sessions | Review and revoke sessions |
+| Audit Logs | Organization activity history | Filter and inspect recorded actions |
+| Git Providers | Git integrations | Connect GitHub, GitLab, Gitea, Bitbucket and Azure DevOps |
+| Container Registries | Registry credentials | Add private registries |
+| AI Providers | AI provider configuration | Configure providers for AI features |
+| Users | Organization members | Invite members and manage roles |
+| Tags | Project tags | Organize projects |
+| Notifications | Notification channels | Configure Slack, Discord, email and other channels |
+
+Entries are permission-based. For example, **Servers** requires the server read permission, **Docker**, **Swarm** and **Networks** require the Docker read permission, and **Traefik** requires the Traefik files read permission. **Schedules** requires the organization update permission. Owners and admins can always reach account and organization administration.
+
+## Projects and services
+
+A project groups services. Each project has one or more environments, for example `production` and `staging`. Opening a project shows its services and its environment selector. From a project you can open:
+
+| View | Purpose |
+| --- | --- |
+| Services | List and open the services in the selected environment |
+| Variables | Shared environment variables for the project |
+| Settings | Project settings, environments and access |
+| Create | Add an application, database, Compose stack or template |
+
+An application opens a panel with tabs for **Deployments**, **Logs**, **Monitoring** and **Environment**, plus settings sections such as source, build, domains, volumes, schedules and patches. A database opens the equivalent database views, including connection details and backups. A Compose service opens stack, container and domain views.
+
+## Settings by scope
+
+Use this table to find where a setting belongs.
+
+| Scope | Where it is managed |
+| --- | --- |
+| Your user account | User menu: Profile, Sessions, password and two-factor authentication |
+| The organization | Organization menu: name, members, invitations, roles, tags, API keys, billing (Cloud) |
+| The platform instance | Instance Settings, Traefik, Certificates, SSH keys, build settings, maintenance |
+| A project | Project Settings: environments, tags, project access and deletion |
+| An environment | Environment settings inside the project: name, default flag and scope |
+| A service | Service panel settings: source, build, environment variables, domains, volumes, deployment settings |
+| A server | Servers section: server settings, monitoring, Docker, security and server-level tools |
+
+## Command palette
+
+Press `Cmd + J` on macOS or `Ctrl + J` on Windows and Linux to open the command palette. It searches projects, services and pages you have permission to access. No other keyboard shortcuts are documented.
+
+## Organization and project scope
+
+The active organization scopes API keys, members, billing and most settings. Cloud and Self use the same destination routes. Cloud organizes the sidebar into **Overview**, **Infrastructure** and **Organization** sections and shows plan-dependent entries according to the workspace licence. Self organizes the sidebar into **Overview**, **Infrastructure**, **Networking & Edge**, **Security**, **Integrations** and **Organization**. Some Cloud labels differ from Self, for example **Traefik Manager**, **SSO** and **Secrets Manager**.
+
+## Related documentation
+
+- [Applications](/docs/core/applications)
+- [Environments](/docs/core/environments)
+- [Permissions](/docs/core/permissions)
+- [Cloud](/docs/core/cloud)
+- [Edition differences](/docs/core/differences)

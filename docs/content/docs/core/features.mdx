@@ -1,0 +1,84 @@
+---
+title: 'Features'
+description: 'Explore the comprehensive suite of features available in Notploy for optimized application deployment and management.'
+---
+
+Notploy provides a comprehensive suite of features designed to simplify and enhance the application deployment process.
+
+## Application Deployment
+
+Notploy supports two primary methods for deploying applications:
+
+1. **Applications**: This straightforward method allows for effortless deployment. Ideal for single applications, it offers a near plug-and-play experience.
+2. **Docker Compose**: A more advanced option, requiring the creation of Dockerfiles and `docker-compose.yml`. This method provides greater control over deployment settings and full utilization of Docker Compose capabilities.
+
+### Applications Management
+
+**Source and Build**:
+  1. Choose source providers (GitHub, GitLab, Bitbucket, Gitea, Azure DevOps, Git, Docker, Drop).
+  2. Select build types (Dockerfile, Railpack, Nixpacks, Heroku Buildpacks, Paketo Buildpacks, Static).
+
+**Deployments**:
+  1. Deploy, stop, and delete applications, and open a terminal in the application container.
+  2. View the build logs of every deployment, cancel queued deployments and stop a running build with **Kill build**.
+  3. [Rollbacks](/docs/core/applications/rollbacks) to a previous deployment.
+  4. [Preview deployments](/docs/core/applications/preview-deployments) for pull requests, branches and image tags.
+
+**Environment, Logs and Monitoring**:
+  1. Add and manage environment variables.
+  2. Access real-time logs.
+  3. Monitor CPU, memory, disk, and network usage with the [monitoring agent](/docs/core/monitoring).
+
+**Networking**:
+  1. Add domains with automatic HTTPS, or generate one.
+  2. Configure ports, redirects, basic authentication, networks and custom Traefik configuration.
+
+**Deploy settings**:
+  1. Customize the start command, resource limits and Docker Swarm settings.
+  2. [High availability](/docs/core/applications/high-availability) with multiple replicas.
+
+**More**:
+  1. Volumes for data persistence and [volume backups](/docs/core/volume-backups).
+  2. [Scheduled jobs](/docs/core/schedule-jobs).
+  3. [Patches](/docs/core/patches) applied to the source code before each build.
+
+### Docker Compose Management
+
+**Source**:
+  1. Choose source providers (GitHub, GitLab, Bitbucket, Gitea, Azure DevOps, Git, Raw).
+
+**Deployments and Containers**:
+  1. Deploy, stop, and delete Docker Compose setups, and open a terminal with service selection.
+  2. View the build logs of every deployment, cancel queued deployments and stop a running build with **Kill build**.
+  3. Manage each container of the stack from the **Containers** tab.
+
+**Environment, Logs and Monitoring**:
+  1. Add and manage environment variables.
+  2. View real-time logs and monitor CPU, memory, disk, and network usage of each service.
+
+**Deploy settings**:
+  1. Custom command: by default Notploy uses an internal command to deploy the compose file, but you can override it with your own. The custom command fully replaces the default one (the default command is shown in the UI as a reference, and the command always starts with `docker`).
+  2. Isolated deployments and template import.
+
+**More**:
+  1. Domains, volumes, backups, volume backups, scheduled jobs and patches.
+
+## Database Deployment
+
+**Supported Databases**:
+  1. MySQL, PostgreSQL, MongoDB, Redis, MariaDB, libSQL.
+
+**Management**:
+  1. Deploy, stop, and delete databases, and open a terminal within the database container.
+  2. Manage environment variables, view real-time logs and monitor resource usage.
+  3. Use custom Docker images and commands, and configure volumes, resource limits and Swarm settings.
+  4. Configure manual and scheduled backups (available for every database except Redis).
+
+## Platform
+
+1. **Infrastructure**: manage the Notploy server and [remote servers](/docs/core/remote-servers) from one place, with monitoring, Docker, networks, Traefik, schedules and [sandboxes](/docs/core/sandboxes) per server.
+2. **Monitoring**: a free [monitoring agent](/docs/core/monitoring) for servers and containers, on self-hosted and Cloud.
+3. **Infrastructure as code**: official [Terraform](/docs/core/terraform) and [Pulumi](/docs/core/pulumi) providers.
+4. **AI**: [AI assistant](/docs/core/ai) and an official [MCP server](/docs/core/mcp).
+
+These features are designed to offer flexibility and control over your deployment environments, ensuring that Notploy meets the diverse needs of modern application deployment and management.

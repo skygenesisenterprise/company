@@ -1,0 +1,72 @@
+---
+title: Security
+description: "Hardening recommendations for remote servers: firewall, SSH and Fail2ban."
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+These are baseline recommendations to protect a remote server. To apply most of them from Notploy, open **Infrastructure → &lt;remote server&gt; → Security**: it lets you install and configure Fail2ban, review exposed ports and the UFW status, change SSH settings, and check pending updates and login activity. See [Security Management](/docs/core/remote-servers/security-management).
+
+<Callout type="info">
+  Earlier versions had a read-only **Security** audit in the Setup Server dialog that checked these items. It is no longer shown: the **Security** tab replaces it.
+</Callout>
+
+## Security Recommendations
+
+### Operating System
+- Regular system updates recommended
+- In the Security tab, **Install & enable** for Fail2ban works on Debian-based (Ubuntu, Debian, Raspbian, Pop!_OS, Linux Mint, Zorin), RHEL-based (CentOS, Fedora, RHEL, Oracle Linux, Rocky, AlmaLinux, Amazon Linux), Arch and SUSE (SLES, openSUSE Leap/Tumbleweed) servers. If Fail2ban is already installed, other distributions work too.
+- The pending updates check only works on servers that use `apt` (Debian and Ubuntu)
+
+### UFW (Uncomplicated Firewall)
+UFW is an essential security component that manages incoming and outgoing network traffic.
+
+**Recommended Configuration:**
+- ✅ UFW should be installed
+- ✅ UFW should be active
+- ✅ Default incoming policy should be set to 'deny'
+- ✅ Only necessary ports should be opened
+
+<Callout type="warn">
+  **Important: Docker Bypasses UFW Rules**
+
+  Docker directly modifies `iptables` rules, which means it bypasses UFW firewall rules. This is a critical security issue: **ports exposed by Docker containers remain accessible from the public internet even when UFW rules should block them**, creating a false sense of security.
+
+  For example, if you have UFW configured to deny all incoming traffic by default, but you run a Docker container with `-p 3000:3000`, port 3000 will still be accessible from the internet despite your UFW configuration.
+
+  **Solutions:**
+
+  - **ufw-docker**: Use the [ufw-docker](https://github.com/chaifeng/ufw-docker) utility to properly integrate Docker with UFW, ensuring that Docker containers respect UFW firewall rules.
+
+  - **VPS Provider Firewall**: Configure your cloud provider's firewall (e.g., AWS Security Groups, DigitalOcean Firewalls) to block public access to Docker-exposed ports. This operates before Docker's iptables rules and provides reliable protection.
+
+</Callout>
+
+### SSH Security
+Secure Shell (SSH) configuration is crucial for safe remote server access.
+
+**Best Practices:**
+- ✅ SSH service should be enabled
+- ✅ Key-based authentication should be enabled
+- ❌ Password authentication should be disabled
+- ❌ PAM should be disabled when using key-based authentication
+- ✅ Use non-standard SSH port (optional)
+
+### Fail2Ban Protection
+Fail2Ban helps prevent brute force attacks by temporarily banning IPs that show malicious behavior.
+
+**Recommended Setup:**
+- ✅ Fail2Ban should be installed
+- ✅ Service should be enabled and running
+- ✅ SSH protection should be enabled
+- ✅ Use aggressive mode for enhanced security
+
+In the Security tab, **Install & enable** on the **Fail2ban** tab installs it with SSH protection.
+
+## Security Tab
+
+The **Exposed ports** sub-tab of the **Security** tab shows the UFW status, its default incoming policy and the ports listening on a public interface:
+
+## Warning
+
+These security measures are essential baseline recommendations. Depending on your specific use case, additional security measures might be necessary.

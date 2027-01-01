@@ -1,0 +1,304 @@
+@import "@notploy/react/styles.css";
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+@import 'fumadocs-openapi/css/preset.css';
+@import "tw-animate-css";
+@import "./notploy-adapter.css";
+@import "./content.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+ * Notploy Docs is dark-only. The palette itself lives in
+ * `@notploy/react/styles.css` (Notploy tokens), mapped to Fumadocs in
+ * `notploy-adapter.css`.
+ */
+:root,
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: color-mix(
+      in srgb,
+      var(--text-color-notploy-default) 18%,
+      transparent
+    );
+  }
+  ::-webkit-scrollbar {
+    width: 0.3125rem;
+    height: 0.3125rem;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--docs-line-strong);
+    border-radius: 0.3125rem;
+  }
+}
+
+/* Notploy typography token */
+html {
+  font-family: var(--font-notploy-sans);
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared docs primitives
+ * ------------------------------------------------------------------------- */
+
+/* Small mono uppercase eyebrow. */
+.docs-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-fd-muted-foreground);
+}
+
+/* ---------------------------------------------------------------------------
+ * Layout shell (Fumadocs notebook layout)
+ * ------------------------------------------------------------------------- */
+
+/* Header: subtle canvas surface with a full-bleed hairline. */
+#nd-subnav {
+  background: color-mix(in srgb, var(--color-notploy-canvas) 88%, transparent);
+  backdrop-filter: blur(12px);
+  /* the full-bleed hairlines below reach past the viewport; clip them here */
+  overflow-x: clip;
+}
+#nd-subnav [data-header-body],
+#nd-subnav [data-header-tabs] {
+  border-bottom: 0;
+  position: relative;
+}
+#nd-subnav [data-header-body]::after,
+#nd-subnav [data-header-tabs]::after {
+  content: "";
+  position: absolute;
+  inset: auto -100vmax -1px -100vmax;
+  height: 1px;
+  background: var(--color-fd-border);
+  pointer-events: none;
+}
+#nd-subnav [data-header-body]::before,
+#nd-subnav [data-header-tabs]::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vmax;
+  background: color-mix(in srgb, var(--color-notploy-canvas) 88%, transparent);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Section tabs (Core / CLI / API): compact underline tabs with a brand indicator. */
+#nd-subnav [data-header-tabs] {
+  gap: 1.75rem;
+  /* three tabs never need scrolling; an auto overflow here turned the
+     full-bleed hairline into a stray horizontal scrollbar */
+  overflow: visible;
+}
+#nd-subnav [data-header-tabs] > a {
+  height: 100%;
+  padding-bottom: 0;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-fd-muted-foreground);
+  border-bottom-width: 2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+#nd-subnav [data-header-tabs] > a:hover {
+  color: var(--color-fd-foreground);
+}
+#nd-subnav [data-header-tabs] > a.border-fd-primary {
+  color: var(--color-fd-foreground);
+  border-color: var(--color-notploy-brand);
+}
+
+/* Search trigger: elevated input surface with a quiet hairline. */
+#nd-subnav button[data-search-full] {
+  border-radius: var(--radius-notploy-md);
+  background: var(--color-notploy-base);
+  border: 1px solid var(--color-fd-border);
+  color: var(--color-fd-muted-foreground);
+  font-size: 13px;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+#nd-subnav button[data-search-full]:hover {
+  border-color: var(--color-notploy-line);
+  background: var(--color-notploy-tint);
+  color: var(--color-fd-foreground);
+}
+
+/* Sidebar collapse toggle: plain ghost icon button */
+#nd-subnav [data-header-body] > div:last-child > div:last-child > button:last-child {
+  border-radius: var(--radius-notploy-md);
+  background: transparent;
+}
+
+/* Sidebar: elevated rail, compact items, mono section headers. */
+#nd-sidebar,
+#nd-sidebar-mobile {
+  background: var(--color-notploy-canvas);
+}
+#nd-sidebar {
+  border-inline-end: 1px solid var(--color-fd-border);
+}
+#nd-sidebar a,
+#nd-sidebar button,
+#nd-sidebar-mobile a,
+#nd-sidebar-mobile button {
+  border-radius: var(--radius-notploy-md);
+  padding-block: 0.375rem;
+  font-size: 13.5px;
+  transition: background-color 0.15s, color 0.15s;
+}
+#nd-sidebar a:hover:not([data-active="true"]),
+#nd-sidebar-mobile a:hover:not([data-active="true"]) {
+  background: color-mix(in srgb, var(--color-notploy-tint) 60%, transparent);
+  color: var(--color-fd-foreground);
+}
+#nd-sidebar a[data-active="true"],
+#nd-sidebar-mobile a[data-active="true"] {
+  background: var(--color-notploy-interact);
+  color: var(--color-fd-foreground);
+  font-weight: 500;
+}
+#nd-sidebar a[data-active="true"]::before,
+#nd-sidebar-mobile a[data-active="true"]::before {
+  background: var(--color-notploy-brand);
+}
+/* section separators only, not the text inside the Core / CLI / API switcher */
+#nd-sidebar p:not(button p),
+#nd-sidebar-mobile p:not(button p) {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-fd-muted-foreground);
+}
+#nd-sidebar p:not(button p)::before,
+#nd-sidebar-mobile p:not(button p)::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  flex-shrink: 0;
+  background: color-mix(
+    in srgb,
+    var(--text-color-notploy-default) 28%,
+    transparent
+  );
+}
+
+/* Page: clean reading area without decorative background motifs. */
+#nd-page {
+  position: relative;
+  isolation: isolate;
+}
+#nd-page h1 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* Breadcrumb: mono small caps like the navigation labels. */
+.docs-breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Prev / next cards: hairline panel, quiet hover. */
+.docs-footer a {
+  border-radius: var(--radius-notploy-lg);
+  border-color: var(--color-fd-border);
+  background: var(--color-fd-card);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.docs-footer a:hover {
+  background: var(--color-fd-accent);
+  border-color: var(--color-notploy-line);
+}
+
+/* TOC: secondary rail, quiet active state. */
+#toc-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-fd-muted-foreground);
+}
+#toc-title svg {
+  display: none;
+}
+#nd-toc a {
+  font-size: 13px;
+  transition: color 0.15s;
+}
+#nd-toc a:hover {
+  color: var(--color-fd-foreground);
+}
+#nd-toc a[data-active="true"] {
+  color: var(--color-fd-foreground);
+  font-weight: 500;
+}

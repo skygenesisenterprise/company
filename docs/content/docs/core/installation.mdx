@@ -1,0 +1,210 @@
+---
+title: Installation
+description: "Get Notploy up and running on your server within minutes with this easy-to-follow installation guide."
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+Follow these steps in order to set up Notploy locally and deploy it to your server, effectively managing Docker containers and applications:
+
+You need to follow this steps in the same order:
+
+1. [Virtual Private Server (VPS)](#virtual-private-server-vps)
+
+## Virtual Private Server (VPS)
+
+### Supported Operating Systems
+
+The installation script runs on any Linux server (not on macOS and not inside a Docker container). If Docker is missing, the script installs it with Docker's official install script ([get.docker.com](https://get.docker.com)), so Docker must be installable that way on your distribution:
+
+- Ubuntu (LTS releases such as 22.04, 24.04 and 26.04)
+- Debian 12 and 13, and Raspberry Pi OS
+- Fedora
+- CentOS Stream, RHEL, Rocky Linux, AlmaLinux and Oracle Linux
+
+Use a release that is still maintained by its vendor. Docker's script flags end-of-life releases, such as Ubuntu 18.04, 20.04 and 23.10, Debian 10 and 11, or CentOS 8, as deprecated.
+
+On other distributions (for example Arch Linux, Alpine, Amazon Linux or openSUSE), install Docker yourself first. The script detects an existing Docker installation and skips that step.
+
+<Callout type='info'>
+  The script installs Docker **28.5.0** and, on apt-based distributions, holds the `docker-ce`, `docker-ce-cli` and `docker-ce-rootless-extras` packages (`apt-mark hold`) so a system upgrade doesn't change the Docker version under Notploy. If that version isn't available for your release (for example Ubuntu 26.04, whose Docker repository only ships 29.x), the script falls back to the latest Docker version from the Docker repository. An existing Docker installation is kept as is.
+</Callout>
+
+Remote servers added from the dashboard use a different setup script that supports more distributions. See [Deploy Server](/docs/core/remote-servers/instructions#requirements).
+
+### Providers
+
+Any Linux virtual private server (VPS) or dedicated server that meets the requirements works. The server must run a maintained Linux distribution, provide at least the disk and memory in the table below, and expose ports `80`, `443` and `3000`.
+
+### Requirements
+
+Notploy itself (the dashboard, PostgreSQL, Redis and Traefik) is light. Most of the memory a server needs goes to **building** your applications: a Nixpacks, Railpack or Dockerfile build of a typical Node.js app can take 1–2 GB of RAM on its own, and a server that runs out of memory during a build can freeze.
+
+| Use | RAM | Disk |
+|-----|-----|------|
+| Deploy only prebuilt images, or build on a separate [build server](/docs/core/remote-servers/build-server) | 1 GB, with swap | 20 GB |
+| **Typical setup:** build and run a few apps on the same server | **2 GB** (minimum) | 30 GB |
+| Production with several apps and databases | 4 GB or more | 50 GB or more |
+
+Disk fills up with Docker images and build cache over time. Notploy can clean them up for you (see [Web Server](/docs/core/web-server)).
+
+<Callout type="info">
+  **Small servers:** add swap so a build that needs more memory slows down instead of freezing the server. For example, 2 GB of swap:
+
+  ```bash
+  fallocate -l 2G /swapfile && chmod 600 /swapfile
+  mkswap /swapfile && swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  ```
+</Callout>
+
+### Port Requirements
+
+Before installing Notploy, ensure the following ports are available on your server:
+
+- **Port 80**: HTTP traffic (used by Traefik)
+- **Port 443**: HTTPS traffic (used by Traefik)
+- **Port 3000**: Notploy web interface
+
+<Callout type='warn'>
+  **Important:** The installation will fail if any of these ports are already in use. Make sure to stop any services using these ports before running the installation script.
+</Callout>
+
+### Docker
+
+Notploy utilizes Docker, so it is essential to have Docker installed on your server. If Docker is not already installed, Notploy's installation script will install it automatically. Use the following command to install Notploy:
+
+To use Notploy Cloud instead of installing Notploy yourself, see [Notploy Cloud](/docs/core/cloud).
+
+```bash
+curl -sSL https://notploy.com/install.sh | sh
+```
+
+<Callout type='info'>
+  The script must run as `root`. If you are logged in as another user, pipe it to `sudo sh` instead: `curl -sSL https://notploy.com/install.sh | sudo sh`.
+</Callout>
+
+When it runs in a terminal, the script shows one line per step and writes the full output of every command to `/var/log/notploy-install.log` (or to a temporary file under `/tmp` if `/var/log` isn't writable). If a step fails, it prints the last lines of that log. Updates (`sh -s update`) append to the same file. Set `NO_COLOR=1` to disable the colors. When the output isn't a terminal (for example in CI or when redirected to a file), the commands' output is printed directly instead.
+
+See [Manual Installation](/docs/core/manual-installation) if you want to customize your Notploy installation.
+
+### Advanced Installation Options
+
+The installation script automatically detects and installs the latest stable version from GitHub. However, you can customize the installation using environment variables:
+
+#### Install Specific Versions
+
+**Install Canary Version (Development):**
+```bash
+export NOTPLOY_VERSION=canary && curl -sSL https://notploy.com/install.sh | sh
+```
+
+**Install Latest Stable:**
+```bash
+export NOTPLOY_VERSION=latest && curl -sSL https://notploy.com/install.sh | sh
+```
+
+**Install a Specific Version:**
+
+Every [Notploy release](https://github.com/skygenesisenterprise/notploy/notploy/releases) includes its own `install.sh` as a release asset, which installs exactly that version with the setup it expects. Replace the version tag in the URL with the one you want:
+
+```bash
+curl -sL https://github.com/skygenesisenterprise/notploy/notploy/releases/download/v0.31.13/install.sh | sh
+```
+
+<Callout type='info'>
+  Don't use `NOTPLOY_VERSION` to install a specific version — the main script at `notploy.com/install.sh` always targets the latest release, so its setup may not be compatible with older versions.
+</Callout>
+
+#### Custom Network Configuration
+
+If you need to customize the Docker Swarm network configuration (useful to avoid CIDR conflicts with cloud provider VPCs):
+
+```bash
+export DOCKER_SWARM_INIT_ARGS="--default-addr-pool 172.20.0.0/16 --default-addr-pool-mask-length 24"
+curl -sSL https://notploy.com/install.sh | sh
+```
+
+#### Manual Advertise Address
+
+If the script cannot detect your server's IP automatically, or you want the Swarm to use a specific interface (e.g. a VPN/WireGuard IP), specify it manually:
+
+```bash
+curl -sSL https://notploy.com/install.sh | sudo ADVERTISE_ADDR=192.168.1.100 sh
+```
+
+<Callout type='warn'>
+  If you run the installer with `sudo`, don't rely on `export ADVERTISE_ADDR=...` from your user shell — `sudo` resets the environment, so the variable never reaches the script and it falls back to auto-detection. Pass the variable inline as shown above, or use `sudo -E sh` to preserve your environment. The same applies to `NOTPLOY_VERSION`, `DOCKER_SWARM_INIT_ARGS`, and `ENDPOINT_MODE`.
+</Callout>
+
+#### Kernels Without IPVS Support
+
+Docker Swarm's default service discovery requires IPVS support in the kernel. Some minimal or appliance-style distributions (e.g. ZimaOS and other Buildroot-based images) ship kernels without it. On those systems, install with DNSRR endpoint mode:
+
+```bash
+curl -sSL https://notploy.com/install.sh | sudo ENDPOINT_MODE=dnsrr sh
+```
+
+See [Services Can't Reach Each Other (Missing IPVS Kernel Modules)](/docs/core/troubleshooting/networking#services-cant-reach-each-other-missing-ipvs-kernel-modules) for how to detect this situation and its trade-offs.
+
+### Proxmox LXC Support
+
+<Callout type='info'>
+  The installation script automatically detects Proxmox LXC containers and applies the necessary configurations (`--endpoint-mode dnsrr`) for compatibility.
+</Callout>
+
+### Updating Notploy
+
+To update your Notploy installation to the latest version:
+
+```bash
+curl -sSL https://notploy.com/install.sh | sh -s update
+```
+
+**Update to Specific Version:**
+
+Use the `install.sh` from that version's [GitHub release](https://github.com/skygenesisenterprise/notploy/notploy/releases):
+
+```bash
+curl -sL https://github.com/skygenesisenterprise/notploy/notploy/releases/download/v0.31.13/install.sh | sh -s update
+```
+
+## Completing the Setup
+
+After running the installation script, Notploy and its dependencies will be set up on your server. Here's how to finalize the setup and start using Notploy:
+
+### Accessing Notploy
+
+Open your web browser and navigate to `http://your-ip-from-your-vps:3000`. You will be directed to the initial setup page where you can configure the administrative account for Notploy.
+
+<Callout type='warn'>
+    **Important:** Ensure that your server's firewall allows traffic on port
+    3000 to access the Notploy web interface.
+</Callout>
+
+### Initial Configuration
+
+1. **Create an admin account:** fill in the details for the first administrator account.
+
+### Secure Your Installation
+After setting up your admin account, it's crucial to secure your Notploy installation by enabling HTTPS.
+
+To configure a domain with SSL/TLS certificates for your Notploy panel, please refer to the [Domains](/docs/core/domains) section where you'll find detailed instructions for different SSL configurations including Let's Encrypt, Cloudflare, and custom certificates.
+
+### Disable access via ip:port (Optional but Recommended) 
+To enhance security, it's advisable to restrict access to Notploy via the server's IP address and port.
+
+<Callout type='warn'>
+    **Important:** Before disabling IP:port access, make sure you have configured a domain with HTTPS working properly. Otherwise, you will lose access to your Notploy installation. See the [Domains](/docs/core/domains) section to set this up first.
+</Callout>
+
+Once you have verified that your domain is working correctly, go to **Infrastructure**, open the **Notploy Server**, click the `Server` dropdown in the server header and select `Disable Port 3000`. You need to be accessing the panel through its domain to do this. Notploy restarts and shows you a recovery command to re-enable the port in case you lose access.
+
+You can also do it manually by running this command on the server:
+
+```bash
+docker service update --publish-rm "published=3000,target=3000,mode=host" notploy
+```
+
+To further secure your installation, consider reading the [Security recommendations](/docs/core/remote-servers/security#security-recommendations) section.
+

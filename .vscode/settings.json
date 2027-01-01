@@ -1,5 +1,4 @@
 {
     "codeQL.githubDatabase.download": "never",
-    "prisma.pinToPrisma6": true,
-    "python.terminal.useEnvFile": true
+    "prisma.pinToPrisma6": true
 }
