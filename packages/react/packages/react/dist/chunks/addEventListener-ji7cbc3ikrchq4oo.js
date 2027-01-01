@@ -1,0 +1,13 @@
+"use client";
+//#region ../../../../node_modules/.pnpm/@base-ui+utils@0.6.0_@types+react@18.3.5_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/utils/addEventListener.mjs
+/**
+* Adds an event listener and returns a cleanup function to remove it.
+*/
+function addEventListener(target, type, listener, options) {
+	target.addEventListener(type, listener, options);
+	return () => {
+		target.removeEventListener(type, listener, options);
+	};
+}
+//#endregion
+export { addEventListener as t };

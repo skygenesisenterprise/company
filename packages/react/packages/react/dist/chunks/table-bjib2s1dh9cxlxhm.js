@@ -1,0 +1,238 @@
+"use client";
+import { t as cn } from "./vendor-styling-e6izm8s9u89d5gua.js";
+import { t as resolveVariant } from "./resolve-variant-l6x5ksfrjtu4m66l.js";
+import { t as Checkbox } from "./checkbox-exrhiaos6ud365eb.js";
+import { forwardRef } from "react";
+import { jsx } from "react/jsx-runtime";
+//#region src/components/table/table.tsx
+/** Table layout and row variant definitions mapping names to their Tailwind classes. */
+const KUMO_TABLE_VARIANTS = {
+	layout: {
+		auto: {
+			classes: "",
+			description: "Auto table layout - columns resize based on content"
+		},
+		fixed: {
+			classes: "table-fixed",
+			description: "Fixed table layout - columns have equal width, controlled via colgroup"
+		}
+	},
+	variant: {
+		default: {
+			classes: "even:bg-notploy-elevated [--notploy-table-row-bg:var(--color-notploy-base)] even:[--notploy-table-row-bg:var(--color-notploy-elevated)]",
+			description: "Default row variant"
+		},
+		selected: {
+			classes: "bg-notploy-tint [--notploy-table-row-bg:var(--color-notploy-tint)]",
+			description: "Selected row variant"
+		}
+	},
+	sticky: {
+		left: {
+			classes: "sticky left-0",
+			description: "Pin column to the left edge of the scroll container"
+		},
+		right: {
+			classes: "sticky right-0",
+			description: "Pin column to the right edge of the scroll container"
+		}
+	}
+};
+/**
+* Shared sticky-column styles for `<th>` and `<td>`.
+*
+* - Opaque background so scrolling content doesn't show through.
+* - Gradient fade on the inner edge so the sticky boundary isn't a hard clip.
+* - z-index kept to z-0/z-1/z-2 within the table's `isolate` stacking context:
+*   - `z-0` — normal cells (default)
+*   - `z-1` — sticky body cells (`<td>`)
+*   - `z-2` — sticky header cells (`<th>`) so they sit above sticky body cells
+*
+* Header cells use `:has()` to detect if they're in a compact header (which has
+* `bg-notploy-elevated`) and adjust both the background and gradient fade colors.
+*/
+const stickyColumnClasses = (side, element) => {
+	const base = resolveVariant(KUMO_TABLE_VARIANTS.sticky, side, "left").classes;
+	const z = element === "head" ? "z-2" : "z-1";
+	const fadePosition = side === "right" ? "before:-left-6" : "before:-right-6";
+	const fadeBase = "before:pointer-events-none before:absolute before:inset-y-0 before:w-6";
+	if (element === "cell") return cn(base, z, "bg-(--notploy-table-row-bg)", fadeBase, fadePosition, side === "right" ? "before:bg-gradient-to-r before:from-transparent before:to-(--notploy-table-row-bg)" : "before:bg-gradient-to-l before:from-transparent before:to-(--notploy-table-row-bg)");
+	return cn(base, z, "bg-notploy-base group-data-[compact]/header:bg-notploy-elevated", fadeBase, fadePosition, side === "right" ? "before:bg-gradient-to-r before:from-transparent before:to-notploy-base group-data-[compact]/header:before:to-notploy-elevated" : "before:bg-gradient-to-l before:from-transparent before:to-notploy-base group-data-[compact]/header:before:to-notploy-elevated");
+};
+const KUMO_TABLE_DEFAULT_VARIANTS = {
+	layout: "auto",
+	variant: "default"
+};
+/**
+* Table root — applies layout, padding, and header styles.
+*
+* @example
+* ```tsx
+* <Table layout="fixed">
+*   <Table.Header>
+*     <Table.Row>
+*       <Table.Head>Name</Table.Head>
+*       <Table.Head>Status</Table.Head>
+*     </Table.Row>
+*   </Table.Header>
+*   <Table.Body>
+*     <Table.Row>
+*       <Table.Cell>Worker A</Table.Cell>
+*       <Table.Cell>Active</Table.Cell>
+*     </Table.Row>
+*   </Table.Body>
+* </Table>
+* ```
+*/
+const TableRoot = forwardRef(({ layout = "auto", ...props }, ref) => {
+	const className = cn("isolate w-full", resolveVariant(KUMO_TABLE_VARIANTS.layout, layout, KUMO_TABLE_DEFAULT_VARIANTS.layout).classes, "[&_td]:p-3", "[&_th]:border-b [&_th]:border-notploy-fill [&_th]:p-3 [&_th]:text-base [&_th]:font-semibold", "[&_th]:bg-notploy-base", "text-left text-base text-notploy-default", props.className);
+	return /* @__PURE__ */ jsx("table", {
+		ref,
+		...props,
+		className
+	});
+});
+const TableHeader = forwardRef(({ variant = "default", sticky, ...props }, ref) => {
+	const isCompact = variant === "compact";
+	const className = cn("group/header", isCompact && "text-xs text-notploy-strong [&_th]:bg-notploy-elevated [&_th]:py-2", sticky && "[&_th]:sticky [&_th]:top-0 [&_th]:z-1", props.className);
+	return /* @__PURE__ */ jsx("thead", {
+		ref,
+		...props,
+		className,
+		...isCompact && { "data-compact": "" }
+	});
+});
+const TableHead = forwardRef(({ sticky, ...props }, ref) => {
+	const className = cn("group relative", sticky && stickyColumnClasses(sticky, "head"), props.className);
+	return /* @__PURE__ */ jsx("th", {
+		ref,
+		...props,
+		className
+	});
+});
+const TableRow = forwardRef(({ variant = KUMO_TABLE_DEFAULT_VARIANTS.variant, ...props }, ref) => {
+	const className = cn(resolveVariant(KUMO_TABLE_VARIANTS.variant, variant, KUMO_TABLE_DEFAULT_VARIANTS.variant).classes, props.className);
+	return /* @__PURE__ */ jsx("tr", {
+		ref,
+		...props,
+		className
+	});
+});
+const TableBody = forwardRef((props, ref) => {
+	return /* @__PURE__ */ jsx("tbody", {
+		ref,
+		...props
+	});
+});
+const TableCell = forwardRef(({ sticky, ...props }, ref) => {
+	const className = cn(sticky && stickyColumnClasses(sticky, "cell"), props.className);
+	return /* @__PURE__ */ jsx("td", {
+		ref,
+		...props,
+		className
+	});
+});
+const TableFooter = forwardRef((props, ref) => {
+	return /* @__PURE__ */ jsx("tfoot", {
+		ref,
+		...props
+	});
+});
+const TableResizeHandle = forwardRef((props, ref) => {
+	return /* @__PURE__ */ jsx("button", {
+		ref,
+		...props,
+		type: "button",
+		"aria-label": "Resize column",
+		className: cn("invisible h-full group-hover:visible", "w-[10px]", "flex items-center justify-center", "cursor-col-resize touch-none select-none", "absolute top-0 right-0", "m-0 bg-notploy-base p-0", "focus-visible:ring-2 focus-visible:ring-notploy-brand"),
+		children: /* @__PURE__ */ jsx("span", { className: "h-5 w-[2px] rounded bg-notploy-hairline" })
+	});
+});
+/**
+* Special cell that makes the entire cell area a hit target for the checkbox.
+*/
+const TableCheckCell = forwardRef(({ checked, indeterminate, onCheckedChange, onValueChange, label, disabled, ...props }, ref) => {
+	return /* @__PURE__ */ jsx(TableCell, {
+		ref,
+		...props,
+		className: cn("w-10 leading-none", props.className),
+		children: /* @__PURE__ */ jsx(Checkbox, {
+			checked,
+			indeterminate,
+			onCheckedChange: (newChecked, eventDetails) => {
+				onCheckedChange?.(newChecked, eventDetails);
+				onValueChange?.(newChecked);
+			},
+			"aria-label": label ?? "Select row",
+			disabled,
+			className: "relative before:absolute before:-inset-3 before:content-['']"
+		})
+	});
+});
+const TableCheckHead = forwardRef(({ checked, indeterminate, onCheckedChange, onValueChange, label, disabled, ...props }, ref) => {
+	return /* @__PURE__ */ jsx(TableHead, {
+		ref,
+		...props,
+		className: cn("w-10 leading-none", props.className),
+		children: /* @__PURE__ */ jsx(Checkbox, {
+			checked,
+			indeterminate,
+			onCheckedChange: (newChecked, eventDetails) => {
+				onCheckedChange?.(newChecked, eventDetails);
+				onValueChange?.(newChecked);
+			},
+			"aria-label": label ?? "Select all rows",
+			disabled,
+			className: "relative before:absolute before:-inset-3 before:content-['']"
+		})
+	});
+});
+TableRoot.displayName = "Table";
+TableBody.displayName = "Table.Body";
+TableHead.displayName = "Table.Head";
+TableRow.displayName = "Table.Row";
+TableCell.displayName = "Table.Cell";
+TableFooter.displayName = "Table.Footer";
+TableHeader.displayName = "Table.Header";
+TableResizeHandle.displayName = "Table.ResizeHandle";
+TableCheckCell.displayName = "Table.CheckCell";
+TableCheckHead.displayName = "Table.CheckHead";
+/**
+* Table — semantic HTML table with styled rows, cells, and selection support.
+*
+* Compound component: `Table` (Root), `.Header`, `.Head`, `.Body`, `.Row`,
+* `.Cell`, `.Footer`, `.CheckCell`, `.CheckHead`, `.ResizeHandle`.
+*
+* @example
+* ```tsx
+* <Table>
+*   <Table.Header>
+*     <Table.Row>
+*       <Table.CheckHead checked={allSelected} onCheckedChange={toggleAll} />
+*       <Table.Head>Name</Table.Head>
+*     </Table.Row>
+*   </Table.Header>
+*   <Table.Body>
+*     {rows.map((row) => (
+*       <Table.Row key={row.id} variant={selected.has(row.id) ? "selected" : "default"}>
+*         <Table.CheckCell checked={selected.has(row.id)} onCheckedChange={() => toggle(row.id)} />
+*         <Table.Cell>{row.name}</Table.Cell>
+*       </Table.Row>
+*     ))}
+*   </Table.Body>
+* </Table>
+* ```
+*/
+const Table = Object.assign(TableRoot, {
+	Header: TableHeader,
+	Head: TableHead,
+	Row: TableRow,
+	Body: TableBody,
+	Cell: TableCell,
+	CheckCell: TableCheckCell,
+	CheckHead: TableCheckHead,
+	Footer: TableFooter,
+	ResizeHandle: TableResizeHandle
+});
+//#endregion
+export { KUMO_TABLE_VARIANTS as n, Table as r, KUMO_TABLE_DEFAULT_VARIANTS as t };

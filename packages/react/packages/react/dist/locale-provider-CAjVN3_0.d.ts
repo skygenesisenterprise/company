@@ -1,0 +1,32 @@
+import { ReactNode } from "react";
+import { cn } from "cn";
+//#region src/utils/cn.d.ts
+declare function safeRandomId(): string;
+//#endregion
+//#region src/utils/locale-provider.d.ts
+interface KumoTranslations {
+  label?: {
+    optional: string;
+    tooltip: string;
+  };
+  layerDialog: {
+    close: string;
+    cancel: string;
+  };
+}
+type KumoTranslationsPartial = { [Key in keyof KumoTranslations]?: Partial<NonNullable<KumoTranslations[Key]>>; };
+interface KumoLocaleProviderProps {
+  children: ReactNode;
+  /**
+   * Partial overrides for Kumo's built-in English copy. Components without an
+   * override continue to use their English defaults.
+   */
+  translations?: KumoTranslationsPartial;
+}
+/**
+ * Supplies translations for Kumo-owned UI copy. Explicit component props take
+ * precedence over these defaults.
+ */
+declare function KumoLocaleProvider({ children, translations }: KumoLocaleProviderProps): import("react/jsx-runtime").JSX.Element;
+//#endregion
+export { cn as a, KumoTranslationsPartial as i, KumoLocaleProviderProps as n, safeRandomId as o, KumoTranslations as r, KumoLocaleProvider as t };

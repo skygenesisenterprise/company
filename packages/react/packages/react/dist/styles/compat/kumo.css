@@ -1,0 +1,254 @@
+/**
+ * Notploy — legacy compatibility layer
+ *
+ * This file intentionally keeps the historical `kumo-*` names so that
+ * applications upgrading from `@notploy/kumo` keep working:
+ *
+ * - `--color-kumo-*` / `--text-color-kumo-*` variables alias the new
+ *   `--color-notploy-*` / `--text-color-notploy-*` tokens.
+ * - `[data-kumo-component]` / `[data-kumo-part]` attributes keep receiving
+ *   the base pointer and focus affordances.
+ *
+ * New code must use the `notploy-*` names. This layer is temporary and will be
+ * removed in a future major release.
+ */
+@theme {
+  --color-kumo-canvas: var(--color-notploy-canvas);
+  --color-kumo-elevated: var(--color-notploy-elevated);
+  --color-kumo-recessed: var(--color-notploy-recessed);
+  --color-kumo-base: var(--color-notploy-base);
+  --color-kumo-tint: var(--color-notploy-tint);
+  --color-kumo-contrast: var(--color-notploy-contrast);
+  --color-kumo-overlay: var(--color-notploy-overlay);
+  --color-kumo-control: var(--color-notploy-control);
+  --color-kumo-interact: var(--color-notploy-interact);
+  --color-kumo-fill: var(--color-notploy-fill);
+  --color-kumo-fill-hover: var(--color-notploy-fill-hover);
+  --color-kumo-brand: var(--color-notploy-brand);
+  --color-kumo-brand-hover: var(--color-notploy-brand-hover);
+  --color-kumo-line: var(--color-notploy-line);
+  --color-kumo-hairline: var(--color-notploy-hairline);
+  --color-kumo-focus: var(--color-notploy-focus);
+  --color-kumo-shadow-edge: var(--color-notploy-shadow-edge);
+  --color-kumo-shadow-drop: var(--color-notploy-shadow-drop);
+  --color-kumo-arrow-edge: var(--color-notploy-arrow-edge);
+  --color-kumo-arrow-stroke: var(--color-notploy-arrow-stroke);
+  --color-kumo-info: var(--color-notploy-info);
+  --color-kumo-info-tint: var(--color-notploy-info-tint);
+  --color-kumo-warning: var(--color-notploy-warning);
+  --color-kumo-warning-tint: var(--color-notploy-warning-tint);
+  --color-kumo-danger: var(--color-notploy-danger);
+  --color-kumo-danger-tint: var(--color-notploy-danger-tint);
+  --color-kumo-success: var(--color-notploy-success);
+  --color-kumo-success-tint: var(--color-notploy-success-tint);
+
+  --text-color-kumo-default: var(--text-color-notploy-default);
+  --text-color-kumo-inverse: var(--text-color-notploy-inverse);
+  --text-color-kumo-strong: var(--text-color-notploy-strong);
+  --text-color-kumo-subtle: var(--text-color-notploy-subtle);
+  --text-color-kumo-inactive: var(--text-color-notploy-inactive);
+  --text-color-kumo-placeholder: var(--text-color-notploy-placeholder);
+  --text-color-kumo-brand: var(--text-color-notploy-brand);
+  --text-color-kumo-link: var(--text-color-notploy-link);
+  --text-color-kumo-info: var(--text-color-notploy-info);
+  --text-color-kumo-success: var(--text-color-notploy-success);
+  --text-color-kumo-danger: var(--text-color-notploy-danger);
+  --text-color-kumo-warning: var(--text-color-notploy-warning);
+}
+
+@layer base {
+  /* Legacy component/part attributes keep the accessibility affordances. */
+  :where(
+      a[href],
+      button,
+      input[type="button"],
+      input[type="checkbox"],
+      input[type="radio"],
+      input[type="submit"],
+      input[type="reset"],
+      label[for],
+      select,
+      summary,
+      [role="button"],
+      [role="link"],
+      [role="menuitem"],
+      [role="menuitemcheckbox"],
+      [role="menuitemradio"],
+      [role="option"],
+      [role="tab"],
+      [role="checkbox"],
+      [role="radio"],
+      [role="switch"]
+    ):where([data-kumo-component], [data-kumo-part]):where(:not(:disabled)):where(
+      :not([disabled])
+    ):where(:not([aria-disabled="true"])):where(:not([data-disabled])) {
+    cursor: pointer;
+  }
+
+  :where([data-kumo-component], [data-kumo-part]):focus-visible {
+    outline: 2px solid var(--color-notploy-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Legacy class aliases. Kept identical to their notploy-* counterparts. */
+@layer components {
+  .kumo-shiki pre {
+    background-color: transparent !important;
+  }
+
+  .kumo-shiki code {
+    display: block;
+    width: fit-content;
+    min-width: 100%;
+    padding-right: 1rem;
+  }
+
+  .kumo-shiki {
+    --kumo-code-highlight-bg: color-mix(
+      in oklch,
+      var(--text-color-notploy-default) 5%,
+      transparent
+    );
+  }
+
+  [data-mode="dark"] .kumo-shiki {
+    --kumo-code-highlight-bg: color-mix(
+      in oklch,
+      var(--text-color-notploy-default) 8%,
+      transparent
+    );
+  }
+
+  .kumo-shiki .line.line-highlighted {
+    display: inline-block;
+    width: calc(100% + 2rem);
+    margin: 0 -1rem;
+    padding: 0 1rem;
+    background-color: var(--kumo-code-highlight-bg);
+  }
+
+  .kumo-line-numbers {
+    padding-left: 0.75rem;
+    line-height: 1.625;
+  }
+
+  .kumo-input-placeholder::placeholder {
+    color: var(--text-color-notploy-placeholder);
+  }
+
+  .kumo-tabs-list {
+    overscroll-behavior-x: contain;
+  }
+
+  [data-mode="dark"] .kumo-tooltip-popup,
+  [data-mode="dark"] .kumo-popover-popup {
+    outline-offset: -1px;
+  }
+
+  .kumo-chart-shimmer {
+    animation: notploy-shimmer 1.8s ease-in-out infinite;
+    transform-box: fill-box;
+  }
+}
+
+@layer utilities {
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklch, var(--text-color-notploy-default) 6%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: notploy-skeleton 1.5s ease-in-out infinite;
+  }
+
+  .skeleton-line {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-notploy-xs);
+    height: var(--spacing-notploy-sm);
+    width: var(--skeleton-width);
+    background-color: var(--color-notploy-fill);
+  }
+
+  .skeleton-line::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklch, var(--text-color-notploy-default) 8%, transparent) 50%,
+      transparent 100%
+    );
+    animation: notploy-shimmer var(--shimmer-duration, 1.5s)
+      var(--shimmer-delay, 0s) infinite ease-in-out;
+  }
+
+  .animate-refresh {
+    animation: notploy-refresh 1s linear infinite;
+  }
+
+  .animate-toast-bump {
+    animation: notploy-toast-bump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .animate-toast-bump-alternate {
+    animation: notploy-toast-bump-alternate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .animate-clipboard-toast-bump {
+    animation: notploy-clipboard-toast-bump 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .animate-bounce-in {
+    animation: notploy-bounce-in 0.4s ease-out;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-input-spinner {
+    appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      appearance: none;
+    }
+  }
+
+  .link-current {
+    text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+  }
+
+  [data-mode="dark"] .link-current {
+    text-decoration-color: color-mix(in oklch, currentColor 65%, transparent);
+  }
+
+  .link-current:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .link-external-icon {
+    stroke-width: 1.75;
+  }
+
+  [data-mode="dark"] .link-external-icon {
+    stroke-width: 2;
+  }
+
+  .float {
+    animation: notploy-float 5s linear infinite alternate;
+  }
+}

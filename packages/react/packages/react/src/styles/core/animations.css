@@ -1,0 +1,149 @@
+/**
+ * Notploy — animation layer
+ *
+ * Keyframes and small animation utilities. All motion is functional and
+ * respects `prefers-reduced-motion` (handled both here and in
+ * `core/accessibility.css`).
+ */
+@theme {
+  --animate-notploy-refresh: notploy-refresh 0.5s ease-in-out infinite;
+  --animate-notploy-skeleton: notploy-shimmer 1.5s ease-in-out infinite;
+  --animate-notploy-toast-bump: notploy-toast-bump 0.4s
+    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-notploy-bounce-in: notploy-bounce-in 0.4s ease-out;
+}
+
+@keyframes notploy-skeleton {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes notploy-refresh {
+  to {
+    transform: rotate(360deg) scale(0.9);
+  }
+}
+
+@keyframes notploy-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes notploy-float {
+  to {
+    transform: translate(5px, 15px);
+  }
+}
+
+@keyframes notploy-bounce-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes notploy-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes notploy-toast-bump {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Identical to toast-bump: switching names lets repeated bumps replay. */
+@keyframes notploy-toast-bump-alternate {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes notploy-clipboard-toast-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@layer utilities {
+  .notploy-animate-refresh {
+    animation: notploy-refresh 1s linear infinite;
+  }
+
+  .notploy-animate-bounce-in {
+    animation: notploy-bounce-in 0.4s ease-out;
+  }
+
+  .notploy-animate-toast-bump {
+    animation: notploy-toast-bump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .notploy-animate-toast-bump-alternate {
+    animation: notploy-toast-bump-alternate 0.4s
+      cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .notploy-animate-clipboard-toast-bump {
+    animation: notploy-clipboard-toast-bump 0.35s
+      cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .notploy-float {
+    animation: notploy-float 5s linear infinite alternate;
+  }
+
+  .notploy-chart-shimmer {
+    animation: notploy-shimmer 1.8s ease-in-out infinite;
+    transform-box: fill-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .notploy-animate-refresh,
+    .notploy-animate-bounce-in,
+    .notploy-animate-toast-bump,
+    .notploy-animate-toast-bump-alternate,
+    .notploy-animate-clipboard-toast-bump,
+    .notploy-float,
+    .notploy-chart-shimmer {
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,156 @@
+"use client";
+import { t as cn } from "./vendor-styling-e6izm8s9u89d5gua.js";
+import { t as Button } from "./button-c7pt8xhn06prvlti.js";
+import { t as FieldControl } from "./FieldControl-5pkiy2y4jigjvl3y.js";
+import { a as normalizeFieldError, t as Field } from "./field-o30a9vtk4bn8mz6w.js";
+import { r as inputVariants } from "./input-otbynstx8z4nvsxl.js";
+import { forwardRef, useId, useState } from "react";
+import { jsx, jsxs } from "react/jsx-runtime";
+import { XIcon } from "@phosphor-icons/react";
+//#region src/components/tag-input/tag-input.tsx
+const DEFAULT_LABELS = {
+	input: "Add tag",
+	removeValue: (value) => `Remove ${value}`,
+	invalidValue: (value) => `"${value}" is not valid.`,
+	maxValuesReached: (maxValues) => `Limit of ${maxValues} tags reached.`
+};
+function splitValues(value) {
+	return value.split(/[\n,]+/).map((item) => item.trim()).filter(Boolean);
+}
+const TagInput = forwardRef(({ value, defaultValue = [], onValueChange, validateValue, maxValues, labels, label, labelTooltip, description, error, variant, disabled, readOnly, name, form, required, className, placeholder, id, autoComplete = "off", onBlur, onChange, onKeyDown: onKeyDownProp, onPaste: onPasteProp, ...inputProps }, forwardedRef) => {
+	const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
+	const [inputValue, setInputValue] = useState("");
+	const [message, setMessage] = useState();
+	const inputId = useId();
+	const values = value ?? uncontrolledValue;
+	const setValues = (nextValue) => {
+		if (value === void 0) setUncontrolledValue(nextValue);
+		onValueChange?.(nextValue);
+	};
+	const commit = (rawValue) => {
+		const entries = splitValues(rawValue);
+		const nextValues = [...values];
+		for (let index = 0; index < entries.length; index += 1) {
+			const entry = entries[index];
+			if (nextValues.includes(entry)) continue;
+			if (maxValues !== void 0 && nextValues.length >= maxValues) {
+				setInputValue(entries.slice(index).join(", "));
+				setMessage((labels?.maxValuesReached ?? DEFAULT_LABELS.maxValuesReached)(maxValues));
+				setValues(nextValues);
+				return false;
+			}
+			if (validateValue && !validateValue(entry, nextValues)) {
+				setInputValue(entries.slice(index).join(", "));
+				setMessage((labels?.invalidValue ?? DEFAULT_LABELS.invalidValue)(entry));
+				setValues(nextValues);
+				return false;
+			}
+			nextValues.push(entry);
+		}
+		setValues(nextValues);
+		setInputValue("");
+		setMessage(void 0);
+		return true;
+	};
+	const handleKeyDown = (event) => {
+		onKeyDownProp?.(event);
+		if (event.defaultPrevented || readOnly) return;
+		if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+		if (!inputValue && event.key === "Backspace") {
+			setValues(values.slice(0, -1));
+			return;
+		}
+		if (!inputValue || ![
+			"Enter",
+			",",
+			"Tab"
+		].includes(event.key)) return;
+		const didCommit = commit(inputValue);
+		if (event.key !== "Tab" || didCommit) event.preventDefault();
+	};
+	const handlePaste = (event) => {
+		onPasteProp?.(event);
+		if (event.defaultPrevented || readOnly) return;
+		const text = event.clipboardData.getData("text");
+		if (!/[\n,]/.test(text)) return;
+		event.preventDefault();
+		const { selectionStart, selectionEnd } = event.currentTarget;
+		const start = selectionStart ?? inputValue.length;
+		const end = selectionEnd ?? start;
+		commit(inputValue.slice(0, start) + text + inputValue.slice(end));
+	};
+	const fieldError = normalizeFieldError(error) ?? normalizeFieldError(message);
+	const inputVariant = variant ?? (fieldError ? "error" : "default");
+	const chipClassName = cn("flex w-fit max-w-full shrink-0 items-center gap-2.5 rounded-sm bg-notploy-overlay ring-1 ring-notploy-hairline", "h-6 py-0 pr-[3px] pl-2 text-sm");
+	const input = (controlProps) => /* @__PURE__ */ jsx("input", {
+		...controlProps,
+		...inputProps,
+		ref: forwardedRef,
+		"aria-invalid": Boolean(fieldError),
+		"aria-label": inputProps["aria-label"] ?? (typeof label === "string" ? label : labels?.input ?? DEFAULT_LABELS.input),
+		className: cn("min-w-32 flex-1 border-0 bg-transparent outline-none", "px-1 py-0.5"),
+		disabled,
+		readOnly,
+		form,
+		required: required && values.length === 0,
+		autoComplete,
+		id: controlProps?.id ?? id ?? inputId,
+		placeholder,
+		value: inputValue,
+		onBlur: (event) => {
+			onBlur?.(event);
+			if (!event.defaultPrevented && !readOnly) commit(inputValue);
+		},
+		onChange: (event) => {
+			setInputValue(event.target.value);
+			setMessage(void 0);
+			onChange?.(event);
+		},
+		onKeyDown: handleKeyDown,
+		onPaste: handlePaste
+	});
+	const hasField = Boolean(label || description || fieldError);
+	const control = /* @__PURE__ */ jsxs("div", {
+		className: cn(inputVariants({
+			variant: inputVariant,
+			parentFocusIndicator: true
+		}), "flex h-auto min-h-9 flex-wrap items-center gap-x-2 gap-y-1.5 px-2 py-1.5", className),
+		children: [values.map((item) => /* @__PURE__ */ jsxs("span", {
+			className: cn(chipClassName, "text-notploy-default"),
+			children: [
+				/* @__PURE__ */ jsx("span", {
+					className: "truncate",
+					children: item
+				}),
+				/* @__PURE__ */ jsx(Button, {
+					"aria-label": (labels?.removeValue ?? DEFAULT_LABELS.removeValue)(item),
+					icon: /* @__PURE__ */ jsx(XIcon, { size: 10 }),
+					shape: "square",
+					size: "xs",
+					variant: "ghost",
+					disabled: disabled || readOnly,
+					onMouseDown: (event) => event.preventDefault(),
+					onClick: () => setValues(values.filter((value) => value !== item))
+				}),
+				name ? /* @__PURE__ */ jsx("input", {
+					type: "hidden",
+					name,
+					form,
+					disabled,
+					value: item
+				}) : null
+			]
+		}, item)), hasField ? /* @__PURE__ */ jsx(FieldControl, { render: (controlProps) => input(controlProps) }) : input()]
+	});
+	if (hasField) return /* @__PURE__ */ jsx(Field, {
+		label,
+		labelTooltip,
+		description,
+		error: fieldError,
+		children: control
+	});
+	return control;
+});
+TagInput.displayName = "TagInput";
+//#endregion
+export { TagInput as t };

@@ -1,0 +1,674 @@
+/*
+ * Notploy website styles.
+ *
+ * Based on `apps/notploy/styles/globals.css` so the website shares the product's
+ * design tokens (oklch palette, radii, scrollbars, motion).
+ *
+ * The application ships a light theme by default and a `.dark` theme. The
+ * website is dark-first, so the application's dark theme values are used as the
+ * default `:root` tokens below.
+ */
+
+@import "tailwindcss";
+
+@theme {
+	--font-sans:
+		var(--font-inter), ui-sans-serif, system-ui, sans-serif,
+		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--font-display: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+
+	--radius-lg: var(--radius);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-sm: calc(var(--radius) - 4px);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+*/
+@layer base {
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--color-gray-200, currentcolor);
+	}
+}
+
+@layer base {
+	:root {
+		/* Application dark theme (apps/notploy/styles/globals.css — `.dark`). */
+		--terminal-paste: rgba(255, 255, 255, 0.2);
+		--background: oklch(0.1913 0 0);
+		--foreground: oklch(0.9173 0.0133 82.4015);
+		--card: oklch(0.2264 0 0);
+		--card-foreground: oklch(0.9173 0.0133 82.4015);
+		--popover: oklch(0.2264 0 0);
+		--popover-foreground: oklch(0.9173 0.0133 82.4015);
+		--primary: oklch(0.852 0.0205 100.6306);
+		--primary-foreground: oklch(0.3329 0 0);
+		--secondary: oklch(0.252 0 0);
+		--secondary-foreground: oklch(0.852 0.0205 100.6306);
+		--muted: oklch(0.285 0 0);
+		--muted-foreground: oklch(0.6348 0.0113 81.7875);
+		--accent: oklch(0.3329 0 0);
+		--accent-foreground: oklch(0.852 0.0205 100.6306);
+		--destructive: oklch(0.6368 0.2078 25.3313);
+		--destructive-foreground: oklch(1 0 0);
+		--border: oklch(0.2931 0 0);
+		--input: oklch(0.2931 0 0);
+		--ring: oklch(0.852 0.0205 100.6306);
+		--chart-1: oklch(0.6863 0.1743 34.2614);
+		--chart-2: oklch(0.859 0.0209 74.6369);
+		--chart-3: oklch(0.6348 0.0113 81.7875);
+		--chart-4: oklch(0.4681 0.0069 84.5829);
+		--chart-5: oklch(0.3523 0 0);
+		--overlay: rgba(0, 0, 0, 0.5);
+		--radius: 0.5rem;
+		--shadow-2xs: 0px 6px 15px 0px hsl(0 0% 0% / 0.15);
+		--shadow-xs: 0px 6px 15px 0px hsl(0 0% 0% / 0.15);
+		--shadow-sm:
+			0px 6px 15px 0px hsl(0 0% 0% / 0.3), 0px 1px 2px -1px hsl(0 0% 0% / 0.3);
+		--shadow:
+			0px 6px 15px 0px hsl(0 0% 0% / 0.3), 0px 1px 2px -1px hsl(0 0% 0% / 0.3);
+		--shadow-md:
+			0px 6px 15px 0px hsl(0 0% 0% / 0.3), 0px 2px 4px -1px hsl(0 0% 0% / 0.3);
+		--shadow-lg:
+			0px 6px 15px 0px hsl(0 0% 0% / 0.3), 0px 4px 6px -1px hsl(0 0% 0% / 0.3);
+		--shadow-xl:
+			0px 6px 15px 0px hsl(0 0% 0% / 0.3), 0px 8px 10px -1px hsl(0 0% 0% / 0.3);
+		--shadow-2xl: 0px 6px 15px 0px hsl(0 0% 0% / 0.75);
+		--tracking-normal: 0.01em;
+
+		/* Motion tokens (apps/notploy/styles/globals.css). */
+		--duration-quick: 150ms;
+		--duration-fast: 250ms;
+		--duration-medium: 350ms;
+		--duration-slow: 400ms;
+		--ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+}
+
+@layer base {
+	html {
+		scrollbar-gutter: stable;
+		-webkit-text-size-adjust: 100%;
+		scroll-padding-top: 6rem;
+	}
+
+	* {
+		@apply border-border;
+	}
+
+	body {
+		@apply bg-background text-foreground antialiased;
+		letter-spacing: var(--tracking-normal);
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background-color: color-mix(in oklab, var(--primary) 30%, transparent);
+	}
+
+	:focus-visible {
+		@apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+	}
+
+	/* Cursor pointer on buttons */
+	button:not([disabled]),
+	[role="button"]:not([disabled]) {
+		cursor: pointer;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply font-display tracking-tight text-foreground;
+		text-wrap: balance;
+	}
+
+	/* Custom scrollbar styling */
+	::-webkit-scrollbar {
+		width: 0.3125rem;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: var(--border);
+		border-radius: 0.3125rem;
+	}
+
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--border) transparent;
+	}
+}
+
+@layer components {
+	.code-editor pre.shiki {
+		background: transparent !important;
+		padding: 0.875rem 0;
+	}
+	.code-editor code {
+		display: block;
+		min-width: max-content;
+		counter-reset: line;
+		font-size: 0.8125rem;
+		line-height: 1.7;
+	}
+	.code-editor code .line::before {
+		counter-increment: line;
+		content: counter(line);
+		display: inline-block;
+		width: 2rem;
+		margin-right: 1.25rem;
+		text-align: right;
+		color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+		user-select: none;
+	}
+}
+
+@layer utilities {
+	.no-scrollbar {
+		/* Chrome, Safari and Opera */
+		&::-webkit-scrollbar {
+			display: none;
+		}
+		-ms-overflow-style: none; /* IE and Edge */
+		scrollbar-width: none; /* Firefox */
+	}
+
+	.custom-logs-scrollbar {
+		scrollbar-width: thin;
+		scrollbar-color: var(--muted-foreground) transparent;
+
+		&::-webkit-scrollbar {
+			width: 8px;
+			height: 8px;
+		}
+
+		&::-webkit-scrollbar-track {
+			background: transparent;
+		}
+
+		&::-webkit-scrollbar-thumb {
+			background-color: color-mix(
+				in oklab,
+				var(--muted-foreground) 30%,
+				transparent
+			);
+			border-radius: 20px;
+		}
+
+		&::-webkit-scrollbar-thumb:hover {
+			background-color: color-mix(
+				in oklab,
+				var(--muted-foreground) 50%,
+				transparent
+			);
+		}
+	}
+}
+
+/* Homepage display layer: subtle Dokploy-style patterns and entrance motion.
+   Colours come from Notploy tokens; no decorative looping animation. */
+.lp-fu {
+	animation: lp-fu 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes lp-fu {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+.lp-blink {
+	animation: lp-blink 1.1s steps(1) infinite;
+}
+@keyframes lp-blink {
+	50% {
+		opacity: 0;
+	}
+}
+.lp-pulse {
+	animation: lp-pulse 1.8s ease-in-out infinite;
+}
+@keyframes lp-pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+.lp-dots {
+	background-image: radial-gradient(
+		color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
+		transparent 1px
+	);
+	background-size: 22px 22px;
+	mask-image: radial-gradient(ellipse 65% 75% at 50% 20%, #000, transparent 75%);
+}
+.lp-grid {
+	background-image:
+		linear-gradient(
+			to right,
+			color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			to bottom,
+			color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+			transparent 1px
+		);
+	background-size: 56px 56px;
+	mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, #000, transparent 78%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+	.lp-fu {
+		animation: none !important;
+		opacity: 1 !important;
+		transform: none !important;
+	}
+	[class*="lp-"] {
+		animation: none !important;
+		transition: none !important;
+	}
+	.lp-ship {
+		left: 55%;
+	}
+	.lp-ag {
+		opacity: 1 !important;
+	}
+}
+
+/* Dokploy-style landing motion kit, scoped to the homepage and driven by
+   Notploy tokens. */
+.lp-fu {
+	animation: lp-fu 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes lp-fu {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+		filter: blur(3px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+}
+.lp-blink {
+	animation: lp-blink 1.1s steps(1) infinite;
+}
+@keyframes lp-blink {
+	50% {
+		opacity: 0;
+	}
+}
+.lp-pulse {
+	animation: lp-pulse 1.6s ease-in-out infinite;
+}
+@keyframes lp-pulse {
+	50% {
+		opacity: 0.3;
+	}
+}
+.lp-scan {
+	background-image: repeating-linear-gradient(
+		90deg,
+		color-mix(in oklab, var(--foreground) 7%, transparent) 0 1px,
+		transparent 1px 7px
+	);
+	mask-image: radial-gradient(60% 70% at 50% 30%, #000, transparent 75%);
+	animation: lp-scan 6s linear infinite;
+}
+@keyframes lp-scan {
+	to {
+		background-position: 140px 0;
+	}
+}
+.lp-lines {
+	background-image: repeating-linear-gradient(
+		90deg,
+		color-mix(in oklab, var(--foreground) 7%, transparent) 0 1px,
+		transparent 1px 7px
+	);
+	mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
+	mask-size: 75% 115%;
+	mask-repeat: no-repeat;
+	animation:
+		lp-scan 6s linear infinite,
+		lp-spot 22s ease-in-out infinite alternate;
+}
+.lp-lines-r {
+	animation-direction: normal, alternate-reverse;
+}
+@keyframes lp-spot {
+	0% {
+		mask-position: 0% 20%;
+	}
+	50% {
+		mask-position: 60% 80%;
+	}
+	100% {
+		mask-position: 100% 30%;
+	}
+}
+.lp-dots {
+	background-image: radial-gradient(
+		color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
+		transparent 1px
+	);
+	background-size: 22px 22px;
+	mask-image: radial-gradient(ellipse 65% 75% at 50% 20%, #000, transparent 75%);
+}
+.lp-grid {
+	background-image:
+		linear-gradient(
+			to right,
+			color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			to bottom,
+			color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+			transparent 1px
+		);
+	background-size: 56px 56px;
+	mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, #000, transparent 78%);
+}
+.lp-diag {
+	background-image: repeating-linear-gradient(
+		45deg,
+		color-mix(in oklab, var(--foreground) 7%, transparent) 0 1px,
+		transparent 1px 11px
+	);
+	mask-image: radial-gradient(ellipse 65% 70% at 50% 40%, #000, transparent 75%);
+}
+.lp-hl {
+	background-image: repeating-linear-gradient(
+		0deg,
+		color-mix(in oklab, var(--foreground) 7%, transparent) 0 1px,
+		transparent 1px 9px
+	);
+	mask-image: radial-gradient(ellipse 65% 70% at 50% 40%, #000, transparent 75%);
+}
+.lp-beam {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 1px;
+	pointer-events: none;
+	background: linear-gradient(90deg, transparent, var(--a, #fff) 50%, transparent);
+	box-shadow: 0 0 28px 2px color-mix(in oklab, var(--a, #fff) 35%, transparent);
+	animation: lp-beam 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes lp-beam {
+	0% {
+		top: 0;
+		opacity: 0;
+	}
+	10% {
+		opacity: 1;
+	}
+	90% {
+		opacity: 1;
+	}
+	100% {
+		top: 100%;
+		opacity: 0;
+	}
+}
+.lp-lift {
+	transition:
+		border-color 0.2s,
+		transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+		background 0.25s;
+}
+.lp-lift:hover {
+	border-color: color-mix(in oklab, var(--a, #fff) 55%, transparent);
+	transform: translateY(-2px);
+}
+.lp-logl {
+	animation: lp-login 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes lp-login {
+	from {
+		opacity: 0;
+		transform: translateX(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+.lp-ag {
+	opacity: 0;
+	animation-duration: 12s;
+	animation-iteration-count: infinite;
+	animation-timing-function: ease-out;
+}
+@keyframes lp-ag0 {
+	0%, 10% { opacity: 0; transform: translateY(6px); }
+	13%, 86% { opacity: 1; transform: none; }
+	92%, 100% { opacity: 0; transform: none; }
+}
+@keyframes lp-ag1 {
+	0%, 15.8% { opacity: 0; transform: translateY(6px); }
+	18.8%, 86% { opacity: 1; transform: none; }
+	92%, 100% { opacity: 0; transform: none; }
+}
+@keyframes lp-ag2 {
+	0%, 21.7% { opacity: 0; transform: translateY(6px); }
+	24.7%, 86% { opacity: 1; transform: none; }
+	92%, 100% { opacity: 0; transform: none; }
+}
+@keyframes lp-ag3 {
+	0%, 27.5% { opacity: 0; transform: translateY(6px); }
+	30.5%, 86% { opacity: 1; transform: none; }
+	92%, 100% { opacity: 0; transform: none; }
+}
+@keyframes lp-ag4 {
+	0%, 33.3% { opacity: 0; transform: translateY(6px); }
+	36.3%, 86% { opacity: 1; transform: none; }
+	92%, 100% { opacity: 0; transform: none; }
+}
+@keyframes lp-ag5 {
+	0%, 39.2% { opacity: 0; transform: translateY(6px); }
+	42.2%, 86% { opacity: 1; transform: none; }
+	92%, 100% { opacity: 0; transform: none; }
+}
+@keyframes lp-ag6 {
+	0%, 46.7% { opacity: 0; transform: translateY(6px); }
+	43.7%, 86% { opacity: 1; transform: none; }
+	92%, 100% { opacity: 0; transform: none; }
+}
+.lp-progress {
+	animation: lp-progress linear both;
+}
+@keyframes lp-progress {
+	from { transform: scaleX(0); }
+	to { transform: scaleX(1); }
+}
+.lp-halftone {
+	mask-image: radial-gradient(circle, #000 1.05px, transparent 1.35px);
+	mask-size: 3px 3px;
+}
+.lp-wv {
+	will-change: transform;
+}
+.lp-wv-a {
+	animation: lp-wvm 22s linear infinite;
+}
+.lp-wv-b {
+	animation: lp-wvm 15s linear infinite reverse;
+}
+.lp-wv-c {
+	animation: lp-wvm 10s linear infinite;
+}
+@keyframes lp-wvm {
+	to { transform: translateX(-50%); }
+}
+.lp-ship {
+	left: -440px;
+	animation: lp-sail 55s linear infinite;
+	animation-delay: -18s;
+	will-change: left;
+}
+@keyframes lp-sail {
+	from { left: -440px; }
+	to { left: calc(100% + 20px); }
+}
+.lp-bob {
+	animation: lp-bob 4.5s ease-in-out infinite;
+}
+@keyframes lp-bob {
+	0%, 100% { transform: translateY(0) rotate(-0.8deg); }
+	50% { transform: translateY(-6px) rotate(0.8deg); }
+}
+.lp-box {
+	animation: lp-drop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes lp-drop {
+	from { transform: translateY(-220px); opacity: 0; }
+	60% { opacity: 1; }
+	to { transform: none; opacity: 1; }
+}
+@property --mx {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: -600px;
+}
+@property --my {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: -600px;
+}
+@property --lr {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+.lp-cta {
+	transition: --lr 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp-veil {
+	background: radial-gradient(
+		circle var(--lr) at var(--mx) var(--my),
+		rgba(0, 0, 0, 0) 0%,
+		rgba(0, 0, 0, 0.25) 45%,
+		rgba(0, 0, 0, 0.64) 100%
+	);
+}
+.lp-sea:focus-visible {
+	box-shadow: inset 0 0 0 2px #fafafa;
+}
+.animate-marquee {
+	animation: marquee var(--duration, 40s) linear infinite;
+}
+@keyframes marquee {
+	from { transform: translateX(0); }
+	to { transform: translateX(calc(-100% - var(--gap))); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.animate-marquee {
+		animation: none !important;
+	}
+}
+
+/* Header mega menu motion */
+.nav-mega-panel {
+	animation: nav-mega-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.nav-mega-content {
+	animation: nav-mega-content 140ms ease-out both;
+}
+.nav-overlay {
+	animation: nav-overlay-in 160ms ease-out both;
+}
+@keyframes nav-mega-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes nav-mega-content {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes nav-overlay-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* Interactive demo motion: restrained flow indicator on active connections. */
+.demo-flow {
+	animation: demo-flow 1.4s linear infinite;
+}
+@keyframes demo-flow {
+	to {
+		stroke-dashoffset: -20;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.demo-flow {
+		animation: none !important;
+	}
+}

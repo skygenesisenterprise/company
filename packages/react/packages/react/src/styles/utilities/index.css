@@ -1,0 +1,49 @@
+/**
+ * Notploy — internal utilities
+ *
+ * Class names are `notploy-` prefixed so they cannot collide with host
+ * application utilities.
+ */
+@layer utilities {
+  .notploy-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .notploy-no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* "spinner" = up/down arrows on number inputs */
+  .notploy-no-input-spinner {
+    appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+  }
+
+  .notploy-link-current {
+    text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+  }
+
+  [data-notploy-mode="dark"] .notploy-link-current,
+  [data-mode="dark"] .notploy-link-current {
+    text-decoration-color: color-mix(in oklch, currentColor 65%, transparent);
+  }
+
+  .notploy-link-current:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .notploy-link-external-icon {
+    stroke-width: 1.75;
+  }
+
+  [data-notploy-mode="dark"] .notploy-link-external-icon,
+  [data-mode="dark"] .notploy-link-external-icon {
+    stroke-width: 2;
+  }
+}

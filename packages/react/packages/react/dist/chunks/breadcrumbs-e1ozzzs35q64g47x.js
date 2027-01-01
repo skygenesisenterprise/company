@@ -1,0 +1,156 @@
+"use client";
+import { t as cn } from "./vendor-styling-e6izm8s9u89d5gua.js";
+import { t as resolveVariant } from "./resolve-variant-l6x5ksfrjtu4m66l.js";
+import { n as useLinkComponent } from "./link-provider-kbwllpbo24fvgioj.js";
+import { t as Button } from "./button-c7pt8xhn06prvlti.js";
+import { t as useCopyFeedback } from "./use-copy-feedback-gl55ghst0csvpv4j.js";
+import { t as SkeletonLine } from "./skeleton-line-nwnxz88jw85yhyjx.js";
+import { Children, cloneElement, isValidElement } from "react";
+import { jsx, jsxs } from "react/jsx-runtime";
+import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
+//#region src/components/breadcrumbs/breadcrumbs.tsx
+/** Breadcrumbs size variant definitions. */
+const KUMO_BREADCRUMBS_VARIANTS = { size: {
+	sm: {
+		classes: "text-sm h-10 gap-0.5",
+		description: "Compact breadcrumbs for dense UIs"
+	},
+	base: {
+		classes: "text-base h-12 gap-1",
+		description: "Default breadcrumbs size"
+	}
+} };
+const KUMO_BREADCRUMBS_DEFAULT_VARIANTS = { size: "base" };
+function breadcrumbsVariants({ size = KUMO_BREADCRUMBS_DEFAULT_VARIANTS.size } = {}) {
+	return cn("group mr-4 flex min-w-0 grow items-center overflow-hidden whitespace-nowrap", resolveVariant(KUMO_BREADCRUMBS_VARIANTS.size, size, KUMO_BREADCRUMBS_DEFAULT_VARIANTS.size).classes);
+}
+const Link = ({ href, icon, children }) => {
+	const LinkComponent = useLinkComponent();
+	return /* @__PURE__ */ jsxs(LinkComponent, {
+		"data-notploy-component": "Breadcrumbs",
+		"data-notploy-part": "link",
+		to: href,
+		className: "flex shrink-0 items-center gap-1 whitespace-nowrap text-notploy-subtle no-underline",
+		children: [!!icon && /* @__PURE__ */ jsx("span", {
+			className: "flex shrink-0 items-center",
+			children: icon
+		}), /* @__PURE__ */ jsx("span", { children })]
+	});
+};
+function Current({ children, icon, loading }) {
+	if (loading) return /* @__PURE__ */ jsxs("div", {
+		className: "flex w-[125px] min-w-0 items-center gap-1",
+		children: [icon && /* @__PURE__ */ jsx("span", {
+			className: "flex shrink-0 items-center",
+			children: icon
+		}), /* @__PURE__ */ jsx(SkeletonLine, {})]
+	});
+	return /* @__PURE__ */ jsxs("div", {
+		className: "flex max-w-full min-w-0 items-center gap-1 font-medium",
+		"aria-current": "page",
+		children: [icon && /* @__PURE__ */ jsx("span", {
+			className: "flex shrink-0 items-center",
+			children: icon
+		}), /* @__PURE__ */ jsx("span", {
+			className: "truncate",
+			children
+		})]
+	});
+}
+function Separator() {
+	return /* @__PURE__ */ jsx("span", {
+		className: "flex shrink-0 items-center text-notploy-inactive",
+		"aria-hidden": "true",
+		children: /* @__PURE__ */ jsx("svg", {
+			width: "24",
+			height: "24",
+			fill: "none",
+			viewBox: "0 0 24 24",
+			children: /* @__PURE__ */ jsx("path", {
+				stroke: "currentColor",
+				strokeLinecap: "round",
+				strokeLinejoin: "round",
+				strokeWidth: "1.5",
+				d: "M10.75 8.75L14.25 12L10.75 15.25"
+			})
+		})
+	});
+}
+function MobileEllipsis() {
+	return /* @__PURE__ */ jsx("span", {
+		className: "flex shrink-0 items-center text-notploy-subtle",
+		"aria-hidden": true,
+		children: "..."
+	});
+}
+function Clipboard({ text }) {
+	const { copied: isCopied, runCopy } = useCopyFeedback();
+	const handleCopyDeeplink = async () => {
+		if (!text) return;
+		await runCopy(() => navigator.clipboard.writeText(text), (error) => console.error("Failed to copy deeplink:", error));
+	};
+	return /* @__PURE__ */ jsx(Button, {
+		variant: "ghost",
+		shape: "square",
+		size: "sm",
+		className: "opacity-0 transition-[opacity] group-hover:opacity-100",
+		onClick: handleCopyDeeplink,
+		title: "Click to copy",
+		"aria-label": "Copy",
+		children: isCopied ? /* @__PURE__ */ jsx(CheckIcon, {
+			weight: "bold",
+			className: "text-notploy-success"
+		}) : /* @__PURE__ */ jsx(CopyIcon, { weight: "regular" })
+	});
+}
+/**
+* Navigation breadcrumb trail showing the current page's location in a hierarchy.
+* Compound component with `Breadcrumbs.Link`, `Breadcrumbs.Current`, `Breadcrumbs.Separator`, and `Breadcrumbs.Clipboard`.
+*
+* @example
+* ```tsx
+* <Breadcrumbs>
+*   <Breadcrumbs.Link href="/">Home</Breadcrumbs.Link>
+*   <Breadcrumbs.Separator />
+*   <Breadcrumbs.Current>Dashboard</Breadcrumbs.Current>
+* </Breadcrumbs>
+* ```
+*/
+function Breadcrumb({ children, size = "base", className }) {
+	const childArray = Children.toArray(children);
+	const mobileChildren = getMobileBreadcrumbChildren(childArray);
+	return /* @__PURE__ */ jsxs("nav", {
+		className: cn(breadcrumbsVariants({ size }), className),
+		"aria-label": "breadcrumb",
+		children: [/* @__PURE__ */ jsx("div", {
+			className: "contents sm:hidden",
+			children: mobileChildren
+		}), /* @__PURE__ */ jsx("div", {
+			className: "hidden sm:contents",
+			children: childArray
+		})]
+	});
+}
+function isComponentElement(child, component) {
+	return isValidElement(child) && child.type === component;
+}
+function getMobileBreadcrumbChildren(children) {
+	const breadcrumbItems = children.filter((child) => isComponentElement(child, Link) || isComponentElement(child, Current));
+	if (breadcrumbItems.length <= 2) return children;
+	const [parentItem, currentItem] = breadcrumbItems.slice(-2);
+	const trailingItems = [
+		/* @__PURE__ */ jsx(MobileEllipsis, {}, "notploy-breadcrumb-mobile-ellipsis"),
+		/* @__PURE__ */ jsx(Separator, {}, "notploy-breadcrumb-mobile-separator-leading"),
+		cloneElement(parentItem, { key: "notploy-breadcrumb-mobile-parent" }),
+		/* @__PURE__ */ jsx(Separator, {}, "notploy-breadcrumb-mobile-separator-trailing"),
+		cloneElement(currentItem, { key: "notploy-breadcrumb-mobile-current" })
+	];
+	const extras = children.filter((child) => !isComponentElement(child, Link) && !isComponentElement(child, Current) && !isComponentElement(child, Separator));
+	return [...trailingItems, ...extras];
+}
+Breadcrumb.Link = Link;
+Breadcrumb.Current = Current;
+Breadcrumb.Separator = Separator;
+Breadcrumb.Clipboard = Clipboard;
+//#endregion
+export { breadcrumbsVariants as i, KUMO_BREADCRUMBS_DEFAULT_VARIANTS as n, KUMO_BREADCRUMBS_VARIANTS as r, Breadcrumb as t };

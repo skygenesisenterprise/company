@@ -1,0 +1,75 @@
+/**
+ * Notploy — navigation component styles
+ *
+ * Tab list scroll affordances and scroll-driven edge fades. The fade is
+ * progressive enhancement: browsers without scroll-driven animations keep
+ * the native scrollbar.
+ */
+@property --notploy-fade-left-n {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --notploy-fade-right-n {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes notploy-scroll-fade-x-left {
+  from {
+    --notploy-fade-left-n: 0;
+  }
+  to {
+    --notploy-fade-left-n: 1;
+  }
+}
+
+@keyframes notploy-scroll-fade-x-right {
+  from {
+    --notploy-fade-right-n: 1;
+  }
+  to {
+    --notploy-fade-right-n: 0;
+  }
+}
+
+@layer components {
+  .notploy-tabs-list {
+    overscroll-behavior-x: contain;
+  }
+
+  [data-notploy-overflowing],
+  [data-overflowing] {
+    @supports (animation-timeline: scroll()) {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        white calc(var(--notploy-fade-left-n) * var(--scroll-fade-width, 3rem)),
+        white
+          calc(100% - var(--notploy-fade-right-n) * var(--scroll-fade-width, 3rem)),
+        transparent
+      );
+
+      animation-name: notploy-scroll-fade-x-left, notploy-scroll-fade-x-right;
+      animation-timing-function: linear, linear;
+      animation-timeline: scroll(self x);
+      animation-range:
+        0 var(--scroll-fade-range, 3rem),
+        calc(100% - var(--scroll-fade-range, 3rem)) 100%;
+      animation-fill-mode: both;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .notploy-tabs-list {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .notploy-tabs-list::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+"use client";
+import { t as useStableCallback } from "./useStableCallback-oig18pyilm3bj0n4.js";
+//#region ../../../../node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.5.0_@types+react@18.3.5_date-fns@4.4.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/utils/useStoreIdSetter.mjs
+/**
+* Returns a stable setter for an optional id in a store, which also accepts an updater function.
+*/
+function useStoreIdSetter(store, key) {
+	return useStableCallback((action) => {
+		const id = typeof action === "function" ? action(store.state[key]) : action;
+		store.set(key, id);
+	});
+}
+//#endregion
+export { useStoreIdSetter as t };

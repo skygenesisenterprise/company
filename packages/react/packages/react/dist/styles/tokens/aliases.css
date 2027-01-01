@@ -1,0 +1,23 @@
+/**
+ * Notploy — semantic aliases
+ *
+ * Convenience aliases for the higher-level vocabulary requested by the
+ * design system (background, surface, border, primary, secondary, disabled).
+ * They point at the generated semantic tokens, so themes and mode switching
+ * keep working without duplicating values.
+ */
+@theme {
+  --color-notploy-background: var(--color-notploy-canvas);
+  --color-notploy-surface: var(--color-notploy-base);
+  --color-notploy-surface-elevated: var(--color-notploy-elevated);
+  --color-notploy-surface-muted: var(--color-notploy-recessed);
+  --color-notploy-border: var(--color-notploy-line);
+  --color-notploy-border-subtle: var(--color-notploy-hairline);
+  --color-notploy-primary: var(--color-notploy-brand);
+  --color-notploy-secondary: var(--color-notploy-fill);
+  --color-notploy-disabled: var(--color-notploy-interact);
+
+  --text-color-notploy-foreground: var(--text-color-notploy-default);
+  --text-color-notploy-muted: var(--text-color-notploy-subtle);
+  --text-color-notploy-disabled: var(--text-color-notploy-inactive);
+}

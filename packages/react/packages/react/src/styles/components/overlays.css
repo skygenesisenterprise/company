@@ -1,0 +1,27 @@
+/**
+ * Notploy — overlay component styles
+ *
+ * Popover/tooltip arrows and dark-mode outline alignment for portaled
+ * surfaces. These must work inside document.body portals, so selectors are
+ * library-scoped only and never depend on the host's layout.
+ */
+@layer components {
+  /* In dark mode, offset the outline inward to align with the inner stroke.
+     Compensates for the different geometry of inner vs outer stroke paths. */
+  [data-notploy-mode="dark"] .notploy-tooltip-popup,
+  [data-notploy-mode="dark"] .notploy-popover-popup,
+  [data-mode="dark"] .notploy-tooltip-popup,
+  [data-mode="dark"] .notploy-popover-popup {
+    outline-offset: -1px;
+  }
+
+  .notploy-input-placeholder::placeholder {
+    color: var(--text-color-notploy-placeholder);
+    opacity: 1;
+  }
+}
+
+/* Legacy selector kept for consumers on the pre-3.x class names. */
+.notploy-input-placeholder::placeholder {
+  color: var(--text-color-notploy-placeholder);
+}

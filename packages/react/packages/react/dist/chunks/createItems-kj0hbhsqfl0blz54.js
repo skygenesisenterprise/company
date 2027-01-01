@@ -1,0 +1,322 @@
+"use client";
+import { n as useRenderElement, o as EMPTY_ARRAY, s as EMPTY_OBJECT } from "./useRenderElement-m9vv1g9vfy3pnqr5.js";
+import { t as formatErrorMessage } from "./formatErrorMessage-gf560gwii25t61bw.js";
+import { j as stopEvent } from "./vendor-utils-o2hmbljbd7q3eboo.js";
+import { L as createChangeEventDetails, S as listNavigation, b as keyboard, n as chipRemovePress, w as none } from "./reason-parts-obo7xu8zj57hocn5.js";
+import { n as useDirection } from "./DirectionContext-ebufc3h9ifptizhq.js";
+import { t as error } from "./error-kptba9dtod9fg50e.js";
+import { t as useButton } from "./useButton-ckp6jys92c9jsg0y.js";
+import { o as findItemIndex } from "./getHiddenInputType-ocsu7oz89j6j96sq.js";
+import { t as getHighlightReason } from "./getHighlightReason-o552xepb2ffa0i7p.js";
+import { S as findCollectionItem, _ as ComboboxChipsContext, d as getIndexAfterChipRemoval, i as useComboboxItemContext, k as useComboboxRootContext, u as getChipNavigationKeys, v as useComboboxChipsContext, x as AriaCombobox } from "./ComboboxEmpty-dte5pys1p4m1y6ne.js";
+import { a as resolveSelectedLabel, i as resolveMultipleLabels, o as stringifyAsLabel, t as flattenLeafItems } from "./resolveValueLabel-c76083bwrdb2vrsa.js";
+import { i as handleInputPress } from "./ComboboxClear-mxkbhb5yv6gpzb1w.js";
+import { t as CompositeList } from "./CompositeList-deplzvsbkcff3skg.js";
+import { t as useCompositeListItem } from "./useCompositeListItem-hm02yg9968x554qd.js";
+import { t as ItemIndicator } from "./ItemIndicator-mzy5hfzxbnh68ep4.js";
+import * as React$1 from "react";
+import { jsx } from "react/jsx-runtime";
+import * as ReactDOM from "react-dom";
+//#region ../../../../node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.5.0_@types+react@18.3.5_date-fns@4.4.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/combobox/root/ComboboxRoot.mjs
+/**
+* Groups all parts of the combobox.
+* Doesn't render its own HTML element.
+*
+* Documentation: [Base UI Combobox](https://base-ui.com/react/components/combobox)
+*/
+function ComboboxRoot(props) {
+	const { multiple = false, defaultValue, value, onValueChange, autoComplete, ...other } = props;
+	return /*#__PURE__*/ jsx(AriaCombobox, {
+		...other,
+		selectionMode: multiple ? "multiple" : "single",
+		selectedValue: value,
+		defaultSelectedValue: defaultValue,
+		onSelectedValueChange: onValueChange,
+		formAutoComplete: autoComplete
+	});
+}
+//#endregion
+//#region ../../../../node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.5.0_@types+react@18.3.5_date-fns@4.4.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/combobox/value/ComboboxValue.mjs
+/**
+* The current value of the combobox.
+* Doesn't render its own HTML element.
+*
+* Documentation: [Base UI Combobox](https://base-ui.com/react/components/combobox)
+*/
+function ComboboxValue(props) {
+	const { children: childrenProp, placeholder } = props;
+	const store = useComboboxRootContext();
+	const itemToStringLabel = store.useState("itemToStringLabel");
+	const selectedValue = store.useState("selectedValue");
+	const items = store.useState("items");
+	const multiple = store.useState("selectionMode") === "multiple";
+	const hasSelectedValue = store.useState("hasSelectedValue");
+	const shouldCheckNullItemLabel = !hasSelectedValue && placeholder != null && childrenProp == null;
+	const hasNullLabel = store.useState("hasNullItemLabel", shouldCheckNullItemLabel);
+	let children = null;
+	if (typeof childrenProp === "function") children = childrenProp(selectedValue);
+	else if (childrenProp != null) children = childrenProp;
+	else if (!hasSelectedValue && placeholder != null && !hasNullLabel) children = placeholder;
+	else if (multiple && Array.isArray(selectedValue)) children = resolveMultipleLabels(selectedValue, items, itemToStringLabel);
+	else children = resolveSelectedLabel(selectedValue, items, itemToStringLabel);
+	return /*#__PURE__*/ jsx(React$1.Fragment, { children });
+}
+//#endregion
+//#region ../../../../node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.5.0_@types+react@18.3.5_date-fns@4.4.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/combobox/item-indicator/ComboboxItemIndicator.mjs
+/**
+* Indicates whether the item is selected.
+* Renders a `<span>` element.
+*
+* Documentation: [Base UI Combobox](https://base-ui.com/react/components/combobox)
+*/
+const ComboboxItemIndicator = /*#__PURE__*/ React$1.forwardRef(function ComboboxItemIndicator(componentProps, forwardedRef) {
+	const selected = useComboboxItemContext();
+	if (!(componentProps.keepMounted || selected)) return null;
+	return /*#__PURE__*/ jsx(ItemIndicator, {
+		...componentProps,
+		selected,
+		ref: forwardedRef
+	});
+});
+ComboboxItemIndicator.displayName = "ComboboxItemIndicator";
+//#endregion
+//#region ../../../../node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.5.0_@types+react@18.3.5_date-fns@4.4.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/combobox/chips/ComboboxChips.mjs
+/**
+* A container for the chips in a multiselectable input.
+* Renders a `<div>` element.
+*
+* Documentation: [Base UI Combobox](https://base-ui.com/react/components/combobox)
+*/
+const ComboboxChips = /*#__PURE__*/ React$1.forwardRef(function ComboboxChips(componentProps, forwardedRef) {
+	const { render, className, style, ...elementProps } = componentProps;
+	const store = useComboboxRootContext();
+	const hasSelectionChips = store.useState("hasSelectionChips");
+	const chipsRef = React$1.useRef([]);
+	const element = useRenderElement("div", componentProps, {
+		ref: [forwardedRef, store.context.chipsContainerRef],
+		props: [
+			hasSelectionChips ? { role: "toolbar" } : EMPTY_OBJECT,
+			{ onMouseDown(event) {
+				handleInputPress(event, store, store.state.disabled);
+			} },
+			elementProps
+		]
+	});
+	return /*#__PURE__*/ jsx(ComboboxChipsContext.Provider, {
+		value: chipsRef,
+		children: /*#__PURE__*/ jsx(CompositeList, {
+			elementsRef: chipsRef,
+			children: element
+		})
+	});
+});
+ComboboxChips.displayName = "ComboboxChips";
+//#endregion
+//#region ../../../../node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.5.0_@types+react@18.3.5_date-fns@4.4.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/combobox/chip/ComboboxChipContext.mjs
+/**
+* The index of the chip.
+*/
+const ComboboxChipContext = /*#__PURE__*/ React$1.createContext(void 0);
+ComboboxChipContext.displayName = "ComboboxChipContext";
+function useComboboxChipContext() {
+	const context = React$1.useContext(ComboboxChipContext);
+	if (context === void 0) throw new Error(formatErrorMessage(17, "ComboboxChipContext is missing. ComboboxChip parts must be placed within <Combobox.Chip>."));
+	return context;
+}
+//#endregion
+//#region ../../../../node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.5.0_@types+react@18.3.5_date-fns@4.4.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/combobox/chip/ComboboxChip.mjs
+/**
+* An individual chip that represents a value in a multiselectable input.
+* Renders a `<div>` element.
+*
+* Documentation: [Base UI Combobox](https://base-ui.com/react/components/combobox)
+*/
+const ComboboxChip = /*#__PURE__*/ React$1.forwardRef(function ComboboxChip(componentProps, forwardedRef) {
+	const { render, className, style, ...elementProps } = componentProps;
+	const store = useComboboxRootContext();
+	const chipsRef = useComboboxChipsContext();
+	const direction = useDirection();
+	const disabled = store.useState("disabled");
+	const readOnly = store.useState("readOnly");
+	const selectedValue = store.useState("selectedValue");
+	const { ref, index } = useCompositeListItem();
+	function handleKeyDown(event) {
+		let nextIndex = index;
+		const [previousChipKey, nextChipKey] = getChipNavigationKeys(direction);
+		if (event.key === previousChipKey) {
+			event.preventDefault();
+			nextIndex = index > 0 ? index - 1 : void 0;
+		} else if (event.key === nextChipKey) {
+			event.preventDefault();
+			nextIndex = index < chipsRef.current.length - 1 ? index + 1 : void 0;
+		} else if (event.key === "Backspace" || event.key === "Delete") {
+			nextIndex = getIndexAfterChipRemoval(index, selectedValue.length);
+			stopEvent(event);
+			ReactDOM.flushSync(() => {
+				store.context.setIndices({
+					activeIndex: null,
+					selectedIndex: null,
+					type: keyboard,
+					event: event.nativeEvent
+				});
+				store.context.setSelectedValue(selectedValue.filter((_, i) => i !== index), createChangeEventDetails(none, event.nativeEvent));
+			});
+		} else if (event.key === "Enter" || event.key === " ") {
+			stopEvent(event);
+			nextIndex = void 0;
+		} else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+			stopEvent(event);
+			ReactDOM.flushSync(() => {
+				store.setOpen(true, createChangeEventDetails(listNavigation, event.nativeEvent));
+			});
+			nextIndex = void 0;
+		} else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) nextIndex = void 0;
+		return nextIndex;
+	}
+	const element = useRenderElement("div", componentProps, {
+		ref: [forwardedRef, ref],
+		state: {
+			disabled,
+			readOnly
+		},
+		props: [{
+			tabIndex: -1,
+			"aria-disabled": disabled || void 0,
+			onKeyDown(event) {
+				if (disabled || readOnly) return;
+				const nextIndex = handleKeyDown(event);
+				if (nextIndex === void 0) store.context.inputRef.current?.focus();
+				else chipsRef.current[nextIndex]?.focus();
+			}
+		}, elementProps]
+	});
+	return /*#__PURE__*/ jsx(ComboboxChipContext.Provider, {
+		value: index,
+		children: element
+	});
+});
+ComboboxChip.displayName = "ComboboxChip";
+//#endregion
+//#region ../../../../node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.5.0_@types+react@18.3.5_date-fns@4.4.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/combobox/chip-remove/ComboboxChipRemove.mjs
+/**
+* A button to remove a chip.
+* Renders a `<button>` element.
+*
+* Documentation: [Base UI Combobox](https://base-ui.com/react/components/combobox)
+*/
+const ComboboxChipRemove = /*#__PURE__*/ React$1.forwardRef(function ComboboxChipRemove(componentProps, forwardedRef) {
+	const { render, className, disabled: disabledProp = false, nativeButton = true, style, ...elementProps } = componentProps;
+	const store = useComboboxRootContext();
+	const index = useComboboxChipContext();
+	const comboboxDisabled = store.useState("disabled");
+	const readOnly = store.useState("readOnly");
+	const selectedValue = store.useState("selectedValue");
+	const isItemEqualToValue = store.useState("isItemEqualToValue");
+	const disabled = comboboxDisabled || disabledProp;
+	const { buttonRef, getButtonProps } = useButton({
+		native: nativeButton,
+		disabled: disabled || readOnly,
+		focusableWhenDisabled: true
+	});
+	const state = { disabled };
+	function removeChip(event) {
+		const nativeEvent = event.nativeEvent;
+		const eventDetails = createChangeEventDetails(chipRemovePress, nativeEvent);
+		const activeIndex = store.state.activeIndex;
+		if (activeIndex != null) {
+			const removedIndex = findItemIndex(store.context.valuesRef.current, selectedValue[index], isItemEqualToValue);
+			if (removedIndex !== -1 && activeIndex === removedIndex) store.context.setIndices({
+				activeIndex: null,
+				type: getHighlightReason(nativeEvent),
+				event: nativeEvent
+			});
+		}
+		store.context.setSelectedValue(selectedValue.filter((_, i) => i !== index), eventDetails);
+		store.context.inputRef.current?.focus();
+		return eventDetails;
+	}
+	return useRenderElement("button", componentProps, {
+		ref: [forwardedRef, buttonRef],
+		state,
+		props: [
+			{
+				tabIndex: -1,
+				onMouseDown(event) {
+					event.preventDefault();
+				},
+				onClick(event) {
+					if (!removeChip(event).isPropagationAllowed) event.stopPropagation();
+				},
+				onKeyDown(event) {
+					if (event.key === "Enter" || event.key === " ") {
+						if (!removeChip(event).isPropagationAllowed) stopEvent(event);
+					}
+				}
+			},
+			elementProps,
+			getButtonProps
+		]
+	});
+});
+ComboboxChipRemove.displayName = "ComboboxChipRemove";
+//#endregion
+//#region ../../../../node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.5.0_@types+react@18.3.5_date-fns@4.4.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/combobox/items/createItems.mjs
+/** Whether any constituent of `Item` explicitly declares an `items` field that may be an array. */
+/**
+* Creates a collection for the root's `items` prop. Values and labels are derived on first use.
+*
+* Accepts either a flat item array or an array of groups. The `getValue` and `getLabel` accessors
+* receive items, not groups.
+*
+* Items cannot have an `items` array property because they would be interpreted as groups.
+* Rename that field or cast the data when the runtime values are known not to contain arrays.
+*
+* The data must not contain nullish entries: remove them before creating the collection, as for
+* the root's `items` prop.
+*
+* Create static collections at module scope. Wrap dynamic collections in `React.useMemo()` keyed
+* by their data.
+*
+* Documentation: [Base UI Combobox](https://base-ui.com/react/components/combobox)
+*
+* @param data The flat or grouped source items, or `undefined` while they are loading.
+* @param options Functions that derive each source item's selection value and display label.
+* @returns A collection whose selection value is the `getValue` accessor's return value.
+*/
+function createComboboxItems(data, options) {
+	const { getValue, getLabel } = options;
+	let valueToItem = null;
+	function ensureDerived() {
+		if (valueToItem === null) {
+			const derived = /* @__PURE__ */ new Map();
+			const leafItems = data ? flattenLeafItems(data) : EMPTY_ARRAY;
+			for (const item of leafItems) {
+				if (item == null) continue;
+				const derivedValue = getValue(item);
+				if (!derived.has(derivedValue)) derived.set(derivedValue, item);
+				else error(`Two items passed to createItems() derived the value ${String(derivedValue)}, so selection and label resolution cannot tell them apart: the first item wins the label and every item carrying the value renders as selected. Return a unique value from \`getValue\`.`);
+			}
+			valueToItem = derived;
+		}
+		return valueToItem;
+	}
+	function value(item) {
+		if (item == null) return item;
+		return getValue(item);
+	}
+	return {
+		data,
+		value,
+		hasValue(itemValue, isEqual) {
+			return findCollectionItem(ensureDerived(), itemValue, isEqual) !== void 0;
+		},
+		itemLabel: getLabel,
+		label(itemValue, isEqual, fallback) {
+			const item = findCollectionItem(ensureDerived(), itemValue, isEqual);
+			if (item !== void 0) return getLabel(item);
+			return stringifyAsLabel(itemValue, fallback);
+		}
+	};
+}
+//#endregion
+export { ComboboxItemIndicator as a, ComboboxChips as i, ComboboxChipRemove as n, ComboboxValue as o, ComboboxChip as r, ComboboxRoot as s, createComboboxItems as t };

@@ -1,0 +1,48 @@
+/**
+ * Notploy — feedback component styles
+ *
+ * Non-Tailwind rules that are difficult to express with utilities:
+ * shimmer gradients and chart loading overlays.
+ */
+@layer components {
+  .notploy-skeleton {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklch, var(--text-color-notploy-default) 6%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: notploy-skeleton 1.5s ease-in-out infinite;
+  }
+
+  .notploy-skeleton-line {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-notploy-xs);
+    height: var(--spacing-notploy-sm);
+    width: var(--skeleton-width);
+    background-color: var(--color-notploy-fill);
+  }
+
+  .notploy-skeleton-line::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklch, var(--text-color-notploy-default) 8%, transparent) 50%,
+      transparent 100%
+    );
+    animation: notploy-shimmer var(--shimmer-duration, 1.5s)
+      var(--shimmer-delay, 0s) infinite ease-in-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notploy-skeleton,
+  .notploy-skeleton-line::after {
+    animation: none;
+  }
+}
