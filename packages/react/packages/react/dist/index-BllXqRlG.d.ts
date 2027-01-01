@@ -8,72 +8,72 @@ declare const KUMO_BADGE_VARIANTS: {
   readonly variant: {
     /** Semantic token badges */
     readonly primary: {
-      readonly classes: "bg-notploy-badge-inverted text-notploy-badge-inverted";
+      readonly classes: "bg-company-badge-inverted text-company-badge-inverted";
       readonly description: "Primary badge";
     };
     readonly secondary: {
-      readonly classes: "bg-notploy-fill text-notploy-badge-neutral-subtle";
+      readonly classes: "bg-company-fill text-company-badge-neutral-subtle";
       readonly description: "Secondary badge";
     };
     readonly error: {
-      readonly classes: "bg-notploy-danger-tint text-notploy-danger";
+      readonly classes: "bg-company-danger-tint text-company-danger";
       readonly description: "Error badge";
     };
     readonly warning: {
-      readonly classes: "bg-notploy-warning-tint text-notploy-warning";
+      readonly classes: "bg-company-warning-tint text-company-warning";
       readonly description: "Warning badge";
     };
     readonly success: {
-      readonly classes: "bg-notploy-success-tint text-notploy-success";
+      readonly classes: "bg-company-success-tint text-company-success";
       readonly description: "Success badge";
     };
     readonly destructive: {
-      readonly classes: "bg-notploy-badge-red text-white";
+      readonly classes: "bg-company-badge-red text-white";
       readonly description: "Deprecated. Use red instead.";
     };
     readonly info: {
-      readonly classes: "bg-notploy-info-tint text-notploy-info";
+      readonly classes: "bg-company-info-tint text-company-info";
       readonly description: "Info badge";
     };
     readonly beta: {
-      readonly classes: "border border-dashed border-notploy-brand bg-transparent text-notploy-link";
+      readonly classes: "border border-dashed border-company-brand bg-transparent text-company-link";
       readonly description: "Indicates beta or experimental features";
     };
     readonly outline: {
-      readonly classes: "border border-notploy-fill bg-notploy-base text-notploy-default";
+      readonly classes: "border border-company-fill bg-company-base text-company-default";
       readonly description: "Bordered badge with base background";
     };
     /** Other color token variants */
     readonly red: {
-      readonly classes: "bg-notploy-badge-red text-white";
+      readonly classes: "bg-company-badge-red text-white";
       readonly description: "Red badge";
     };
     readonly green: {
-      readonly classes: "bg-notploy-badge-green text-white";
+      readonly classes: "bg-company-badge-green text-white";
       readonly description: "Green badge";
     };
     readonly neutral: {
-      readonly classes: "bg-notploy-badge-neutral text-white";
+      readonly classes: "bg-company-badge-neutral text-white";
       readonly description: "Neutral badge";
     };
     readonly orange: {
-      readonly classes: "bg-notploy-badge-orange text-black";
+      readonly classes: "bg-company-badge-orange text-black";
       readonly description: "Orange badge";
     };
     readonly purple: {
-      readonly classes: "bg-notploy-badge-purple text-white";
+      readonly classes: "bg-company-badge-purple text-white";
       readonly description: "Purple badge";
     };
     readonly teal: {
-      readonly classes: "bg-notploy-badge-teal text-white";
+      readonly classes: "bg-company-badge-teal text-white";
       readonly description: "Teal badge";
     };
     readonly "teal-subtle": {
-      readonly classes: "bg-notploy-badge-teal-subtle text-notploy-badge-teal-subtle";
+      readonly classes: "bg-company-badge-teal-subtle text-company-badge-teal-subtle";
       readonly description: "Subtle teal badge";
     };
     readonly blue: {
-      readonly classes: "bg-notploy-badge-blue text-white";
+      readonly classes: "bg-company-badge-blue text-white";
       readonly description: "Blue badge";
     };
   };
@@ -83,7 +83,7 @@ declare const KUMO_BADGE_VARIANTS: {
       readonly description: "Filled badge with background color (default)";
     };
     readonly dot: {
-      readonly classes: "gap-1.5 bg-transparent text-notploy-default ring ring-notploy-hairline";
+      readonly classes: "gap-1.5 bg-transparent text-company-default ring ring-company-hairline";
       readonly description: "Outlined badge with a colored circle dot indicating status";
     };
   };
@@ -93,19 +93,19 @@ declare const KUMO_BADGE_VARIANTS: {
       readonly description: "No dot indicator (used when appearance is not dot, or variant has no dot color)";
     };
     readonly success: {
-      readonly classes: "bg-notploy-success";
+      readonly classes: "bg-company-success";
       readonly description: "Green dot for success status";
     };
     readonly warning: {
-      readonly classes: "bg-notploy-badge-orange";
+      readonly classes: "bg-company-badge-orange";
       readonly description: "Orange dot for warning status";
     };
     readonly error: {
-      readonly classes: "bg-notploy-badge-red";
+      readonly classes: "bg-company-badge-red";
       readonly description: "Red dot for error status";
     };
     readonly neutral: {
-      readonly classes: "bg-notploy-badge-neutral";
+      readonly classes: "bg-company-badge-neutral";
       readonly description: "Neutral dot for informational status";
     };
   };

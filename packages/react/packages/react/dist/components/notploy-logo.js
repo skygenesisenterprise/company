@@ -1,3 +1,3 @@
 "use client";
-import { a as generateNotployLogoSvg, i as PoweredByNotploy, n as KUMO_NOTPLOY_LOGO_VARIANTS, r as NotployLogo, t as KUMO_NOTPLOY_LOGO_DEFAULT_VARIANTS } from "../chunks/notploy-logo-lqvsqcviyxuosqw8.js";
-export { KUMO_NOTPLOY_LOGO_DEFAULT_VARIANTS, KUMO_NOTPLOY_LOGO_VARIANTS, NotployLogo, PoweredByNotploy, generateNotployLogoSvg };
+import { a as generatecompanyLogoSvg, i as PoweredBycompany, n as KUMO_company_LOGO_VARIANTS, r as companyLogo, t as KUMO_company_LOGO_DEFAULT_VARIANTS } from "../chunks/company-logo-lqvsqcviyxuosqw8.js";
+export { KUMO_company_LOGO_DEFAULT_VARIANTS, KUMO_company_LOGO_VARIANTS, companyLogo, PoweredBycompany, generatecompanyLogoSvg };

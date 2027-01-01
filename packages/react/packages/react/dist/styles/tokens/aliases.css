@@ -1,5 +1,5 @@
 /**
- * Notploy — semantic aliases
+ * company — semantic aliases
  *
  * Convenience aliases for the higher-level vocabulary requested by the
  * design system (background, surface, border, primary, secondary, disabled).
@@ -7,17 +7,17 @@
  * keep working without duplicating values.
  */
 @theme {
-  --color-notploy-background: var(--color-notploy-canvas);
-  --color-notploy-surface: var(--color-notploy-base);
-  --color-notploy-surface-elevated: var(--color-notploy-elevated);
-  --color-notploy-surface-muted: var(--color-notploy-recessed);
-  --color-notploy-border: var(--color-notploy-line);
-  --color-notploy-border-subtle: var(--color-notploy-hairline);
-  --color-notploy-primary: var(--color-notploy-brand);
-  --color-notploy-secondary: var(--color-notploy-fill);
-  --color-notploy-disabled: var(--color-notploy-interact);
+  --color-company-background: var(--color-company-canvas);
+  --color-company-surface: var(--color-company-base);
+  --color-company-surface-elevated: var(--color-company-elevated);
+  --color-company-surface-muted: var(--color-company-recessed);
+  --color-company-border: var(--color-company-line);
+  --color-company-border-subtle: var(--color-company-hairline);
+  --color-company-primary: var(--color-company-brand);
+  --color-company-secondary: var(--color-company-fill);
+  --color-company-disabled: var(--color-company-interact);
 
-  --text-color-notploy-foreground: var(--text-color-notploy-default);
-  --text-color-notploy-muted: var(--text-color-notploy-subtle);
-  --text-color-notploy-disabled: var(--text-color-notploy-inactive);
+  --text-color-company-foreground: var(--text-color-company-default);
+  --text-color-company-muted: var(--text-color-company-subtle);
+  --text-color-company-disabled: var(--text-color-company-inactive);
 }

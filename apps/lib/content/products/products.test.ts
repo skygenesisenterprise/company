@@ -60,7 +60,7 @@ describe("product registry", () => {
 		expect(titles.size).toBe(22);
 		for (const product of productDefinitions) {
 			expect(product.seo.description.length).toBeGreaterThan(20);
-			expect(product.seo.title).not.toMatch(/\|\s*Notploy$/i);
+			expect(product.seo.title).not.toMatch(/\|\s*company$/i);
 		}
 	});
 

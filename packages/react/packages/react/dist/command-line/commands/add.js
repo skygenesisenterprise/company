@@ -77,7 +77,7 @@ function buildConsolidatedImport(valueImports, typeImports) {
   for (const item of typeImports) {
     parts.push(`type ${item}`);
   }
-  return `import { ${parts.join(", ")} } from "@notploy/kumo";`;
+  return `import { ${parts.join(", ")} } from "@company/kumo";`;
 }
 function transformImports(content) {
   const parsedImports = parseImports(content);
@@ -263,10 +263,10 @@ async function add(blockName) {
 \u{1F4DA} This block depends on the following Kumo components:
 `);
     for (const dep of block.dependencies) {
-      console.log(`  - ${dep} (from @notploy/kumo)`);
+      console.log(`  - ${dep} (from @company/kumo)`);
     }
-    console.log("\nMake sure @notploy/kumo is installed in your project:");
-    console.log("  pnpm add @notploy/kumo");
+    console.log("\nMake sure @company/kumo is installed in your project:");
+    console.log("  pnpm add @company/kumo");
   }
   console.log(`
 \u{1F389} Successfully installed ${blockName}!`);

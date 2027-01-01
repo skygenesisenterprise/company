@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import clsx from "clsx";
 import { ArrowRight, ExternalLink, Search, X } from "lucide-react";
 import { useMemo, useState } from "react";

@@ -9,7 +9,7 @@ export const previewAddons: readonly AdditionalService[] = [
 		id: "managed-compute",
 		name: "Managed compute",
 		description:
-			"Infrastructure capacity supplied separately from the Notploy control plane.",
+			"Infrastructure capacity supplied separately from the company control plane.",
 		pricingModel: "custom",
 		priceLabel: "By agreement",
 		availability: "preview",

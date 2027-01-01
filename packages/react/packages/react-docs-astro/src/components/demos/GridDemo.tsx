@@ -1,4 +1,4 @@
-import { Grid, GridItem, Surface, Text } from "@notploy/kumo";
+import { Grid, GridItem, Surface, Text } from "@company/kumo";
 
 export function GridDemo() {
   return (

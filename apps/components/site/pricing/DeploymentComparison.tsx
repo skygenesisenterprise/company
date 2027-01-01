@@ -19,7 +19,7 @@ export function DeploymentComparison() {
 							Understand what you're paying for.
 						</span>
 					}
-					description="Choose where Notploy runs, who manages the platform and where your applications are deployed."
+					description="Choose where company runs, who manages the platform and where your applications are deployed."
 					center
 				/>
 

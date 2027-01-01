@@ -195,7 +195,7 @@ function LayerDialogContent({ children, closeLabel, container: containerProp, si
 			children: [/* @__PURE__ */ jsx(DrawerBackdrop, {
 				forceRender: true,
 				"data-layer-dialog-backdrop": true,
-				className: "fixed inset-0 bg-notploy-recessed opacity-80 transition-opacity duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-[ending-style]:opacity-0 data-[ending-style]:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-[starting-style]:opacity-0 data-[swiping]:duration-0 motion-reduce:transition-none sm:duration-200 sm:data-[ending-style]:duration-200"
+				className: "fixed inset-0 bg-company-recessed opacity-80 transition-opacity duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-[ending-style]:opacity-0 data-[ending-style]:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-[starting-style]:opacity-0 data-[swiping]:duration-0 motion-reduce:transition-none sm:duration-200 sm:data-[ending-style]:duration-200"
 			}), /* @__PURE__ */ jsx(DrawerViewport, {
 				className: cn("fixed inset-0 flex items-end justify-center sm:px-4", verticalAlignConfig.classes),
 				"data-base-ui-swipe-ignore": isDesktop || dismissDisabled || isAlert ? "" : void 0,
@@ -203,11 +203,11 @@ function LayerDialogContent({ children, closeLabel, container: containerProp, si
 					render: isAlert ? /* @__PURE__ */ jsx("div", { role: "alertdialog" }) : /* @__PURE__ */ jsx("div", {}),
 					className: cn("fixed inset-x-0 bottom-0 flex max-h-[85dvh] min-h-0 w-full max-w-none [transform:translate3d(0,var(--drawer-swipe-movement-y,0px),0)] transform-gpu overflow-visible transition-[transform,opacity] duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform outline-none data-[ending-style]:[transform:translate3d(0,100%,0)] data-[ending-style]:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-[starting-style]:[transform:translate3d(0,100%,0)] data-[swiping]:duration-0 data-[swiping]:select-none motion-reduce:transition-none sm:static sm:max-h-full sm:[transform:translate3d(0,0,0)] sm:duration-200 sm:data-[ending-style]:[transform:translate3d(0,8px,0)] sm:data-[ending-style]:opacity-0 sm:data-[ending-style]:duration-200 sm:data-[starting-style]:[transform:translate3d(0,8px,0)] sm:data-[starting-style]:opacity-0", sizeConfig.classes),
 					children: /* @__PURE__ */ jsxs(LayerCard, {
-						className: "flex max-h-[85dvh] min-h-0 w-full flex-col overflow-hidden rounded-none bg-notploy-elevated p-1.5 shadow-notploy-overlay max-sm:border-t max-sm:border-notploy-hairline max-sm:shadow-xs max-sm:ring-0 sm:max-h-full sm:rounded-xl",
+						className: "flex max-h-[85dvh] min-h-0 w-full flex-col overflow-hidden rounded-none bg-company-elevated p-1.5 shadow-company-overlay max-sm:border-t max-sm:border-company-hairline max-sm:shadow-xs max-sm:ring-0 sm:max-h-full sm:rounded-xl",
 						children: [!isDesktop && !isAlert && /* @__PURE__ */ jsx("div", {
 							"aria-hidden": true,
 							className: "flex justify-center pt-1.5 pb-3",
-							children: /* @__PURE__ */ jsx("div", { className: "h-1 w-10 rounded-full bg-notploy-fill" })
+							children: /* @__PURE__ */ jsx("div", { className: "h-1 w-10 rounded-full bg-company-fill" })
 						}), /* @__PURE__ */ jsxs(DrawerContent, {
 							className: "flex min-h-0 flex-col overflow-visible",
 							children: [/* @__PURE__ */ jsx(BodySlotsContext.Provider, {
@@ -275,7 +275,7 @@ function LayerDialogBody({ children }) {
 		className: "min-h-0 flex-1 gap-0 p-0",
 		children: [
 			/* @__PURE__ */ jsxs("div", {
-				className: "z-10 flex shrink-0 items-start justify-between gap-4 rounded-t-lg bg-notploy-base px-4 py-4 sm:px-4.5",
+				className: "z-10 flex shrink-0 items-start justify-between gap-4 rounded-t-lg bg-company-base px-4 py-4 sm:px-4.5",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: "flex min-w-0 flex-col",
 					children: [title, description && /* @__PURE__ */ jsx("div", {
@@ -298,7 +298,7 @@ function LayerDialogBody({ children }) {
 			/* @__PURE__ */ jsxs(ScrollAreaRoot, {
 				className: "relative flex min-h-0 flex-1 flex-col",
 				children: [/* @__PURE__ */ jsx(ScrollAreaViewport, {
-					className: "notploy-no-scrollbar min-h-0 flex-1 overscroll-none [mask-image:linear-gradient(to_bottom,transparent_0,black_min(24px,var(--scroll-area-overflow-y-start,0px)),black_calc(100%-min(24px,var(--scroll-area-overflow-y-end,24px))),transparent_100%)]",
+					className: "company-no-scrollbar min-h-0 flex-1 overscroll-none [mask-image:linear-gradient(to_bottom,transparent_0,black_min(24px,var(--scroll-area-overflow-y-start,0px)),black_calc(100%-min(24px,var(--scroll-area-overflow-y-end,24px))),transparent_100%)]",
 					onScroll: handleScroll,
 					children: isDesktop ? /* @__PURE__ */ jsx(ScrollAreaContent, {
 						className: "px-4.5 pt-0.5 pb-4.5",
@@ -311,11 +311,11 @@ function LayerDialogBody({ children }) {
 					keepMounted: true,
 					orientation: "vertical",
 					className: "my-1.5 mr-0.5 hidden w-2 p-px opacity-0 transition-opacity data-[has-overflow-y]:block data-[hovering]:opacity-100 data-[scrolling]:opacity-100",
-					children: /* @__PURE__ */ jsx(ScrollAreaThumb, { className: "w-full rounded-full bg-notploy-contrast opacity-10 transition-opacity hover:opacity-20 active:opacity-30" })
+					children: /* @__PURE__ */ jsx(ScrollAreaThumb, { className: "w-full rounded-full bg-company-contrast opacity-10 transition-opacity hover:opacity-20 active:opacity-30" })
 				})]
 			}),
 			!isDesktop && actions && /* @__PURE__ */ jsx("div", {
-				className: "shrink-0 border-t border-notploy-hairline p-4",
+				className: "shrink-0 border-t border-company-hairline p-4",
 				children: actions
 			})
 		]
@@ -325,7 +325,7 @@ LayerDialogBody.displayName = "LayerDialog.Body";
 /** A full-width divider between sections of `LayerDialog.Body`. */
 const LayerDialogSeparator = forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx("hr", {
 	ref,
-	className: cn("-mx-4 my-4 h-px border-0 bg-notploy-hairline sm:-mx-4.5", className),
+	className: cn("-mx-4 my-4 h-px border-0 bg-company-hairline sm:-mx-4.5", className),
 	...props
 }));
 LayerDialogSeparator.displayName = "LayerDialog.Separator";
@@ -391,7 +391,7 @@ function LayerDialogDismiss({ disabled, label }) {
 	const isDesktop = useContext(DesktopContext);
 	const close = (closeProps) => /* @__PURE__ */ jsx(Button, {
 		...closeProps,
-		className: "hover:bg-notploy-fill/50",
+		className: "hover:bg-company-fill/50",
 		disabled,
 		variant: isDesktop ? "ghost" : "secondary",
 		children: label

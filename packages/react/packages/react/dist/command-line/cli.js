@@ -426,7 +426,7 @@ function buildConsolidatedImport(valueImports, typeImports) {
   for (const item of typeImports) {
     parts.push(`type ${item}`);
   }
-  return `import { ${parts.join(", ")} } from "@notploy/kumo";`;
+  return `import { ${parts.join(", ")} } from "@company/kumo";`;
 }
 function transformImports(content) {
   const parsedImports = parseImports(content);
@@ -612,10 +612,10 @@ async function add(blockName) {
 \u{1F4DA} This block depends on the following Kumo components:
 `);
     for (const dep of block.dependencies) {
-      console.log(`  - ${dep} (from @notploy/kumo)`);
+      console.log(`  - ${dep} (from @company/kumo)`);
     }
-    console.log("\nMake sure @notploy/kumo is installed in your project:");
-    console.log("  pnpm add @notploy/kumo");
+    console.log("\nMake sure @company/kumo is installed in your project:");
+    console.log("  pnpm add @company/kumo");
   }
   console.log(`
 \u{1F389} Successfully installed ${blockName}!`);
@@ -686,26 +686,26 @@ When Kumo releases breaking changes to token names, use this command
 to get the rename map for updating your codebase.
 
 USAGE:
-  npx @notploy/kumo migrate [options]
+  npx @company/kumo migrate [options]
 
 OPTIONS:
   --json         Output machine-readable JSON (default)
-  --classes      Output as class-level mapping (bg-notploy-base -> bg-notploy-base)
+  --classes      Output as class-level mapping (bg-company-base -> bg-company-base)
   --to-old       Reverse mapping (new names -> old names)
   --help         Show this help message
 
 EXAMPLES:
   # Check if there are pending migrations
-  npx @notploy/kumo migrate
+  npx @company/kumo migrate
 
   # Get class-level mapping for sed/find-replace
-  npx @notploy/kumo migrate --classes
+  npx @company/kumo migrate --classes
 
   # Get JSON for custom codemod
-  npx @notploy/kumo migrate --json > rename-map.json
+  npx @company/kumo migrate --json > rename-map.json
 
 USING WITH sed:
-  npx @notploy/kumo migrate --classes | grep "^bg-\\|^text-" | \\
+  npx @company/kumo migrate --classes | grep "^bg-\\|^text-" | \\
     while IFS= read -r line; do
       old=$(echo "$line" | awk '{print $1}')
       new=$(echo "$line" | awk '{print $3}')
@@ -768,7 +768,7 @@ function ai() {
     console.log(content);
   } catch {
     console.error(
-      "Could not read ai/USAGE.md. Make sure you are running this from an installed @notploy/kumo package."
+      "Could not read ai/USAGE.md. Make sure you are running this from an installed @company/kumo package."
     );
     process.exit(1);
   }
@@ -790,7 +790,7 @@ COMPONENT REGISTRY:
 
 MIGRATION:
   kumo migrate         Export token rename map for codebase migration
-  kumo migrate --classes  Show class-level mappings (bg-notploy-base -> bg-notploy-base)
+  kumo migrate --classes  Show class-level mappings (bg-company-base -> bg-company-base)
   kumo migrate --help     Show migration help
 
 AI:

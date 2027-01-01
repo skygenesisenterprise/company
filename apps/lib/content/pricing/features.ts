@@ -41,7 +41,7 @@ export const pricingFeatures: readonly PricingFeatureCategory[] = [
 		id: "infrastructure",
 		title: "Infrastructure",
 		features: [
-			included("local-servers", "Local servers", "Manage the server hosting the Notploy installation."),
+			included("local-servers", "Local servers", "Manage the server hosting the company installation."),
 			included("remote-servers", "Remote servers", "Connect and manage remote Docker hosts."),
 			included("docker-swarm", "Docker Swarm", "Manage supported distributed container workloads."),
 			included("container-management", "Container management", "Inspect and manage containerised services."),
@@ -55,7 +55,7 @@ export const pricingFeatures: readonly PricingFeatureCategory[] = [
 		title: "Databases",
 		features: [
 			included("database-deployment", "Database deployment", "Deploy supported database services alongside applications."),
-			included("database-management", "Database management", "Configure and inspect database services from Notploy."),
+			included("database-management", "Database management", "Configure and inspect database services from company."),
 			included("persistent-storage", "Persistent storage", "Attach persistent storage to database services."),
 			included("backup-configuration", "Backup configuration", "Configure supported backup workflows."),
 			included("restoration", "Restoration", "Restore data from a configured backup."),
@@ -66,7 +66,7 @@ export const pricingFeatures: readonly PricingFeatureCategory[] = [
 		title: "Networking",
 		features: [
 			included("custom-domains", "Custom domains", "Connect a domain name you control to an application."),
-			included("free-subdomains", "Free subdomains", "Planned .notploy.app subdomain service.", undefined, PLANNED_ALL),
+			included("free-subdomains", "Free subdomains", "Planned .company.app subdomain service.", undefined, PLANNED_ALL),
 			included("ssl-certificates", "SSL certificates", "Configure HTTPS with automatic TLS certificates."),
 			included("traefik-routing", "Traefik routing", "Route application traffic through Traefik."),
 			included("docker-networks", "Docker networks", "Organise connectivity between services."),
@@ -86,7 +86,7 @@ export const pricingFeatures: readonly PricingFeatureCategory[] = [
 		id: "security",
 		title: "Security",
 		features: [
-			included("user-management", "User management", "Manage access to the Notploy workspace."),
+			included("user-management", "User management", "Manage access to the company workspace."),
 			included("rbac", "Role-based access control", "Control permissions for workspace users."),
 			included("secrets-management", "Secrets management", "Store sensitive application configuration."),
 			included("audit-logs", "Audit logs", "Review recorded workspace operations.", undefined, {
@@ -108,7 +108,7 @@ export const pricingFeatures: readonly PricingFeatureCategory[] = [
 			included("api", "API", "Manage resources through the HTTP API."),
 			included("cli", "CLI", "Manage deployments from the terminal."),
 			included("github-actions", "GitHub Actions", "Run deployment steps from a workflow."),
-			included("github-app", "GitHub App", "Connect GitHub repositories to Notploy."),
+			included("github-app", "GitHub App", "Connect GitHub repositories to company."),
 			included("vscode-extension", "VS Code extension", "Manage supported actions from the editor."),
 			included("webhooks", "Webhooks", "Trigger deployments from repository events."),
 		],
@@ -117,7 +117,7 @@ export const pricingFeatures: readonly PricingFeatureCategory[] = [
 		id: "support",
 		title: "Support",
 		features: [
-			included("documentation", "Documentation", "Read the official Notploy documentation.", undefined, {
+			included("documentation", "Documentation", "Read the official company documentation.", undefined, {
 				"self-hosted": "included",
 				cloud: "included",
 				enterprise: "included",

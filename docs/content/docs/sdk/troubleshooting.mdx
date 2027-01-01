@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Diagnose authentication, connection, TypeScript and compatibility problems with @notploy/sdk.
+description: Diagnose authentication, connection, TypeScript and compatibility problems with @company/sdk.
 ---
 
 ## Authentication errors
@@ -16,8 +16,8 @@ Check these points in order:
 
 ```ts
 client.setConfig({
-  baseUrl: "https://notploy.example.com/api",
-  headers: { "x-api-key": process.env.NOTPLOY_API_KEY ?? "" },
+  baseUrl: "https://company.example.com/api",
+  headers: { "x-api-key": process.env.company_API_KEY ?? "" },
 });
 ```
 
@@ -29,7 +29,7 @@ The key owner's membership lacks the permission required by the procedure, or th
 
 ### The request fails before a response is received
 
-- Verify `baseUrl`. It must include `/api`, for example `https://notploy.example.com/api`.
+- Verify `baseUrl`. It must include `/api`, for example `https://company.example.com/api`.
 - Open the base URL in a browser or with `curl` to confirm the server is reachable.
 - Check TLS certificates. Do not disable certificate verification in production.
 - Check proxy and firewall rules between the client and the server.
@@ -46,7 +46,7 @@ const { data, error } = await projectAll({ timeout: 30000 });
 
 ### An operation is not exported
 
-The operation name comes from the OpenAPI path. Check the [API reference](/docs/api) and [Resources](/docs/sdk/resources) for the namespace and procedure. Regenerate or update the SDK version if the operation was added in a newer Notploy release.
+The operation name comes from the OpenAPI path. Check the [API reference](/docs/api) and [Resources](/docs/sdk/resources) for the namespace and procedure. Regenerate or update the SDK version if the operation was added in a newer company release.
 
 ### A body or query property is rejected
 
@@ -56,7 +56,7 @@ The generated types reflect the current specification. Read the API reference pa
 
 ### The server returns 404 for an existing SDK function
 
-The instance exposes an older API specification than the SDK version. Use an SDK version that matches your Notploy release, or update the instance. Both the SDK and the server are versioned from the same OpenAPI specification.
+The instance exposes an older API specification than the SDK version. Use an SDK version that matches your company release, or update the instance. Both the SDK and the server are versioned from the same OpenAPI specification.
 
 ### The response shape differs from the types
 

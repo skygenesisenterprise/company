@@ -2,29 +2,29 @@ import type { PricingFaqItem } from "./types";
 
 export const pricingFaqs: readonly PricingFaqItem[] = [
 	{
-		question: "Is Notploy free to use?",
+		question: "Is company free to use?",
 		answer:
-			"The open-source Notploy platform is free to self-host under the Apache-2.0 licence. Notploy Cloud is a separate managed service. Its pricing and availability are published once they are confirmed.",
+			"The open-source company platform is free to self-host under the Apache-2.0 licence. company Cloud is a separate managed service. Its pricing and availability are published once they are confirmed.",
 	},
 	{
-		question: "What is included in Notploy Self-Hosted?",
+		question: "What is included in company Self-Hosted?",
 		answer:
 			"Self-Hosted includes the open-source platform: application deployment, Docker and Docker Compose management, database deployment, remote server management, domains, TLS certificates, monitoring, logs and backup configuration.",
 	},
 	{
 		question: "What is the difference between Self-Hosted and Cloud?",
 		answer:
-			"Self-Hosted runs on infrastructure that you install and manage. Cloud is a hosted Notploy control plane operated by Sky Genesis Enterprise. With Cloud, application workloads can stay on infrastructure that you provide.",
+			"Self-Hosted runs on infrastructure that you install and manage. Cloud is a hosted company control plane operated by Sky Genesis Enterprise. With Cloud, application workloads can stay on infrastructure that you provide.",
 	},
 	{
-		question: "Does Notploy Cloud include application hosting?",
+		question: "Does company Cloud include application hosting?",
 		answer:
-			"No. Notploy Cloud manages the Notploy control plane. Application servers and infrastructure resources are provided separately unless a written agreement states otherwise.",
+			"No. company Cloud manages the company control plane. Application servers and infrastructure resources are provided separately unless a written agreement states otherwise.",
 	},
 	{
 		question: "Do I need my own server?",
 		answer:
-			"Yes. Notploy deploys applications to Docker servers that you connect. You keep control of the servers and the application data on them.",
+			"Yes. company deploys applications to Docker servers that you connect. You keep control of the servers and the application data on them.",
 	},
 	{
 		question: "Can I connect a server from any hosting provider?",
@@ -44,17 +44,17 @@ export const pricingFaqs: readonly PricingFaqItem[] = [
 	{
 		question: "Are TLS certificates included?",
 		answer:
-			"Yes. Notploy supports automatic TLS certificate configuration for connected domains.",
+			"Yes. company supports automatic TLS certificate configuration for connected domains.",
 	},
 	{
-		question: "Does Notploy provide free subdomains?",
+		question: "Does company provide free subdomains?",
 		answer:
-			"Free .notploy.app subdomains are planned. The service is not publicly available yet. Details will be published when it launches.",
+			"Free .company.app subdomains are planned. The service is not publicly available yet. Details will be published when it launches.",
 	},
 	{
 		question: "How are infrastructure resources billed?",
 		answer:
-			"In Self-Hosted, Notploy does not bill infrastructure. You pay your infrastructure provider directly. For Cloud, the subscription covers the managed control plane. Infrastructure resources are billed separately unless a written agreement states otherwise.",
+			"In Self-Hosted, company does not bill infrastructure. You pay your infrastructure provider directly. For Cloud, the subscription covers the managed control plane. Infrastructure resources are billed separately unless a written agreement states otherwise.",
 	},
 	{
 		question: "How does annual billing work?",

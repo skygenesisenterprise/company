@@ -218,7 +218,7 @@ const developersMenu: NavigationMenu = {
 	footer: [
 		{
 			title: "Read documentation",
-			description: "Guides and API reference for Notploy.",
+			description: "Guides and API reference for company.",
 			href: "/resources/documentation",
 			status: "available",
 		},

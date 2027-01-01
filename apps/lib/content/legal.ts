@@ -23,19 +23,19 @@ export const legalDocuments: LegalDocument[] = [
 		slug: "terms",
 		title: "Terms of service",
 		description:
-			"The terms that govern use of the notploy website and services.",
+			"The terms that govern use of the company website and services.",
 		updated: "2026-11-09",
 		status: "under-review",
 		sections: [
 			{
 				heading: "Scope",
 				paragraphs: [
-					"These terms cover the notploy public website and the services ordered through notploy. Service-specific terms, including capacity, availability and support scope, form part of the applicable order.",
+					"These terms cover the company public website and the services ordered through company. Service-specific terms, including capacity, availability and support scope, form part of the applicable order.",
 					"This page is a summary maintained by the website. The executed agreement and the order documents prevail over it.",
 				],
 			},
 			{
-				heading: "notploys and access",
+				heading: "companys and access",
 				paragraphs: [
 					"Access to the console is provided through the dedicated identity service. You are responsible for protecting credentials issued to your organisation and for activity performed with them.",
 					"Public self-service onboarding is not open at the time of publication. Requesting access does not create a contract.",
@@ -71,7 +71,7 @@ export const legalDocuments: LegalDocument[] = [
 		slug: "privacy",
 		title: "Privacy policy",
 		description:
-			"How notploy handles personal data collected through the website and services.",
+			"How company handles personal data collected through the website and services.",
 		updated: "2026-11-09",
 		status: "under-review",
 		sections: [
@@ -132,7 +132,7 @@ export const legalDocuments: LegalDocument[] = [
 			{
 				heading: "Managing storage",
 				paragraphs: [
-					"You can clear local storage through your browser settings. Clearing it resets the theme preference; it does not affect any notploy.",
+					"You can clear local storage through your browser settings. Clearing it resets the theme preference; it does not affect any company.",
 				],
 			},
 		],
@@ -141,13 +141,13 @@ export const legalDocuments: LegalDocument[] = [
 		slug: "acceptable-use",
 		title: "Acceptable use policy",
 		description:
-			"What may and may not be run on notploy infrastructure.",
+			"What may and may not be run on company infrastructure.",
 		updated: "2026-11-09",
 		status: "under-review",
 		sections: [
 			{
 				heading: "Prohibited use",
-				paragraphs: ["The following are not permitted on notploy infrastructure:"],
+				paragraphs: ["The following are not permitted on company infrastructure:"],
 				bullets: [
 					"Unlawful content or activity, including content that infringes third-party rights.",
 					"Unauthorised access, scanning or disruption of systems you do not own.",

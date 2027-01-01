@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
 import * as React from "react";

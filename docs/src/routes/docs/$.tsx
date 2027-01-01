@@ -53,7 +53,7 @@ export const Route = createFileRoute("/docs/$")({
 		const description =
 			loaderData.description ||
 			(loaderData.isOpenAPI
-				? `Notploy API reference for the ${loaderData.title} endpoints: requests, parameters and responses.`
+				? `company API reference for the ${loaderData.title} endpoints: requests, parameters and responses.`
 				: undefined);
 		const url = `${baseUrl}${loaderData.url}`;
 		const image = `${baseUrl}${loaderData.imageUrl}`;
@@ -62,7 +62,7 @@ export const Route = createFileRoute("/docs/$")({
 			{ property: "og:title", content: title },
 			{ property: "og:url", content: url },
 			{ property: "og:type", content: "article" },
-			{ property: "og:site_name", content: "Notploy Docs" },
+			{ property: "og:site_name", content: "company Docs" },
 			{ property: "og:image", content: image },
 			{ name: "twitter:card", content: "summary_large_image" },
 			{ name: "twitter:title", content: title },
@@ -87,10 +87,10 @@ export const Route = createFileRoute("/docs/$")({
  */
 function docTitle(title: string, slugs: string[], isIndex: boolean) {
 	const [section, ...rest] = slugs;
-	if (section === "cli") return rest.length ? `${title} – CLI` : "Notploy CLI";
+	if (section === "cli") return rest.length ? `${title} – CLI` : "company CLI";
 	if (section === "api")
 		return rest.length ? `${title} – API Reference` : "API Reference";
-	if (section === "sdk") return rest.length ? `${title} – SDK` : "Notploy SDK";
+	if (section === "sdk") return rest.length ? `${title} – SDK` : "company SDK";
 	if (isIndex && rest.length && GENERIC_TITLES.has(title))
 		return `${title} – ${humanize(rest[rest.length - 1])}`;
 	const folder =

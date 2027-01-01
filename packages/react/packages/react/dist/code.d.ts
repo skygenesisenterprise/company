@@ -23,7 +23,7 @@ export declare namespace ShikiProvider {
  *
  * @example
  * ```tsx
- * import { ShikiProvider, CodeHighlighted } from "@notploy/kumo/code";
+ * import { ShikiProvider, CodeHighlighted } from "@company/kumo/code";
  *
  * <ShikiProvider
  *   engine="javascript"
@@ -53,7 +53,7 @@ export declare namespace CodeHighlighted {
  *
  * @example
  * ```tsx
- * import { useShikiHighlighter } from "@notploy/kumo/code";
+ * import { useShikiHighlighter } from "@company/kumo/code";
  *
  * function CustomCodeBlock({ code, lang }) {
  *   const { highlight, isLoading, isReady, error } = useShikiHighlighter();

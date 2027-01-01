@@ -1,11 +1,11 @@
 ---
 title: Domains
-description: This section outlines how to configure domains for your applications in Notploy, ensuring that your applications are accessible via custom URLs.
+description: This section outlines how to configure domains for your applications in company, ensuring that your applications are accessible via custom URLs.
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Notploy Provide 2 ways to add a domain to your service:
+company Provide 2 ways to add a domain to your service:
 
 1. **Free Domains** from sslip.io
 2. **Buy a domain** from one of the providers listed [below](#requirements-optional)
@@ -14,7 +14,7 @@ Notploy Provide 2 ways to add a domain to your service:
    `sslip.io` domains are free, but they are limited to HTTP only. The HTTPS and certificate options have no effect on them.
 </Callout>
 
-If you don't have a domain, you can use our integrated free domains from sslip.io in the Notploy panel, without doing any configuration however is only for HTTP, if you want to have a HTTPS domain you need to buy a domain from one of the providers listed below.
+If you don't have a domain, you can use our integrated free domains from sslip.io in the company panel, without doing any configuration however is only for HTTP, if you want to have a HTTPS domain you need to buy a domain from one of the providers listed below.
 
 Domains are supported for:
 
@@ -23,11 +23,11 @@ Domains are supported for:
 
 ## How Domains Are Managed
 
-Notploy handles domains differently depending on whether you're using Applications or Docker Compose:
+company handles domains differently depending on whether you're using Applications or Docker Compose:
 
 ### Applications
 
-For **Applications**, Notploy creates a unique configuration file for each domain you create or update. These files are managed automatically and can be viewed in:
+For **Applications**, company creates a unique configuration file for each domain you create or update. These files are managed automatically and can be viewed in:
 
 - **Traefik File System**: **Infrastructure** → server → **Traefik**
 - **Application settings**: In the application's **Settings** tab, the **Traefik** card at the bottom of the **Networking** section shows the Traefik configuration
@@ -37,33 +37,33 @@ Each domain configuration follows this structure:
 ```yaml
 http:
   routers:
-    notploy-app-name-router-1:
+    company-app-name-router-1:
       rule: Host(`your-domain.com`)
-      service: notploy-app-name-service-1
+      service: company-app-name-service-1
       middlewares:
         - redirect-to-https
       entryPoints:
         - web
-    notploy-app-name-router-websecure-1:
+    company-app-name-router-websecure-1:
       rule: Host(`your-domain.com`)
-      service: notploy-app-name-service-1
+      service: company-app-name-service-1
       middlewares: []
       entryPoints:
         - websecure
       tls:
         certResolver: letsencrypt
   services:
-    notploy-app-name-service-1:
+    company-app-name-service-1:
       loadBalancer:
         servers:
-          - url: http://notploy-app-name:3000
+          - url: http://company-app-name:3000
         passHostHeader: true
 ```
 
 **Key Points for Applications:**
 
 - **No Redeployment Required**: Changes to domains take effect immediately without needing to redeploy your application
-- **Hot Reload**: Notploy uses Traefik's [File Provider](https://doc.traefik.io/traefik/reference/install-configuration/providers/others/file/) which supports hot reloading, so configuration changes are applied automatically
+- **Hot Reload**: company uses Traefik's [File Provider](https://doc.traefik.io/traefik/reference/install-configuration/providers/others/file/) which supports hot reloading, so configuration changes are applied automatically
 - **Troubleshooting**: If you make changes and your domain doesn't work, check the Traefik logs for any errors. The logs should provide helpful information about what might be wrong
 
 ### Docker Compose
@@ -98,7 +98,7 @@ Associate custom domains with your application to make it accessible over the in
 Open the service, go to the **Settings** tab and, in the **Networking** section, click **Add domain** in the **Domains** card. Fill in the dialog and click **Add domain**.
 
 - **Service** (Docker Compose only): The compose service the domain routes to.
-- **Host**: The domain name that you want to link to your application (e.g., `api.notploy.com`). Click the dice button (**Generate sslip.io domain**) next to the field to generate a free sslip.io domain.
+- **Host**: The domain name that you want to link to your application (e.g., `api.company.com`). Click the dice button (**Generate sslip.io domain**) next to the field to generate a free sslip.io domain.
 - **Path**: The specific path within the domain where the application should be accessible.
 - **Container port**: The port on the container that the domain should route to.
 - **HTTPS**: Toggle this on to enable HTTPS for your domain, providing secure, encrypted connections.
@@ -112,7 +112,7 @@ The **Advanced** part of the dialog has:
 - **Internal path**: The internal path where your application expects to receive requests.
 - **Strip path**: Removes the **Path** from the request before forwarding to the application.
 - **Custom entrypoint**: Allows you to set manual entrypoint for Traefik configuration. Usage of Custom entrypoint is an advanced feature. For further details read "Understanding Custom Entrypoint"
-- **Middlewares**: Extra Traefik middlewares to attach to the domain's router, for example `rate-limit@file`. Type a name and press Enter to add it. The middleware must already exist in Traefik (for example in a file of the Traefik File System, under **Infrastructure** → server → **Traefik**). They run after Notploy's own middlewares (redirects, basic auth and SSO).
+- **Middlewares**: Extra Traefik middlewares to attach to the domain's router, for example `rate-limit@file`. Type a name and press Enter to add it. The middleware must already exist in Traefik (for example in a file of the Traefik File System, under **Infrastructure** → server → **Traefik**). They run after company's own middlewares (redirects, basic auth and SSO).
 
 For how **Internal path** and **Strip path** work using Traefik middlewares, see the note below.
 
@@ -124,7 +124,7 @@ Each domain in the **Domains** card has these controls:
 - **DNS helper**: For custom domains (not sslip.io), shows the `A` record you need to create at your DNS provider.
 - **SSO authentication** (Applications only, Enterprise): protect the domain with your identity provider. See [Application Authentication](/docs/core/enterprise/sso/application-authentication).
 - **Edit** and **Delete**.
-- **Enable/disable switch**: turns the domain off without deleting it. Notploy removes its Traefik router, and adds it back when you enable it again. For Docker Compose, redeploy to apply the change.
+- **Enable/disable switch**: turns the domain off without deleting it. company removes its Traefik router, and adds it back when you enable it again. For Docker Compose, redeploy to apply the change.
 
 ### Note
 
@@ -132,7 +132,7 @@ Proper domain configuration is crucial for the accessibility and security of you
 
 ### Understanding Internal Path and Strip Path
 
-Notploy uses Traefik middlewares to modify request paths before they reach your application. These powerful tools allow you to create flexible routing configurations that match your application's expected URL structure.
+company uses Traefik middlewares to modify request paths before they reach your application. These powerful tools allow you to create flexible routing configurations that match your application's expected URL structure.
 
 <Callout type="warn">
 **Warning: Potential Redirect Issues**
@@ -145,10 +145,10 @@ When using Internal Path and Strip Path middlewares, ensure your application is 
 The Internal Path middleware adds a prefix to the request path before forwarding it to your container. This is useful when your application expects all requests to start with a specific base path.
 
 **Example:**
-- Domain: `api.notploy.com`
+- Domain: `api.company.com`
 - Path: `/v1`
 - Internal Path: `/backend/api`
-- Request: `api.notploy.com/v1/users`
+- Request: `api.company.com/v1/users`
 - Forwarded to container as: `/backend/api/users`
 
 In this example, the middleware adds `/backend/api` to the beginning of the request path, which is helpful when your application is structured to expect requests at a specific internal directory.
@@ -158,10 +158,10 @@ In this example, the middleware adds `/backend/api` to the beginning of the requ
 The Strip Path middleware removes a specified path prefix from the request before forwarding it to your container. This is perfect when you want to organize your public URLs with prefixes but your application expects clean, unprefixed paths.
 
 **Example:**
-- Domain: `app.notploy.com`
+- Domain: `app.company.com`
 - Path: `/dashboard`
 - Strip Path: Enabled
-- Request: `app.notploy.com/dashboard/settings`
+- Request: `app.company.com/dashboard/settings`
 - Forwarded to container as: `/settings`
 
 Here, the middleware removes the `/dashboard` prefix, so your application receives the request as if it was made directly to `/settings`.
@@ -171,11 +171,11 @@ Here, the middleware removes the `/dashboard` prefix, so your application receiv
 You can combine both middlewares to create sophisticated routing scenarios. When both are enabled, Strip Path is applied first, then Internal Path is added.
 
 **Example:**
-- Domain: `service.notploy.com`
+- Domain: `service.company.com`
 - Path: `/public`
 - Strip Path: Enabled
 - Internal Path: `/app/v2`
-- Request: `service.notploy.com/public/api/users`
+- Request: `service.company.com/public/api/users`
 - Processing:
   1. Strip Path removes `/public`: `/api/users`
   2. Internal Path adds `/app/v2`: `/app/v2/api/users`
@@ -196,13 +196,13 @@ These middlewares ensure your application receives requests in the exact format 
 
 ### Understanding Custom Entrypoint
 
-In Traefik, an **entrypoint** is the port and protocol Traefik listens on for incoming traffic (for example `:80`, `:443`, or any custom port). By default, Notploy uses the standard entrypoints. **Custom Entrypoint** lets you select a different, user-defined entrypoint for a domain.
+In Traefik, an **entrypoint** is the port and protocol Traefik listens on for incoming traffic (for example `:80`, `:443`, or any custom port). By default, company uses the standard entrypoints. **Custom Entrypoint** lets you select a different, user-defined entrypoint for a domain.
 
 **Default Entrypoints**
 
-Notploy ships with `web` (HTTP, port `80`) and `websecure` (HTTPS, port `443`). Do not remove or rename them in the Traefik configuration, since Notploy still relies on them for domain routing, HTTPS, and redirects.
+company ships with `web` (HTTP, port `80`) and `websecure` (HTTPS, port `443`). Do not remove or rename them in the Traefik configuration, since company still relies on them for domain routing, HTTPS, and redirects.
 
-When HTTPS is enabled without a custom entrypoint, Notploy creates one router for `web` and one for `websecure`, plus a middleware that redirects HTTP to HTTPS.
+When HTTPS is enabled without a custom entrypoint, company creates one router for `web` and one for `websecure`, plus a middleware that redirects HTTP to HTTPS.
 
 <Callout type="warn">
   **Advanced Feature**
@@ -212,13 +212,13 @@ When HTTPS is enabled without a custom entrypoint, Notploy creates one router fo
 
 **Behavior With a Custom Entrypoint**
 
-- Notploy creates **a single router**, which listens only on the specified entrypoint.
+- company creates **a single router**, which listens only on the specified entrypoint.
 - The router accepts HTTP or HTTPS depending on the HTTPS option.
 - **No HTTP → HTTPS redirect is created automatically.** Handle it in the Traefik configuration, or create a separate Domain on an HTTP entrypoint.
 
 **Manual Traefik Configuration Is Required**
 
-Custom entrypoints do not exist by default. Define them in Traefik's static configuration before using them in Notploy. If the entrypoint does not exist, the router created by Notploy will fail.
+Custom entrypoints do not exist by default. Define them in Traefik's static configuration before using them in company. If the entrypoint does not exist, the router created by company will fail.
 
 Custom entrypoints are useful for separating internal and external traffic, such as exposing services on non-standard ports or keeping private services off the public internet.
 
@@ -239,7 +239,7 @@ entryPoints:
     address: ":9443"
 ```
 
-Here, `external-secure` could be exposed to the public internet, while `internal-secure` could be bound to a private network interface or a firewall-restricted port. Once the entrypoints exist, select them in Notploy with **Custom Entrypoint**.
+Here, `external-secure` could be exposed to the public internet, while `internal-secure` could be bound to a private network interface or a firewall-restricted port. Once the entrypoints exist, select them in company with **Custom Entrypoint**.
 
 ### Important Clarification on Container Ports
 
@@ -259,8 +259,8 @@ For example, if your domain is `example.com`, you can add a CNAME record to your
 - NAME: www
 - VALUE: example.com
 
-Create the domain in notploy, using the host `www.example.com`
+Create the domain in company, using the host `www.example.com`
 
-Now in notploy, go to the application's **Settings → Networking → Redirects**, add a redirect with the **Redirect to non-www** preset and click on save.
+Now in company, go to the application's **Settings → Networking → Redirects**, add a redirect with the **Redirect to non-www** preset and click on save.
 
 now everytime you access `www.example.com` it will redirect to `example.com`

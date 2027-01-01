@@ -5,12 +5,12 @@ import { cn } from "../../utils/cn";
 // Brand Assets (internal)
 // =============================================================================
 
-// Canonical Notploy mark served by the apps from `public/notploy.png`.
-const NOTPLOY_LOGO_SRC = "/notploy.png";
-const NOTPLOY_LOGO_SIZE = 1254;
+// Canonical company mark served by the apps from `public/company.png`.
+const company_LOGO_SRC = "/company.png";
+const company_LOGO_SIZE = 1254;
 
-// Wordmark paths (NOTPLOY) drawn under the mark for the `full` variant.
-const NOTPLOY_WORDMARK_PATHS = [
+// Wordmark paths (company) drawn under the mark for the `full` variant.
+const company_WORDMARK_PATHS = [
   // L
   "M47.34 108.53 L56.88 108.53 L56.88 134.59 L73.54 134.59 L73.54 142.94 L47.34 142.94 L47.34 108.53",
   // O
@@ -33,21 +33,21 @@ const NOTPLOY_WORDMARK_PATHS = [
   "M26.46,129.87A8.44,8.44,0,0,1,18.58,135c-5.21,0-8.8-4.33-8.8-9.29v-.1c0-5,3.49-9.19,8.7-9.19a8.63,8.63,0,0,1,8.18,5.7H36.72c-1.61-8.19-8.81-14.31-18.14-14.31C8,107.84,0,115.86,0,125.74v.09c0,9.89,7.86,17.8,18.48,17.8,9.08,0,16.18-5.88,18.05-13.76Z",
 ];
 
-const NOTPLOY_GLYPH_VIEWBOX = "0 0 1254 1254";
-const NOTPLOY_FULL_LOGO_VIEWBOX = "0 0 425.6 460.2";
-const NOTPLOY_WORDMARK_Y_OFFSET = 317.07;
+const company_GLYPH_VIEWBOX = "0 0 1254 1254";
+const company_FULL_LOGO_VIEWBOX = "0 0 425.6 460.2";
+const company_WORDMARK_Y_OFFSET = 317.07;
 
 // =============================================================================
 // Component Variants
 // =============================================================================
 
-export const KUMO_NOTPLOY_LOGO_VARIANTS = {
+export const KUMO_company_LOGO_VARIANTS = {
   variant: {
     glyph: {
-      description: "Round Notploy mark only",
+      description: "Round company mark only",
     },
     full: {
-      description: "Round Notploy mark with NOTPLOY wordmark below",
+      description: "Round company mark with company wordmark below",
     },
   },
   color: {
@@ -63,24 +63,24 @@ export const KUMO_NOTPLOY_LOGO_VARIANTS = {
   },
 } as const;
 
-export const KUMO_NOTPLOY_LOGO_DEFAULT_VARIANTS = {
+export const KUMO_company_LOGO_DEFAULT_VARIANTS = {
   variant: "full",
   color: "color",
 } as const;
 
-export type NotployLogoVariant =
-  keyof typeof KUMO_NOTPLOY_LOGO_VARIANTS.variant;
-export type NotployLogoColor =
-  keyof typeof KUMO_NOTPLOY_LOGO_VARIANTS.color;
+export type companyLogoVariant =
+  keyof typeof KUMO_company_LOGO_VARIANTS.variant;
+export type companyLogoColor =
+  keyof typeof KUMO_company_LOGO_VARIANTS.color;
 
-export interface NotployLogoProps extends React.SVGAttributes<SVGSVGElement> {
+export interface companyLogoProps extends React.SVGAttributes<SVGSVGElement> {
   /**
    * Logo variant
    * - `glyph`: Round mark only
-   * - `full`: Round mark with "NOTPLOY" wordmark below
+   * - `full`: Round mark with "company" wordmark below
    * @default "full"
    */
-  variant?: NotployLogoVariant;
+  variant?: companyLogoVariant;
   /**
    * Color scheme
    * - `color`: Original grayscale mark, wordmark uses currentColor
@@ -88,36 +88,36 @@ export interface NotployLogoProps extends React.SVGAttributes<SVGSVGElement> {
    * - `white`: Solid white (for dark backgrounds)
    * @default "color"
    */
-  color?: NotployLogoColor;
+  color?: companyLogoColor;
   /**
-   * Public URL of the Notploy mark. Apps serve it from `public/notploy.png`.
-   * @default "/notploy.png"
+   * Public URL of the company mark. Apps serve it from `public/company.png`.
+   * @default "/company.png"
    */
   src?: string;
 }
 
 /**
- * Notploy logo component.
+ * company logo component.
  *
- * Uses the canonical Notploy mark (`public/notploy.png`) inside an SVG wrapper,
+ * Uses the canonical company mark (`public/company.png`) inside an SVG wrapper,
  * so the existing SVG props and refs keep working.
  *
  * @example Glyph only
  * ```tsx
- * <NotployLogo variant="glyph" className="w-12" />
+ * <companyLogo variant="glyph" className="w-12" />
  * ```
  *
  * @example Full logo with wordmark
  * ```tsx
- * <NotployLogo variant="full" className="w-40" />
+ * <companyLogo variant="full" className="w-40" />
  * ```
  */
-export const NotployLogo = forwardRef<SVGSVGElement, NotployLogoProps>(
+export const companyLogo = forwardRef<SVGSVGElement, companyLogoProps>(
   (
     {
-      variant = KUMO_NOTPLOY_LOGO_DEFAULT_VARIANTS.variant,
-      color = KUMO_NOTPLOY_LOGO_DEFAULT_VARIANTS.color,
-      src = NOTPLOY_LOGO_SRC,
+      variant = KUMO_company_LOGO_DEFAULT_VARIANTS.variant,
+      color = KUMO_company_LOGO_DEFAULT_VARIANTS.color,
+      src = company_LOGO_SRC,
       className,
       ...props
     },
@@ -135,11 +135,11 @@ export const NotployLogo = forwardRef<SVGSVGElement, NotployLogoProps>(
       return (
         <svg
           ref={ref}
-          viewBox={NOTPLOY_GLYPH_VIEWBOX}
+          viewBox={company_GLYPH_VIEWBOX}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
-          aria-label="Notploy logo"
+          aria-label="company logo"
           className={cn(
             color === "white" && "text-white",
             color === "black" && "text-black",
@@ -151,8 +151,8 @@ export const NotployLogo = forwardRef<SVGSVGElement, NotployLogoProps>(
             href={src}
             x="0"
             y="0"
-            width={NOTPLOY_LOGO_SIZE}
-            height={NOTPLOY_LOGO_SIZE}
+            width={company_LOGO_SIZE}
+            height={company_LOGO_SIZE}
             preserveAspectRatio="xMidYMid meet"
             style={imageFilter ? { filter: imageFilter } : undefined}
           />
@@ -164,13 +164,13 @@ export const NotployLogo = forwardRef<SVGSVGElement, NotployLogoProps>(
     return (
       <svg
         ref={ref}
-        viewBox={NOTPLOY_FULL_LOGO_VIEWBOX}
+        viewBox={company_FULL_LOGO_VIEWBOX}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
-        aria-label="Notploy logo"
+        aria-label="company logo"
         className={cn(
-          color === "color" && "text-notploy-default",
+          color === "color" && "text-company-default",
           color === "white" && "text-white",
           color === "black" && "text-black",
           className,
@@ -186,8 +186,8 @@ export const NotployLogo = forwardRef<SVGSVGElement, NotployLogoProps>(
           preserveAspectRatio="xMidYMid meet"
           style={imageFilter ? { filter: imageFilter } : undefined}
         />
-        <g transform={`translate(0 ${NOTPLOY_WORDMARK_Y_OFFSET})`}>
-          {NOTPLOY_WORDMARK_PATHS.map((d, i) => (
+        <g transform={`translate(0 ${company_WORDMARK_Y_OFFSET})`}>
+          {company_WORDMARK_PATHS.map((d, i) => (
             <path key={i} d={d} fill="currentColor" />
           ))}
         </g>
@@ -196,36 +196,36 @@ export const NotployLogo = forwardRef<SVGSVGElement, NotployLogoProps>(
   },
 );
 
-NotployLogo.displayName = "NotployLogo";
+companyLogo.displayName = "companyLogo";
 
 // =============================================================================
-// PoweredByNotploy Component
+// PoweredBycompany Component
 // =============================================================================
 
-export interface PoweredByNotployProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+export interface PoweredBycompanyProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   /**
    * Color scheme for the logo and text
    * @default "color"
    */
-  color?: NotployLogoColor;
-  /** Public URL of the Notploy mark. */
+  color?: companyLogoColor;
+  /** Public URL of the company mark. */
   src?: string;
 }
 
 /**
- * "Powered by Notploy" badge component.
+ * "Powered by company" badge component.
  *
- * Renders a link to notploy.com with the Notploy glyph and "Powered by Notploy" text.
+ * Renders a link to company.com with the company glyph and "Powered by company" text.
  */
-export const PoweredByNotploy = forwardRef<
+export const PoweredBycompany = forwardRef<
   HTMLAnchorElement,
-  PoweredByNotployProps
+  PoweredBycompanyProps
 >(
   (
     {
       color = "color",
       src,
-      href = "https://github.com/skygenesisenterprise/notploy",
+      href = "https://github.com/skygenesisenterprise/company",
       className,
       ...props
     },
@@ -243,44 +243,44 @@ export const PoweredByNotploy = forwardRef<
           "ring-1 transition-all ring-inset hover:shadow-sm",
           // Color variants using semantic tokens
           color === "color" &&
-            "bg-notploy-base text-notploy-default ring-notploy-hairline",
+            "bg-company-base text-company-default ring-company-hairline",
           color === "black" && "bg-white text-black ring-black/20",
           color === "white" && "bg-black text-white ring-white/20",
           className,
         )}
         {...props}
       >
-        <NotployLogo
+        <companyLogo
           variant="glyph"
           color={color}
           src={src}
           className="h-4 w-auto"
         />
         <span>
-          Powered by <span className="font-semibold">Notploy</span>
+          Powered by <span className="font-semibold">company</span>
         </span>
       </a>
     );
   },
 );
 
-PoweredByNotploy.displayName = "PoweredByNotploy";
+PoweredBycompany.displayName = "PoweredBycompany";
 
 // =============================================================================
 // SVG Generation Helper
 // =============================================================================
 
-export type NotployLogoSvgVariant = "glyph" | "full";
-export type NotployLogoSvgColor = "color" | "black" | "white";
+export type companyLogoSvgVariant = "glyph" | "full";
+export type companyLogoSvgColor = "color" | "black" | "white";
 
-export interface GenerateNotployLogoSvgOptions {
+export interface GeneratecompanyLogoSvgOptions {
   /**
    * Logo variant
    * - `glyph`: Round mark only
-   * - `full`: Round mark with NOTPLOY wordmark below
+   * - `full`: Round mark with company wordmark below
    * @default "full"
    */
-  variant?: NotployLogoSvgVariant;
+  variant?: companyLogoSvgVariant;
   /**
    * Color scheme
    * - `color`: Original grayscale mark, wordmark uses currentColor
@@ -288,23 +288,23 @@ export interface GenerateNotployLogoSvgOptions {
    * - `white`: Solid white (for dark backgrounds)
    * @default "color"
    */
-  color?: NotployLogoSvgColor;
-  /** Public URL of the Notploy mark. */
+  color?: companyLogoSvgColor;
+  /** Public URL of the company mark. */
   src?: string;
 }
 
 /**
- * Generates SVG markup string for the Notploy logo.
+ * Generates SVG markup string for the company logo.
  *
- * The SVG references the canonical Notploy mark (`/notploy.png`).
+ * The SVG references the canonical company mark (`/company.png`).
  */
-export function generateNotployLogoSvg(
-  options: GenerateNotployLogoSvgOptions = {},
+export function generatecompanyLogoSvg(
+  options: GeneratecompanyLogoSvgOptions = {},
 ): string {
   const {
     variant = "full",
     color = "color",
-    src = NOTPLOY_LOGO_SRC,
+    src = company_LOGO_SRC,
   } = options;
   const imageFilter =
     color === "black"
@@ -314,18 +314,18 @@ export function generateNotployLogoSvg(
         : "";
 
   if (variant === "glyph") {
-    return `<svg viewBox="${NOTPLOY_GLYPH_VIEWBOX}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Notploy logo">
-  <image href="${src}" x="0" y="0" width="${NOTPLOY_LOGO_SIZE}" height="${NOTPLOY_LOGO_SIZE}" preserveAspectRatio="xMidYMid meet"${imageFilter}/>
+    return `<svg viewBox="${company_GLYPH_VIEWBOX}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="company logo">
+  <image href="${src}" x="0" y="0" width="${company_LOGO_SIZE}" height="${company_LOGO_SIZE}" preserveAspectRatio="xMidYMid meet"${imageFilter}/>
 </svg>`;
   }
 
-  const wordmarkPaths = NOTPLOY_WORDMARK_PATHS.map(
+  const wordmarkPaths = company_WORDMARK_PATHS.map(
     (d) => `    <path d="${d}" fill="currentColor"/>`,
   ).join("\n");
 
-  return `<svg viewBox="${NOTPLOY_FULL_LOGO_VIEWBOX}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Notploy logo">
+  return `<svg viewBox="${company_FULL_LOGO_VIEWBOX}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="company logo">
   <image href="${src}" x="0" y="0" width="425.6" height="425.6" preserveAspectRatio="xMidYMid meet"${imageFilter}/>
-  <g transform="translate(0 ${NOTPLOY_WORDMARK_Y_OFFSET})">
+  <g transform="translate(0 ${company_WORDMARK_Y_OFFSET})">
 ${wordmarkPaths}
   </g>
 </svg>`;

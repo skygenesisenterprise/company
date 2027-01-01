@@ -12,7 +12,7 @@ function ai() {
     console.log(content);
   } catch {
     console.error(
-      "Could not read ai/USAGE.md. Make sure you are running this from an installed @notploy/kumo package."
+      "Could not read ai/USAGE.md. Make sure you are running this from an installed @company/kumo package."
     );
     process.exit(1);
   }

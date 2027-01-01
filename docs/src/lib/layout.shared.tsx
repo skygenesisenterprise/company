@@ -9,7 +9,7 @@ export function baseOptions(): BaseLayoutProps {
 				<span className="flex items-center gap-2 text-fd-foreground">
 					<Logo className="h-7 w-auto" />
 					<span className="text-[15px] font-semibold tracking-[-0.02em]">
-						Notploy
+						company
 					</span>
 				</span>
 			),

@@ -1,6 +1,6 @@
 ---
 title: Security Management
-description: "Harden a remote server from Notploy: Fail2ban, exposed ports, SSH settings, pending updates and login activity."
+description: "Harden a remote server from company: Fail2ban, exposed ports, SSH settings, pending updates and login activity."
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
@@ -11,7 +11,7 @@ For general hardening recommendations, see [Security](/docs/core/remote-servers/
 
 ## Opening the Tab
 
-Go to **Infrastructure**, pick the remote server in the server list and open the **Security** tab. It is only available for remote servers (not the Notploy server), and Notploy first checks that it can connect to the server over SSH.
+Go to **Infrastructure**, pick the remote server in the server list and open the **Security** tab. It is only available for remote servers (not the company server), and company first checks that it can connect to the server over SSH.
 
 Viewing the tab requires `read` access to servers; applying changes requires the `create` permission on servers. Owners and admins have both.
 
@@ -30,7 +30,7 @@ If Fail2ban is not installed, click **Install & enable**. Once installed, the ta
 | **Ban duration** | **Temporary** (a duration in minutes) or **Permanent**. Permanent bans stay until you unban them. | 60 minutes |
 | **Whitelisted IPs** | One IP or CIDR range per line. These are never banned. | — |
 
-The IPs of the Notploy panel are always whitelisted, so Notploy cannot lock itself out of the server.
+The IPs of the company panel are always whitelisted, so company cannot lock itself out of the server.
 
 Below the configuration, the tab lists the Fail2ban jails with their current and total counts, and the **banned IPs**. You can:
 
@@ -38,7 +38,7 @@ Below the configuration, the tab lists the Fail2ban jails with their current and
 - **Ban an IP permanently** by entering it manually. It is blocked on every port of the server until you unban it.
 
 <Callout type="info">
-  If Fail2ban was already installed on the server but not set up through this panel, the tab shows a **Not configured by Notploy** badge.
+  If Fail2ban was already installed on the server but not set up through this panel, the tab shows a **Not configured by company** badge.
 </Callout>
 
 ## Exposed Ports
@@ -55,11 +55,11 @@ The tab also shows the status of the **UFW** firewall.
 
 Shows the SSH daemon settings and the keys allowed to log in as the server's user.
 
-- **Password authentication**: allow logging in with a password instead of a key. Notploy connects with an SSH key, so it is safe to disable if you also log in with a key.
-- **Root login**: **Key only**, **Allowed** or **Disabled**. If Notploy connects as root, root login cannot be fully disabled.
+- **Password authentication**: allow logging in with a password instead of a key. company connects with an SSH key, so it is safe to disable if you also log in with a key.
+- **Root login**: **Key only**, **Allowed** or **Disabled**. If company connects as root, root login cannot be fully disabled.
 - **Max auth tries**: authentication attempts allowed per connection (1–10).
 
-When you apply the settings, the SSH daemon is reloaded and existing sessions stay open. Notploy then reconnects to verify it still has access; if it cannot, the server restores the previous settings automatically within 60 seconds.
+When you apply the settings, the SSH daemon is reloaded and existing sessions stay open. company then reconnects to verify it still has access; if it cannot, the server restores the previous settings automatically within 60 seconds.
 
 The **authorized keys** table lists each key's type, fingerprint and comment. Removing a key means anyone using it can no longer log in as that user.
 
@@ -67,7 +67,7 @@ The **authorized keys** table lists each key's type, fingerprint and comment. Re
 
 Shows the operating system security patches available for the server and whether a reboot is required for installed updates to take effect.
 
-Update checks are supported on **Debian and Ubuntu** servers. The list is read from `apt`; if the package lists are stale, run `apt update` on the server to refresh them. Notploy does not install updates for you.
+Update checks are supported on **Debian and Ubuntu** servers. The list is read from `apt`; if the package lists are stale, run `apt update` on the server to refresh them. company does not install updates for you.
 
 ## Activity
 
@@ -77,4 +77,4 @@ Shows who is connected and recent SSH login attempts:
 - **Recent logins**.
 - **Failed logins** by IP address, with search.
 
-Sessions that come from the Notploy panel's IP are marked as such, since they are usually a teammate using the Notploy terminal.
+Sessions that come from the company panel's IP are marked as such, since they are usually a teammate using the company terminal.

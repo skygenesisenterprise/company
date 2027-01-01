@@ -51,7 +51,7 @@ demos/
 ## VALIDATION
 
 ```bash
-pnpm --filter @notploy/kumo-docs-astro codegen:demos
-pnpm --filter @notploy/kumo-docs-astro typecheck
-pnpm --filter @notploy/kumo-docs-astro lint
+pnpm --filter @company/kumo-docs-astro codegen:demos
+pnpm --filter @company/kumo-docs-astro typecheck
+pnpm --filter @company/kumo-docs-astro lint
 ```

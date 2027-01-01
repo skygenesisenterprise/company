@@ -2,7 +2,7 @@
 # Single-node disposable test resources. Images must already be loaded.
 set -eo pipefail
 cd "$(dirname "$0")/.."
-NOTPLOY_SOURCE_ONLY=1 source ./install.sh
+company_SOURCE_ONLY=1 source ./install.sh
 SUDO_CMD=""
 base=${1:?pass the source image}
 candidate=${2:?pass the candidate image}
@@ -48,9 +48,9 @@ common=(--detach --no-resolve-image --network "$net" -e HOST=0.0.0.0 --health-in
     --secret "$secret" -e "BETTER_AUTH_SECRET_FILE=/run/secrets/$secret"
     -e "DATABASE_URL=postgres://postgres:fixture@$pg:5432/postgres" -e "REDIS_URL=redis://$cache:6379")
 docker service create "${common[@]}" --name "$api" \
-    --mount "type=volume,source=$vol,target=/etc/notploy" \
-    -e NOTPLOY_ROLE=api -e PORT=4000 -e NOTPLOY_RUN_MIGRATIONS=1 "$base"
-docker service create "${common[@]}" --name "$client" -e NOTPLOY_ROLE=client \
+    --mount "type=volume,source=$vol,target=/etc/company" \
+    -e company_ROLE=api -e PORT=4000 -e company_RUN_MIGRATIONS=1 "$base"
+docker service create "${common[@]}" --name "$client" -e company_ROLE=client \
     -e PORT=3000 -e "API_INTERNAL_URL=http://$api:4000" "$base"
 probe() {
     local svc=$1 id
@@ -67,7 +67,7 @@ probe "$client"
 sql(){ docker exec "$pg" psql -U postgres -At -v ON_ERROR_STOP=1 -c "$1"; }
 sql "insert into \"webServerSettings\" (id, \"letsEncryptEmail\", created_at, updated_at) values ('check','ops@example.org',now(),now())"
 container(){ docker ps -q --filter "label=com.docker.swarm.service.name=$api"; }
-docker exec "$(container)" sh -ec "sha256sum /run/secrets/$secret > /etc/notploy/test-marker"
+docker exec "$(container)" sh -ec "sha256sum /run/secrets/$secret > /etc/company/test-marker"
 service_task_snapshot_dir "$tmp" "$api" "$client"
 for svc in "$api" "$client"; do
     docker service update --detach --no-resolve-image --image "$candidate" "$svc"
@@ -75,7 +75,7 @@ done
 wait_for_services_convergence 180 "$api $client" "$tmp" "$candidate"
 probe "$api"
 probe "$client"
-docker exec "$(container)" sha256sum -c /etc/notploy/test-marker
+docker exec "$(container)" sha256sum -c /etc/company/test-marker
 [[ $(sql "select \"letsEncryptEmail\" from \"webServerSettings\" where id='check'") == ops@example.org ]]
 echo "Upgrade $base -> $candidate: OK"
 
@@ -89,6 +89,6 @@ done
 rc=0
 wait_for_services_convergence 3 "$api $client" "$tmp" "$candidate" 2>"$tmp/rollback.log" || rc=$?
 [[ $rc == 3 ]] || { cat "$tmp/rollback.log" >&2; exit 1; }
-docker exec "$(container)" sha256sum -c /etc/notploy/test-marker
+docker exec "$(container)" sha256sum -c /etc/company/test-marker
 [[ $(sql "select \"letsEncryptEmail\" from \"webServerSettings\" where id='check'") == ops@example.org ]]
 echo "Rollback to $base detected and verified: OK"

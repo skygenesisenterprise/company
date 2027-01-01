@@ -1,4 +1,4 @@
-import { Button, LinkButton } from "@notploy/kumo";
+import { Button, LinkButton } from "@company/kumo";
 import { ArrowSquareOutIcon, PlusIcon } from "@phosphor-icons/react";
 
 export function ButtonBasicDemo() {
@@ -138,12 +138,12 @@ export function ButtonLinkAsButtonDemo() {
         Read Link docs
       </LinkButton>
       <LinkButton
-        href="https://github.com/skygenesisenterprise/notploy"
+        href="https://github.com/skygenesisenterprise/company"
         variant="ghost"
         icon={ArrowSquareOutIcon}
         external
       >
-        Notploy Docs
+        company Docs
       </LinkButton>
     </div>
   );

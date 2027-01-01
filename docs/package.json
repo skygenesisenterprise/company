@@ -1,5 +1,5 @@
 {
-	"name": "@notploy/docs",
+	"name": "@company/docs",
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
@@ -28,7 +28,7 @@
 		"shiki": "4.6.1",
 		"tailwind-merge": "^2.5.4",
 		"takumi-js": "^2.23.2", 
-		"@notploy/react": "workspace:*"
+		"@company/react": "workspace:*"
 	},
 	"devDependencies": {
 		"@tailwindcss/vite": "^4.3.5",

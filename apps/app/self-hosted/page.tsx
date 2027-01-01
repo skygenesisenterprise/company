@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = pageMetadata({
 	title: "Self-Hosted",
 	description:
-		"Run Notploy on your own infrastructure with full control over your servers and deployments.",
+		"Run company on your own infrastructure with full control over your servers and deployments.",
 	path: "/self-hosted",
 });
 

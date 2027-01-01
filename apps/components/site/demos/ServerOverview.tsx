@@ -129,7 +129,7 @@ export function ServerOverview({
 						))}
 					</ul>
 					<p className="text-[11px] leading-relaxed text-muted-foreground">
-						Illustrative example. Notploy manages servers you provide; it does not supply
+						Illustrative example. company manages servers you provide; it does not supply
 						physical servers or cloud regions.
 					</p>
 				</div>

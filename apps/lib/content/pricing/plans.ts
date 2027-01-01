@@ -13,7 +13,7 @@ export const productionPlans: readonly PricingPlan[] = [
 		name: "Self-Hosted",
 		eyebrow: "Open source",
 		description:
-			"Run Notploy on your own infrastructure with full control over your applications, deployments and data.",
+			"Run company on your own infrastructure with full control over your applications, deployments and data.",
 		pricing: {
 			model: "free",
 			currency: "EUR",
@@ -40,7 +40,7 @@ export const productionPlans: readonly PricingPlan[] = [
 		disclaimer:
 			"You provide and manage your own infrastructure. Third-party infrastructure and hosting costs remain your responsibility.",
 		primaryAction: {
-			label: "Install Notploy →",
+			label: "Install company →",
 			href: links.docs.installation,
 			external: true,
 		},
@@ -55,7 +55,7 @@ export const productionPlans: readonly PricingPlan[] = [
 		name: "Cloud",
 		eyebrow: "Managed platform",
 		description:
-			"Focus on your applications while we manage your Notploy control plane.",
+			"Focus on your applications while we manage your company control plane.",
 		pricing: {
 			model: "subscription",
 			currency: "EUR",
@@ -67,7 +67,7 @@ export const productionPlans: readonly PricingPlan[] = [
 		publicationApproved: false,
 		recommended: false,
 		features: [
-			"Hosted Notploy control plane",
+			"Hosted company control plane",
 			"Managed platform updates",
 			"Platform maintenance",
 			"Remote server management",

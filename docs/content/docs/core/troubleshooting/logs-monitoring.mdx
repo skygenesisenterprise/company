@@ -7,12 +7,12 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 ## Logs Not Showing After Changing Application Placement?
 
-If the application runs on a different Swarm node (a worker), the default **Native** log mode can't find its container, because it only looks at containers on the server Notploy is connected to.
+If the application runs on a different Swarm node (a worker), the default **Native** log mode can't find its container, because it only looks at containers on the server company is connected to.
 
 Open the service's **Logs** tab and switch the toggle next to the container selector from **Native** to **Swarm**. Swarm mode reads the logs through the Swarm service (`docker service logs`), which works from the manager for tasks running on any node. It also shows the task error if a task failed to start.
 
 <Callout type="info">
-Metrics come from the Notploy monitoring agent, not from the log viewer. See [Monitoring](/docs/core/monitoring) for how the agent is deployed on each server.
+Metrics come from the company monitoring agent, not from the log viewer. See [Monitoring](/docs/core/monitoring) for how the agent is deployed on each server.
 </Callout>
 
 ## Logs Not Loading When Deploying to a Remote Server?
@@ -26,10 +26,10 @@ To check the server, open **Infrastructure**, select the server, and go to **Doc
 
 ## Monitoring Shows No Data?
 
-Metrics are pushed by the `notploy-agent` service on each server; no inbound port is needed. Open **Infrastructure**, select the server, and go to **Monitoring**:
+Metrics are pushed by the `company-agent` service on each server; no inbound port is needed. Open **Infrastructure**, select the server, and go to **Monitoring**:
 
 - If you see **Monitoring is not set up**, click **Deploy agent**.
 - If the agent hasn't reported or the server shows as down, check that the server is online, then click **Redeploy agent**.
-- If you see **The agent can't reach the panel**, the agent is running but its reports fail, and Notploy shows the error. On self-hosted, remote agents report through Notploy's SSH connection to the server, so check that Notploy can reach the server over SSH, then redeploy the agent.
+- If you see **The agent can't reach the panel**, the agent is running but its reports fail, and company shows the error. On self-hosted, remote agents report through company's SSH connection to the server, so check that company can reach the server over SSH, then redeploy the agent.
 
 See [Monitoring → Troubleshooting](/docs/core/monitoring#troubleshooting) for more.

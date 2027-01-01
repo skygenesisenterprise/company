@@ -10,7 +10,7 @@ import { Info } from "@phosphor-icons/react";
 const KUMO_LABEL_VARIANTS = {};
 const KUMO_LABEL_DEFAULT_VARIANTS = {};
 function labelVariants(_props = {}) {
-	return cn("m-0 text-base font-medium text-notploy-default");
+	return cn("m-0 text-base font-medium text-company-default");
 }
 function labelContentVariants() {
 	return cn("inline-flex items-center gap-1");
@@ -47,7 +47,7 @@ function Label({ children, showOptional = false, optionalLabel, tooltip, tooltip
 	const content = /* @__PURE__ */ jsxs(Fragment, { children: [
 		children,
 		showOptional && /* @__PURE__ */ jsx("span", {
-			className: "font-normal text-notploy-subtle",
+			className: "font-normal text-company-subtle",
 			children: resolvedOptionalLabel
 		}),
 		tooltip && /* @__PURE__ */ jsx(Tooltip, {

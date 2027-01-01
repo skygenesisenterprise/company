@@ -17,10 +17,10 @@ export const Route = createRootRoute({
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{ title: siteTitle },
 			{ name: "description", content: siteDescription },
-			{ name: "author", content: "Notploy Team" },
+			{ name: "author", content: "company Team" },
 			{
 				name: "keywords",
-				content: "notploy,deployment,docker,hosting,devops,open source",
+				content: "company,deployment,docker,hosting,devops,open source",
 			},
 			{ property: "og:title", content: siteTitle },
 			{
@@ -87,7 +87,7 @@ function RootDocument({ children }: { children: ReactNode }) {
 		<html
 			lang="en"
 			className="dark"
-			data-notploy-mode="dark"
+			data-company-mode="dark"
 			suppressHydrationWarning
 		>
 			<head>

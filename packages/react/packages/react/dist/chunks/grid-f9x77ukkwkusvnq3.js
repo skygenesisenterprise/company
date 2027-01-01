@@ -69,7 +69,7 @@ function gridVariants({ variant, gap = KUMO_GRID_DEFAULT_VARIANTS.gap } = {}) {
 	return cn("grid", variant && resolveVariant(KUMO_GRID_VARIANTS.variant, variant, "2up").classes, resolveVariant(KUMO_GRID_VARIANTS.gap, gap, KUMO_GRID_DEFAULT_VARIANTS.gap).classes);
 }
 function gridItemVariants({ variant, mobileDivider } = {}) {
-	return cn(mobileDivider && variant === "4up" && "border-b border-notploy-hairline pb-8 md:border-b-0 md:pb-0");
+	return cn(mobileDivider && variant === "4up" && "border-b border-company-hairline pb-8 md:border-b-0 md:pb-0");
 }
 /**
 * Responsive CSS grid layout container with preset column configurations.

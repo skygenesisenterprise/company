@@ -24,11 +24,11 @@ declare const KUMO_INPUT_VARIANTS: {
   };
   readonly variant: {
     readonly default: {
-      readonly classes: "focus:ring-notploy-focus/50 focus:ring-[1.5px]";
+      readonly classes: "focus:ring-company-focus/50 focus:ring-[1.5px]";
       readonly description: "Default input appearance";
     };
     readonly error: {
-      readonly classes: "!ring-notploy-danger focus:ring-notploy-danger/50 focus:ring-[1.5px]";
+      readonly classes: "!ring-company-danger focus:ring-company-danger/50 focus:ring-[1.5px]";
       readonly description: "Error state for validation failures";
     };
   };

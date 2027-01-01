@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { InputGroup, Loader } from "@notploy/kumo";
+import { InputGroup, Loader } from "@company/kumo";
 import {
   MagnifyingGlassIcon,
   CheckCircleIcon,

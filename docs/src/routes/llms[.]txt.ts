@@ -12,9 +12,9 @@ export const Route = createFileRoute("/llms.txt")({
 				);
 
 				const lines = [
-					"# Notploy Documentation",
+					"# company Documentation",
 					"",
-					"> Notploy is an open-source, self-hostable Platform as a Service (PaaS) that simplifies the deployment and management of applications, databases, and services.",
+					"> company is an open-source, self-hostable Platform as a Service (PaaS) that simplifies the deployment and management of applications, databases, and services.",
 					"",
 					"## Docs",
 					"",

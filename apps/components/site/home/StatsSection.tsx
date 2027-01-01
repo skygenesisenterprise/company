@@ -13,14 +13,14 @@ const ICONS: ReactNode[] = [
 export function StatsSection() {
 	return (
 		<LandingSection
-			ariaLabel="Notploy in numbers"
+			ariaLabel="company in numbers"
 			bg={<SectionBg pattern="diag" accent="#fb923c" />}
 		>
 			<LandingHeading
 				label="Facts"
 				accent="#fb923c"
 				title="Numbers from the repository."
-				description="A few verifiable facts about the Notploy project: blueprints, database engines, Git providers and deployment options."
+				description="A few verifiable facts about the company project: blueprints, database engines, Git providers and deployment options."
 			/>
 			<div className="mt-14 grid grid-cols-1 overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-2 lg:grid-cols-4">
 				{homeStats.map((stat, index) => (

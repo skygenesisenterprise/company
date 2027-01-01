@@ -71,7 +71,7 @@ export function select(tag, sha, allPlatforms = true) {
 	if (product.release_latest && !prerelease) tags.push("latest");
 	return {
 		matrix, tags, product, version, prerelease,
-		title: ["Notploy", product.release_name, version].filter(Boolean).join(" "),
+		title: ["company", product.release_name, version].filter(Boolean).join(" "),
 	};
 }
 

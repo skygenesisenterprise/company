@@ -1,19 +1,19 @@
 /**
- * Notploy — animation layer
+ * company — animation layer
  *
  * Keyframes and small animation utilities. All motion is functional and
  * respects `prefers-reduced-motion` (handled both here and in
  * `core/accessibility.css`).
  */
 @theme {
-  --animate-notploy-refresh: notploy-refresh 0.5s ease-in-out infinite;
-  --animate-notploy-skeleton: notploy-shimmer 1.5s ease-in-out infinite;
-  --animate-notploy-toast-bump: notploy-toast-bump 0.4s
+  --animate-company-refresh: company-refresh 0.5s ease-in-out infinite;
+  --animate-company-skeleton: company-shimmer 1.5s ease-in-out infinite;
+  --animate-company-toast-bump: company-toast-bump 0.4s
     cubic-bezier(0.34, 1.56, 0.64, 1);
-  --animate-notploy-bounce-in: notploy-bounce-in 0.4s ease-out;
+  --animate-company-bounce-in: company-bounce-in 0.4s ease-out;
 }
 
-@keyframes notploy-skeleton {
+@keyframes company-skeleton {
   0% {
     background-position: 200% 0;
   }
@@ -22,25 +22,25 @@
   }
 }
 
-@keyframes notploy-refresh {
+@keyframes company-refresh {
   to {
     transform: rotate(360deg) scale(0.9);
   }
 }
 
-@keyframes notploy-right {
+@keyframes company-right {
   to {
     transform: translateX(100%);
   }
 }
 
-@keyframes notploy-float {
+@keyframes company-float {
   to {
     transform: translate(5px, 15px);
   }
 }
 
-@keyframes notploy-bounce-in {
+@keyframes company-bounce-in {
   0% {
     transform: scale(0.6);
     opacity: 0;
@@ -54,7 +54,7 @@
   }
 }
 
-@keyframes notploy-shimmer {
+@keyframes company-shimmer {
   0% {
     transform: translateX(-100%);
   }
@@ -63,7 +63,7 @@
   }
 }
 
-@keyframes notploy-toast-bump {
+@keyframes company-toast-bump {
   0% {
     transform: scale(1);
   }
@@ -76,7 +76,7 @@
 }
 
 /* Identical to toast-bump: switching names lets repeated bumps replay. */
-@keyframes notploy-toast-bump-alternate {
+@keyframes company-toast-bump-alternate {
   0% {
     transform: scale(1);
   }
@@ -88,7 +88,7 @@
   }
 }
 
-@keyframes notploy-clipboard-toast-bump {
+@keyframes company-clipboard-toast-bump {
   0% {
     transform: scale(1);
   }
@@ -101,48 +101,48 @@
 }
 
 @layer utilities {
-  .notploy-animate-refresh {
-    animation: notploy-refresh 1s linear infinite;
+  .company-animate-refresh {
+    animation: company-refresh 1s linear infinite;
   }
 
-  .notploy-animate-bounce-in {
-    animation: notploy-bounce-in 0.4s ease-out;
+  .company-animate-bounce-in {
+    animation: company-bounce-in 0.4s ease-out;
   }
 
-  .notploy-animate-toast-bump {
-    animation: notploy-toast-bump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  .company-animate-toast-bump {
+    animation: company-toast-bump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     transform-origin: center;
   }
 
-  .notploy-animate-toast-bump-alternate {
-    animation: notploy-toast-bump-alternate 0.4s
+  .company-animate-toast-bump-alternate {
+    animation: company-toast-bump-alternate 0.4s
       cubic-bezier(0.34, 1.56, 0.64, 1);
     transform-origin: center;
   }
 
-  .notploy-animate-clipboard-toast-bump {
-    animation: notploy-clipboard-toast-bump 0.35s
+  .company-animate-clipboard-toast-bump {
+    animation: company-clipboard-toast-bump 0.35s
       cubic-bezier(0.34, 1.56, 0.64, 1);
     transform-origin: center;
   }
 
-  .notploy-float {
-    animation: notploy-float 5s linear infinite alternate;
+  .company-float {
+    animation: company-float 5s linear infinite alternate;
   }
 
-  .notploy-chart-shimmer {
-    animation: notploy-shimmer 1.8s ease-in-out infinite;
+  .company-chart-shimmer {
+    animation: company-shimmer 1.8s ease-in-out infinite;
     transform-box: fill-box;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .notploy-animate-refresh,
-    .notploy-animate-bounce-in,
-    .notploy-animate-toast-bump,
-    .notploy-animate-toast-bump-alternate,
-    .notploy-animate-clipboard-toast-bump,
-    .notploy-float,
-    .notploy-chart-shimmer {
+    .company-animate-refresh,
+    .company-animate-bounce-in,
+    .company-animate-toast-bump,
+    .company-animate-toast-bump-alternate,
+    .company-animate-clipboard-toast-bump,
+    .company-float,
+    .company-chart-shimmer {
       animation: none;
     }
   }

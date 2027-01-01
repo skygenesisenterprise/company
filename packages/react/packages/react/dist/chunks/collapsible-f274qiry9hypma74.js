@@ -41,8 +41,8 @@ CollapsibleRoot.displayName = "Collapsible.Root";
 const CollapsibleTrigger = forwardRef(({ className, ...props }, ref) => {
 	return /* @__PURE__ */ jsx(CollapsibleTrigger$1, {
 		ref,
-		"data-notploy-component": "Collapsible",
-		"data-notploy-part": "trigger",
+		"data-company-component": "Collapsible",
+		"data-company-part": "trigger",
 		className: cn("cursor-pointer", className),
 		...props
 	});
@@ -83,9 +83,9 @@ CollapsiblePanel.displayName = "Collapsible.Panel";
 const CollapsibleDefaultTrigger = forwardRef(({ children, className }, ref) => {
 	return /* @__PURE__ */ jsxs(CollapsibleTrigger$1, {
 		ref,
-		"data-notploy-component": "Collapsible",
-		"data-notploy-part": "default-trigger",
-		className: cn("m-0 border-none bg-transparent p-0 shadow-none", "flex cursor-pointer items-center gap-1 text-base font-medium text-notploy-default select-none", className),
+		"data-company-component": "Collapsible",
+		"data-company-part": "default-trigger",
+		className: cn("m-0 border-none bg-transparent p-0 shadow-none", "flex cursor-pointer items-center gap-1 text-base font-medium text-company-default select-none", className),
 		children: [/* @__PURE__ */ jsx("span", { children }), /* @__PURE__ */ jsx("span", {
 			className: "inline-grid w-4 shrink-0 place-items-center",
 			children: /* @__PURE__ */ jsx(CaretDownIcon, {
@@ -118,7 +118,7 @@ const CollapsibleDefaultPanel = forwardRef(({ children, className, ...props }, r
 		className: cn("h-[var(--collapsible-panel-height)] overflow-hidden transition-[height,opacity] duration-100 ease-out data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 [&[hidden]:not([hidden='until-found'])]:hidden", className),
 		...props,
 		children: /* @__PURE__ */ jsx("div", {
-			className: "my-2 space-y-4 border-l-2 border-notploy-fill py-1 pr-1 pl-4",
+			className: "my-2 space-y-4 border-l-2 border-company-fill py-1 pr-1 pl-4",
 			children
 		})
 	});

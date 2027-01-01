@@ -18,7 +18,7 @@ function resolveCopyValue(children, value) {
 const KUMO_INLINE_COPY_TEXT_VARIANTS = {};
 const KUMO_INLINE_COPY_TEXT_DEFAULT_VARIANTS = {};
 /** Base classes shared by every InlineCopyText. */
-const KUMO_INLINE_COPY_TEXT_STYLING = { baseClasses: "group/inline-copy flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent p-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand" };
+const KUMO_INLINE_COPY_TEXT_STYLING = { baseClasses: "group/inline-copy flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent p-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand" };
 /**
 * Compact, borderless copy control for IDs and other short values displayed
 * inline or inside dense table cells.
@@ -52,7 +52,7 @@ const InlineCopyText = forwardRef(({ children, value, variant = "mono-secondary"
 			console.warn("Clipboard copy failed", error);
 		}
 	}, [onCopy, valueToCopy]);
-	const textHoverClasses = variant === "mono-secondary" ? "group-hover/inline-copy:text-notploy-default group-focus-visible/inline-copy:text-notploy-default" : void 0;
+	const textHoverClasses = variant === "mono-secondary" ? "group-hover/inline-copy:text-company-default group-focus-visible/inline-copy:text-company-default" : void 0;
 	const renderedText = variant === "mono" || variant === "mono-secondary" ? /* @__PURE__ */ jsx(Text, {
 		as,
 		size: size === "lg" ? size : void 0,
@@ -73,7 +73,7 @@ const InlineCopyText = forwardRef(({ children, value, variant = "mono-secondary"
 		...props,
 		ref,
 		type: "button",
-		"data-notploy-component": "InlineCopyText",
+		"data-company-component": "InlineCopyText",
 		className: cn(KUMO_INLINE_COPY_TEXT_STYLING.baseClasses, className),
 		onClick: (event) => {
 			onClick?.(event);

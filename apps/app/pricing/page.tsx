@@ -20,7 +20,7 @@ import { pageMetadata } from "@/lib/domain/queries";
 export const metadata: Metadata = pageMetadata({
 	title: "Pricing",
 	description:
-		"Compare Notploy Self-Hosted, Cloud and Enterprise deployment options. Explore platform features, infrastructure requirements and available support.",
+		"Compare company Self-Hosted, Cloud and Enterprise deployment options. Explore platform features, infrastructure requirements and available support.",
 	path: "/pricing",
 });
 

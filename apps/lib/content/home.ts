@@ -33,7 +33,7 @@ export const homeSectionOrder = [
 export const homeHero = {
 	announcement: {
 		label: "Open source",
-		text: "Explore Notploy on GitHub",
+		text: "Explore company on GitHub",
 		href: links.github,
 		external: true,
 	},
@@ -47,8 +47,8 @@ export const homeHero = {
 } as const;
 
 export const installSection = {
-	command: "curl -sSL https://notploy.com/install.sh | sh",
-	label: "Install Notploy on a Linux server",
+	command: "curl -sSL https://company.com/install.sh | sh",
+	label: "Install company on a Linux server",
 	note: "Run as root on a supported Linux distribution. Docker is installed automatically if it is missing.",
 	prerequisites: { href: links.docs.installation, label: "Installation requirements", external: true },
 	docs: { href: links.docs.installation, label: "Installation guide", external: true },
@@ -59,7 +59,7 @@ export const installSection = {
 /* -------------------------------------------------------------------------- */
 
 export const technologySection = {
-	label: "Technologies used by Notploy",
+	label: "Technologies used by company",
 	logos: [
 		{ name: "Docker", src: "/logos/docker.svg" },
 		{ name: "Docker Compose", src: "/logos/docker.svg" },
@@ -82,7 +82,7 @@ export const technologySection = {
 /* -------------------------------------------------------------------------- */
 
 export const platformSection = {
-	eyebrow: "The Notploy platform",
+	eyebrow: "The company platform",
 	title: "Everything you need to run your applications.",
 	description:
 		"From your first deployment to a multi-server infrastructure, manage your applications and services from a unified platform.",
@@ -140,7 +140,7 @@ export const deploymentWorkflow = {
 	eyebrow: "Build and deploy",
 	title: "Push code.\nGet a running app.",
 	description:
-		"Connect a repository, choose how to build it, and let Notploy create, deploy and track the application on your server.",
+		"Connect a repository, choose how to build it, and let company create, deploy and track the application on your server.",
 	points: [
 		{ title: "Any Git source", description: "GitHub, GitLab, Bitbucket, Gitea or a Docker image." },
 		{ title: "Any build method", description: "Dockerfile, Nixpacks, Railpack or Buildpacks." },
@@ -306,13 +306,13 @@ export const databaseSection = {
 		{ name: "Redis", description: "In-memory data store for caching and queues." },
 	],
 	capabilities: [
-		"Create databases on the Notploy server or a remote server",
+		"Create databases on the company server or a remote server",
 		"Configure connections and credentials for each database",
 		"Use persistent volumes for database storage",
 		"Schedule backups to supported storage destinations",
 		"Restore backups when you need to recover data",
 	],
-	note: "Databases run on the servers you control. Notploy does not provide a managed database service that hosts your data for you.",
+	note: "Databases run on the servers you control. company does not provide a managed database service that hosts your data for you.",
 	preview: [
 		{ name: "postgresql", engine: "PostgreSQL", status: "Running", detail: "production-01 · volume 8 GB" },
 		{ name: "valkey", engine: "Redis", status: "Running", detail: "production-01 · cache" },
@@ -330,7 +330,7 @@ export const infrastructureSection = {
 	eyebrow: "Infrastructure",
 	title: "One platform. Multiple servers.",
 	description:
-		"Run Notploy on a single server, connect remote servers over SSH, or join nodes to a Docker Swarm cluster as your infrastructure grows.",
+		"Run company on a single server, connect remote servers over SSH, or join nodes to a Docker Swarm cluster as your infrastructure grows.",
 	points: [
 		{ title: "Local + remote", description: "Run the control plane locally and add servers over SSH." },
 		{ title: "Docker hosts", description: "Inspect and manage containers on every server." },
@@ -338,7 +338,7 @@ export const infrastructureSection = {
 		{ title: "Per-server view", description: "Track resources and choose deployment destinations." },
 	] satisfies HomePoint[],
 	capabilities: [
-		"Local server for the Notploy control plane and applications",
+		"Local server for the company control plane and applications",
 		"Remote servers managed over SSH",
 		"Docker hosts and container management",
 		"Docker Swarm clusters for replication",
@@ -346,12 +346,12 @@ export const infrastructureSection = {
 		"Deployment destinations per application",
 	],
 	servers: [
-		{ name: "production-01", role: "Notploy server", cpu: "38%", memory: "6.2 / 16 GB", storage: "94 / 240 GB", services: 7 },
+		{ name: "production-01", role: "company server", cpu: "38%", memory: "6.2 / 16 GB", storage: "94 / 240 GB", services: 7 },
 		{ name: "production-02", role: "Remote server", cpu: "52%", memory: "9.8 / 16 GB", storage: "71 / 240 GB", services: 5 },
 		{ name: "staging-01", role: "Remote server", cpu: "14%", memory: "2.1 / 8 GB", storage: "32 / 120 GB", services: 3 },
 		{ name: "development-01", role: "Remote server", cpu: "9%", memory: "1.4 / 8 GB", storage: "18 / 120 GB", services: 2 },
 	],
-	note: "Illustrative values. Notploy manages servers you provide; it does not sell physical servers, virtual machines or cloud regions.",
+	note: "Illustrative values. company manages servers you provide; it does not sell physical servers, virtual machines or cloud regions.",
 	docs: { href: links.docs.deploymentOptions, label: "Deployment options", external: true },
 	serversDocs: { href: links.docs.remoteServers, label: "Remote servers", external: true },
 } as const;
@@ -435,23 +435,23 @@ export const observabilitySection = {
 
 export const developerToolsSection = {
 	eyebrow: "Developer tools",
-	title: "Notploy in your workflow.",
+	title: "company in your workflow.",
 	description:
-		"Manage Notploy from the dashboard, the CLI, the HTTP API or your CI pipeline. Every client uses the same API.",
+		"Manage company from the dashboard, the CLI, the HTTP API or your CI pipeline. Every client uses the same API.",
 	tabs: [
 		{
 			id: "cli",
 			label: "CLI",
 			description: "Every API action from your terminal or CI pipeline.",
 			file: "terminal",
-			install: "npm install -g @notploy/cli",
-			example: `npm install -g @notploy/cli
+			install: "npm install -g @company/cli",
+			example: `npm install -g @company/cli
 
 # Authenticate with your instance
-notploy auth -u https://panel.example.com -t YOUR_API_KEY
+company auth -u https://panel.example.com -t YOUR_API_KEY
 
 # Deploy an application
-notploy application deploy --applicationId app123`,
+company application deploy --applicationId app123`,
 			docs: { href: links.docs.cli, label: "CLI documentation", external: true },
 		},
 		{
@@ -486,9 +486,9 @@ notploy application deploy --applicationId app123`,
 			description: "Run deployment steps from a GitHub Actions workflow.",
 			file: ".github/workflows/deploy.yml",
 			install: "uses: actions/checkout@v4",
-			example: `- name: Trigger Notploy deployment
+			example: `- name: Trigger company deployment
   run: |
-    curl -X POST "$NOTPLOY_WEBHOOK_URL" \\
+    curl -X POST "$company_WEBHOOK_URL" \\
       -H "Content-Type: application/json"`,
 			docs: { href: links.githubActions, label: "Workflow examples on GitHub", external: true },
 		},
@@ -534,22 +534,22 @@ export const templatesSection = {
 export const finalCta = {
 	eyebrow: "Start here",
 	title: "Ready to deploy?",
-	description: "Start managing your applications and infrastructure with Notploy.",
+	description: "Start managing your applications and infrastructure with company.",
 	primary: { href: "/get-started", label: "Get started" },
 	secondary: { href: links.docs.home, label: "Read the documentation", external: true },
 } as const;
 
 export const deploymentOptionsSection = {
 	eyebrow: "Deployment options",
-	title: "Choose how you run Notploy.",
+	title: "Choose how you run company.",
 	description:
-		"Notploy Self-Hosted and Notploy Cloud use the same platform. The difference is who hosts the control plane.",
+		"company Self-Hosted and company Cloud use the same platform. The difference is who hosts the control plane.",
 	options: [
 		{
 			id: "self-hosted",
-			name: "Notploy Self-Hosted",
+			name: "company Self-Hosted",
 			description:
-				"Run Notploy on your own infrastructure with full control over your servers and deployments.",
+				"Run company on your own infrastructure with full control over your servers and deployments.",
 			points: [
 				"Open-source software under Apache-2.0",
 				"Runs on your own server or VPS",
@@ -557,25 +557,25 @@ export const deploymentOptionsSection = {
 				"Full control over your infrastructure",
 				"Community resources on GitHub and Discord",
 			],
-			primary: { href: "/#install", label: "Install Notploy" },
+			primary: { href: "/#install", label: "Install company" },
 			secondary: { href: links.docs.installation, label: "Installation guide", external: true },
 		},
 		{
 			id: "cloud",
-			name: "Notploy Cloud",
+			name: "company Cloud",
 			description:
-				"Use a hosted Notploy control plane to manage your deployments without maintaining the platform yourself.",
+				"Use a hosted company control plane to manage your deployments without maintaining the platform yourself.",
 			points: [
-				"The control plane (dashboard and management layer) is hosted by Notploy",
+				"The control plane (dashboard and management layer) is hosted by company",
 				"Applications run on servers you bring or on managed servers",
 				"Suitable when you do not want to operate the dashboard yourself",
 				"Same platform and API as Self-Hosted",
 			],
-			primary: { href: links.app, label: "Open Notploy Cloud", external: true },
-			secondary: { href: links.docs.cloud, label: "About Notploy Cloud", external: true },
+			primary: { href: links.app, label: "Open company Cloud", external: true },
+			secondary: { href: links.docs.cloud, label: "About company Cloud", external: true },
 		},
 	],
-	note: "Hosting the Notploy control plane is separate from hosting your applications. Choose a server for your applications independently.",
+	note: "Hosting the company control plane is separate from hosting your applications. Choose a server for your applications independently.",
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -586,7 +586,7 @@ export const openSourceSection = {
 	eyebrow: "Open source",
 	title: "Open source. Built for your infrastructure.",
 	description:
-		"Notploy is developed in the open by Sky Genesis Enterprise. Read the source, follow releases, report issues or contribute to the project.",
+		"company is developed in the open by Sky Genesis Enterprise. Read the source, follow releases, report issues or contribute to the project.",
 	license: "Apache-2.0",
 	links: [
 		{ label: "Source code", href: links.github, description: "The full repository on GitHub", external: true },
@@ -741,19 +741,19 @@ export const homeStats = [
 
 export const homeFaqs: FaqEntry[] = [
 	{
-		question: "What is Notploy?",
+		question: "What is company?",
 		answer:
-			"Notploy is an open-source platform for deploying and managing Docker applications, databases, Docker Compose projects and servers from one dashboard or API.",
+			"company is an open-source platform for deploying and managing Docker applications, databases, Docker Compose projects and servers from one dashboard or API.",
 	},
 	{
-		question: "Is Notploy open source?",
+		question: "Is company open source?",
 		answer:
-			"Yes. The core platform is licensed under Apache-2.0. The source code is available on GitHub at github.com/skygenesisenterprise/notploy.",
+			"Yes. The core platform is licensed under Apache-2.0. The source code is available on GitHub at github.com/skygenesisenterprise/company.",
 	},
 	{
-		question: "Can I install Notploy on my own server?",
+		question: "Can I install company on my own server?",
 		answer:
-			"Yes. Run the installation command on a Linux server and open the dashboard in your browser to complete setup. Notploy can also run on remote servers and Docker Swarm clusters.",
+			"Yes. Run the installation command on a Linux server and open the dashboard in your browser to complete setup. company can also run on remote servers and Docker Swarm clusters.",
 	},
 	{
 		question: "What are the installation requirements?",
@@ -761,9 +761,9 @@ export const homeFaqs: FaqEntry[] = [
 			"A supported Linux server with root access, ports 80 and 443 available, and enough memory for the applications you build. Docker is installed automatically if it is missing. See the installation guide for the recommended resources.",
 	},
 	{
-		question: "Does Notploy support Docker Compose?",
+		question: "Does company support Docker Compose?",
 		answer:
-			"Yes. Notploy can deploy Docker Compose projects and Docker Swarm stacks from a Compose file in your repository.",
+			"Yes. company can deploy Docker Compose projects and Docker Swarm stacks from a Compose file in your repository.",
 	},
 	{
 		question: "Can I connect multiple servers?",
@@ -773,32 +773,32 @@ export const homeFaqs: FaqEntry[] = [
 	{
 		question: "Can I deploy applications from GitHub?",
 		answer:
-			"Yes. Notploy supports GitHub, GitLab, Bitbucket, Gitea and other Git sources, as well as container images. Pushes can trigger automatic deployments.",
+			"Yes. company supports GitHub, GitLab, Bitbucket, Gitea and other Git sources, as well as container images. Pushes can trigger automatic deployments.",
 	},
 	{
-		question: "How does Notploy handle domains and HTTPS?",
+		question: "How does company handle domains and HTTPS?",
 		answer:
-			"Add a domain to an application or Compose service and Traefik routes traffic to it. Notploy can issue Let's Encrypt certificates automatically or use certificates you upload.",
+			"Add a domain to an application or Compose service and Traefik routes traffic to it. company can issue Let's Encrypt certificates automatically or use certificates you upload.",
 	},
 	{
-		question: "Can I manage databases with Notploy?",
+		question: "Can I manage databases with company?",
 		answer:
-			"Yes. Notploy supports PostgreSQL, MySQL, MariaDB, MongoDB and Redis, with persistent storage and scheduled backups. Databases run on your own servers.",
+			"Yes. company supports PostgreSQL, MySQL, MariaDB, MongoDB and Redis, with persistent storage and scheduled backups. Databases run on your own servers.",
 	},
 	{
 		question: "What is the difference between Self-Hosted and Cloud?",
 		answer:
-			"With Self-Hosted, you run the Notploy control plane on your own infrastructure. With Notploy Cloud, the control plane is hosted for you while your applications run on servers you bring or manage.",
+			"With Self-Hosted, you run the company control plane on your own infrastructure. With company Cloud, the control plane is hosted for you while your applications run on servers you bring or manage.",
 	},
 	{
 		question: "Do I need a Sky Genesis Enterprise account?",
 		answer:
-			"No. Self-Hosted Notploy is independent and does not require an account with Sky Genesis Enterprise.",
+			"No. Self-Hosted company is independent and does not require an account with Sky Genesis Enterprise.",
 	},
 	{
 		question: "Where can I find the documentation?",
 		answer:
-			"The documentation is available at docs.notploy.com. It covers installation, applications, Docker Compose, databases, servers, domains and the API.",
+			"The documentation is available at docs.company.com. It covers installation, applications, Docker Compose, databases, servers, domains and the API.",
 	},
 ];
 

@@ -111,7 +111,7 @@ async function createServerHighlighter(options) {
 *
 * @example
 * ```tsx
-* import { highlightCode, CodeBlock } from "@notploy/kumo/code/server";
+* import { highlightCode, CodeBlock } from "@company/kumo/code/server";
 *
 * export default async function Page() {
 *   const html = await highlightCode(`const x = 1;`, "tsx");
@@ -135,13 +135,13 @@ async function createServerHighlighter(options) {
 * ```
 */
 function CodeBlock({ html, className }) {
-	const containerClass = className ? `group relative w-full min-w-0 rounded-md border border-notploy-fill bg-notploy-base ${className}` : "group relative w-full min-w-0 rounded-md border border-notploy-fill bg-notploy-base";
+	const containerClass = className ? `group relative w-full min-w-0 rounded-md border border-company-fill bg-company-base ${className}` : "group relative w-full min-w-0 rounded-md border border-company-fill bg-company-base";
 	return /* @__PURE__ */ jsx("div", {
 		className: containerClass,
 		children: /* @__PURE__ */ jsx("div", {
 			className: "overflow-x-auto",
 			children: /* @__PURE__ */ jsx("div", {
-				className: "notploy-shiki [&>pre]:p-4 [&>pre]:font-mono [&>pre]:text-sm [&>pre]:leading-relaxed",
+				className: "company-shiki [&>pre]:p-4 [&>pre]:font-mono [&>pre]:text-sm [&>pre]:leading-relaxed",
 				dangerouslySetInnerHTML: { __html: html }
 			})
 		})

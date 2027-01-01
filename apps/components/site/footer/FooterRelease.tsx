@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import {
 	footerRelease,
 	formatFooterRelease,

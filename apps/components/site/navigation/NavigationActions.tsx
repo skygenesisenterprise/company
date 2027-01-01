@@ -1,6 +1,6 @@
 "use client";
 
-import { Link, LinkButton } from "@notploy/react";
+import { Link, LinkButton } from "@company/react";
 import { ChevronRight } from "lucide-react";
 import { headerActions } from "@/lib/content/navigation";
 import { GithubStars } from "../GithubStars";
@@ -18,7 +18,7 @@ export function NavigationActions() {
 					variant="plain"
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label="Join Notploy on Discord"
+					aria-label="Join company on Discord"
 					className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground no-underline transition-colors hover:bg-muted hover:text-foreground"
 				>
 					<svg

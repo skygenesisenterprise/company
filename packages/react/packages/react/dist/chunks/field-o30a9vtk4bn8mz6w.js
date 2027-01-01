@@ -51,7 +51,7 @@ function Field({ children, label, required, labelTooltip, error, description, co
 		className: fieldVariants({ controlFirst }),
 		children: [
 			!hideLabel && hasLabelContent && /* @__PURE__ */ jsx(FieldLabel, {
-				className: "m-0 text-base font-medium text-notploy-default select-none",
+				className: "m-0 text-base font-medium text-company-default select-none",
 				children: /* @__PURE__ */ jsx(Label, {
 					showOptional,
 					tooltip: labelTooltip,
@@ -61,11 +61,11 @@ function Field({ children, label, required, labelTooltip, error, description, co
 			}),
 			children,
 			error ? /* @__PURE__ */ jsx(FieldError, {
-				className: cn("text-sm leading-snug text-notploy-danger", "col-span-full"),
+				className: cn("text-sm leading-snug text-company-danger", "col-span-full"),
 				match: error.match,
 				children: error.message
 			}) : description && /* @__PURE__ */ jsx(FieldDescription, {
-				className: cn("text-sm leading-snug text-notploy-subtle", "col-span-full"),
+				className: cn("text-sm leading-snug text-company-subtle", "col-span-full"),
 				children: description
 			})
 		]

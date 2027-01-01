@@ -17,7 +17,7 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		shortDescription:
 			"Deploy applications from Git repositories or container images.",
 		description:
-			"Notploy creates and manages application containers on the Docker server you choose. Connect a repository or point to a container image, configure the runtime, and follow each deployment from build to running state.",
+			"company creates and manages application containers on the Docker server you choose. Connect a repository or point to a container image, configure the runtime, and follow each deployment from build to running state.",
 		icon: "rocket",
 		heroTitle: "From source code to a running application.",
 		heroDescription:
@@ -43,15 +43,15 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		integrations: ["GitHub, GitLab, Bitbucket and Gitea repositories", "Public and private container registries", "Traefik routing and automatic TLS"],
 		faq: [
 			{ question: "Which sources can I deploy from?", answer: "You can deploy from a connected Git repository or from a container image. Git providers include GitHub, GitLab, Bitbucket and Gitea." },
-			{ question: "Which build methods does Notploy support?", answer: "Applications can use a Dockerfile, Nixpacks, Railpack or Buildpacks. Prebuilt images skip the build step." },
-			{ question: "Where does the application run?", answer: "Applications run as containers on a Docker server that you connect to Notploy, local or remote." },
+			{ question: "Which build methods does company support?", answer: "Applications can use a Dockerfile, Nixpacks, Railpack or Buildpacks. Prebuilt images skip the build step." },
+			{ question: "Where does the application run?", answer: "Applications run as containers on a Docker server that you connect to company, local or remote." },
 		],
 		availability: availability("Applications run on Docker servers that you provide."),
 		documentationUrl: links.docs.applications,
 		demoId: "applications",
 		relatedProducts: ["deployments", "environments", "domains", "monitoring"],
 		searchAliases: ["app", "git deploy", "container image", "deployment"],
-		seo: { title: "Applications", description: "Deploy applications from Git repositories or container images with Notploy." },
+		seo: { title: "Applications", description: "Deploy applications from Git repositories or container images with company." },
 		published: true,
 	},
 	{
@@ -62,7 +62,7 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/docker-compose",
 		shortDescription: "Deploy multi-service stacks from a Docker Compose file.",
 		description:
-			"Deploy a multi-service application from a Compose file in your repository. Services, networks, volumes and environment variables are created on the server you select. Notploy tracks the stack as one deployment unit.",
+			"Deploy a multi-service application from a Compose file in your repository. Services, networks, volumes and environment variables are created on the server you select. company tracks the stack as one deployment unit.",
 		icon: "layers",
 		heroTitle: "Deploy your entire stack with Docker Compose.",
 		heroDescription:
@@ -87,16 +87,16 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		],
 		integrations: ["Git repositories containing a Compose file", "Traefik reverse proxy", "Docker volumes and networks"],
 		faq: [
-			{ question: "Do I need a repository to deploy a Compose stack?", answer: "Notploy can deploy from a Compose file in a repository or from a Compose definition. A repository lets you version the file and redeploy changes." },
+			{ question: "Do I need a repository to deploy a Compose stack?", answer: "company can deploy from a Compose file in a repository or from a Compose definition. A repository lets you version the file and redeploy changes." },
 			{ question: "Are data volumes kept when the stack is updated?", answer: "Named volumes are separate from service containers. A stack update recreates services while existing named volumes remain available." },
-			{ question: "Can I deploy Compose services to Swarm?", answer: "Notploy supports Docker Compose projects and Docker Swarm stacks. The available deployment target depends on the connected server or cluster." },
+			{ question: "Can I deploy Compose services to Swarm?", answer: "company supports Docker Compose projects and Docker Swarm stacks. The available deployment target depends on the connected server or cluster." },
 		],
 		availability: availability("Compose stacks run on Docker servers that you provide."),
 		documentationUrl: links.docs.compose,
 		demoId: "docker-compose",
 		relatedProducts: ["applications", "databases", "networks", "storage"],
 		searchAliases: ["compose", "stack", "yaml", "multi service"],
-		seo: { title: "Docker Compose", description: "Deploy multi-service Docker Compose stacks on your own servers with Notploy." },
+		seo: { title: "Docker Compose", description: "Deploy multi-service Docker Compose stacks on your own servers with company." },
 		published: true,
 	},
 	{
@@ -107,7 +107,7 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/databases",
 		shortDescription: "Run databases alongside your applications on your servers.",
 		description:
-			"Create and configure PostgreSQL, MySQL, MariaDB, MongoDB and Redis on the Notploy server or a remote server. Connect applications, use persistent volumes for storage and configure scheduled backups.",
+			"Create and configure PostgreSQL, MySQL, MariaDB, MongoDB and Redis on the company server or a remote server. Connect applications, use persistent volumes for storage and configure scheduled backups.",
 		icon: "database",
 		heroTitle: "Run databases alongside your applications.",
 		heroDescription:
@@ -120,7 +120,7 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		],
 		workflow: [
 			{ title: "Choose the engine", description: "Select PostgreSQL, MySQL, MariaDB, MongoDB or Redis." },
-			{ title: "Select the server", description: "Use the local Notploy server or a connected remote server." },
+			{ title: "Select the server", description: "Use the local company server or a connected remote server." },
 			{ title: "Configure access", description: "Set the database name, user, password and persistent volume." },
 			{ title: "Connect and protect", description: "Share the connection with applications and schedule backups." },
 		],
@@ -132,16 +132,16 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		],
 		integrations: ["Applications and Docker Compose services", "Persistent Docker volumes", "Backup destinations configured for your server"],
 		faq: [
-			{ question: "Which database engines are supported?", answer: "Notploy supports PostgreSQL, MySQL, MariaDB, MongoDB and Redis." },
-			{ question: "Does Notploy host my database?", answer: "No. Databases run on your own Notploy server or a remote server that you connect. Notploy manages deployment and configuration." },
-			{ question: "Can I restore a database backup?", answer: "Notploy includes backup and restoration workflows. The available destination and retention depend on the storage you configure." },
+			{ question: "Which database engines are supported?", answer: "company supports PostgreSQL, MySQL, MariaDB, MongoDB and Redis." },
+			{ question: "Does company host my database?", answer: "No. Databases run on your own company server or a remote server that you connect. company manages deployment and configuration." },
+			{ question: "Can I restore a database backup?", answer: "company includes backup and restoration workflows. The available destination and retention depend on the storage you configure." },
 		],
 		availability: availability("Databases run on servers that you provide."),
 		documentationUrl: links.docs.databases,
 		demoId: "databases",
 		relatedProducts: ["backups", "storage", "networks", "monitoring"],
 		searchAliases: ["postgres", "postgresql", "mysql", "mariadb", "mongodb", "redis"],
-		seo: { title: "Databases", description: "Deploy PostgreSQL, MySQL, MariaDB, MongoDB and Redis alongside applications with Notploy." },
+		seo: { title: "Databases", description: "Deploy PostgreSQL, MySQL, MariaDB, MongoDB and Redis alongside applications with company." },
 		published: true,
 	},
 	{
@@ -152,7 +152,7 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/deployments",
 		shortDescription: "Build, deploy and manage application releases.",
 		description:
-			"Trigger deployments manually or from Git events. Notploy builds the application, updates the container on the target server and records each step. Deployment logs and history make it possible to follow changes and return to an earlier release.",
+			"Trigger deployments manually or from Git events. company builds the application, updates the container on the target server and records each step. Deployment logs and history make it possible to follow changes and return to an earlier release.",
 		icon: "rocket",
 		heroTitle: "Ship changes from Git to production.",
 		heroDescription:
@@ -165,7 +165,7 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		],
 		workflow: [
 			{ title: "Source", description: "A Git push, webhook, manual action or API call starts the deployment." },
-			{ title: "Build", description: "Notploy prepares the build environment and produces the application image." },
+			{ title: "Build", description: "company prepares the build environment and produces the application image." },
 			{ title: "Deploy", description: "The target server receives the new container and starts the service." },
 			{ title: "Verify", description: "Inspect status, logs and history, or roll back to an earlier release." },
 		],
@@ -178,7 +178,7 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		integrations: ["Git providers and webhooks", "HTTP API, CLI and GitHub Actions", "Deployment notifications"],
 		faq: [
 			{ question: "Can a deployment start on Git push?", answer: "Yes. Enable automatic deployment for the application and configure the repository webhook with your Git provider." },
-			{ question: "Are deployment logs kept?", answer: "Notploy records deployment history and output. The deployment view and logs let you inspect previous builds and releases." },
+			{ question: "Are deployment logs kept?", answer: "company records deployment history and output. The deployment view and logs let you inspect previous builds and releases." },
 			{ question: "Does a rollback create a new deployment?", answer: "Rollback behaviour depends on the application and its available deployment history. Review the deployment entry before restoring a previous release." },
 		],
 		availability: availability("Deployments run on connected Docker servers that you manage."),
@@ -186,7 +186,7 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		demoId: "deployments",
 		relatedProducts: ["applications", "environments", "deployment-history", "notifications"],
 		searchAliases: ["release", "build", "deploy", "rollback", "webhook"],
-		seo: { title: "Deployments", description: "Build, deploy and track application releases from Git or the API with Notploy." },
+		seo: { title: "Deployments", description: "Build, deploy and track application releases from Git or the API with company." },
 		published: true,
 	},
 	{
@@ -209,7 +209,7 @@ export const applicationProducts: readonly ProductDefinition[] = [
 			{ id: "organisation", title: "Service organisation", description: "Group the applications and databases that belong to each environment.", icon: "folders" },
 		],
 		workflow: [
-			{ title: "Create the project", description: "Group related applications and services in one Notploy project." },
+			{ title: "Create the project", description: "Group related applications and services in one company project." },
 			{ title: "Define environments", description: "Create development, staging and production environments." },
 			{ title: "Set configuration", description: "Assign variables, domains and target servers per environment." },
 			{ title: "Deploy independently", description: "Deploy changes to one environment without replacing another." },
@@ -231,7 +231,7 @@ export const applicationProducts: readonly ProductDefinition[] = [
 		demoId: "environments",
 		relatedProducts: ["applications", "deployments", "secrets", "access-control"],
 		searchAliases: ["staging", "production", "development", "project"],
-		seo: { title: "Environments", description: "Organise development, staging and production applications and configuration with Notploy." },
+		seo: { title: "Environments", description: "Organise development, staging and production applications and configuration with company." },
 		published: true,
 	},
 ];

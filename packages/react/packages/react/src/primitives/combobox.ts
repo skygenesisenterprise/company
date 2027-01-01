@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Combobox } from '@notploy/kumo/primitives/combobox';
+ * import { Combobox } from '@company/kumo/primitives/combobox';
  * ```
  */
 

@@ -11,7 +11,7 @@
         "name": "Autocomplete",
         "type": "component",
         "description": "Autocomplete — free-form text input with an optional filtered suggestion list.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "items": {
@@ -67,13 +67,13 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-control",
-          "bg-notploy-line",
-          "bg-notploy-tint",
-          "border-notploy-line",
-          "ring-notploy-line",
-          "text-notploy-default",
-          "text-notploy-strong"
+          "bg-company-control",
+          "bg-company-line",
+          "bg-company-tint",
+          "border-company-line",
+          "ring-company-line",
+          "text-company-default",
+          "text-company-strong"
         ],
         "subComponents": {
           "InputGroup": {
@@ -176,7 +176,7 @@
         "name": "Badge",
         "type": "component",
         "description": "Small status label for categorizing or highlighting content.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Display",
         "props": {
           "variant": {
@@ -222,23 +222,23 @@
               "blue": "Blue badge"
             },
             "classes": {
-              "primary": "bg-notploy-badge-inverted text-notploy-badge-inverted",
-              "secondary": "bg-notploy-fill text-notploy-badge-neutral-subtle",
-              "error": "bg-notploy-danger-tint text-notploy-danger",
-              "warning": "bg-notploy-warning-tint text-notploy-warning",
-              "success": "bg-notploy-success-tint text-notploy-success",
-              "destructive": "bg-notploy-badge-red text-white",
-              "info": "bg-notploy-info-tint text-notploy-info",
-              "beta": "border border-dashed border-notploy-brand bg-transparent text-notploy-link",
-              "outline": "border border-notploy-fill bg-notploy-base text-notploy-default",
-              "red": "bg-notploy-badge-red text-white",
-              "green": "bg-notploy-badge-green text-white",
-              "neutral": "bg-notploy-badge-neutral text-white",
-              "orange": "bg-notploy-badge-orange text-black",
-              "purple": "bg-notploy-badge-purple text-white",
-              "teal": "bg-notploy-badge-teal text-white",
-              "teal-subtle": "bg-notploy-badge-teal-subtle text-notploy-badge-teal-subtle",
-              "blue": "bg-notploy-badge-blue text-white"
+              "primary": "bg-company-badge-inverted text-company-badge-inverted",
+              "secondary": "bg-company-fill text-company-badge-neutral-subtle",
+              "error": "bg-company-danger-tint text-company-danger",
+              "warning": "bg-company-warning-tint text-company-warning",
+              "success": "bg-company-success-tint text-company-success",
+              "destructive": "bg-company-badge-red text-white",
+              "info": "bg-company-info-tint text-company-info",
+              "beta": "border border-dashed border-company-brand bg-transparent text-company-link",
+              "outline": "border border-company-fill bg-company-base text-company-default",
+              "red": "bg-company-badge-red text-white",
+              "green": "bg-company-badge-green text-white",
+              "neutral": "bg-company-badge-neutral text-white",
+              "orange": "bg-company-badge-orange text-black",
+              "purple": "bg-company-badge-purple text-white",
+              "teal": "bg-company-badge-teal text-white",
+              "teal-subtle": "bg-company-badge-teal-subtle text-company-badge-teal-subtle",
+              "blue": "bg-company-badge-blue text-white"
             },
             "default": "primary"
           },
@@ -265,7 +265,7 @@
               "dot": "Outlined badge with a colored circle dot indicating status"
             },
             "classes": {
-              "dot": "gap-1.5 bg-transparent text-notploy-default ring ring-notploy-hairline"
+              "dot": "gap-1.5 bg-transparent text-company-default ring ring-company-hairline"
             },
             "default": "filled"
           },
@@ -277,34 +277,34 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-badge-blue",
-          "bg-notploy-badge-green",
-          "bg-notploy-badge-inverted",
-          "bg-notploy-badge-neutral",
-          "bg-notploy-badge-orange",
-          "bg-notploy-badge-purple",
-          "bg-notploy-badge-red",
-          "bg-notploy-badge-teal",
-          "bg-notploy-badge-teal-subtle",
-          "bg-notploy-base",
-          "bg-notploy-danger-tint",
-          "bg-notploy-fill",
-          "bg-notploy-info-tint",
-          "bg-notploy-success",
-          "bg-notploy-success-tint",
-          "bg-notploy-warning-tint",
-          "border-notploy-brand",
-          "border-notploy-fill",
-          "ring-notploy-hairline",
-          "text-notploy-badge-inverted",
-          "text-notploy-badge-neutral-subtle",
-          "text-notploy-badge-teal-subtle",
-          "text-notploy-danger",
-          "text-notploy-default",
-          "text-notploy-info",
-          "text-notploy-link",
-          "text-notploy-success",
-          "text-notploy-warning"
+          "bg-company-badge-blue",
+          "bg-company-badge-green",
+          "bg-company-badge-inverted",
+          "bg-company-badge-neutral",
+          "bg-company-badge-orange",
+          "bg-company-badge-purple",
+          "bg-company-badge-red",
+          "bg-company-badge-teal",
+          "bg-company-badge-teal-subtle",
+          "bg-company-base",
+          "bg-company-danger-tint",
+          "bg-company-fill",
+          "bg-company-info-tint",
+          "bg-company-success",
+          "bg-company-success-tint",
+          "bg-company-warning-tint",
+          "border-company-brand",
+          "border-company-fill",
+          "ring-company-hairline",
+          "text-company-badge-inverted",
+          "text-company-badge-neutral-subtle",
+          "text-company-badge-teal-subtle",
+          "text-company-danger",
+          "text-company-default",
+          "text-company-info",
+          "text-company-link",
+          "text-company-success",
+          "text-company-warning"
         ],
         "baseStyles": "inline-flex w-fit flex-none shrink-0 items-center justify-self-start gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap [a:hover_&]:ring [a:hover_&]:ring-current"
       }
@@ -319,7 +319,7 @@
         "name": "Banner",
         "type": "component",
         "description": "Full-width message bar with an optional trailing CTA slot.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Feedback",
         "props": {
           "className": {
@@ -380,10 +380,10 @@
               "secondary": "Neutral banner for secondary messages"
             },
             "classes": {
-              "default": "bg-notploy-info-tint text-notploy-info",
-              "alert": "bg-notploy-warning-tint text-notploy-warning",
-              "error": "bg-notploy-danger-tint text-notploy-danger",
-              "secondary": "bg-notploy-contrast/5 text-notploy-default/70"
+              "default": "bg-company-info-tint text-company-info",
+              "alert": "bg-company-warning-tint text-company-warning",
+              "error": "bg-company-danger-tint text-company-danger",
+              "secondary": "bg-company-contrast/5 text-company-default/70"
             },
             "default": "default"
           },
@@ -408,18 +408,18 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-contrast",
-          "bg-notploy-danger-tint",
-          "bg-notploy-info-tint",
-          "bg-notploy-warning-tint",
-          "fill-notploy-danger",
-          "fill-notploy-info",
-          "fill-notploy-interact",
-          "fill-notploy-warning",
-          "text-notploy-danger",
-          "text-notploy-default",
-          "text-notploy-info",
-          "text-notploy-warning"
+          "bg-company-contrast",
+          "bg-company-danger-tint",
+          "bg-company-info-tint",
+          "bg-company-warning-tint",
+          "fill-company-danger",
+          "fill-company-info",
+          "fill-company-interact",
+          "fill-company-warning",
+          "text-company-danger",
+          "text-company-default",
+          "text-company-info",
+          "text-company-warning"
         ],
         "baseStyles": "flex w-full",
         "subComponents": {
@@ -441,7 +441,7 @@
         "name": "Breadcrumbs",
         "type": "component",
         "description": "Breadcrumbs component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Display",
         "props": {
           "size": {
@@ -474,9 +474,9 @@
         },
         "examples": [],
         "colors": [
-          "text-notploy-inactive",
-          "text-notploy-subtle",
-          "text-notploy-success"
+          "text-company-inactive",
+          "text-company-subtle",
+          "text-company-success"
         ],
         "subComponents": {
           "Link": {
@@ -535,7 +535,7 @@
         "name": "BubbleMap",
         "type": "component",
         "description": "BubbleMap component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Data Visualization",
         "props": {
           "echarts": {
@@ -676,7 +676,7 @@
         "name": "Button",
         "type": "component",
         "description": "Primary action trigger. Supports multiple variants, sizes, shapes, icons, and loading state.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Action",
         "props": {
           "shape": {
@@ -741,39 +741,39 @@
               "outline": "Bordered button with transparent background"
             },
             "classes": {
-              "primary": "relative overflow-hidden bg-(--notploy-button-emphasis-bg) !text-white ring ring-(--notploy-button-emphasis-ring) focus:ring-(--notploy-button-emphasis-ring) focus-visible:ring-(--notploy-button-emphasis-ring) active:ring-(--notploy-button-emphasis-ring) disabled:opacity-50",
-              "secondary": "bg-notploy-base !text-notploy-default ring not-disabled:hover:bg-notploy-tint disabled:bg-notploy-base/50 disabled:!text-notploy-default/70 ring-notploy-line data-[state=open]:bg-notploy-base",
-              "ghost": "text-notploy-default hover:bg-notploy-tint shadow-none bg-inherit",
-              "destructive": "relative overflow-hidden bg-(--notploy-button-emphasis-bg) !text-white ring ring-(--notploy-button-emphasis-ring) focus:ring-(--notploy-button-emphasis-ring) focus-visible:ring-(--notploy-button-emphasis-ring) active:ring-(--notploy-button-emphasis-ring) disabled:opacity-50",
-              "secondary-destructive": "bg-notploy-base !text-notploy-danger ring not-disabled:hover:!text-notploy-danger not-disabled:hover:ring-notploy-danger/30 disabled:bg-notploy-base/50 disabled:!text-notploy-danger/70 ring-notploy-line data-[state=open]:bg-notploy-base",
-              "outline": "bg-transparent text-notploy-default ring ring-notploy-line transition-colors not-disabled:hover:text-notploy-strong not-disabled:hover:ring-notploy-focus/25"
+              "primary": "relative overflow-hidden bg-(--company-button-emphasis-bg) !text-white ring ring-(--company-button-emphasis-ring) focus:ring-(--company-button-emphasis-ring) focus-visible:ring-(--company-button-emphasis-ring) active:ring-(--company-button-emphasis-ring) disabled:opacity-50",
+              "secondary": "bg-company-base !text-company-default ring not-disabled:hover:bg-company-tint disabled:bg-company-base/50 disabled:!text-company-default/70 ring-company-line data-[state=open]:bg-company-base",
+              "ghost": "text-company-default hover:bg-company-tint shadow-none bg-inherit",
+              "destructive": "relative overflow-hidden bg-(--company-button-emphasis-bg) !text-white ring ring-(--company-button-emphasis-ring) focus:ring-(--company-button-emphasis-ring) focus-visible:ring-(--company-button-emphasis-ring) active:ring-(--company-button-emphasis-ring) disabled:opacity-50",
+              "secondary-destructive": "bg-company-base !text-company-danger ring not-disabled:hover:!text-company-danger not-disabled:hover:ring-company-danger/30 disabled:bg-company-base/50 disabled:!text-company-danger/70 ring-company-line data-[state=open]:bg-company-base",
+              "outline": "bg-transparent text-company-default ring ring-company-line transition-colors not-disabled:hover:text-company-strong not-disabled:hover:ring-company-focus/25"
             },
             "stateClasses": {
               "primary": {
-                "focus": "focus:ring-(--notploy-button-emphasis-ring) focus-visible:ring-(--notploy-button-emphasis-ring)",
-                "active": "active:ring-(--notploy-button-emphasis-ring)",
+                "focus": "focus:ring-(--company-button-emphasis-ring) focus-visible:ring-(--company-button-emphasis-ring)",
+                "active": "active:ring-(--company-button-emphasis-ring)",
                 "disabled": "disabled:opacity-50"
               },
               "secondary": {
-                "not-disabled": "not-disabled:hover:bg-notploy-tint",
-                "disabled": "disabled:bg-notploy-base/50 disabled:!text-notploy-default/70",
-                "data-state": "data-[state=open]:bg-notploy-base"
+                "not-disabled": "not-disabled:hover:bg-company-tint",
+                "disabled": "disabled:bg-company-base/50 disabled:!text-company-default/70",
+                "data-state": "data-[state=open]:bg-company-base"
               },
               "ghost": {
-                "hover": "hover:bg-notploy-tint"
+                "hover": "hover:bg-company-tint"
               },
               "destructive": {
-                "focus": "focus:ring-(--notploy-button-emphasis-ring) focus-visible:ring-(--notploy-button-emphasis-ring)",
-                "active": "active:ring-(--notploy-button-emphasis-ring)",
+                "focus": "focus:ring-(--company-button-emphasis-ring) focus-visible:ring-(--company-button-emphasis-ring)",
+                "active": "active:ring-(--company-button-emphasis-ring)",
                 "disabled": "disabled:opacity-50"
               },
               "secondary-destructive": {
-                "not-disabled": "not-disabled:hover:!text-notploy-danger not-disabled:hover:ring-notploy-danger/30",
-                "disabled": "disabled:bg-notploy-base/50 disabled:!text-notploy-danger/70",
-                "data-state": "data-[state=open]:bg-notploy-base"
+                "not-disabled": "not-disabled:hover:!text-company-danger not-disabled:hover:ring-company-danger/30",
+                "disabled": "disabled:bg-company-base/50 disabled:!text-company-danger/70",
+                "data-state": "data-[state=open]:bg-company-base"
               },
               "outline": {
-                "not-disabled": "not-disabled:hover:text-notploy-strong not-disabled:hover:ring-notploy-focus/25"
+                "not-disabled": "not-disabled:hover:text-company-strong not-disabled:hover:ring-company-focus/25"
               }
             },
             "default": "secondary"
@@ -832,16 +832,16 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-tint",
-          "ring-notploy-brand",
-          "ring-notploy-danger",
-          "ring-notploy-focus",
-          "ring-notploy-line",
-          "text-notploy-danger",
-          "text-notploy-default",
-          "text-notploy-strong",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "bg-company-tint",
+          "ring-company-brand",
+          "ring-company-danger",
+          "ring-company-focus",
+          "ring-company-line",
+          "text-company-danger",
+          "text-company-default",
+          "text-company-strong",
+          "text-company-subtle"
         ]
       }
     },
@@ -855,7 +855,7 @@
         "name": "ButtonGroup",
         "type": "component",
         "description": "Joins a small set of tightly-coupled buttons into a single control — most commonly a **split button**: a primary action next to a dropdown trigger for related, secondary actions.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Action",
         "props": {
           "className": {
@@ -921,7 +921,7 @@
         "name": "Checkbox",
         "type": "component",
         "description": "Checkbox component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Input",
         "props": {
           "variant": {
@@ -937,13 +937,13 @@
               "error": "Error state for validation failures"
             },
             "classes": {
-              "default": "[&:focus-within>span]:ring-notploy-focus [&:hover>span]:ring-notploy-hairline",
-              "error": "[&>span]:ring-notploy-danger"
+              "default": "[&:focus-within>span]:ring-company-focus [&:hover>span]:ring-company-hairline",
+              "error": "[&>span]:ring-company-danger"
             },
             "stateClasses": {
               "default": {
-                "focus": "[&:focus-within>span]:ring-notploy-focus",
-                "hover": "[&:hover>span]:ring-notploy-hairline"
+                "focus": "[&:focus-within>span]:ring-company-focus",
+                "hover": "[&:hover>span]:ring-company-hairline"
               }
             },
             "default": "default"
@@ -996,24 +996,24 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-contrast",
-          "bg-notploy-elevated",
-          "bg-notploy-tint",
-          "border-notploy-danger",
-          "border-notploy-hairline",
-          "border-notploy-interact",
-          "border-notploy-line",
-          "ring-notploy-brand",
-          "ring-notploy-contrast",
-          "ring-notploy-danger",
-          "ring-notploy-focus",
-          "ring-notploy-hairline",
-          "ring-notploy-line",
-          "text-notploy-danger",
-          "text-notploy-default",
-          "text-notploy-inverse",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "bg-company-contrast",
+          "bg-company-elevated",
+          "bg-company-tint",
+          "border-company-danger",
+          "border-company-hairline",
+          "border-company-interact",
+          "border-company-line",
+          "ring-company-brand",
+          "ring-company-contrast",
+          "ring-company-danger",
+          "ring-company-focus",
+          "ring-company-hairline",
+          "ring-company-line",
+          "text-company-danger",
+          "text-company-default",
+          "text-company-inverse",
+          "text-company-subtle"
         ],
         "subComponents": {
           "Item": {
@@ -1154,7 +1154,7 @@
         "name": "ChoroplethMap",
         "type": "component",
         "description": "ChoroplethMap component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Data Visualization",
         "props": {
           "echarts": {
@@ -1275,7 +1275,7 @@
         "name": "ClipboardText",
         "type": "component",
         "description": "Read-only text field with a one-click copy-to-clipboard button.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Action",
         "props": {
           "size": {
@@ -1332,12 +1332,12 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "border-notploy-line",
-          "outline-notploy-line",
-          "ring-notploy-brand",
-          "ring-notploy-focus",
-          "text-notploy-default"
+          "bg-company-base",
+          "border-company-line",
+          "outline-company-line",
+          "ring-company-brand",
+          "ring-company-focus",
+          "text-company-default"
         ],
         "styling": {
           "baseTokens": [
@@ -1429,7 +1429,7 @@
         "name": "Code",
         "type": "component",
         "description": "Code component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Display",
         "props": {
           "lang": {
@@ -1470,9 +1470,9 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "border-notploy-fill",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "border-company-fill",
+          "text-company-subtle"
         ],
         "subComponents": {
           "Block": {
@@ -1494,7 +1494,7 @@
         },
         "styling": {
           "baseTokens": [
-            "text-notploy-subtle"
+            "text-company-subtle"
           ],
           "typography": {
             "fontFamily": "font-mono",
@@ -1524,7 +1524,7 @@
         "name": "Collapsible",
         "type": "component",
         "description": "Collapsible — a composable disclosure component for showing/hiding content.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Display",
         "props": {
           "className": {
@@ -1539,8 +1539,8 @@
         },
         "examples": [],
         "colors": [
-          "border-notploy-fill",
-          "text-notploy-default"
+          "border-company-fill",
+          "text-company-default"
         ],
         "subComponents": {
           "Root": {
@@ -1621,7 +1621,7 @@
         "name": "Combobox",
         "type": "component",
         "description": "Combobox — autocomplete input with filterable dropdown list.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Input",
         "props": {
           "size": {
@@ -1710,16 +1710,16 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-fill-hover",
-          "bg-notploy-overlay",
-          "bg-notploy-tint",
-          "border-notploy-hairline",
-          "ring-notploy-hairline",
-          "ring-notploy-line",
-          "text-notploy-default",
-          "text-notploy-placeholder",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "bg-company-fill-hover",
+          "bg-company-overlay",
+          "bg-company-tint",
+          "border-company-hairline",
+          "ring-company-hairline",
+          "ring-company-line",
+          "text-company-default",
+          "text-company-placeholder",
+          "text-company-subtle"
         ],
         "subComponents": {
           "Content": {
@@ -1880,7 +1880,7 @@
         "name": "CommandPalette",
         "type": "component",
         "description": "CommandPalette — accessible command palette / spotlight search overlay.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Navigation",
         "props": {
           "open": {
@@ -1901,14 +1901,14 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-elevated",
-          "bg-notploy-overlay",
-          "bg-notploy-warning",
-          "ring-notploy-brand",
-          "ring-notploy-hairline",
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "bg-company-elevated",
+          "bg-company-overlay",
+          "bg-company-warning",
+          "ring-company-brand",
+          "ring-company-hairline",
+          "text-company-default",
+          "text-company-subtle"
         ]
       }
     },
@@ -1922,7 +1922,7 @@
         "name": "DatePicker",
         "type": "component",
         "description": "DatePicker — a date selection calendar.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "className": {
@@ -1936,18 +1936,18 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-contrast",
-          "bg-notploy-fill",
-          "bg-notploy-interact",
-          "bg-notploy-tint",
-          "ring-notploy-brand",
-          "ring-notploy-line",
-          "text-notploy-default",
-          "text-notploy-inactive",
-          "text-notploy-inverse",
-          "text-notploy-link",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "bg-company-contrast",
+          "bg-company-fill",
+          "bg-company-interact",
+          "bg-company-tint",
+          "ring-company-brand",
+          "ring-company-line",
+          "text-company-default",
+          "text-company-inactive",
+          "text-company-inverse",
+          "text-company-link",
+          "text-company-subtle"
         ]
       }
     },
@@ -1961,7 +1961,7 @@
         "name": "DateRangePicker",
         "type": "component",
         "description": "DateRangePicker — dual-calendar date range selector.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Input",
         "props": {
           "size": {
@@ -1998,8 +1998,8 @@
               "subtle": "Subtle calendar with minimal background"
             },
             "classes": {
-              "default": "bg-notploy-overlay",
-              "subtle": "bg-notploy-base"
+              "default": "bg-company-overlay",
+              "subtle": "bg-company-base"
             },
             "default": "default"
           },
@@ -2024,15 +2024,15 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-contrast",
-          "bg-notploy-fill",
-          "bg-notploy-interact",
-          "bg-notploy-overlay",
-          "ring-notploy-focus",
-          "text-notploy-default",
-          "text-notploy-inverse",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "bg-company-contrast",
+          "bg-company-fill",
+          "bg-company-interact",
+          "bg-company-overlay",
+          "ring-company-focus",
+          "text-company-default",
+          "text-company-inverse",
+          "text-company-subtle"
         ],
         "styling": {
           "sizeVariants": {
@@ -2089,7 +2089,7 @@
         "name": "Dialog",
         "type": "component",
         "description": "Dialog component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Overlay",
         "props": {
           "className": {
@@ -2134,10 +2134,10 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-recessed",
-          "ring-notploy-line",
-          "text-notploy-default"
+          "bg-company-base",
+          "bg-company-recessed",
+          "ring-company-line",
+          "text-company-default"
         ],
         "subComponents": {
           "Root": {
@@ -2249,7 +2249,7 @@
         "name": "DropdownMenu",
         "type": "component",
         "description": "DropdownMenu — accessible dropdown menu anchored to a trigger.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Overlay",
         "props": {
           "variant": {
@@ -2265,21 +2265,21 @@
               "danger": "Destructive action item"
             },
             "classes": {
-              "danger": "text-notploy-danger data-highlighted:bg-notploy-danger/5 data-highlighted:text-notploy-danger"
+              "danger": "text-company-danger data-highlighted:bg-company-danger/5 data-highlighted:text-company-danger"
             },
             "default": "default"
           }
         },
         "examples": [],
         "colors": [
-          "bg-notploy-control",
-          "bg-notploy-danger",
-          "bg-notploy-hairline",
-          "bg-notploy-tint",
-          "ring-notploy-brand",
-          "ring-notploy-line",
-          "text-notploy-danger",
-          "text-notploy-default"
+          "bg-company-control",
+          "bg-company-danger",
+          "bg-company-hairline",
+          "bg-company-tint",
+          "ring-company-brand",
+          "ring-company-line",
+          "text-company-danger",
+          "text-company-default"
         ],
         "subComponents": {
           "Trigger": {
@@ -2535,7 +2535,7 @@
         "name": "Empty",
         "type": "component",
         "description": "Placeholder shown when a list, table, or page has no content to display.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Display",
         "props": {
           "size": {
@@ -2592,13 +2592,13 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-control",
-          "bg-notploy-overlay",
-          "border-notploy-fill",
-          "ring-notploy-line",
-          "text-notploy-default",
-          "text-notploy-subtle",
-          "text-notploy-success"
+          "bg-company-control",
+          "bg-company-overlay",
+          "border-company-fill",
+          "ring-company-line",
+          "text-company-default",
+          "text-company-subtle",
+          "text-company-success"
         ]
       }
     },
@@ -2612,7 +2612,7 @@
         "name": "Field",
         "type": "component",
         "description": "Form field wrapper that provides a label, optional description, and error display around any form control. Built on Base UI Field primitives.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Input",
         "props": {
           "controlFirst": {
@@ -2658,9 +2658,9 @@
         },
         "examples": [],
         "colors": [
-          "text-notploy-danger",
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "text-company-danger",
+          "text-company-default",
+          "text-company-subtle"
         ]
       }
     },
@@ -2674,7 +2674,7 @@
         "name": "GlobeMap",
         "type": "component",
         "description": "GlobeMap — an SVG orthographic globe with hatched land and geographic markers. Rendering is SVG-only and does not use WebGL.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Data Visualization",
         "props": {
           "landColor": {
@@ -2748,10 +2748,10 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "border-notploy-line",
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "border-company-line",
+          "text-company-default",
+          "text-company-subtle"
         ]
       }
     },
@@ -2765,7 +2765,7 @@
         "name": "Grid",
         "type": "component",
         "description": "Responsive CSS grid layout container with preset column configurations.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Layout",
         "props": {
           "children": {
@@ -2860,7 +2860,7 @@
         },
         "examples": [],
         "colors": [
-          "border-notploy-hairline"
+          "border-company-hairline"
         ]
       }
     },
@@ -2874,7 +2874,7 @@
         "name": "InlineCopyText",
         "type": "component",
         "description": "Compact, borderless copy control for IDs and other short values displayed inline or inside dense table cells.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Action",
         "props": {
           "labels": {
@@ -2985,11 +2985,11 @@
         },
         "examples": [],
         "colors": [
-          "ring-notploy-brand",
-          "text-notploy-default"
+          "ring-company-brand",
+          "text-company-default"
         ],
         "styling": {
-          "baseClasses": "group/inline-copy flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent p-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand"
+          "baseClasses": "group/inline-copy flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent p-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand"
         }
       }
     },
@@ -3003,7 +3003,7 @@
         "name": "Input",
         "type": "component",
         "description": "Input component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Input",
         "props": {
           "label": {
@@ -3068,15 +3068,15 @@
               "error": "Error state for validation failures"
             },
             "classes": {
-              "default": "focus:ring-notploy-focus/50 focus:ring-[1.5px]",
-              "error": "!ring-notploy-danger focus:ring-notploy-danger/50 focus:ring-[1.5px]"
+              "default": "focus:ring-company-focus/50 focus:ring-[1.5px]",
+              "error": "!ring-company-danger focus:ring-company-danger/50 focus:ring-[1.5px]"
             },
             "stateClasses": {
               "default": {
-                "focus": "focus:ring-notploy-focus/50 focus:ring-[1.5px]"
+                "focus": "focus:ring-company-focus/50 focus:ring-[1.5px]"
               },
               "error": {
-                "focus": "focus:ring-notploy-danger/50 focus:ring-[1.5px]"
+                "focus": "focus:ring-company-danger/50 focus:ring-[1.5px]"
               }
             },
             "default": "default"
@@ -3084,12 +3084,12 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-control",
-          "ring-notploy-danger",
-          "ring-notploy-focus",
-          "ring-notploy-line",
-          "text-notploy-default",
-          "text-notploy-inactive"
+          "bg-company-control",
+          "ring-company-danger",
+          "ring-company-focus",
+          "ring-company-line",
+          "text-company-default",
+          "text-company-inactive"
         ],
         "styling": {
           "dimensions": {
@@ -3153,7 +3153,7 @@
         "name": "InputGroup",
         "type": "component",
         "description": "InputGroup component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Input",
         "props": {
           "label": {
@@ -3231,11 +3231,11 @@
         },
         "examples": [],
         "colors": [
-          "border-notploy-focus",
-          "border-notploy-line",
-          "ring-notploy-danger",
-          "ring-notploy-focus",
-          "ring-notploy-line"
+          "border-company-focus",
+          "border-company-line",
+          "ring-company-danger",
+          "ring-company-focus",
+          "ring-company-line"
         ],
         "subComponents": {
           "Input": {
@@ -3316,7 +3316,7 @@
         "name": "Label",
         "type": "component",
         "description": "Label component for form fields.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "children": {
@@ -3362,8 +3362,8 @@
         },
         "examples": [],
         "colors": [
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "text-company-default",
+          "text-company-subtle"
         ]
       }
     },
@@ -3377,7 +3377,7 @@
         "name": "LayerCard",
         "type": "component",
         "description": "LayerCard component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Display",
         "props": {
           "render": {
@@ -3408,12 +3408,12 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-elevated",
-          "ring-notploy-fill",
-          "ring-notploy-hairline",
-          "ring-notploy-line",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "bg-company-elevated",
+          "ring-company-fill",
+          "ring-company-hairline",
+          "ring-company-line",
+          "text-company-subtle"
         ],
         "subComponents": {
           "Primary": {
@@ -3461,7 +3461,7 @@
         "name": "LayerDialog",
         "type": "component",
         "description": "LayerDialog component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Overlay",
         "props": {
           "dismissDisabled": {
@@ -3472,13 +3472,13 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-contrast",
-          "bg-notploy-elevated",
-          "bg-notploy-fill",
-          "bg-notploy-hairline",
-          "bg-notploy-recessed",
-          "border-notploy-hairline"
+          "bg-company-base",
+          "bg-company-contrast",
+          "bg-company-elevated",
+          "bg-company-fill",
+          "bg-company-hairline",
+          "bg-company-recessed",
+          "border-company-hairline"
         ],
         "subComponents": {
           "Root": {
@@ -3595,7 +3595,7 @@
         "name": "Link",
         "type": "component",
         "description": "Link component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "variant": {
@@ -3613,7 +3613,7 @@
               "plain": "Link without underline decoration"
             },
             "classes": {
-              "current": "text-current underline underline-offset-[0.15em] decoration-[0.0625em] notploy-link-current transition-colors"
+              "current": "text-current underline underline-offset-[0.15em] decoration-[0.0625em] company-link-current transition-colors"
             },
             "default": "inline"
           },
@@ -3692,7 +3692,7 @@
         },
         "examples": [],
         "colors": [
-          "text-notploy-link"
+          "text-company-link"
         ],
         "subComponents": {
           "ExternalIcon": {
@@ -3752,7 +3752,7 @@
         "name": "MenuBar",
         "type": "component",
         "description": "MenuBar — horizontal icon-button toolbar with keyboard arrow-key navigation.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Navigation",
         "props": {
           "className": {
@@ -3778,12 +3778,12 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-recessed",
-          "border-notploy-recessed",
-          "ring-notploy-brand",
-          "ring-notploy-focus",
-          "ring-notploy-line"
+          "bg-company-base",
+          "bg-company-recessed",
+          "border-company-recessed",
+          "ring-company-brand",
+          "ring-company-focus",
+          "ring-company-line"
         ],
         "styling": {
           "container": {
@@ -3810,7 +3810,7 @@
         "name": "Meter",
         "type": "component",
         "description": "Progress bar showing a measured value within a known range (e.g. quota usage).",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Display",
         "props": {
           "customValue": {
@@ -3853,23 +3853,23 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-fill",
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "bg-company-fill",
+          "text-company-default",
+          "text-company-subtle"
         ]
       }
     },
-    "NotployLogo": {
-      "componentName": "NotployLogo",
+    "companyLogo": {
+      "componentName": "companyLogo",
       "sourceHash": "a46e14db98d535f830b884a2c8c8d5d18d3fb3e388bf669f9b8a30e98393c66f",
       "storyHash": "",
       "cacheVersion": 4,
       "generatedAt": 1798519316015,
       "metadata": {
-        "name": "NotployLogo",
+        "name": "companyLogo",
         "type": "component",
-        "description": "Notploy logo component.",
-        "importPath": "@notploy/kumo",
+        "description": "company logo component.",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "children": {
@@ -4943,23 +4943,23 @@
           "variant": {
             "type": "enum",
             "optional": true,
-            "description": "Logo variant\n- `glyph`: Round mark only\n- `full`: Round mark with \"NOTPLOY\" wordmark below",
+            "description": "Logo variant\n- `glyph`: Round mark only\n- `full`: Round mark with \"company\" wordmark below",
             "values": [
               "glyph",
               "full"
             ],
             "descriptions": {
-              "glyph": "Round Notploy mark only",
-              "full": "Round Notploy mark with NOTPLOY wordmark below"
+              "glyph": "Round company mark only",
+              "full": "Round company mark with company wordmark below"
             },
             "default": "full"
           }
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "ring-notploy-hairline",
-          "text-notploy-default"
+          "bg-company-base",
+          "ring-company-hairline",
+          "text-company-default"
         ]
       }
     },
@@ -4973,7 +4973,7 @@
         "name": "Pagination",
         "type": "component",
         "description": "Pagination component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Navigation",
         "props": {
           "setPage": {
@@ -5036,9 +5036,9 @@
         },
         "examples": [],
         "colors": [
-          "border-notploy-hairline",
-          "ring-notploy-hairline",
-          "text-notploy-subtle"
+          "border-company-hairline",
+          "ring-company-hairline",
+          "text-company-subtle"
         ],
         "subComponents": {
           "Info": {
@@ -5133,7 +5133,7 @@
         "name": "Popover",
         "type": "component",
         "description": "Popover component for displaying accessible popup content anchored to a trigger.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Overlay",
         "props": {
           "side": {
@@ -5157,13 +5157,13 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "fill-notploy-arrow-edge",
-          "fill-notploy-arrow-stroke",
-          "fill-notploy-base",
-          "outline-notploy-line",
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "fill-company-arrow-edge",
+          "fill-company-arrow-stroke",
+          "fill-company-base",
+          "outline-company-line",
+          "text-company-default",
+          "text-company-subtle"
         ],
         "subComponents": {
           "Root": {
@@ -5239,7 +5239,7 @@
         "name": "Radio",
         "type": "component",
         "description": "Radio — radio button group for single-select choices.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Input",
         "props": {
           "variant": {
@@ -5254,8 +5254,8 @@
               "error": "Error state for validation failures"
             },
             "classes": {
-              "default": "ring-notploy-hairline",
-              "error": "ring-notploy-danger"
+              "default": "ring-company-hairline",
+              "error": "ring-company-danger"
             }
           },
           "appearance": {
@@ -5324,25 +5324,25 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-contrast",
-          "bg-notploy-control",
-          "bg-notploy-elevated",
-          "bg-notploy-tint",
-          "border-notploy-danger",
-          "border-notploy-hairline",
-          "border-notploy-interact",
-          "border-notploy-line",
-          "outline-notploy-brand",
-          "ring-notploy-brand",
-          "ring-notploy-danger",
-          "ring-notploy-focus",
-          "ring-notploy-hairline",
-          "ring-notploy-line",
-          "text-notploy-danger",
-          "text-notploy-default",
-          "text-notploy-inverse",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "bg-company-contrast",
+          "bg-company-control",
+          "bg-company-elevated",
+          "bg-company-tint",
+          "border-company-danger",
+          "border-company-hairline",
+          "border-company-interact",
+          "border-company-line",
+          "outline-company-brand",
+          "ring-company-brand",
+          "ring-company-danger",
+          "ring-company-focus",
+          "ring-company-hairline",
+          "ring-company-line",
+          "text-company-danger",
+          "text-company-default",
+          "text-company-inverse",
+          "text-company-subtle"
         ],
         "subComponents": {
           "Item": {
@@ -5474,7 +5474,7 @@
         "name": "Select",
         "type": "component",
         "description": "Select component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Input",
         "props": {
           "align": {
@@ -5658,19 +5658,19 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-control",
-          "bg-notploy-hairline",
-          "bg-notploy-tint",
-          "border-notploy-line",
-          "ring-notploy-brand",
-          "ring-notploy-danger",
-          "ring-notploy-focus",
-          "ring-notploy-line",
-          "text-notploy-danger",
-          "text-notploy-default",
-          "text-notploy-placeholder",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "bg-company-control",
+          "bg-company-hairline",
+          "bg-company-tint",
+          "border-company-line",
+          "ring-company-brand",
+          "ring-company-danger",
+          "ring-company-focus",
+          "ring-company-line",
+          "text-company-danger",
+          "text-company-default",
+          "text-company-placeholder",
+          "text-company-subtle"
         ],
         "subComponents": {
           "Option": {
@@ -5699,7 +5699,7 @@
             "height": 36,
             "paddingX": 12,
             "borderRadius": 8,
-            "background": "bg-notploy-control",
+            "background": "bg-company-control",
             "text": "text-color-surface",
             "ring": "color-border",
             "fontSize": 16,
@@ -5724,8 +5724,8 @@
             }
           },
           "popup": {
-            "background": "bg-notploy-base",
-            "ring": "border-notploy-line",
+            "background": "bg-company-base",
+            "ring": "border-company-line",
             "borderRadius": 8,
             "padding": 6
           },
@@ -5749,7 +5749,7 @@
         "name": "SensitiveInput",
         "type": "component",
         "description": "Password/secret input that masks its value by default and reveals on click. Includes a built-in copy-to-clipboard button on hover.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "alt": {
@@ -5866,13 +5866,13 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-brand",
-          "bg-notploy-control",
-          "outline-notploy-focus",
-          "ring-notploy-brand",
-          "ring-notploy-focus",
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "bg-company-brand",
+          "bg-company-control",
+          "outline-company-focus",
+          "ring-company-brand",
+          "ring-company-focus",
+          "text-company-default",
+          "text-company-subtle"
         ]
       }
     },
@@ -5886,7 +5886,7 @@
         "name": "Sidebar",
         "type": "component",
         "description": "Sidebar — responsive navigation panel with expand/collapse support.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "defaultOpen": {
@@ -5997,15 +5997,15 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-brand",
-          "bg-notploy-hairline",
-          "bg-notploy-line",
-          "bg-notploy-recessed",
-          "border-notploy-line",
-          "ring-notploy-brand",
-          "text-notploy-default",
-          "text-notploy-strong",
-          "text-notploy-subtle"
+          "bg-company-brand",
+          "bg-company-hairline",
+          "bg-company-line",
+          "bg-company-recessed",
+          "border-company-line",
+          "ring-company-brand",
+          "text-company-default",
+          "text-company-strong",
+          "text-company-subtle"
         ],
         "subComponents": {
           "Provider": {
@@ -6517,7 +6517,7 @@
         "name": "Slider",
         "type": "component",
         "description": "Slider component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Input",
         "props": {
           "size": {
@@ -6581,15 +6581,15 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-contrast",
-          "bg-notploy-fill",
-          "bg-notploy-overlay",
-          "bg-notploy-recessed",
-          "ring-notploy-focus",
-          "ring-notploy-line",
-          "text-notploy-default",
-          "text-notploy-inverse",
-          "text-notploy-subtle"
+          "bg-company-contrast",
+          "bg-company-fill",
+          "bg-company-overlay",
+          "bg-company-recessed",
+          "ring-company-focus",
+          "ring-company-line",
+          "text-company-default",
+          "text-company-inverse",
+          "text-company-subtle"
         ]
       }
     },
@@ -6650,7 +6650,7 @@
         "name": "Switch",
         "type": "component",
         "description": "Switch component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Input",
         "props": {
           "variant": {
@@ -6760,18 +6760,18 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-brand",
-          "bg-notploy-contrast",
-          "bg-notploy-fill",
-          "bg-notploy-recessed",
-          "ring-notploy-brand",
-          "ring-notploy-focus",
-          "ring-notploy-hairline",
-          "ring-notploy-line",
-          "text-notploy-danger",
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "bg-company-brand",
+          "bg-company-contrast",
+          "bg-company-fill",
+          "bg-company-recessed",
+          "ring-company-brand",
+          "ring-company-focus",
+          "ring-company-hairline",
+          "ring-company-line",
+          "text-company-danger",
+          "text-company-default",
+          "text-company-subtle"
         ],
         "subComponents": {
           "Item": {
@@ -6849,7 +6849,7 @@
         "name": "Table",
         "type": "component",
         "description": "Table — semantic HTML table with styled rows, cells, and selection support.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "layout": {
@@ -6879,8 +6879,8 @@
               "selected": "Selected row variant"
             },
             "classes": {
-              "default": "even:bg-notploy-elevated [--notploy-table-row-bg:var(--color-notploy-base)] even:[--notploy-table-row-bg:var(--color-notploy-elevated)]",
-              "selected": "bg-notploy-tint [--notploy-table-row-bg:var(--color-notploy-tint)]"
+              "default": "even:bg-company-elevated [--company-table-row-bg:var(--color-company-base)] even:[--company-table-row-bg:var(--color-company-elevated)]",
+              "selected": "bg-company-tint [--company-table-row-bg:var(--color-company-tint)]"
             }
           },
           "sticky": {
@@ -6909,14 +6909,14 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-elevated",
-          "bg-notploy-hairline",
-          "bg-notploy-tint",
-          "border-notploy-fill",
-          "ring-notploy-brand",
-          "text-notploy-default",
-          "text-notploy-strong"
+          "bg-company-base",
+          "bg-company-elevated",
+          "bg-company-hairline",
+          "bg-company-tint",
+          "border-company-fill",
+          "ring-company-brand",
+          "text-company-default",
+          "text-company-strong"
         ],
         "subComponents": {
           "Header": {
@@ -6977,7 +6977,7 @@
         "name": "TableOfContents",
         "type": "component",
         "description": "TableOfContents — presentational compound component for section navigation.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "children": {
@@ -7003,11 +7003,11 @@
         },
         "examples": [],
         "colors": [
-          "border-notploy-brand",
-          "border-notploy-hairline",
-          "border-notploy-line",
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "border-company-brand",
+          "border-company-hairline",
+          "border-company-line",
+          "text-company-default",
+          "text-company-subtle"
         ],
         "subComponents": {
           "Title": {
@@ -7070,7 +7070,7 @@
         "name": "Tabs",
         "type": "component",
         "description": "Tab navigation component with segmented or underline style. Built on Base UI Tabs with animated active indicator.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Navigation",
         "props": {
           "tabs": {
@@ -7140,17 +7140,17 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-brand",
-          "bg-notploy-recessed",
-          "bg-notploy-tint",
-          "border-notploy-hairline",
-          "ring-notploy-brand",
-          "ring-notploy-focus",
-          "ring-notploy-hairline",
-          "ring-notploy-line",
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "bg-company-base",
+          "bg-company-brand",
+          "bg-company-recessed",
+          "bg-company-tint",
+          "border-company-hairline",
+          "ring-company-brand",
+          "ring-company-focus",
+          "ring-company-hairline",
+          "ring-company-line",
+          "text-company-default",
+          "text-company-subtle"
         ],
         "styling": {
           "container": {
@@ -7187,7 +7187,7 @@
         "name": "TagInput",
         "type": "component",
         "description": "TagInput component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "alt": {
@@ -7310,9 +7310,9 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-overlay",
-          "ring-notploy-hairline",
-          "text-notploy-default"
+          "bg-company-overlay",
+          "ring-company-hairline",
+          "text-company-default"
         ],
         "styling": {
           "baseClasses": "flex flex-wrap items-center"
@@ -7329,7 +7329,7 @@
         "name": "Text",
         "type": "component",
         "description": "Text component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Display",
         "props": {
           "variant": {
@@ -7365,12 +7365,12 @@
               "heading1": "text-3xl font-semibold",
               "heading2": "text-2xl font-semibold",
               "heading3": "text-lg font-semibold",
-              "body": "text-notploy-default",
-              "secondary": "text-notploy-subtle",
-              "success": "text-notploy-link",
-              "error": "text-notploy-danger",
+              "body": "text-company-default",
+              "secondary": "text-company-subtle",
+              "success": "text-company-link",
+              "error": "text-company-danger",
               "mono": "font-mono",
-              "mono-secondary": "font-mono text-notploy-subtle"
+              "mono-secondary": "font-mono text-company-subtle"
             },
             "default": "body"
           },
@@ -7444,10 +7444,10 @@
         },
         "examples": [],
         "colors": [
-          "text-notploy-danger",
-          "text-notploy-default",
-          "text-notploy-link",
-          "text-notploy-subtle"
+          "text-company-danger",
+          "text-company-default",
+          "text-company-link",
+          "text-company-subtle"
         ],
         "styling": {
           "fontSizes": {
@@ -7464,14 +7464,14 @@
             "medium": 500,
             "semibold": 600
           },
-          "baseColor": "text-notploy-default",
+          "baseColor": "text-company-default",
           "variantColors": {
-            "body": "text-notploy-default",
-            "secondary": "text-notploy-subtle",
-            "success": "text-notploy-link",
-            "error": "text-notploy-danger",
-            "mono": "text-notploy-default",
-            "mono-secondary": "text-notploy-subtle"
+            "body": "text-company-default",
+            "secondary": "text-company-subtle",
+            "success": "text-company-link",
+            "error": "text-company-danger",
+            "mono": "text-company-default",
+            "mono-secondary": "text-company-subtle"
           },
           "fontFamilies": {
             "default": "sans-serif",
@@ -7490,7 +7490,7 @@
         "name": "TimeseriesChart",
         "type": "component",
         "description": "TimeseriesChart — a time-series line or bar chart.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Data Visualization",
         "props": {
           "echarts": {
@@ -7640,8 +7640,8 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "outline-notploy-line"
+          "bg-company-base",
+          "outline-company-line"
         ]
       }
     },
@@ -7655,7 +7655,7 @@
         "name": "Toasty",
         "type": "component",
         "description": "Toasty — toast notification provider and viewport.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Feedback",
         "props": {
           "variant": {
@@ -7676,11 +7676,11 @@
               "info": "Info toast for neutral informational messages"
             },
             "classes": {
-              "default": "border-notploy-fill bg-notploy-base",
-              "success": "ring-[0.3px] ring-notploy-success bg-notploy-base [&_[data-toast-icon]]:text-notploy-success [&_[data-toast-title]]:text-notploy-success",
-              "error": "ring-[0.3px] ring-notploy-danger bg-notploy-base [&_[data-toast-icon]]:text-notploy-danger [&_[data-toast-title]]:text-notploy-danger",
-              "warning": "ring-[0.3px] ring-notploy-warning bg-notploy-base [&_[data-toast-icon]]:text-notploy-warning [&_[data-toast-title]]:text-notploy-warning",
-              "info": "ring-[0.3px] ring-notploy-info bg-notploy-control [&_[data-toast-icon]]:text-notploy-info [&_[data-toast-title]]:text-notploy-info"
+              "default": "border-company-fill bg-company-base",
+              "success": "ring-[0.3px] ring-company-success bg-company-base [&_[data-toast-icon]]:text-company-success [&_[data-toast-title]]:text-company-success",
+              "error": "ring-[0.3px] ring-company-danger bg-company-base [&_[data-toast-icon]]:text-company-danger [&_[data-toast-title]]:text-company-danger",
+              "warning": "ring-[0.3px] ring-company-warning bg-company-base [&_[data-toast-icon]]:text-company-warning [&_[data-toast-title]]:text-company-warning",
+              "info": "ring-[0.3px] ring-company-info bg-company-control [&_[data-toast-icon]]:text-company-info [&_[data-toast-title]]:text-company-info"
             }
           },
           "children": {
@@ -7701,33 +7701,33 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "bg-notploy-control",
-          "bg-notploy-danger-tint",
-          "bg-notploy-info-tint",
-          "bg-notploy-success-tint",
-          "bg-notploy-warning-tint",
-          "border-notploy-fill",
-          "ring-notploy-danger",
-          "ring-notploy-hairline",
-          "ring-notploy-info",
-          "ring-notploy-line",
-          "ring-notploy-success",
-          "ring-notploy-warning",
-          "text-notploy-danger",
-          "text-notploy-default",
-          "text-notploy-info",
-          "text-notploy-subtle",
-          "text-notploy-success",
-          "text-notploy-warning"
+          "bg-company-base",
+          "bg-company-control",
+          "bg-company-danger-tint",
+          "bg-company-info-tint",
+          "bg-company-success-tint",
+          "bg-company-warning-tint",
+          "border-company-fill",
+          "ring-company-danger",
+          "ring-company-hairline",
+          "ring-company-info",
+          "ring-company-line",
+          "ring-company-success",
+          "ring-company-warning",
+          "text-company-danger",
+          "text-company-default",
+          "text-company-info",
+          "text-company-subtle",
+          "text-company-success",
+          "text-company-warning"
         ],
         "styling": {
           "container": {
             "width": 300,
             "padding": 16,
             "borderRadius": 8,
-            "background": "bg-notploy-base",
-            "border": "ring-[0.3px] ring-notploy-hairline",
+            "background": "bg-company-base",
+            "border": "ring-[0.3px] ring-company-hairline",
             "shadow": "shadow-lg",
             "gap": 4
           },
@@ -7763,7 +7763,7 @@
         "name": "Toolbar",
         "type": "component",
         "description": "Toolbar component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "disabled": {
@@ -7834,9 +7834,9 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-control",
-          "border-notploy-line",
-          "ring-notploy-line"
+          "bg-company-control",
+          "border-company-line",
+          "ring-company-line"
         ],
         "subComponents": {
           "Button": {
@@ -7872,7 +7872,7 @@
         "name": "Tooltip",
         "type": "component",
         "description": "Accessible popup that shows additional information on hover/focus. Wrap your app or section with `<TooltipProvider>` to enable delay grouping.",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Overlay",
         "props": {
           "side": {
@@ -7907,12 +7907,12 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-base",
-          "fill-notploy-arrow-edge",
-          "fill-notploy-arrow-stroke",
-          "fill-notploy-base",
-          "outline-notploy-line",
-          "text-notploy-default"
+          "bg-company-base",
+          "fill-company-arrow-edge",
+          "fill-company-arrow-stroke",
+          "fill-company-base",
+          "outline-company-line",
+          "text-company-default"
         ],
         "subComponents": {
           "Provider": {
@@ -7954,7 +7954,7 @@
         "name": "DeleteResource",
         "type": "block",
         "description": "DeleteResource component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Other",
         "props": {
           "size": {
@@ -8013,11 +8013,11 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-fill",
-          "bg-notploy-tint",
-          "border-notploy-line",
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "bg-company-fill",
+          "bg-company-tint",
+          "border-company-line",
+          "text-company-default",
+          "text-company-subtle"
         ]
       }
     },
@@ -8031,7 +8031,7 @@
         "name": "PageHeader",
         "type": "block",
         "description": "PageHeader component",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Layout",
         "props": {
           "spacing": {
@@ -8085,9 +8085,9 @@
         },
         "examples": [],
         "colors": [
-          "border-notploy-line",
-          "text-notploy-default",
-          "text-notploy-subtle"
+          "border-company-line",
+          "text-company-default",
+          "text-company-subtle"
         ]
       }
     },
@@ -8101,7 +8101,7 @@
         "name": "ResourceListPage",
         "type": "block",
         "description": "ResourceListPage - A layout component for resource list pages",
-        "importPath": "@notploy/kumo",
+        "importPath": "@company/kumo",
         "category": "Layout",
         "props": {
           "title": {
@@ -8135,8 +8135,8 @@
         },
         "examples": [],
         "colors": [
-          "bg-notploy-overlay",
-          "text-notploy-subtle"
+          "bg-company-overlay",
+          "text-company-subtle"
         ]
       }
     }

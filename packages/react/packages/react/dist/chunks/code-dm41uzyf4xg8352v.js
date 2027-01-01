@@ -28,7 +28,7 @@ const KUMO_CODE_VARIANTS = { lang: {
 } };
 const KUMO_CODE_DEFAULT_VARIANTS = { lang: "ts" };
 function codeVariants({ lang = KUMO_CODE_DEFAULT_VARIANTS.lang } = {}) {
-	return cn("m-0 w-auto rounded-none border-none bg-transparent p-0 font-mono text-sm leading-[20px] text-notploy-subtle", resolveVariant(KUMO_CODE_VARIANTS.lang, lang, KUMO_CODE_DEFAULT_VARIANTS.lang).classes);
+	return cn("m-0 w-auto rounded-none border-none bg-transparent p-0 font-mono text-sm leading-[20px] text-company-subtle", resolveVariant(KUMO_CODE_VARIANTS.lang, lang, KUMO_CODE_DEFAULT_VARIANTS.lang).classes);
 }
 /**
 * Simple code component without syntax highlighting.
@@ -38,21 +38,21 @@ function codeVariants({ lang = KUMO_CODE_DEFAULT_VARIANTS.lang } = {}) {
 *
 * **Styling:**
 * - Typography: `font-mono text-sm leading-[20px]`
-* - Colors: `text-notploy-subtle` with `bg-transparent`
+* - Colors: `text-company-subtle` with `bg-transparent`
 * - No borders or padding (use CodeBlock for styled container)
 * - Supports all semantic tokens via className prop
 *
-* @deprecated Use `CodeHighlighted` from `@notploy/kumo/code` for syntax highlighting.
+* @deprecated Use `CodeHighlighted` from `@company/kumo/code` for syntax highlighting.
 * This component will be removed in v2.0.
 *
 * @example Migration:
 * ```tsx
 * // Before
-* import { Code } from "@notploy/kumo";
+* import { Code } from "@company/kumo";
 * <Code code="const x = 1;" lang="ts" />
 *
 * // After
-* import { ShikiProvider, CodeHighlighted } from "@notploy/kumo/code";
+* import { ShikiProvider, CodeHighlighted } from "@company/kumo/code";
 * <ShikiProvider engine="javascript" languages={['tsx']} themes={{ light: 'github-light', dark: 'github-dark' }}>
 *   <CodeHighlighted code="const x = 1;" lang="tsx" />
 * </ShikiProvider>
@@ -73,16 +73,16 @@ CodeComponent.displayName = "Code";
 * Useful for displaying code snippets with visual separation from surrounding content.
 *
 * **Styling:**
-* - Container: `min-w-0 rounded-md border border-notploy-fill bg-notploy-base`
+* - Container: `min-w-0 rounded-md border border-company-fill bg-company-base`
 * - Inner padding: `p-2.5` (10px)
-* - Uses semantic tokens: `bg-notploy-base`, `border-notploy-fill`
+* - Uses semantic tokens: `bg-company-base`, `border-company-fill`
 *
-* @deprecated Use `CodeHighlighted` from `@notploy/kumo/code` for syntax highlighting.
+* @deprecated Use `CodeHighlighted` from `@company/kumo/code` for syntax highlighting.
 * This component will be removed in v2.0.
 */
 function CodeBlockComponent({ code, lang }) {
 	return /* @__PURE__ */ jsx("div", {
-		className: "min-w-0 rounded-md border border-notploy-fill bg-notploy-base [&>pre]:p-2.5!",
+		className: "min-w-0 rounded-md border border-company-fill bg-company-base [&>pre]:p-2.5!",
 		children: /* @__PURE__ */ jsx(CodeComponent, {
 			lang,
 			code

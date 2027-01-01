@@ -21,9 +21,9 @@ import { FinalCtaSection } from "@/components/site/home/FinalCtaSection";
 import { links } from "@/lib/content/site";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/domain/queries";
 
-const title = "Notploy — Open-Source Application Deployment Platform";
+const title = "company — Open-Source Application Deployment Platform";
 const description =
-	"Deploy and manage Docker applications, databases and services on your own infrastructure with Notploy, an open-source application deployment platform.";
+	"Deploy and manage Docker applications, databases and services on your own infrastructure with company, an open-source application deployment platform.";
 
 export const metadata: Metadata = {
 	...pageMetadata({ title, description, path: "/" }),
@@ -35,7 +35,7 @@ const structuredData = {
 	"@graph": [
 		{
 			"@type": "Organization",
-			name: "Notploy",
+			name: "company",
 			legalName: "Sky Genesis Enterprise",
 			url: SITE_URL,
 			logo: `${SITE_URL}/icon.svg`,
@@ -51,7 +51,7 @@ const structuredData = {
 		},
 		{
 			"@type": "SoftwareApplication",
-			name: "Notploy",
+			name: "company",
 			applicationCategory: "DeveloperApplication",
 			operatingSystem: "Linux",
 			url: SITE_URL,

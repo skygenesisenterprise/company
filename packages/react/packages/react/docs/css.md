@@ -1,6 +1,6 @@
-# Notploy CSS Design System
+# company CSS Design System
 
-`@notploy/react` ships its own design system: tokens, light/dark themes, a
+`@company/react` ships its own design system: tokens, light/dark themes, a
 compiled stylesheet, and scoped component styles. Components are built with
 Tailwind CSS v4 internally, but **consuming applications do not need Tailwind**.
 
@@ -13,9 +13,9 @@ color tokens).
 
 | Area | Microsoft reference | Implementation |
 | --- | --- | --- |
-| Neutral colors | Fluent `grey` ramp | `--color-notploy-grey-*` |
-| Brand colors | Fluent `brandTeams` ramp (`#5b5fc7` primary) | `--color-notploy-brand-*` |
-| Status colors | Fluent shared colors (red, orange, yellow, green, teal, purple) | `--color-notploy-{orange,red,emerald,teal,purple}-*` |
+| Neutral colors | Fluent `grey` ramp | `--color-company-grey-*` |
+| Brand colors | Fluent `brandTeams` ramp (`#5b5fc7` primary) | `--color-company-brand-*` |
+| Status colors | Fluent shared colors (red, orange, yellow, green, teal, purple) | `--color-company-{orange,red,emerald,teal,purple}-*` |
 | Typography | Fluent type ramp + Teams font stack (`Segoe UI`, system fallback) | `src/styles/tokens/typography.css` |
 | Radius | Fluent border radius (2 / 4 / 6 / 8 / 12 / 16 / 24px, circular) | `src/styles/tokens/radius.css` |
 | Elevation | Fluent `shadow2` → `shadow64` | `src/styles/tokens/shadows.css` |
@@ -37,14 +37,14 @@ References:
 
 ```tsx
 // app entry point (Next.js root layout, Vite main.tsx, etc.)
-import "@notploy/react/styles.css";
+import "@company/react/styles.css";
 ```
 
 That single import contains:
 
-- design tokens (`--color-notploy-*`, `--text-color-notploy-*`, spacing, radius,
+- design tokens (`--color-company-*`, `--text-color-company-*`, spacing, radius,
   shadows, motion, z-index);
-- light and dark themes driven by `data-notploy-mode`;
+- light and dark themes driven by `data-company-mode`;
 - base, accessibility and animation layers;
 - every utility class used by the compiled components;
 - component styles for portals, skeletons, code blocks, date pickers and
@@ -62,7 +62,7 @@ src/styles/
 ├── tailwind.css               # raw entry for apps that already use Tailwind
 ├── core/
 │   ├── reset.css              # scoped reset (never global html/body)
-│   ├── base.css               # color-scheme, .notploy-root surface
+│   ├── base.css               # color-scheme, .company-root surface
 │   ├── accessibility.css      # focus rings, cursor, sr-only, reduced motion
 │   └── animations.css         # keyframes + animation utilities
 ├── tokens/
@@ -77,11 +77,11 @@ src/styles/
 ├── themes/
 │   ├── light.css              # explicit light-mode values (generated)
 │   └── dark.css               # explicit dark-mode values (generated)
-├── theme-notploy.css            # base semantic tokens (generated)
+├── theme-company.css            # base semantic tokens (generated)
 ├── theme-fedramp.css          # optional FedRAMP theme (generated)
 ├── theme-kumo.css             # deprecated legacy aliases (generated)
 ├── components/                # non-utility component styles
-├── utilities/                 # internal `notploy-` utilities
+├── utilities/                 # internal `company-` utilities
 └── compat/kumo.css            # temporary `kumo-*` bridge
 ```
 
@@ -92,12 +92,12 @@ color tokens. Run `pnpm codegen:themes` after changing it.
 
 | Import                                       | Content                                       |
 | -------------------------------------------- | --------------------------------------------- |
-| `@notploy/react/styles.css`               | Everything (recommended, no Tailwind needed)  |
-| `@notploy/react/tokens.css`               | Tokens only, no component styles or utilities |
-| `@notploy/react/themes/light.css`         | Light-mode token values                       |
-| `@notploy/react/themes/dark.css`          | Dark-mode token values                        |
-| `@notploy/react/styles/tailwind`          | Raw Tailwind v4 entry (no preflight)          |
-| `@notploy/react/styles/standalone`        | Deprecated alias of `styles.css`              |
+| `@company/react/styles.css`               | Everything (recommended, no Tailwind needed)  |
+| `@company/react/tokens.css`               | Tokens only, no component styles or utilities |
+| `@company/react/themes/light.css`         | Light-mode token values                       |
+| `@company/react/themes/dark.css`          | Dark-mode token values                        |
+| `@company/react/styles/tailwind`          | Raw Tailwind v4 entry (no preflight)          |
+| `@company/react/styles/standalone`        | Deprecated alias of `styles.css`              |
 
 All files are present in `dist/styles/` in the published package.
 
@@ -105,10 +105,10 @@ All files are present in `dist/styles/` in the published package.
 
 ### Light and dark mode
 
-Set `data-notploy-mode` on `<html>` (or any subtree):
+Set `data-company-mode` on `<html>` (or any subtree):
 
 ```html
-<html data-notploy-mode="dark">
+<html data-company-mode="dark">
   <body>
     ...
   </body>
@@ -119,19 +119,19 @@ The legacy `data-mode="dark"` attribute is still supported.
 
 ### Applying the application surface
 
-The library never resets `html` or `body`. To get the Notploy canvas,
+The library never resets `html` or `body`. To get the company canvas,
 foreground color and typography, opt in with the root class:
 
 ```tsx
-<main className="notploy-root">{children}</main>
+<main className="company-root">{children}</main>
 ```
 
-or `data-notploy-root` on an element.
+or `data-company-root` on an element.
 
 ### Optional themes
 
 ```html
-<html data-notploy-theme="fedramp" data-notploy-mode="dark">
+<html data-company-theme="fedramp" data-company-mode="dark">
 ```
 
 ## Customizing tokens
@@ -141,11 +141,11 @@ edited:
 
 ```css
 :root {
-  --color-notploy-brand: #0f62fe;
-  --color-notploy-brand-hover: #0043ce;
-  --radius-notploy-lg: 0.625rem;
-  --font-notploy-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --shadow-notploy-md: 0 4px 12px -2px rgb(0 0 0 / 0.12);
+  --color-company-brand: #0f62fe;
+  --color-company-brand-hover: #0043ce;
+  --radius-company-lg: 0.625rem;
+  --font-company-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --shadow-company-md: 0 4px 12px -2px rgb(0 0 0 / 0.12);
 }
 ```
 
@@ -154,7 +154,7 @@ buttons, focus rings, links, badges, and every other component.
 
 ### Token reference
 
-Color (`--color-notploy-*`):
+Color (`--color-company-*`):
 
 `background`, `canvas`, `surface`, `surface-elevated`, `surface-muted`,
 `base`, `elevated`, `recessed`, `tint`, `contrast`, `overlay`, `control`,
@@ -164,7 +164,7 @@ Color (`--color-notploy-*`):
 `danger-tint`, `disabled`, `shadow-edge`, `shadow-drop`, `arrow-edge`,
 `arrow-stroke`.
 
-Text (`--text-color-notploy-*`):
+Text (`--text-color-company-*`):
 
 `foreground`, `default`, `strong`, `subtle`, `muted`, `inactive`,
 `placeholder`, `disabled`, `inverse`, `brand`, `link`, `info`, `success`,
@@ -172,18 +172,18 @@ Text (`--text-color-notploy-*`):
 
 Sizing and motion:
 
-- `--spacing-notploy-{none,3xs,2xs,xs,sm,md,lg,xl,2xl,3xl}`
-- `--spacing-notploy-control-{xs,sm,md,lg}`
-- `--radius-notploy-{none,xs,sm,md,lg,xl,2xl,pill}`
-- `--shadow-notploy-{none,xs,sm,md,lg,overlay}`
-- `--motion-notploy-duration-*` and `--motion-notploy-ease-*`
-- `--z-index-notploy-*`
+- `--spacing-company-{none,3xs,2xs,xs,sm,md,lg,xl,2xl,3xl}`
+- `--spacing-company-control-{xs,sm,md,lg}`
+- `--radius-company-{none,xs,sm,md,lg,xl,2xl,pill}`
+- `--shadow-company-{none,xs,sm,md,lg,overlay}`
+- `--motion-company-duration-*` and `--motion-company-ease-*`
+- `--z-index-company-*`
 
 ## Next.js (App Router)
 
 ```tsx
 // app/layout.tsx
-import "@notploy/react/styles.css";
+import "@company/react/styles.css";
 
 export default function RootLayout({
   children,
@@ -191,8 +191,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-notploy-mode="light">
-      <body className="notploy-root">{children}</body>
+    <html lang="en" data-company-mode="light">
+      <body className="company-root">{children}</body>
     </html>
   );
 }
@@ -205,7 +205,7 @@ are styled by the same stylesheet, including dark mode.
 
 ```tsx
 // src/main.tsx
-import "@notploy/react/styles.css";
+import "@company/react/styles.css";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 
@@ -215,12 +215,12 @@ createRoot(document.getElementById("root")!).render(<App />);
 ## Using the optional Tailwind pipeline
 
 If the host app already uses Tailwind CSS v4 and wants the library's `@theme`
-tokens (to reuse `bg-notploy-*` utilities in app code), import the raw entry
+tokens (to reuse `bg-company-*` utilities in app code), import the raw entry
 before `tailwindcss`:
 
 ```css
-@source "../node_modules/@notploy/react/dist/**/*.{js,jsx,ts,tsx}";
-@import "@notploy/react/styles/tailwind";
+@source "../node_modules/@company/react/dist/**/*.{js,jsx,ts,tsx}";
+@import "@company/react/styles/tailwind";
 @import "tailwindcss";
 ```
 
@@ -230,18 +230,18 @@ This is optional. `styles.css` is enough for every component.
 
 | Before                          | After                              |
 | ------------------------------- | ---------------------------------- |
-| `--color-kumo-base`             | `--color-notploy-base`               |
-| `--text-color-kumo-default`     | `--text-color-notploy-default`       |
-| `bg-kumo-base`                  | `bg-notploy-base`                    |
-| `text-kumo-subtle`              | `text-notploy-subtle`                |
-| `[data-kumo-component]`         | `[data-notploy-component]`           |
-| `data-mode="dark"`              | `data-notploy-mode="dark"` (supported) |
-| `@notploy/kumo/styles`       | `@notploy/react/styles.css`     |
-| `@notploy/kumo/styles/standalone` | `@notploy/react/styles.css` |
+| `--color-kumo-base`             | `--color-company-base`               |
+| `--text-color-kumo-default`     | `--text-color-company-default`       |
+| `bg-kumo-base`                  | `bg-company-base`                    |
+| `text-kumo-subtle`              | `text-company-subtle`                |
+| `[data-kumo-component]`         | `[data-company-component]`           |
+| `data-mode="dark"`              | `data-company-mode="dark"` (supported) |
+| `@company/kumo/styles`       | `@company/react/styles.css`     |
+| `@company/kumo/styles/standalone` | `@company/react/styles.css` |
 
 Compatibility is intentional and temporary:
 
-- `kumo-*` variables alias `notploy-*` tokens (`theme-kumo.css` and
+- `kumo-*` variables alias `company-*` tokens (`theme-kumo.css` and
   `compat/kumo.css`);
 - `[data-kumo-component]` / `[data-kumo-part]` still receive focus and cursor
   affordances;
@@ -253,12 +253,12 @@ unchanged for API stability.
 
 ## Accessibility guarantees
 
-- keyboard focus rings use `--color-notploy-focus` and stay visible even when the
+- keyboard focus rings use `--color-company-focus` and stay visible even when the
   host app resets outlines;
 - cursor affordances are scoped to library attributes;
 - `prefers-reduced-motion` shortens or disables animations;
 - `forced-colors` mode keeps focus visible;
-- `.notploy-sr-only` provides a scoped screen-reader-only utility.
+- `.company-sr-only` provides a scoped screen-reader-only utility.
 
 ## Verifying a build
 

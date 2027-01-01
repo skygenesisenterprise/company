@@ -1,15 +1,15 @@
 ---
 title: GPU Support
-description: "Enable NVIDIA GPU support for Docker Swarm on the Notploy server or a remote server."
+description: "Enable NVIDIA GPU support for Docker Swarm on the company server or a remote server."
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-Notploy can configure a server so that Docker Swarm services can use its NVIDIA GPUs. The setup checks the server, configures the NVIDIA runtime for Docker and labels the Swarm node.
+company can configure a server so that Docker Swarm services can use its NVIDIA GPUs. The setup checks the server, configures the NVIDIA runtime for Docker and labels the Swarm node.
 
 ## Prerequisites
 
-Notploy does not install drivers. Before enabling GPU support, the server needs:
+company does not install drivers. Before enabling GPU support, the server needs:
 
 - NVIDIA GPU hardware physically installed.
 - NVIDIA drivers installed and running — check with `nvidia-smi`.
@@ -21,7 +21,7 @@ A remote server must also have completed **Setup server**, since GPU support is 
 
 ## Where to Find It
 
-- **Notploy server** (self-hosted): **Infrastructure → Notploy Server**, open the **Server** menu in the header and click **GPU Setup**.
+- **company server** (self-hosted): **Infrastructure → company Server**, open the **Server** menu in the header and click **GPU Setup**.
 - **Remote server**: **Infrastructure → &lt;server&gt;**, open the ⋯ menu in the header and click **GPU setup**. It is only shown for active deploy servers with an SSH key, not for build servers.
 
 ## Checking the Status
@@ -41,7 +41,7 @@ Use the refresh button to re-check after changing something on the server.
 
 ## Enabling GPU Support
 
-Click **Enable GPU** (or **Reconfigure GPU** if it is already enabled) and confirm. Notploy then:
+Click **Enable GPU** (or **Reconfigure GPU** if it is already enabled) and confirm. company then:
 
 1. Verifies the prerequisites and stops with a clear error if the driver or the container runtime is missing.
 2. Writes `/etc/docker/daemon.json` so that `nvidia` is the default runtime and the node advertises its GPUs as a generic resource (`GPU=<count>`).

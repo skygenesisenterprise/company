@@ -32,11 +32,11 @@ declare const KUMO_DATE_RANGE_PICKER_VARIANTS: {
   };
   readonly variant: {
     readonly default: {
-      readonly classes: "bg-notploy-overlay";
+      readonly classes: "bg-company-overlay";
       readonly description: "Default calendar appearance";
     };
     readonly subtle: {
-      readonly classes: "bg-notploy-base";
+      readonly classes: "bg-company-base";
       readonly description: "Subtle calendar with minimal background";
     };
   };

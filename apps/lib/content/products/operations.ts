@@ -16,7 +16,7 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/monitoring",
 		shortDescription: "Inspect resource usage and service health across your servers.",
 		description:
-			"Notploy shows CPU, memory, disk and network usage for each server together with service status. Use the monitoring views to see how applications and their hosts are performing and to spot resource pressure.",
+			"company shows CPU, memory, disk and network usage for each server together with service status. Use the monitoring views to see how applications and their hosts are performing and to spot resource pressure.",
 		icon: "activity",
 		heroTitle: "See how your applications are performing.",
 		heroDescription:
@@ -41,8 +41,8 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		],
 		integrations: ["Local and remote Docker servers", "Applications and containers", "Logs and notifications"],
 		faq: [
-			{ question: "Which metrics are available?", answer: "Notploy exposes resource usage such as CPU, memory, disk and network activity, together with service status for connected servers and containers." },
-			{ question: "Does Notploy store long metric retention?", answer: "Metric history and retention depend on your installation and configured monitoring. Do not assume long-term retention or external alerting by default." },
+			{ question: "Which metrics are available?", answer: "company exposes resource usage such as CPU, memory, disk and network activity, together with service status for connected servers and containers." },
+			{ question: "Does company store long metric retention?", answer: "Metric history and retention depend on your installation and configured monitoring. Do not assume long-term retention or external alerting by default." },
 			{ question: "Can I monitor remote servers?", answer: "Yes. Resource visibility is available for connected local and remote Docker servers." },
 		],
 		availability: availability("Metrics come from the servers that you connect."),
@@ -50,7 +50,7 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		demoId: "monitoring",
 		relatedProducts: ["logs", "notifications", "servers", "containers"],
 		searchAliases: ["metrics", "cpu", "memory", "health", "usage", "charts"],
-		seo: { title: "Monitoring", description: "Inspect server and application resource usage and service status with Notploy." },
+		seo: { title: "Monitoring", description: "Inspect server and application resource usage and service status with company." },
 		published: true,
 	},
 	{
@@ -95,7 +95,7 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		demoId: "logs",
 		relatedProducts: ["monitoring", "deployments", "deployment-history"],
 		searchAliases: ["logs", "output", "container logs", "deployment logs", "debug"],
-		seo: { title: "Logs", description: "Read application, container and deployment logs in Notploy." },
+		seo: { title: "Logs", description: "Read application, container and deployment logs in company." },
 		published: true,
 	},
 	{
@@ -106,7 +106,7 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/backups",
 		shortDescription: "Configure backups and restore data for supported services.",
 		description:
-			"Notploy includes backup workflows for supported databases and volumes. Configure a destination, schedule backups and review previous backup entries so application data can be restored when needed.",
+			"company includes backup workflows for supported databases and volumes. Configure a destination, schedule backups and review previous backup entries so application data can be restored when needed.",
 		icon: "archive",
 		heroTitle: "Protect your application data.",
 		heroDescription:
@@ -131,8 +131,8 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		],
 		integrations: ["Supported database engines", "Persistent Docker volumes", "Scheduled tasks and storage destinations"],
 		faq: [
-			{ question: "What is the difference between platform and data backups?", answer: "Platform backups protect the Notploy control plane configuration. Application data backups protect your databases and volumes. They are separate scopes." },
-			{ question: "Does Notploy guarantee data recovery?", answer: "No backup system guarantees recovery. Test restorations and verify the destination, schedule and retention for your environment." },
+			{ question: "What is the difference between platform and data backups?", answer: "Platform backups protect the company control plane configuration. Application data backups protect your databases and volumes. They are separate scopes." },
+			{ question: "Does company guarantee data recovery?", answer: "No backup system guarantees recovery. Test restorations and verify the destination, schedule and retention for your environment." },
 			{ question: "Can backups run on a schedule?", answer: "Yes. Backup jobs can be scheduled and reviewed in the backup history." },
 		],
 		availability: availability("Backup destinations and storage belong to the customer infrastructure."),
@@ -140,7 +140,7 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		demoId: "backups",
 		relatedProducts: ["databases", "storage", "schedules"],
 		searchAliases: ["backup", "restore", "recovery", "snapshot", "retention"],
-		seo: { title: "Backups", description: "Configure database and volume backups and preview restoration workflows with Notploy." },
+		seo: { title: "Backups", description: "Configure database and volume backups and preview restoration workflows with company." },
 		published: true,
 	},
 	{
@@ -151,7 +151,7 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/notifications",
 		shortDescription: "Receive deployment and operational notifications.",
 		description:
-			"Send Notploy events to configured notification providers and webhooks. Use notifications to follow deployment results and service changes without keeping the dashboard open.",
+			"Send company events to configured notification providers and webhooks. Use notifications to follow deployment results and service changes without keeping the dashboard open.",
 		icon: "bell",
 		heroTitle: "Stay informed about your deployments.",
 		heroDescription:
@@ -165,7 +165,7 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		workflow: [
 			{ title: "Select an event", description: "Choose a deployment or operational event that matters to your team." },
 			{ title: "Choose a provider", description: "Use a supported notification provider or a webhook endpoint." },
-			{ title: "Route the event", description: "Notploy sends the event message to the configured destination." },
+			{ title: "Route the event", description: "company sends the event message to the configured destination." },
 			{ title: "Verify delivery", description: "Confirm that the provider received the notification and adjust routing." },
 		],
 		demos: [{ title: "Event routing simulation", description: "Select a fictional event and provider to preview the notification path without sending messages." }],
@@ -176,7 +176,7 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		],
 		integrations: ["Email notification providers", "Chat webhook providers", "Custom HTTP webhooks"],
 		faq: [
-			{ question: "Which providers are supported?", answer: "Notploy supports configured email, chat and webhook notification destinations. Review the notification settings in your installation for the available provider types." },
+			{ question: "Which providers are supported?", answer: "company supports configured email, chat and webhook notification destinations. Review the notification settings in your installation for the available provider types." },
 			{ question: "Can I trigger my own automation?", answer: "Yes. Webhook notifications send the event to an HTTP endpoint that you control." },
 			{ question: "Does the demonstration send a message?", answer: "No. The event routing view is a local simulation and performs no network request." },
 		],
@@ -223,14 +223,14 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		faq: [
 			{ question: "Which syntax is used for schedules?", answer: "Scheduled tasks use cron expressions. Common presets include hourly, daily, weekly and monthly schedules." },
 			{ question: "Can I see previous task runs?", answer: "Yes. The task history shows previous executions and their status." },
-			{ question: "Does Notploy execute commands in the demonstration?", answer: "No. The schedule preview is local and illustrative. It does not execute commands or schedule real operations." },
+			{ question: "Does company execute commands in the demonstration?", answer: "No. The schedule preview is local and illustrative. It does not execute commands or schedule real operations." },
 		],
 		availability: availability("Tasks run on servers that you provide."),
 		documentationUrl: links.docs.autoDeploy,
 		demoId: "schedules",
 		relatedProducts: ["backups", "notifications", "deployments"],
 		searchAliases: ["schedule", "cron", "task", "automation", "timer"],
-		seo: { title: "Scheduled Tasks", description: "Automate recurring operations with cron scheduled tasks in Notploy." },
+		seo: { title: "Scheduled Tasks", description: "Automate recurring operations with cron scheduled tasks in company." },
 		published: true,
 	},
 	{
@@ -268,14 +268,14 @@ export const operationsProducts: readonly ProductDefinition[] = [
 		faq: [
 			{ question: "Is redeployment the same as rollback?", answer: "No. Redeployment builds and deploys the selected source again. Rollback restores a previously deployed release and depends on the available deployment history." },
 			{ question: "Which details are recorded?", answer: "Deployment history includes status, source information such as branch or commit, environment and deployment output where available." },
-			{ question: "How long is history kept?", answer: "Deployment history is stored in your Notploy installation. Retention depends on your database and cleanup configuration." },
+			{ question: "How long is history kept?", answer: "Deployment history is stored in your company installation. Retention depends on your database and cleanup configuration." },
 		],
-		availability: availability("Deployment records are stored in your Notploy installation."),
+		availability: availability("Deployment records are stored in your company installation."),
 		documentationUrl: links.docs.applications,
 		demoId: "deployment-history",
 		relatedProducts: ["deployments", "applications", "logs", "environments"],
 		searchAliases: ["history", "releases", "rollback", "commits", "deployments"],
-		seo: { title: "Deployment History", description: "Review previous deployments, logs and release results in Notploy." },
+		seo: { title: "Deployment History", description: "Review previous deployments, logs and release results in company." },
 		published: true,
 	},
 ];

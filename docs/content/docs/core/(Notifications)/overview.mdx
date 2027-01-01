@@ -7,7 +7,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
 
 <IntegrationHero provider="notifications" />
 
-Notploy offers multiple notification options to notify you about important events in your applications and services.
+company offers multiple notification options to notify you about important events in your applications and services.
 
 ## Adding a Notification
 
@@ -25,11 +25,11 @@ You can select which events trigger notifications:
 1. **App deployed**: Trigger the action when an app is deployed.
 2. **Build failed**: Trigger the action when the build fails.
 3. **Database backup**: Trigger the action when a database backup finishes (successfully or not).
-4. **Notploy backup**: Trigger the action when a Notploy instance backup finishes.
+4. **company backup**: Trigger the action when a company instance backup finishes.
 5. **Volume backup**: Trigger the action when a volume backup finishes.
 6. **Docker cleanup**: Trigger the action when the docker cleanup is performed.
-7. **Notploy restarted**: Trigger the action when Notploy is restarted. Self-hosted only.
-8. **Server threshold reached**: Trigger the action when a server CPU or memory threshold is reached. Notploy Cloud only.
+7. **company restarted**: Trigger the action when company is restarted. Self-hosted only.
+8. **Server threshold reached**: Trigger the action when a server CPU or memory threshold is reached. company Cloud only.
 
 ## Project Scope
 
@@ -38,7 +38,7 @@ By default, a notification is sent for events from every project in the organiza
 The project scope applies only to project events:
 
 - **Filtered by project**: App deployed, Build failed, Database backup and Volume backup.
-- **Always sent**: Notploy backup, Notploy restarted, Docker cleanup and Server threshold reached.
+- **Always sent**: company backup, company restarted, Docker cleanup and Server threshold reached.
 
 If a selected project is deleted, the notification keeps its other projects and never widens to every project. The dialog shows how many selected projects were deleted or are no longer accessible, with a **Remove** button to clear them.
 
@@ -48,7 +48,7 @@ In the API, `projectIds` is optional when creating or updating a notification fo
 
 ## Providers
 
-Notploy supports the following notification providers:
+company supports the following notification providers:
 
 1. **Slack**: Slack is a platform for team communication and collaboration.
 2. **Mattermost**: Mattermost is an open source platform for team communication and collaboration.

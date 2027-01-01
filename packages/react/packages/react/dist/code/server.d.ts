@@ -69,7 +69,7 @@ export interface CodeBlockProps {
  *
  * @example
  * ```tsx
- * import { highlightCode, CodeBlock } from "@notploy/kumo/code/server";
+ * import { highlightCode, CodeBlock } from "@company/kumo/code/server";
  *
  * export default async function Page() {
  *   const html = await highlightCode(`const x = 1;`, "tsx");

@@ -6,9 +6,9 @@ export type Support = boolean | string;
 
 export type ComparisonRow = {
 	feature: string;
-	/** Optional docs link for the Notploy side of the row. */
+	/** Optional docs link for the company side of the row. */
 	href?: string;
-	/** Marks a row Notploy offers and none of the others do. */
+	/** Marks a row company offers and none of the others do. */
 	unique?: boolean;
 	values: Support[];
 };
@@ -19,7 +19,7 @@ export type ComparisonGroup = {
 };
 
 type ComparisonTableProps = {
-	/** Column headers; the first one is Notploy and is highlighted. */
+	/** Column headers; the first one is company and is highlighted. */
 	products: string[];
 	groups: ComparisonGroup[];
 };
@@ -60,8 +60,8 @@ function Cell({ value, highlight }: { value: Support; highlight: boolean }) {
 }
 
 /**
- * Grouped feature comparison: one column per product, Notploy first and
- * highlighted. Rows marked `unique` get an "Only in Notploy" tag.
+ * Grouped feature comparison: one column per product, company first and
+ * highlighted. Rows marked `unique` get an "Only in company" tag.
  */
 export function ComparisonTable({ products, groups }: ComparisonTableProps) {
 	return (
@@ -116,7 +116,7 @@ export function ComparisonTable({ products, groups }: ComparisonTableProps) {
 											)}
 											{row.unique && (
 												<span className="docs-tag-unique rounded px-1.5 py-px font-mono text-[10px] uppercase tracking-wider">
-													Only in Notploy
+													Only in company
 												</span>
 											)}
 										</span>

@@ -21,7 +21,7 @@ function getRedirect(pathname: string): string | undefined {
 	if (path.startsWith("/docs/api/reference-"))
 		return `/docs/api/${path.slice("/docs/api/reference-".length).toLowerCase()}`;
 	if (path.startsWith("/docs/templates/"))
-		return `https://notploy.com/templates/${path.slice("/docs/templates/".length)}`;
+		return `https://company.com/templates/${path.slice("/docs/templates/".length)}`;
 }
 
 const redirectMiddleware = createMiddleware().server(({ next, request }) => {

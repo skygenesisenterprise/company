@@ -1,16 +1,16 @@
 ---
 full: true
 title: Examples
-description: Verified request examples for common Notploy API operations.
+description: Verified request examples for common company API operations.
 ---
 
-Examples use the documentation domain `notploy.example.com`, the project **Example Store** and placeholders for identifiers and keys. Replace placeholders with values from your instance.
+Examples use the documentation domain `company.example.com`, the project **Example Store** and placeholders for identifiers and keys. Replace placeholders with values from your instance.
 
 ## List projects
 
 ```bash
 curl -X GET \
-  'https://notploy.example.com/api/project.all' \
+  'https://company.example.com/api/project.all' \
   -H 'accept: application/json' \
   -H 'x-api-key: YOUR_API_KEY'
 ```
@@ -19,7 +19,7 @@ curl -X GET \
 
 ```bash
 curl -X POST \
-  'https://notploy.example.com/api/project.create' \
+  'https://company.example.com/api/project.create' \
   -H 'content-type: application/json' \
   -H 'x-api-key: YOUR_API_KEY' \
   -d '{"name":"Example Store","description":"Storefront project"}'
@@ -29,7 +29,7 @@ curl -X POST \
 
 ```bash
 curl -X POST \
-  'https://notploy.example.com/api/application.create' \
+  'https://company.example.com/api/application.create' \
   -H 'content-type: application/json' \
   -H 'x-api-key: YOUR_API_KEY' \
   -d '{"name":"storefront","environmentId":"env_example123"}'
@@ -39,7 +39,7 @@ curl -X POST \
 
 ```bash
 curl -X POST \
-  'https://notploy.example.com/api/application.deploy' \
+  'https://company.example.com/api/application.deploy' \
   -H 'content-type: application/json' \
   -H 'x-api-key: YOUR_API_KEY' \
   -d '{"applicationId":"app_example123"}'
@@ -51,7 +51,7 @@ curl -X POST \
 
 ```bash
 curl -X GET \
-  'https://notploy.example.com/api/deployment.all?applicationId=app_example123' \
+  'https://company.example.com/api/deployment.all?applicationId=app_example123' \
   -H 'accept: application/json' \
   -H 'x-api-key: YOUR_API_KEY'
 ```
@@ -59,26 +59,26 @@ curl -X GET \
 ## Check health
 
 ```bash
-curl -i 'https://notploy.example.com/api/health'
-curl -i 'https://notploy.example.com/api/health?ready=1'
+curl -i 'https://company.example.com/api/health'
+curl -i 'https://company.example.com/api/health?ready=1'
 ```
 
 ## Use the CLI
 
 ```bash
-notploy auth --url https://notploy.example.com --token "$NOTPLOY_API_KEY"
-notploy project all --json
-notploy application deploy --applicationId app_example123
+company auth --url https://company.example.com --token "$company_API_KEY"
+company project all --json
+company application deploy --applicationId app_example123
 ```
 
 ## Use the SDK
 
 ```ts
-import { client, projectAll } from "@notploy/sdk";
+import { client, projectAll } from "@company/sdk";
 
 client.setConfig({
-  baseUrl: "https://notploy.example.com/api",
-  headers: { "x-api-key": process.env.NOTPLOY_API_KEY ?? "" },
+  baseUrl: "https://company.example.com/api",
+  headers: { "x-api-key": process.env.company_API_KEY ?? "" },
 });
 
 const { data: projects, error } = await projectAll();

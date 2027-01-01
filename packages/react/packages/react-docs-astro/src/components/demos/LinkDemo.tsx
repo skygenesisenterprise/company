@@ -1,4 +1,4 @@
-import { Link } from "@notploy/kumo";
+import { Link } from "@company/kumo";
 
 export function LinkBasicDemo() {
   return (
@@ -27,12 +27,12 @@ export function LinkInParagraphDemo() {
 export function LinkExternalDemo() {
   return (
     <Link
-      href="https://github.com/skygenesisenterprise/notploy"
+      href="https://github.com/skygenesisenterprise/company"
       target="_blank"
       rel="noopener noreferrer"
       className="text-base"
     >
-      Visit Notploy <Link.ExternalIcon />
+      Visit company <Link.ExternalIcon />
     </Link>
   );
 }
@@ -68,14 +68,14 @@ export function LinkRenderDemo() {
       <Link
         render={
           <CustomRouterLink
-            href="https://github.com/skygenesisenterprise/notploy"
+            href="https://github.com/skygenesisenterprise/company"
             target="_blank"
             rel="noopener noreferrer"
           />
         }
         variant="inline"
       >
-        Notploy Docs <Link.ExternalIcon />
+        company Docs <Link.ExternalIcon />
       </Link>
     </div>
   );

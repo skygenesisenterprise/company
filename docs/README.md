@@ -1,6 +1,6 @@
-# Notploy Documentation (New)
+# company Documentation (New)
 
-This is a fresh Fumadocs project with the complete Notploy documentation migrated from the old docs project.
+This is a fresh Fumadocs project with the complete company documentation migrated from the old docs project.
 
 ## Features
 

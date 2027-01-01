@@ -1,6 +1,6 @@
 ---
 title: Auto Deploy
-description: Automatically deploying your application to Notploy can be achieved through two primary methods using Webhooks or the Notploy API. Each method supports various platforms and provides a streamlined deployment process.
+description: Automatically deploying your application to company can be achieved through two primary methods using Webhooks or the company API. Each method supports various platforms and provides a streamlined deployment process.
 ---
 
 ## Supported Services:
@@ -12,11 +12,11 @@ Auto deploy is only valid for the following services:
 
 ## Requirement: Autodeploy switch
 
-Every webhook-based deployment requires the service's **Autodeploy** switch to be on. You find it in the service's **Settings → Source**. If it is off, Notploy rejects the webhook with "Automatic deployments are disabled".
+Every webhook-based deployment requires the service's **Autodeploy** switch to be on. You find it in the service's **Settings → Source**. If it is off, company rejects the webhook with "Automatic deployments are disabled".
 
 ## Github
 
-For services that use the **GitHub** provider, the GitHub App sends the events to Notploy, so you don't need to add a webhook. Each push to the selected branch deploys the service.
+For services that use the **GitHub** provider, the GitHub App sends the events to company, so you don't need to add a webhook. Each push to the selected branch deploys the service.
 
 The **Trigger Type** field in the service's source settings controls what deploys it:
 
@@ -27,7 +27,7 @@ See [GitHub](/docs/core/github#automatic-deployments) for details.
 
 ## Webhook URL
 
-For the other sources, you add a webhook in your Git provider or registry that points to the service's webhook URL. Notploy accepts webhooks from:
+For the other sources, you add a webhook in your Git provider or registry that points to the service's webhook URL. company accepts webhooks from:
 
 - GitHub (for services that use the **Public Git URL** source)
 - GitLab
@@ -45,14 +45,14 @@ For the other sources, you add a webhook in your Git provider or registry that p
 
 3. **Configure Your Repository**:
    - Navigate to your repository settings on your chosen platform.
-   - Add the webhook URL provided by Notploy.
+   - Add the webhook URL provided by company.
    - Select push events as the trigger. For GitHub webhooks, set the content type to `application/json`.
 
 #### Important Notes
 
-- **Branch Matching**: When using Git-based providers (GitHub, GitLab, Gitea, etc.), ensure that the branch configured in Notploy matches the branch you intend to push to. Misalignment will result in a "Branch Not Match" error.
+- **Branch Matching**: When using Git-based providers (GitHub, GitLab, Gitea, etc.), ensure that the branch configured in company matches the branch you intend to push to. Misalignment will result in a "Branch Not Match" error.
 - **Watch Paths**: If the service has [watch paths](/docs/core/watch-paths), pushes that don't change a matching file are skipped. Azure DevOps doesn't support watch paths.
-- **Docker Tags**: For deployments using Docker Hub or GHCR, ensure the tag pushed matches the one specified in Notploy.
+- **Docker Tags**: For deployments using Docker Hub or GHCR, ensure the tag pushed matches the one specified in company.
 
 <Callout type="info">
     The steps are almost the same for all the Git providers. See the guide of each provider for the exact steps: [GitLab](/docs/core/gitlab#setup-automatic-deployments), [Bitbucket](/docs/core/bitbucket#setup-automatic-deployments), [Gitea](/docs/core/gitea#setup-automatic-deployments) and [Azure DevOps](/docs/core/azure-devops#setup-automatic-deployments).
@@ -66,9 +66,9 @@ To setup auto deploys for Docker Hub, follow the steps below:
 2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
 3. Go to your Docker Hub repository and select the `Webhooks` tab.
 4. Set a name for the webhook and paste the webhook URL copied in step 2.
-5. That's it, now every time you push to your repository, your application will trigger a deployment in Notploy.
+5. That's it, now every time you push to your repository, your application will trigger a deployment in company.
 
-The deployment will trigger only if the `Tag` matches the one specified in Notploy.
+The deployment will trigger only if the `Tag` matches the one specified in company.
 
 ## GitHub Container Registry (Applications)
 
@@ -81,17 +81,17 @@ Applications that deploy an image from `ghcr.io` can redeploy when a new version
 5. Choose **Let me select individual events** and select **Registry packages** only.
 6. Save the webhook.
 
-Notploy deploys when the image name and tag in the event match the application's **Docker Image**. Untagged versions (such as per-platform manifests and attestations that GitHub sends for every push) are skipped.
+company deploys when the image name and tag in the event match the application's **Docker Image**. Untagged versions (such as per-platform manifests and attestations that GitHub sends for every push) are skipped.
 
 ## API Method
 
-Deploy your application programmatically using the Notploy API from anywhere, this is useful when you want to trigger a deployment from a CI/CD pipeline or from a script.
+Deploy your application programmatically using the company API from anywhere, this is useful when you want to trigger a deployment from a CI/CD pipeline or from a script.
 
 ### Steps to Deploy Using API
 
 Steps:
 
-1. **Generate a Token**: Create an API token in your profile settings on Notploy.
+1. **Generate a Token**: Create an API token in your profile settings on company.
 2. **Retrieve Application ID**:
 
 ```http

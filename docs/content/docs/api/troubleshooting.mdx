@@ -1,7 +1,7 @@
 ---
 full: true
 title: Troubleshooting
-description: Diagnose authentication, permission, payload and compatibility problems on the Notploy API.
+description: Diagnose authentication, permission, payload and compatibility problems on the company API.
 ---
 
 ## Requests return 401
@@ -25,12 +25,12 @@ Read the `issues` array in the response body. Compare required fields and enum v
 ## Requests return 411 or 413
 
 - `411 Content-Length required`: a multipart upload has no numeric `Content-Length` header. Send the length or use a streaming-capable client that sets it.
-- `413 Payload too large`: the JSON body exceeds `OPENAPI_MAX_JSON_BODY_SIZE` (default 10 MiB) or the upload exceeds `OPENAPI_MAX_UPLOAD_SIZE` (default 1 GiB). Raise the environment variable on the Notploy service if required.
+- `413 Payload too large`: the JSON body exceeds `OPENAPI_MAX_JSON_BODY_SIZE` (default 10 MiB) or the upload exceeds `OPENAPI_MAX_UPLOAD_SIZE` (default 1 GiB). Raise the environment variable on the company service if required.
 
 ## Requests return 404
 
 - Verify the resource ID and that it belongs to the key's organization.
-- Check that the instance version exposes the procedure. Compare the instance release with the CLI or SDK version. `notploy server info` reports the CLI's expected specification version.
+- Check that the instance version exposes the procedure. Compare the instance release with the CLI or SDK version. `company server info` reports the CLI's expected specification version.
 
 ## Rate limit or quota responses
 

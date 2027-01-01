@@ -620,9 +620,9 @@ function SidebarProvider({
           } as CSSProperties
         }
         className={cn(
-          "group/sidebar-wrapper relative isolate flex w-full [--sidebar-active-bg:var(--color-notploy-tint)] [--sidebar-bg:var(--color-notploy-base)]",
+          "group/sidebar-wrapper relative isolate flex w-full [--sidebar-active-bg:var(--color-company-tint)] [--sidebar-bg:var(--color-company-base)]",
           !contained && !isMobile && "min-h-svh",
-          "has-data-[variant=inset]:bg-notploy-recessed",
+          "has-data-[variant=inset]:bg-company-recessed",
           isResizing && "select-none",
           className,
         )}
@@ -811,13 +811,13 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarRootProps>(
             maxWidth: "var(--sidebar-width)",
           }}
           className={cn(
-            "relative flex h-full shrink-0 grow-0 flex-col overflow-hidden bg-(--sidebar-bg) text-notploy-default",
+            "relative flex h-full shrink-0 grow-0 flex-col overflow-hidden bg-(--sidebar-bg) text-company-default",
             variant === "sidebar" &&
               (side === "left"
-                ? "border-r border-notploy-line"
-                : "border-l border-notploy-line"),
+                ? "border-r border-company-line"
+                : "border-l border-company-line"),
             variant === "floating" &&
-              "m-2 rounded-lg border border-notploy-line shadow-lg",
+              "m-2 rounded-lg border border-company-line shadow-lg",
             className,
           )}
           {...props}
@@ -835,8 +835,8 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarRootProps>(
             data-sidebar-backdrop=""
             className={cn(
               contained
-                ? "absolute inset-0 z-40 bg-notploy-recessed"
-                : "fixed inset-0 z-40 bg-notploy-recessed",
+                ? "absolute inset-0 z-40 bg-company-recessed"
+                : "fixed inset-0 z-40 bg-company-recessed",
               "transition-opacity duration-(--sidebar-animation-duration) ease-(--sidebar-easing)",
               "motion-reduce:transition-none",
               openMobile && !fullScreenOnMobile
@@ -869,9 +869,9 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarRootProps>(
               "group/sidebar inset-y-0 z-50 flex flex-col overflow-hidden",
               contained ? "absolute" : "fixed",
               fullScreenOnMobile ? "w-full" : "w-(--sidebar-width)",
-              "bg-(--sidebar-bg) text-notploy-default",
+              "bg-(--sidebar-bg) text-company-default",
               // No border when full-screen — there is no adjacent content to divide.
-              !fullScreenOnMobile && "border-r border-notploy-line",
+              !fullScreenOnMobile && "border-r border-company-line",
               "transition-transform duration-(--sidebar-animation-duration) ease-(--sidebar-easing)",
               "motion-reduce:transition-none",
               side === "left" && "left-0",
@@ -907,10 +907,10 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarRootProps>(
     const borderClasses =
       variant === "sidebar"
         ? side === "left"
-          ? "border-r border-notploy-line"
-          : "border-l border-notploy-line"
+          ? "border-r border-company-line"
+          : "border-l border-company-line"
         : variant === "floating"
-          ? "border border-notploy-line"
+          ? "border border-company-line"
           : "";
 
     return (
@@ -958,7 +958,7 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarRootProps>(
                 className={cn(
                   "flex h-full flex-col",
                   "min-w-0 overflow-hidden whitespace-nowrap",
-                  "bg-(--sidebar-bg) text-notploy-default",
+                  "bg-(--sidebar-bg) text-company-default",
                   borderClasses,
                   "transition-[width] duration-(--sidebar-animation-duration) ease-(--sidebar-easing)",
                   "motion-reduce:transition-none",
@@ -1008,7 +1008,7 @@ SidebarRoot.displayName = "Sidebar";
  * @example
  * ```tsx
  * <Sidebar.Header>
- *   <NotployLogo />
+ *   <companyLogo />
  *   <span>Design Engineering</span>
  *   <Button shape="square" icon={CaretUpDownIcon} aria-label="Switch" />
  * </Sidebar.Header>
@@ -1022,7 +1022,7 @@ const SidebarHeader = forwardRef<
     ref={ref}
     data-sidebar="header"
     className={cn(
-      "flex h-[58px] shrink-0 items-center gap-1 border-b border-notploy-line",
+      "flex h-[58px] shrink-0 items-center gap-1 border-b border-company-line",
       "overflow-hidden px-3",
       className,
     )}
@@ -1067,7 +1067,7 @@ const SidebarContent = forwardRef<
           // Hide the native scrollbar with Kumo's CSS rather than relying on
           // the <style> Base UI adds to <head>, which head-swapping client
           // routers and strict CSPs can drop.
-          "notploy-no-scrollbar",
+          "company-no-scrollbar",
           // Scroll fade via CSS mask driven by Base UI overflow CSS variables
           "[mask-image:linear-gradient(to_bottom,transparent_0,black_min(24px,var(--scroll-area-overflow-y-start,24px)),black_calc(100%-min(24px,var(--scroll-area-overflow-y-end,24px))),transparent_100%)]",
         )}
@@ -1085,7 +1085,7 @@ const SidebarContent = forwardRef<
           "group-data-[state=collapsed]/sidebar:hidden",
         )}
       >
-        <ScrollAreaBase.Thumb className="flex-1 rounded-full bg-notploy-line" />
+        <ScrollAreaBase.Thumb className="flex-1 rounded-full bg-company-line" />
       </ScrollAreaBase.Scrollbar>
     </ScrollAreaBase.Root>
   );
@@ -1117,7 +1117,7 @@ const SidebarFooter = forwardRef<
     ref={ref}
     data-sidebar="footer"
     className={cn(
-      "flex h-12 shrink-0 items-center gap-4 overflow-hidden border-t border-notploy-line whitespace-nowrap",
+      "flex h-12 shrink-0 items-center gap-4 overflow-hidden border-t border-company-line whitespace-nowrap",
       "px-[11px] group-not-data-[state=collapsed]/sidebar:px-4",
       "bg-(--sidebar-bg)",
       "w-(--sidebar-width)",
@@ -1125,7 +1125,7 @@ const SidebarFooter = forwardRef<
       "motion-reduce:transition-none",
       "sticky bottom-0",
       "bg-clip-padding group-data-[state=collapsed]/sidebar:w-(--sidebar-width-icon)",
-      "group-data-[state=collapsed]/sidebar:border-r group-data-[state=collapsed]/sidebar:border-notploy-line",
+      "group-data-[state=collapsed]/sidebar:border-r group-data-[state=collapsed]/sidebar:border-company-line",
       className,
     )}
     {...props}
@@ -1261,7 +1261,7 @@ const SidebarGroupLabel = forwardRef<
       // Mobile: no collapse animation — sidebar is always expanded
       "group-data-[mobile=true]/sidebar:transition-none",
       // Collapsed: spacer with divider line between icon groups
-      "my-3 grid-rows-[0fr] border-b border-notploy-line",
+      "my-3 grid-rows-[0fr] border-b border-company-line",
       // First group: no spacer or divider needed
       "[[data-sidebar=group]:first-child_&]:my-0 [[data-sidebar=group]:first-child_&]:border-transparent",
       // Expanded: reveal the label text
@@ -1275,7 +1275,7 @@ const SidebarGroupLabel = forwardRef<
     <div className="min-h-0 min-w-0">
       <div
         className={cn(
-          "mt-4 mb-2 truncate px-3 text-sm font-medium text-notploy-subtle",
+          "mt-4 mb-2 truncate px-3 text-sm font-medium text-company-subtle",
           // First group: less top margin
           "[[data-sidebar=group]:first-child_&]:mt-2",
         )}
@@ -1550,7 +1550,7 @@ const SidebarMenuButton = forwardRef<HTMLButtonElement, SidebarMenuButtonProps>(
       size === "base" &&
         "min-h-8.5 px-3 py-0 text-sm font-medium group-not-data-[state=collapsed]/sidebar:px-2",
       size === "sm" && "min-h-7 px-2 py-0 text-sm",
-      "text-notploy-default",
+      "text-company-default",
       "transition-[color,box-shadow,outline] duration-(--sidebar-animation-duration)",
       !active && "hover:bg-(--sidebar-active-bg)",
       // Active state
@@ -1558,7 +1558,7 @@ const SidebarMenuButton = forwardRef<HTMLButtonElement, SidebarMenuButtonProps>(
       // When a child sub-button is active, don't show active styling on the parent trigger
       "has-[[data-active]]:bg-transparent has-[[data-active]]:hover:bg-(--sidebar-active-bg)",
       // Focus
-      "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-notploy-strong",
+      "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-company-strong",
       className,
     );
 
@@ -1581,8 +1581,8 @@ const SidebarMenuButton = forwardRef<HTMLButtonElement, SidebarMenuButtonProps>(
           data-active={active || undefined}
           data-sidebar="menu-button"
           data-sidebar-item-id={itemIdOnButton}
-          data-notploy-component="Sidebar"
-          data-notploy-part="menu-button-link"
+          data-company-component="Sidebar"
+          data-company-part="menu-button-link"
           data-size={size}
         >
           {content}
@@ -1597,8 +1597,8 @@ const SidebarMenuButton = forwardRef<HTMLButtonElement, SidebarMenuButtonProps>(
           data-active={active || undefined}
           data-sidebar="menu-button"
           data-sidebar-item-id={itemIdOnButton}
-          data-notploy-component="Sidebar"
-          data-notploy-part="menu-button"
+          data-company-component="Sidebar"
+          data-company-part="menu-button"
           data-size={size}
           {...props}
         >
@@ -1650,7 +1650,7 @@ SidebarMenuButton.displayName = "Sidebar.MenuButton";
 
 /**
  * Badge pill displayed inside a menu button (e.g., "Beta", "New").
- * Uses dashed border styling matching the Notploy design system.
+ * Uses dashed border styling matching the company design system.
  *
  * @example
  * ```tsx
@@ -1668,8 +1668,8 @@ const SidebarMenuBadge = forwardRef<
     ref={ref}
     data-sidebar="menu-badge"
     className={cn(
-      "inline-flex shrink-0 items-center rounded-full border border-dashed border-notploy-line",
-      "px-1.5 py-0.5 text-[11px]/none font-medium text-notploy-strong select-none",
+      "inline-flex shrink-0 items-center rounded-full border border-dashed border-company-line",
+      "px-1.5 py-0.5 text-[11px]/none font-medium text-company-strong select-none",
       // Hidden when collapsed
       "group-data-[state=collapsed]/sidebar:hidden",
       className,
@@ -1713,7 +1713,7 @@ const SidebarMenuSub = forwardRef<
   >
     <li
       aria-hidden="true"
-      className="pointer-events-none absolute inset-y-px left-[19px] z-10 block w-px bg-notploy-line"
+      className="pointer-events-none absolute inset-y-px left-[19px] z-10 block w-px bg-company-line"
     />
     {children}
   </ul>
@@ -1786,10 +1786,10 @@ const SidebarMenuSubButton = forwardRef<
   const buttonClasses = cn(
     "group/menu-button relative flex min-h-8.5 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg px-3 py-0 text-sm font-medium outline-none",
     "before:absolute before:inset-x-0 before:-inset-y-px",
-    "text-notploy-default transition-[color] duration-150",
+    "text-company-default transition-[color] duration-150",
     !active && "hover:bg-(--sidebar-active-bg)",
     active && "bg-(--sidebar-active-bg)",
-    "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-notploy-strong",
+    "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-company-strong",
     className,
   );
 
@@ -1818,8 +1818,8 @@ const SidebarMenuSubButton = forwardRef<
         target={target}
         data-active={active || undefined}
         data-sidebar="menu-sub-button"
-        data-notploy-component="Sidebar"
-        data-notploy-part="menu-sub-button-link"
+        data-company-component="Sidebar"
+        data-company-part="menu-sub-button-link"
       >
         {content}
       </LinkComponent>
@@ -1832,8 +1832,8 @@ const SidebarMenuSubButton = forwardRef<
         className={buttonClasses}
         data-active={active || undefined}
         data-sidebar="menu-sub-button"
-        data-notploy-component="Sidebar"
-        data-notploy-part="menu-sub-button"
+        data-company-component="Sidebar"
+        data-company-part="menu-sub-button"
         {...props}
       >
         {content}
@@ -1872,7 +1872,7 @@ const SidebarSeparator = forwardRef<
     className={cn("my-3 px-2", className)}
     {...props}
   >
-    <div className="border-b border-notploy-line" />
+    <div className="border-b border-company-line" />
   </div>
 ));
 
@@ -1940,14 +1940,14 @@ const SidebarTrigger = forwardRef<
       ref={ref}
       type="button"
       data-sidebar="trigger"
-      data-notploy-component="Sidebar"
-      data-notploy-part="trigger"
+      data-company-component="Sidebar"
+      data-company-part="trigger"
       aria-expanded={open}
       aria-label={open ? "Collapse sidebar" : "Expand sidebar"}
       className={cn(
         "flex size-8.5 shrink-0 cursor-pointer items-center justify-center rounded-lg",
-        "text-notploy-subtle hover:bg-(--sidebar-active-bg) hover:text-notploy-default",
-        "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand focus-visible:ring-inset",
+        "text-company-subtle hover:bg-(--sidebar-active-bg) hover:text-company-default",
+        "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand focus-visible:ring-inset",
         className,
       )}
       onClick={(e) => {
@@ -1996,8 +1996,8 @@ const SidebarClose = forwardRef<
       shape="square"
       size="sm"
       data-sidebar="close"
-      data-notploy-component="Sidebar"
-      data-notploy-part="close"
+      data-company-component="Sidebar"
+      data-company-part="close"
       aria-label="Close navigation"
       className={cn("shrink-0", className)}
       onClick={(e) => {
@@ -2032,14 +2032,14 @@ const SidebarRail = forwardRef<
       ref={ref}
       type="button"
       data-sidebar="rail"
-      data-notploy-component="Sidebar"
-      data-notploy-part="rail"
+      data-company-component="Sidebar"
+      data-company-part="rail"
       aria-label="Toggle sidebar"
       tabIndex={-1}
       className={cn(
         "absolute inset-y-0 z-1 hidden w-4 -translate-x-1/2 cursor-pointer transition-all",
         "after:absolute after:inset-y-0 after:left-1/2 after:w-0.5",
-        "hover:after:bg-notploy-brand/20",
+        "hover:after:bg-company-brand/20",
         "group-data-[side=left]/sidebar-wrapper:right-0",
         "group-data-[side=right]/sidebar-wrapper:left-0",
         "sm:flex",
@@ -2183,7 +2183,7 @@ const SidebarResizeHandle = forwardRef<
         "absolute inset-y-0 z-2 hidden w-3 cursor-col-resize sm:block",
         "after:absolute after:inset-y-0 after:w-0.5",
         "after:bg-transparent after:transition-colors",
-        "hover:after:bg-notploy-hairline focus-visible:after:bg-notploy-hairline active:after:bg-notploy-hairline",
+        "hover:after:bg-company-hairline focus-visible:after:bg-company-hairline active:after:bg-company-hairline",
         "focus:outline-hidden",
         side === "left" && "right-0 after:right-0",
         side === "right" && "left-0 after:left-0",

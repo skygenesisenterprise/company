@@ -35,19 +35,19 @@ export const KUMO_TEXT_VARIANTS = {
         "Deprecated small heading for subsections; use heading instead",
     },
     body: {
-      classes: "text-notploy-default",
+      classes: "text-company-default",
       description: "Default body text",
     },
     secondary: {
-      classes: "text-notploy-subtle",
+      classes: "text-company-subtle",
       description: "Muted text for secondary information",
     },
     success: {
-      classes: "text-notploy-link",
+      classes: "text-company-link",
       description: "Success state text",
     },
     error: {
-      classes: "text-notploy-danger",
+      classes: "text-company-danger",
       description: "Error state text",
     },
     mono: {
@@ -55,7 +55,7 @@ export const KUMO_TEXT_VARIANTS = {
       description: "Monospace text for code",
     },
     "mono-secondary": {
-      classes: "font-mono text-notploy-subtle",
+      classes: "font-mono text-company-subtle",
       description: "Muted monospace text",
     },
   },
@@ -109,14 +109,14 @@ export const KUMO_TEXT_STYLING = {
     medium: 500,
     semibold: 600,
   },
-  baseColor: "text-notploy-default",
+  baseColor: "text-company-default",
   variantColors: {
-    body: "text-notploy-default",
-    secondary: "text-notploy-subtle",
-    success: "text-notploy-link",
-    error: "text-notploy-danger",
-    mono: "text-notploy-default",
-    "mono-secondary": "text-notploy-subtle",
+    body: "text-company-default",
+    secondary: "text-company-subtle",
+    success: "text-company-link",
+    error: "text-company-danger",
+    mono: "text-company-default",
+    "mono-secondary": "text-company-subtle",
   },
   fontFamilies: {
     default: "sans-serif",
@@ -376,7 +376,7 @@ function _Text<Variant extends TextVariant = "body">(
       // (HTMLElement) which is safe — all text elements extend HTMLElement.
       ref={ref as React.RefCallback<HTMLElement>}
       className={cn(
-        "text-notploy-default",
+        "text-company-default",
         resolveVariant(
           KUMO_TEXT_VARIANTS.variant,
           variant,

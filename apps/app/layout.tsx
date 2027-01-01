@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Lexend } from "next/font/google";
 import type { ReactNode } from "react";
-import "@notploy/react/styles.css";
+import "@company/react/styles.css";
 import "@/styles/tailwind.css";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -24,12 +24,12 @@ const lexend = Lexend({
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: {
-		default: "Notploy — Open-Source Application Deployment Platform",
-		template: "%s | Notploy",
+		default: "company — Open-Source Application Deployment Platform",
+		template: "%s | company",
 	},
 	description:
-		"Deploy and manage Docker applications, databases and services on your own infrastructure with Notploy, an open-source application deployment platform.",
-	applicationName: "Notploy",
+		"Deploy and manage Docker applications, databases and services on your own infrastructure with company, an open-source application deployment platform.",
+	applicationName: "company",
 	icons: {
 		icon: [
 			{ url: "/favicon.ico", sizes: "any", type: "image/x-icon" },
@@ -39,18 +39,18 @@ export const metadata: Metadata = {
 		apple: "/apple-touch-icon.png",
 	},
 	openGraph: {
-		title: "Notploy — Open-Source Application Deployment Platform",
+		title: "company — Open-Source Application Deployment Platform",
 		description:
 			"Deploy Docker applications, databases and services on your own servers or in the cloud with one open-source platform.",
 		url: SITE_URL,
-		siteName: "Notploy",
+		siteName: "company",
 		locale: "en_GB",
 		type: "website",
 		images: "/og.png",
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Notploy — Open-Source Application Deployment Platform",
+		title: "company — Open-Source Application Deployment Platform",
 		description:
 			"Deploy Docker applications, databases and services on your own servers or in the cloud.",
 		images: ["/og.png"],

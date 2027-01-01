@@ -1,6 +1,6 @@
-# Notploy Website
+# company Website
 
-The official marketing website for Notploy.
+The official marketing website for company.
 
 ## Development
 
@@ -23,7 +23,7 @@ standalone server behind nginx (port `80` by default, reverse-proxied
 to the Node.js server on `127.0.0.1:3001` via supervisord). The reverse-proxy
 configuration lives in `nginx.conf` and is copied to
 `/etc/nginx/conf.d/default.conf` in the image (`PORT` changes are applied to its
-`listen` directive at container startup). `@notploy/react` is built from source
+`listen` directive at container startup). `@company/react` is built from source
 during the image build.
 
 With Docker Compose (from the repository root):
@@ -36,8 +36,8 @@ docker compose -f web/apps/website/docker-compose.yml up --build
 Or with plain Docker:
 
 ```bash
-docker build -f web/apps/website/Dockerfile -t notploy-website .
-docker run --rm -p 3000:80 notploy-website
+docker build -f web/apps/website/Dockerfile -t company-website .
+docker run --rm -p 3000:80 company-website
 ```
 
 `NEXT_PUBLIC_*` variables are inlined at build time (`args` under `build` in

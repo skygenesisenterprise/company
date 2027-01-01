@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { finalCta } from "@/lib/content/home";
 
@@ -140,7 +140,7 @@ export function FinalCtaSection() {
 							userSelect: "none",
 						}}
 					>
-						Notploy
+						company
 					</div>
 					<svg
 						className="lp-wv lp-wv-a"
@@ -250,7 +250,7 @@ export function FinalCtaSection() {
 										letterSpacing="3"
 										fill="var(--background)"
 									>
-										NOTPLOY
+										company
 									</text>
 								</svg>
 							</div>

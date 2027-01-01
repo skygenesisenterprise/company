@@ -1,13 +1,13 @@
 ---
-title: Notploy Cloud
-description: "Use Notploy without installing it: we host the dashboard, and your apps run on a server we create for you or on your own."
+title: company Cloud
+description: "Use company without installing it: we host the dashboard, and your apps run on a server we create for you or on your own."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Notploy Cloud is the managed version of Notploy. Instead of installing and maintaining Notploy on your own server, the **control plane** (UI, database, and management layer) is hosted by us. Your apps run on servers that you get in one of two ways:
+company Cloud is the managed version of company. Instead of installing and maintaining company on your own server, the **control plane** (UI, database, and management layer) is hosted by us. Your apps run on servers that you get in one of two ways:
 
-| | **Notploy Cloud** (server included) | **Notploy Connect** (your server) |
+| | **company Cloud** (server included) | **company Connect** (your server) |
 |---|---|---|
 | **Server** | We create it for you in about a minute | You bring one from any provider |
 | **Setup** | Nothing to do | Run one command on your server |
@@ -18,14 +18,14 @@ You can mix both: add [managed servers](/docs/core/managed-servers) and your own
 
 ## How it works
 
-With **Self-Hosted** Notploy, everything runs on a single server: the UI, the database (PostgreSQL), Traefik, and your applications — all on the same machine. This works well for small setups, but as you scale, your management layer competes for resources with your actual workloads.
+With **Self-Hosted** company, everything runs on a single server: the UI, the database (PostgreSQL), Traefik, and your applications — all on the same machine. This works well for small setups, but as you scale, your management layer competes for resources with your actual workloads.
 
-**Notploy Cloud** separates these concerns:
+**company Cloud** separates these concerns:
 
 ```
 ┌──────────────────────────────┐       ┌─────────────────────────┐
-│       Notploy Cloud          │       │    Your Server(s)       │
-│    (managed by Notploy)      │       │  (any cloud provider)   │
+│       company Cloud          │       │    Your Server(s)       │
+│    (managed by company)      │       │  (any cloud provider)   │
 │                              │       │                         │
 │  ┌────────────┐              │       │  ┌───────────────────┐  │
 │  │  Dashboard  │─── deploy ──┼──────►│  │  Your apps        │  │
@@ -45,35 +45,35 @@ With **Self-Hosted** Notploy, everything runs on a single server: the UI, the da
 - **Control plane** (Cloud): Dashboard, user management, deployment orchestration, monitoring dashboard, and notifications.
 - **Data plane** (Your servers): Your actual applications, databases, Traefik, and a lightweight monitoring agent.
 
-Your code and data **never leave your servers**. Notploy Cloud only manages the orchestration.
+Your code and data **never leave your servers**. company Cloud only manages the orchestration.
 
 ## Key benefits
 
 | Benefit | Description |
 |---------|-------------|
-| **No management overhead** | No need to maintain the Notploy instance itself — updates, backups, and uptime are handled for you |
+| **No management overhead** | No need to maintain the company instance itself — updates, backups, and uptime are handled for you |
 | **100% server resources for your apps** | The UI and management database don't compete with your workloads |
 | **Multi-server from day one** | Connect as many servers as you need from any provider (AWS, GCP, Azure, DigitalOcean, Hetzner, etc.) |
-| **Automatic updates** | Always on the latest version of Notploy without manual upgrades |
+| **Automatic updates** | Always on the latest version of company without manual upgrades |
 | **Support** | Direct support via email/chat (Startup) or priority SLA (Enterprise) |
 
 ## Getting started
 
-1. Register on [Notploy Cloud](https://app.notploy.com).
+1. Register on [company Cloud](https://app.company.com).
 2. Choose where your apps run:
-   - **Notploy Cloud**: pick a server size and a region. The server is ready in about a minute.
-   - **Notploy Connect**: pick a plan (Hobby or Startup), then run the connect command on your server. Notploy installs Docker, Traefik and the monitoring agent for you.
+   - **company Cloud**: pick a server size and a region. The server is ready in about a minute.
+   - **company Connect**: pick a plan (Hobby or Startup), then run the connect command on your server. company installs Docker, Traefik and the monitoring agent for you.
 3. Start deploying your applications, databases, and compose stacks.
 
 There is no free trial: you pay when you pick a plan or create a server, and you can cancel any time.
 
 <Callout type="info">
-With Notploy Connect you can use servers from **any provider**, as long as they are reachable via SSH. You can even mix providers (e.g., Hetzner for production, DigitalOcean for staging).
+With company Connect you can use servers from **any provider**, as long as they are reachable via SSH. You can even mix providers (e.g., Hetzner for production, DigitalOcean for staging).
 </Callout>
 
 ## Pricing
 
-**Notploy Cloud, server included.** Every size includes all standard features with unlimited users. See [Managed servers](/docs/core/managed-servers) for details.
+**company Cloud, server included.** Every size includes all standard features with unlimited users. See [Managed servers](/docs/core/managed-servers) for details.
 
 | Size | CPU | RAM | Disk | Transfer | Price |
 |------|-----|-----|------|----------|-------|
@@ -82,7 +82,7 @@ With Notploy Connect you can use servers from **any provider**, as long as they 
 | **Pro** | 4 vCPU | 8 GB | 160 GB | 5 TB | $79.99/month |
 | **Business** | 8 vCPU | 16 GB | 320 GB | 6 TB | $159.99/month |
 
-**Notploy Connect, your server.**
+**company Connect, your server.**
 
 | Plan | Price | Servers included | Additional servers |
 |------|-------|------------------|--------------------|
@@ -91,15 +91,15 @@ With Notploy Connect you can use servers from **any provider**, as long as they 
 | **Enterprise** | Custom | Custom | Contact sales |
 | **Agency** | Custom | Custom | Contact partner team |
 
-All plans include **unlimited deployments, databases, and applications**. Yearly billing on Notploy Connect saves 20%.
+All plans include **unlimited deployments, databases, and applications**. Yearly billing on company Connect saves 20%.
 
-See the [Pricing](https://notploy.com/pricing) page for full plan details.
+See the [Pricing](https://company.com/pricing) page for full plan details.
 
 ## When to use Cloud vs Self-Hosted
 
 | Use Cloud when... | Use Self-Hosted when... |
 |-------------------|------------------------|
-| You don't want to maintain the Notploy instance | You want full control over everything |
+| You don't want to maintain the company instance | You want full control over everything |
 | You need multi-server from the start | You have a single server and want to keep it simple |
 | You want built-in monitoring without extra config | You already have your own monitoring stack |
 | You prefer automatic updates | You want to control when updates happen |

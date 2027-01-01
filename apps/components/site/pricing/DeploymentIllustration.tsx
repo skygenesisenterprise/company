@@ -35,10 +35,10 @@ export function DeploymentIllustration({
 		<figure className="flex h-full flex-col gap-4 rounded-xl border border-border bg-card/30 p-5 sm:p-6">
 			<figcaption className="flex flex-wrap items-center justify-between gap-2">
 				<span className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
-					{cloud ? "Notploy Cloud architecture" : "Self-Hosted architecture"}
+					{cloud ? "company Cloud architecture" : "Self-Hosted architecture"}
 				</span>
 				<span className="rounded-full border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
-					{cloud ? "Control plane managed by Notploy" : "Managed by you"}
+					{cloud ? "Control plane managed by company" : "Managed by you"}
 				</span>
 			</figcaption>
 
@@ -46,8 +46,8 @@ export function DeploymentIllustration({
 				role="img"
 				aria-label={
 					cloud
-						? "Sky Genesis Enterprise infrastructure runs the managed Notploy control plane. It connects to customer infrastructure with Docker hosts, applications and databases. The managed control plane and customer infrastructure are separate."
-						: "Customer infrastructure contains the Notploy control plane, Docker hosts, and applications and databases. The customer manages the whole stack."
+						? "Sky Genesis Enterprise infrastructure runs the managed company control plane. It connects to customer infrastructure with Docker hosts, applications and databases. The managed control plane and customer infrastructure are separate."
+						: "Customer infrastructure contains the company control plane, Docker hosts, and applications and databases. The customer manages the whole stack."
 				}
 				className="flex flex-1 flex-col"
 			>
@@ -56,14 +56,14 @@ export function DeploymentIllustration({
 						<p className="mb-2 text-center font-mono text-[10px] uppercase tracking-[0.08em] text-primary">
 							Sky Genesis Enterprise infrastructure
 						</p>
-						<Node>Managed Notploy control plane</Node>
+						<Node>Managed company control plane</Node>
 					</div>
 				) : (
 					<div className="rounded-lg border border-border p-3">
 						<p className="mb-2 text-center font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
 							Customer infrastructure
 						</p>
-						<Node>Notploy control plane</Node>
+						<Node>company control plane</Node>
 					</div>
 				)}
 
@@ -81,7 +81,7 @@ export function DeploymentIllustration({
 
 			<p className="text-xs leading-relaxed text-muted-foreground">
 				{cloud
-					? "The Notploy control plane is managed by Sky Genesis Enterprise. Applications and data stay on infrastructure supplied by the customer."
+					? "The company control plane is managed by Sky Genesis Enterprise. Applications and data stay on infrastructure supplied by the customer."
 					: "The customer provides, installs and manages the control plane, the Docker hosts and the application data."}
 			</p>
 		</figure>

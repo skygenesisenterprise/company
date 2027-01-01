@@ -18,11 +18,11 @@ export const KUMO_CHECKBOX_VARIANTS = {
   variant: {
     default: {
       classes:
-        "[&:focus-within>span]:ring-notploy-focus [&:hover>span]:ring-notploy-hairline",
+        "[&:focus-within>span]:ring-company-focus [&:hover>span]:ring-company-hairline",
       description: "Default checkbox appearance",
     },
     error: {
-      classes: "[&>span]:ring-notploy-danger",
+      classes: "[&>span]:ring-company-danger",
       description: "Error state for validation failures",
     },
   },
@@ -33,7 +33,7 @@ export const KUMO_CHECKBOX_VARIANTS = {
     },
     card: {
       classes:
-        "rounded-lg border border-notploy-hairline bg-notploy-base p-3 hover:not-has-[[data-checked]]:bg-notploy-elevated has-[[data-checked]]:border-notploy-interact has-[[data-checked]]:bg-notploy-tint",
+        "rounded-lg border border-company-hairline bg-company-base p-3 hover:not-has-[[data-checked]]:bg-company-elevated has-[[data-checked]]:border-company-interact has-[[data-checked]]:bg-company-tint",
       description:
         "Choice card appearance with border, padding, and highlighted selection state",
     },
@@ -320,19 +320,19 @@ const CheckboxBase = forwardRef<HTMLButtonElement, CheckboxProps>(
     const checkboxControl = (
       <BaseCheckbox.Root
         ref={ref}
-        data-notploy-component="Checkbox"
+        data-company-component="Checkbox"
         name={name}
         checked={checked}
         indeterminate={indeterminate}
         disabled={disabled}
         onCheckedChange={onCheckedChange}
         className={cn(
-          "relative flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-notploy-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden",
+          "relative flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-company-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden",
           label && "mt-0.5",
-          variant === "error" ? "ring-notploy-danger" : "ring-notploy-hairline",
+          variant === "error" ? "ring-company-danger" : "ring-company-hairline",
           !disabled &&
-            "hover:ring-notploy-hairline focus:ring-2 focus:ring-notploy-focus focus-visible:ring-2 focus-visible:ring-notploy-brand",
-          "data-[checked]:bg-notploy-contrast data-[checked]:ring-notploy-contrast data-[indeterminate]:bg-notploy-contrast data-[indeterminate]:ring-notploy-contrast",
+            "hover:ring-company-hairline focus:ring-2 focus:ring-company-focus focus-visible:ring-2 focus-visible:ring-company-brand",
+          "data-[checked]:bg-company-contrast data-[checked]:ring-company-contrast data-[indeterminate]:bg-company-contrast data-[indeterminate]:ring-company-contrast",
           disabled && "cursor-not-allowed opacity-50",
           className,
         )}
@@ -340,7 +340,7 @@ const CheckboxBase = forwardRef<HTMLButtonElement, CheckboxProps>(
       >
         <BaseCheckbox.Indicator
           keepMounted
-          className="flex items-center justify-center text-notploy-inverse data-[unchecked]:invisible"
+          className="flex items-center justify-center text-company-inverse data-[unchecked]:invisible"
           render={(renderProps, state) => (
             <span {...renderProps}>
               {state.indeterminate ? (
@@ -422,7 +422,7 @@ const CheckboxItem = forwardRef<HTMLButtonElement, CheckboxItemProps>(
     const indicator = (
       <BaseCheckbox.Indicator
         keepMounted
-        className="flex items-center justify-center text-notploy-inverse data-[unchecked]:invisible"
+        className="flex items-center justify-center text-company-inverse data-[unchecked]:invisible"
         render={(renderProps, state) => (
           <span {...renderProps}>
             {state.indeterminate ? (
@@ -438,28 +438,28 @@ const CheckboxItem = forwardRef<HTMLButtonElement, CheckboxItemProps>(
     if (isCard) {
       return (
         <label
-          data-notploy-component="Checkbox"
-          data-notploy-part="item-label"
+          data-company-component="Checkbox"
+          data-company-part="item-label"
           className={cn(
-            "group relative m-0 flex items-start gap-3 bg-notploy-base p-3 has-[[data-checked]]:bg-notploy-tint",
+            "group relative m-0 flex items-start gap-3 bg-company-base p-3 has-[[data-checked]]:bg-company-tint",
             isJoined
               ? cn(
                   // bg-clip-padding keeps the checked tint from darkening the
                   // translucent dividers.
-                  "border-b border-notploy-line bg-clip-padding last:border-b-0",
+                  "border-b border-company-line bg-clip-padding last:border-b-0",
                   // Two-column grid: the left column draws the column divider
                   // (unless it's a lone last item), and the last row drops its
                   // bottom divider.
                   orientation === "horizontal" &&
                     "odd:border-r [&:last-child:nth-child(odd)]:border-r-0 [&:nth-last-child(2):nth-child(odd)]:border-b-0",
                 )
-              : "rounded-lg border border-notploy-hairline has-[[data-checked]]:border-notploy-interact",
+              : "rounded-lg border border-company-hairline has-[[data-checked]]:border-company-interact",
             controlFirst && "flex-row-reverse",
             variant === "error" &&
               cn(
-                "has-[[data-checked]]:bg-notploy-base",
+                "has-[[data-checked]]:bg-company-base",
                 !isJoined &&
-                  "border-notploy-danger has-[[data-checked]]:border-notploy-danger",
+                  "border-company-danger has-[[data-checked]]:border-company-danger",
               ),
             disabled
               ? "cursor-not-allowed opacity-50"
@@ -467,25 +467,25 @@ const CheckboxItem = forwardRef<HTMLButtonElement, CheckboxItemProps>(
                   "cursor-pointer has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50",
                   // The checked row keeps its tint while hovered.
                   variant !== "error" &&
-                    "hover:not-has-[[data-disabled]]:not-has-[[data-checked]]:bg-notploy-elevated",
+                    "hover:not-has-[[data-disabled]]:not-has-[[data-checked]]:bg-company-elevated",
                 ),
             className,
           )}
         >
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-base font-medium text-notploy-default">
+            <span className="text-base font-medium text-company-default">
               {label}
             </span>
             {description && (
-              <span className="text-sm leading-snug text-pretty text-notploy-subtle">
+              <span className="text-sm leading-snug text-pretty text-company-subtle">
                 {description}
               </span>
             )}
           </div>
           <BaseCheckbox.Root
             ref={ref}
-            data-notploy-component="Checkbox"
-            data-notploy-part="item"
+            data-company-component="Checkbox"
+            data-company-part="item"
             value={value}
             name={name}
             checked={checked}
@@ -493,12 +493,12 @@ const CheckboxItem = forwardRef<HTMLButtonElement, CheckboxItemProps>(
             disabled={disabled}
             onCheckedChange={onCheckedChange}
             className={cn(
-              "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-notploy-base ring focus:ring-notploy-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand",
-              variant === "error" ? "ring-notploy-danger" : "ring-notploy-line",
+              "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-company-base ring focus:ring-company-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand",
+              variant === "error" ? "ring-company-danger" : "ring-company-line",
               !disabled &&
                 variant !== "error" &&
-                "group-hover:ring-notploy-hairline",
-              "data-[checked]:bg-notploy-contrast data-[checked]:ring-notploy-contrast data-[indeterminate]:bg-notploy-contrast data-[indeterminate]:ring-notploy-contrast",
+                "group-hover:ring-company-hairline",
+              "data-[checked]:bg-company-contrast data-[checked]:ring-company-contrast data-[indeterminate]:bg-company-contrast data-[indeterminate]:ring-company-contrast",
             )}
           >
             {indicator}
@@ -509,8 +509,8 @@ const CheckboxItem = forwardRef<HTMLButtonElement, CheckboxItemProps>(
 
     return (
       <label
-        data-notploy-component="Checkbox"
-        data-notploy-part="item-label"
+        data-company-component="Checkbox"
+        data-company-part="item-label"
         className={cn(
           "relative m-0 inline-flex items-start gap-2",
           // Control first (default): checkbox before label
@@ -522,8 +522,8 @@ const CheckboxItem = forwardRef<HTMLButtonElement, CheckboxItemProps>(
       >
         <BaseCheckbox.Root
           ref={ref}
-          data-notploy-component="Checkbox"
-          data-notploy-part="item"
+          data-company-component="Checkbox"
+          data-company-part="item"
           value={value}
           name={name}
           checked={checked}
@@ -531,16 +531,16 @@ const CheckboxItem = forwardRef<HTMLButtonElement, CheckboxItemProps>(
           disabled={disabled}
           onCheckedChange={onCheckedChange}
           className={cn(
-            "peer relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-notploy-base ring after:absolute after:-inset-x-3 after:-inset-y-2",
-            variant === "error" ? "ring-notploy-danger" : "ring-notploy-hairline",
+            "peer relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-company-base ring after:absolute after:-inset-x-3 after:-inset-y-2",
+            variant === "error" ? "ring-company-danger" : "ring-company-hairline",
             !disabled &&
-              "group-hover:ring-notploy-hairline hover:ring-notploy-hairline focus:ring-2 focus:ring-notploy-focus focus-visible:ring-2 focus-visible:ring-notploy-brand",
-            "data-[checked]:bg-notploy-contrast data-[checked]:ring-notploy-contrast data-[indeterminate]:bg-notploy-contrast data-[indeterminate]:ring-notploy-contrast",
+              "group-hover:ring-company-hairline hover:ring-company-hairline focus:ring-2 focus:ring-company-focus focus-visible:ring-2 focus-visible:ring-company-brand",
+            "data-[checked]:bg-company-contrast data-[checked]:ring-company-contrast data-[indeterminate]:bg-company-contrast data-[indeterminate]:ring-company-contrast",
           )}
         >
           {indicator}
         </BaseCheckbox.Root>
-        <span className="text-base text-notploy-default">{label}</span>
+        <span className="text-base text-company-default">{label}</span>
       </label>
     );
   },
@@ -552,7 +552,7 @@ CheckboxItem.displayName = "Checkbox.Item";
 function CheckboxLegend({ children, className }: CheckboxLegendProps) {
   return (
     <Fieldset.Legend
-      className={cn("text-base font-medium text-notploy-default", className)}
+      className={cn("text-base font-medium text-company-default", className)}
     >
       {children}
     </Fieldset.Legend>
@@ -597,7 +597,7 @@ function CheckboxGroup({
           )}
         >
           {legend && (
-            <Fieldset.Legend className="text-base font-medium text-notploy-default">
+            <Fieldset.Legend className="text-base font-medium text-company-default">
               {legend}
             </Fieldset.Legend>
           )}
@@ -605,18 +605,18 @@ function CheckboxGroup({
             className={cn(
               orientation === "vertical"
                 ? appearance === "card"
-                  ? "flex flex-col overflow-hidden rounded-lg ring ring-notploy-line"
+                  ? "flex flex-col overflow-hidden rounded-lg ring ring-company-line"
                   : "flex flex-col gap-2"
                 : appearance === "card"
-                  ? "grid grid-cols-2 overflow-hidden rounded-lg bg-notploy-base ring ring-notploy-line"
+                  ? "grid grid-cols-2 overflow-hidden rounded-lg bg-company-base ring ring-company-line"
                   : "flex flex-row flex-wrap gap-2",
             )}
           >
             {children}
           </div>
-          {error && <p className="text-sm text-notploy-danger">{error}</p>}
+          {error && <p className="text-sm text-company-danger">{error}</p>}
           {description && (
-            <p className="text-sm leading-snug text-pretty text-notploy-subtle">
+            <p className="text-sm leading-snug text-pretty text-company-subtle">
               {description}
             </p>
           )}

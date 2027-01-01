@@ -4,7 +4,7 @@ export const DEMO_SERVERS: DemoServer[] = [
 	{
 		id: "production-01",
 		name: "production-01",
-		role: "Notploy server",
+		role: "company server",
 		environmentId: "production",
 		status: "connected",
 		cpu: 38,

@@ -9,7 +9,7 @@ declare const KUMO_INLINE_COPY_TEXT_VARIANTS: {};
 declare const KUMO_INLINE_COPY_TEXT_DEFAULT_VARIANTS: {};
 /** Base classes shared by every InlineCopyText. */
 declare const KUMO_INLINE_COPY_TEXT_STYLING: {
-  readonly baseClasses: "group/inline-copy flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent p-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand";
+  readonly baseClasses: "group/inline-copy flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent p-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand";
 };
 interface InlineCopyTextLabels {
   /** Accessible name before the text is copied. @default "Copy to clipboard" */

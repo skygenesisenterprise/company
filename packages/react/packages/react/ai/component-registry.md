@@ -4,13 +4,13 @@
 
 ---
 
-### NotployLogo
+### companyLogo
 
-Notploy logo component.
+company logo component.
 
 **Type:** component
 
-**Import:** `import { NotployLogo } from "@notploy/kumo";`
+**Import:** `import { companyLogo } from "@company/kumo";`
 
 **Category:** Other
 
@@ -275,7 +275,7 @@ Notploy logo component.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `ring-notploy-hairline`, `text-notploy-default`
+`bg-company-base`, `ring-company-hairline`, `text-company-default`
 
 ---
 
@@ -285,7 +285,7 @@ Autocomplete — free-form text input with an optional filtered suggestion list.
 
 **Type:** component
 
-**Import:** `import { Autocomplete } from "@notploy/kumo";`
+**Import:** `import { Autocomplete } from "@company/kumo";`
 
 **Category:** Other
 
@@ -314,7 +314,7 @@ Autocomplete — free-form text input with an optional filtered suggestion list.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-control`, `bg-notploy-line`, `bg-notploy-tint`, `border-notploy-line`, `ring-notploy-line`, `text-notploy-default`, `text-notploy-strong`
+`bg-company-control`, `bg-company-line`, `bg-company-tint`, `border-company-line`, `ring-company-line`, `text-company-default`, `text-company-strong`
 
 **Sub-Components:**
 
@@ -378,7 +378,7 @@ Small status label for categorizing or highlighting content.
 
 **Type:** component
 
-**Import:** `import { Badge } from "@notploy/kumo";`
+**Import:** `import { Badge } from "@company/kumo";`
 
 **Category:** Display
 
@@ -414,7 +414,7 @@ Small status label for categorizing or highlighting content.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-badge-blue`, `bg-notploy-badge-green`, `bg-notploy-badge-inverted`, `bg-notploy-badge-neutral`, `bg-notploy-badge-orange`, `bg-notploy-badge-purple`, `bg-notploy-badge-red`, `bg-notploy-badge-teal`, `bg-notploy-badge-teal-subtle`, `bg-notploy-base`, `bg-notploy-danger-tint`, `bg-notploy-fill`, `bg-notploy-info-tint`, `bg-notploy-success`, `bg-notploy-success-tint`, `bg-notploy-warning-tint`, `border-notploy-brand`, `border-notploy-fill`, `ring-notploy-hairline`, `text-notploy-badge-inverted`, `text-notploy-badge-neutral-subtle`, `text-notploy-badge-teal-subtle`, `text-notploy-danger`, `text-notploy-default`, `text-notploy-info`, `text-notploy-link`, `text-notploy-success`, `text-notploy-warning`
+`bg-company-badge-blue`, `bg-company-badge-green`, `bg-company-badge-inverted`, `bg-company-badge-neutral`, `bg-company-badge-orange`, `bg-company-badge-purple`, `bg-company-badge-red`, `bg-company-badge-teal`, `bg-company-badge-teal-subtle`, `bg-company-base`, `bg-company-danger-tint`, `bg-company-fill`, `bg-company-info-tint`, `bg-company-success`, `bg-company-success-tint`, `bg-company-warning-tint`, `border-company-brand`, `border-company-fill`, `ring-company-hairline`, `text-company-badge-inverted`, `text-company-badge-neutral-subtle`, `text-company-badge-teal-subtle`, `text-company-danger`, `text-company-default`, `text-company-info`, `text-company-link`, `text-company-success`, `text-company-warning`
 
 ---
 
@@ -424,7 +424,7 @@ Full-width message bar with an optional trailing CTA slot.
 
 **Type:** component
 
-**Import:** `import { Banner } from "@notploy/kumo";`
+**Import:** `import { Banner } from "@company/kumo";`
 
 **Category:** Feedback
 
@@ -455,7 +455,7 @@ Full-width message bar with an optional trailing CTA slot.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-contrast`, `bg-notploy-danger-tint`, `bg-notploy-info-tint`, `bg-notploy-warning-tint`, `fill-notploy-danger`, `fill-notploy-info`, `fill-notploy-interact`, `fill-notploy-warning`, `text-notploy-danger`, `text-notploy-default`, `text-notploy-info`, `text-notploy-warning`
+`bg-company-contrast`, `bg-company-danger-tint`, `bg-company-info-tint`, `bg-company-warning-tint`, `fill-company-danger`, `fill-company-info`, `fill-company-interact`, `fill-company-warning`, `text-company-danger`, `text-company-default`, `text-company-info`, `text-company-warning`
 
 **Sub-Components:**
 
@@ -474,7 +474,7 @@ Breadcrumbs component
 
 **Type:** component
 
-**Import:** `import { Breadcrumbs } from "@notploy/kumo";`
+**Import:** `import { Breadcrumbs } from "@company/kumo";`
 
 **Category:** Display
 
@@ -489,7 +489,7 @@ Breadcrumbs component
 
 **Colors (kumo tokens used):**
 
-`text-notploy-inactive`, `text-notploy-subtle`, `text-notploy-success`
+`text-company-inactive`, `text-company-subtle`, `text-company-success`
 
 **Sub-Components:**
 
@@ -531,7 +531,7 @@ BubbleMap component
 
 **Type:** component
 
-**Import:** `import { BubbleMap } from "@notploy/kumo";`
+**Import:** `import { BubbleMap } from "@company/kumo";`
 
 **Category:** Data Visualization
 
@@ -594,7 +594,7 @@ Primary action trigger. Supports multiple variants, sizes, shapes, icons, and lo
 
 **Type:** component
 
-**Import:** `import { Button } from "@notploy/kumo";`
+**Import:** `import { Button } from "@company/kumo";`
 
 **Category:** Action
 
@@ -619,25 +619,25 @@ Primary action trigger. Supports multiple variants, sizes, shapes, icons, and lo
 
   **State Classes:**
   - `"primary"`:
-    - `focus`: `focus:ring-(--notploy-button-emphasis-ring) focus-visible:ring-(--notploy-button-emphasis-ring)`
-    - `active`: `active:ring-(--notploy-button-emphasis-ring)`
+    - `focus`: `focus:ring-(--company-button-emphasis-ring) focus-visible:ring-(--company-button-emphasis-ring)`
+    - `active`: `active:ring-(--company-button-emphasis-ring)`
     - `disabled`: `disabled:opacity-50`
   - `"secondary"`:
-    - `not-disabled`: `not-disabled:hover:bg-notploy-tint`
-    - `disabled`: `disabled:bg-notploy-base/50 disabled:!text-notploy-default/70`
-    - `data-state`: `data-[state=open]:bg-notploy-base`
+    - `not-disabled`: `not-disabled:hover:bg-company-tint`
+    - `disabled`: `disabled:bg-company-base/50 disabled:!text-company-default/70`
+    - `data-state`: `data-[state=open]:bg-company-base`
   - `"ghost"`:
-    - `hover`: `hover:bg-notploy-tint`
+    - `hover`: `hover:bg-company-tint`
   - `"destructive"`:
-    - `focus`: `focus:ring-(--notploy-button-emphasis-ring) focus-visible:ring-(--notploy-button-emphasis-ring)`
-    - `active`: `active:ring-(--notploy-button-emphasis-ring)`
+    - `focus`: `focus:ring-(--company-button-emphasis-ring) focus-visible:ring-(--company-button-emphasis-ring)`
+    - `active`: `active:ring-(--company-button-emphasis-ring)`
     - `disabled`: `disabled:opacity-50`
   - `"secondary-destructive"`:
-    - `not-disabled`: `not-disabled:hover:!text-notploy-danger not-disabled:hover:ring-notploy-danger/30`
-    - `disabled`: `disabled:bg-notploy-base/50 disabled:!text-notploy-danger/70`
-    - `data-state`: `data-[state=open]:bg-notploy-base`
+    - `not-disabled`: `not-disabled:hover:!text-company-danger not-disabled:hover:ring-company-danger/30`
+    - `disabled`: `disabled:bg-company-base/50 disabled:!text-company-danger/70`
+    - `data-state`: `data-[state=open]:bg-company-base`
   - `"outline"`:
-    - `not-disabled`: `not-disabled:hover:text-notploy-strong not-disabled:hover:ring-notploy-focus/25`
+    - `not-disabled`: `not-disabled:hover:text-company-strong not-disabled:hover:ring-company-focus/25`
 - `children`: ReactNode
 - `className`: string
 - `icon`: ReactNode
@@ -654,7 +654,7 @@ Primary action trigger. Supports multiple variants, sizes, shapes, icons, and lo
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-tint`, `ring-notploy-brand`, `ring-notploy-danger`, `ring-notploy-focus`, `ring-notploy-line`, `text-notploy-danger`, `text-notploy-default`, `text-notploy-strong`, `text-notploy-subtle`
+`bg-company-base`, `bg-company-tint`, `ring-company-brand`, `ring-company-danger`, `ring-company-focus`, `ring-company-line`, `text-company-danger`, `text-company-default`, `text-company-strong`, `text-company-subtle`
 
 ---
 
@@ -664,7 +664,7 @@ Joins a small set of tightly-coupled buttons into a single control — most comm
 
 **Type:** component
 
-**Import:** `import { ButtonGroup } from "@notploy/kumo";`
+**Import:** `import { ButtonGroup } from "@company/kumo";`
 
 **Category:** Action
 
@@ -686,7 +686,7 @@ Chart — a low-level wrapper around [Apache ECharts](https://echarts.apache.org
 
 **Type:** component
 
-**Import:** `import { Chart } from "@notploy/kumo";`
+**Import:** `import { Chart } from "@company/kumo";`
 
 **Category:** Data Visualization
 
@@ -705,7 +705,7 @@ Checkbox component
 
 **Type:** component
 
-**Import:** `import { Checkbox } from "@notploy/kumo";`
+**Import:** `import { Checkbox } from "@company/kumo";`
 
 **Category:** Input
 
@@ -717,8 +717,8 @@ Checkbox component
 
   **State Classes:**
   - `"default"`:
-    - `focus`: `[&:focus-within>span]:ring-notploy-focus`
-    - `hover`: `[&:hover>span]:ring-notploy-hairline`
+    - `focus`: `[&:focus-within>span]:ring-company-focus`
+    - `hover`: `[&:hover>span]:ring-company-hairline`
 - `label`: ReactNode
   Label content for the checkbox (enables built-in Field wrapper) - can be a string or any React node
 - `labelTooltip`: ReactNode
@@ -740,7 +740,7 @@ Checkbox component
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-contrast`, `bg-notploy-elevated`, `bg-notploy-tint`, `border-notploy-danger`, `border-notploy-hairline`, `border-notploy-interact`, `border-notploy-line`, `ring-notploy-brand`, `ring-notploy-contrast`, `ring-notploy-danger`, `ring-notploy-focus`, `ring-notploy-hairline`, `ring-notploy-line`, `text-notploy-danger`, `text-notploy-default`, `text-notploy-inverse`, `text-notploy-subtle`
+`bg-company-base`, `bg-company-contrast`, `bg-company-elevated`, `bg-company-tint`, `border-company-danger`, `border-company-hairline`, `border-company-interact`, `border-company-line`, `ring-company-brand`, `ring-company-contrast`, `ring-company-danger`, `ring-company-focus`, `ring-company-hairline`, `ring-company-line`, `text-company-danger`, `text-company-default`, `text-company-inverse`, `text-company-subtle`
 
 **Styling:**
 
@@ -800,7 +800,7 @@ ChoroplethMap component
 
 **Type:** component
 
-**Import:** `import { ChoroplethMap } from "@notploy/kumo";`
+**Import:** `import { ChoroplethMap } from "@company/kumo";`
 
 **Category:** Data Visualization
 
@@ -855,7 +855,7 @@ Read-only text field with a one-click copy-to-clipboard button.
 
 **Type:** component
 
-**Import:** `import { ClipboardText } from "@notploy/kumo";`
+**Import:** `import { ClipboardText } from "@company/kumo";`
 
 **Category:** Action
 
@@ -880,7 +880,7 @@ Read-only text field with a one-click copy-to-clipboard button.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `border-notploy-line`, `outline-notploy-line`, `ring-notploy-brand`, `ring-notploy-focus`, `text-notploy-default`
+`bg-company-base`, `border-company-line`, `outline-company-line`, `ring-company-brand`, `ring-company-focus`, `text-company-default`
 
 **Styling:**
 
@@ -936,7 +936,7 @@ Code component
 
 **Type:** component
 
-**Import:** `import { Code } from "@notploy/kumo";`
+**Import:** `import { Code } from "@company/kumo";`
 
 **Category:** Display
 
@@ -957,12 +957,12 @@ Code component
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `border-notploy-fill`, `text-notploy-subtle`
+`bg-company-base`, `border-company-fill`, `text-company-subtle`
 
 **Styling:**
 
 - **Dimensions:** `[object Object]`
-- **Base Tokens:** `text-notploy-subtle`
+- **Base Tokens:** `text-company-subtle`
 
 **Sub-Components:**
 
@@ -985,7 +985,7 @@ Collapsible — a composable disclosure component for showing/hiding content.
 
 **Type:** component
 
-**Import:** `import { Collapsible } from "@notploy/kumo";`
+**Import:** `import { Collapsible } from "@company/kumo";`
 
 **Category:** Display
 
@@ -998,7 +998,7 @@ Collapsible — a composable disclosure component for showing/hiding content.
 
 **Colors (kumo tokens used):**
 
-`border-notploy-fill`, `text-notploy-default`
+`border-company-fill`, `text-company-default`
 
 **Sub-Components:**
 
@@ -1050,7 +1050,7 @@ Combobox — autocomplete input with filterable dropdown list.
 
 **Type:** component
 
-**Import:** `import { Combobox } from "@notploy/kumo";`
+**Import:** `import { Combobox } from "@company/kumo";`
 
 **Category:** Input
 
@@ -1092,7 +1092,7 @@ Combobox — autocomplete input with filterable dropdown list.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-fill-hover`, `bg-notploy-overlay`, `bg-notploy-tint`, `border-notploy-hairline`, `ring-notploy-hairline`, `ring-notploy-line`, `text-notploy-default`, `text-notploy-placeholder`, `text-notploy-subtle`
+`bg-company-base`, `bg-company-fill-hover`, `bg-company-overlay`, `bg-company-tint`, `border-company-hairline`, `ring-company-hairline`, `ring-company-line`, `text-company-default`, `text-company-placeholder`, `text-company-subtle`
 
 **Sub-Components:**
 
@@ -1196,7 +1196,7 @@ CommandPalette — accessible command palette / spotlight search overlay.
 
 **Type:** component
 
-**Import:** `import { CommandPalette } from "@notploy/kumo";`
+**Import:** `import { CommandPalette } from "@company/kumo";`
 
 **Category:** Navigation
 
@@ -1211,7 +1211,7 @@ CommandPalette — accessible command palette / spotlight search overlay.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-elevated`, `bg-notploy-overlay`, `bg-notploy-warning`, `ring-notploy-brand`, `ring-notploy-hairline`, `text-notploy-default`, `text-notploy-subtle`
+`bg-company-base`, `bg-company-elevated`, `bg-company-overlay`, `bg-company-warning`, `ring-company-brand`, `ring-company-hairline`, `text-company-default`, `text-company-subtle`
 
 ---
 
@@ -1221,7 +1221,7 @@ DatePicker — a date selection calendar.
 
 **Type:** component
 
-**Import:** `import { DatePicker } from "@notploy/kumo";`
+**Import:** `import { DatePicker } from "@company/kumo";`
 
 **Category:** Other
 
@@ -1234,7 +1234,7 @@ DatePicker — a date selection calendar.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-contrast`, `bg-notploy-fill`, `bg-notploy-interact`, `bg-notploy-tint`, `ring-notploy-brand`, `ring-notploy-line`, `text-notploy-default`, `text-notploy-inactive`, `text-notploy-inverse`, `text-notploy-link`, `text-notploy-subtle`
+`bg-company-base`, `bg-company-contrast`, `bg-company-fill`, `bg-company-interact`, `bg-company-tint`, `ring-company-brand`, `ring-company-line`, `text-company-default`, `text-company-inactive`, `text-company-inverse`, `text-company-link`, `text-company-subtle`
 
 ---
 
@@ -1244,7 +1244,7 @@ DateRangePicker — dual-calendar date range selector.
 
 **Type:** component
 
-**Import:** `import { DateRangePicker } from "@notploy/kumo";`
+**Import:** `import { DateRangePicker } from "@company/kumo";`
 
 **Category:** Input
 
@@ -1268,7 +1268,7 @@ DateRangePicker — dual-calendar date range selector.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-contrast`, `bg-notploy-fill`, `bg-notploy-interact`, `bg-notploy-overlay`, `ring-notploy-focus`, `text-notploy-default`, `text-notploy-inverse`, `text-notploy-subtle`
+`bg-company-base`, `bg-company-contrast`, `bg-company-fill`, `bg-company-interact`, `bg-company-overlay`, `ring-company-focus`, `text-company-default`, `text-company-inverse`, `text-company-subtle`
 
 **Styling:**
 
@@ -1312,7 +1312,7 @@ Dialog component
 
 **Type:** component
 
-**Import:** `import { Dialog } from "@notploy/kumo";`
+**Import:** `import { Dialog } from "@company/kumo";`
 
 **Category:** Overlay
 
@@ -1332,7 +1332,7 @@ Dialog component
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-recessed`, `ring-notploy-line`, `text-notploy-default`
+`bg-company-base`, `bg-company-recessed`, `ring-company-line`, `text-company-default`
 
 **Styling:**
 
@@ -1371,7 +1371,7 @@ DropdownMenu — accessible dropdown menu anchored to a trigger.
 
 **Type:** component
 
-**Import:** `import { DropdownMenu } from "@notploy/kumo";`
+**Import:** `import { DropdownMenu } from "@company/kumo";`
 
 **Category:** Overlay
 
@@ -1383,7 +1383,7 @@ DropdownMenu — accessible dropdown menu anchored to a trigger.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-control`, `bg-notploy-danger`, `bg-notploy-hairline`, `bg-notploy-tint`, `ring-notploy-brand`, `ring-notploy-line`, `text-notploy-danger`, `text-notploy-default`
+`bg-company-control`, `bg-company-danger`, `bg-company-hairline`, `bg-company-tint`, `ring-company-brand`, `ring-company-line`, `text-company-danger`, `text-company-default`
 
 **Sub-Components:**
 
@@ -1518,7 +1518,7 @@ Placeholder shown when a list, table, or page has no content to display.
 
 **Type:** component
 
-**Import:** `import { Empty } from "@notploy/kumo";`
+**Import:** `import { Empty } from "@company/kumo";`
 
 **Category:** Display
 
@@ -1543,7 +1543,7 @@ Placeholder shown when a list, table, or page has no content to display.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-control`, `bg-notploy-overlay`, `border-notploy-fill`, `ring-notploy-line`, `text-notploy-default`, `text-notploy-subtle`, `text-notploy-success`
+`bg-company-control`, `bg-company-overlay`, `border-company-fill`, `ring-company-line`, `text-company-default`, `text-company-subtle`, `text-company-success`
 
 ---
 
@@ -1553,7 +1553,7 @@ Form field wrapper that provides a label, optional description, and error displa
 
 **Type:** component
 
-**Import:** `import { Field } from "@notploy/kumo";`
+**Import:** `import { Field } from "@company/kumo";`
 
 **Category:** Input
 
@@ -1578,7 +1578,7 @@ Form field wrapper that provides a label, optional description, and error displa
 
 **Colors (kumo tokens used):**
 
-`text-notploy-danger`, `text-notploy-default`, `text-notploy-subtle`
+`text-company-danger`, `text-company-default`, `text-company-subtle`
 
 ---
 
@@ -1588,7 +1588,7 @@ GlobeMap — an SVG orthographic globe with hatched land and geographic markers.
 
 **Type:** component
 
-**Import:** `import { GlobeMap } from "@notploy/kumo";`
+**Import:** `import { GlobeMap } from "@company/kumo";`
 
 **Category:** Data Visualization
 
@@ -1623,7 +1623,7 @@ GlobeMap — an SVG orthographic globe with hatched land and geographic markers.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `border-notploy-line`, `text-notploy-default`, `text-notploy-subtle`
+`bg-company-base`, `border-company-line`, `text-company-default`, `text-company-subtle`
 
 ---
 
@@ -1633,7 +1633,7 @@ Responsive CSS grid layout container with preset column configurations.
 
 **Type:** component
 
-**Import:** `import { Grid } from "@notploy/kumo";`
+**Import:** `import { Grid } from "@company/kumo";`
 
 **Category:** Layout
 
@@ -1666,7 +1666,7 @@ Responsive CSS grid layout container with preset column configurations.
 
 **Colors (kumo tokens used):**
 
-`border-notploy-hairline`
+`border-company-hairline`
 
 ---
 
@@ -1676,7 +1676,7 @@ Compact, borderless copy control for IDs and other short values displayed inline
 
 **Type:** component
 
-**Import:** `import { InlineCopyText } from "@notploy/kumo";`
+**Import:** `import { InlineCopyText } from "@company/kumo";`
 
 **Category:** Action
 
@@ -1712,7 +1712,7 @@ Compact, borderless copy control for IDs and other short values displayed inline
 
 **Colors (kumo tokens used):**
 
-`ring-notploy-brand`, `text-notploy-default`
+`ring-company-brand`, `text-company-default`
 
 **Styling:**
 
@@ -1725,7 +1725,7 @@ Input component
 
 **Type:** component
 
-**Import:** `import { Input } from "@notploy/kumo";`
+**Import:** `import { Input } from "@company/kumo";`
 
 **Category:** Input
 
@@ -1752,13 +1752,13 @@ Input component
 
   **State Classes:**
   - `"default"`:
-    - `focus`: `focus:ring-notploy-focus/50 focus:ring-[1.5px]`
+    - `focus`: `focus:ring-company-focus/50 focus:ring-[1.5px]`
   - `"error"`:
-    - `focus`: `focus:ring-notploy-danger/50 focus:ring-[1.5px]`
+    - `focus`: `focus:ring-company-danger/50 focus:ring-[1.5px]`
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-control`, `ring-notploy-danger`, `ring-notploy-focus`, `ring-notploy-line`, `text-notploy-default`, `text-notploy-inactive`
+`bg-company-control`, `ring-company-danger`, `ring-company-focus`, `ring-company-line`, `text-company-default`, `text-company-inactive`
 
 **Styling:**
 
@@ -1772,7 +1772,7 @@ InputGroup component
 
 **Type:** component
 
-**Import:** `import { InputGroup } from "@notploy/kumo";`
+**Import:** `import { InputGroup } from "@company/kumo";`
 
 **Category:** Input
 
@@ -1802,7 +1802,7 @@ InputGroup component
 
 **Colors (kumo tokens used):**
 
-`border-notploy-focus`, `border-notploy-line`, `ring-notploy-danger`, `ring-notploy-focus`, `ring-notploy-line`
+`border-company-focus`, `border-company-line`, `ring-company-danger`, `ring-company-focus`, `ring-company-line`
 
 **Sub-Components:**
 
@@ -1854,7 +1854,7 @@ Label component for form fields.
 
 **Type:** component
 
-**Import:** `import { Label } from "@notploy/kumo";`
+**Import:** `import { Label } from "@company/kumo";`
 
 **Category:** Other
 
@@ -1879,7 +1879,7 @@ Label component for form fields.
 
 **Colors (kumo tokens used):**
 
-`text-notploy-default`, `text-notploy-subtle`
+`text-company-default`, `text-company-subtle`
 
 ---
 
@@ -1889,7 +1889,7 @@ LayerCard component
 
 **Type:** component
 
-**Import:** `import { LayerCard } from "@notploy/kumo";`
+**Import:** `import { LayerCard } from "@company/kumo";`
 
 **Category:** Display
 
@@ -1907,7 +1907,7 @@ Accepts a `ReactElement` or a function that returns the element to render.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-elevated`, `ring-notploy-fill`, `ring-notploy-hairline`, `ring-notploy-line`, `text-notploy-subtle`
+`bg-company-base`, `bg-company-elevated`, `ring-company-fill`, `ring-company-hairline`, `ring-company-line`, `text-company-subtle`
 
 **Styling:**
 
@@ -1933,7 +1933,7 @@ LayerDialog component
 
 **Type:** component
 
-**Import:** `import { LayerDialog } from "@notploy/kumo";`
+**Import:** `import { LayerDialog } from "@company/kumo";`
 
 **Category:** Overlay
 
@@ -1944,7 +1944,7 @@ LayerDialog component
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-contrast`, `bg-notploy-elevated`, `bg-notploy-fill`, `bg-notploy-hairline`, `bg-notploy-recessed`, `border-notploy-hairline`
+`bg-company-base`, `bg-company-contrast`, `bg-company-elevated`, `bg-company-fill`, `bg-company-hairline`, `bg-company-recessed`, `border-company-hairline`
 
 **Sub-Components:**
 
@@ -2019,7 +2019,7 @@ Link component
 
 **Type:** component
 
-**Import:** `import { Link } from "@notploy/kumo";`
+**Import:** `import { Link } from "@company/kumo";`
 
 **Category:** Other
 
@@ -2050,7 +2050,7 @@ Accepts a `ReactElement` or a function that returns the element to render.
 
 **Colors (kumo tokens used):**
 
-`text-notploy-link`
+`text-company-link`
 
 **Sub-Components:**
 
@@ -2069,7 +2069,7 @@ Animated circular spinner for indicating loading states.
 
 **Type:** component
 
-**Import:** `import { Loader } from "@notploy/kumo";`
+**Import:** `import { Loader } from "@company/kumo";`
 
 **Category:** Feedback
 
@@ -2090,7 +2090,7 @@ MenuBar — horizontal icon-button toolbar with keyboard arrow-key navigation.
 
 **Type:** component
 
-**Import:** `import { MenuBar } from "@notploy/kumo";`
+**Import:** `import { MenuBar } from "@company/kumo";`
 
 **Category:** Navigation
 
@@ -2107,7 +2107,7 @@ MenuBar — horizontal icon-button toolbar with keyboard arrow-key navigation.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-recessed`, `border-notploy-recessed`, `ring-notploy-brand`, `ring-notploy-focus`, `ring-notploy-line`
+`bg-company-base`, `bg-company-recessed`, `border-company-recessed`, `ring-company-brand`, `ring-company-focus`, `ring-company-line`
 
 **Styling:**
 
@@ -2120,7 +2120,7 @@ Progress bar showing a measured value within a known range (e.g. quota usage).
 
 **Type:** component
 
-**Import:** `import { Meter } from "@notploy/kumo";`
+**Import:** `import { Meter } from "@company/kumo";`
 
 **Category:** Display
 
@@ -2145,7 +2145,7 @@ Progress bar showing a measured value within a known range (e.g. quota usage).
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-fill`, `text-notploy-default`, `text-notploy-subtle`
+`bg-company-fill`, `text-company-default`, `text-company-subtle`
 
 ---
 
@@ -2155,7 +2155,7 @@ Pagination component
 
 **Type:** component
 
-**Import:** `import { Pagination } from "@notploy/kumo";`
+**Import:** `import { Pagination } from "@company/kumo";`
 
 **Category:** Navigation
 
@@ -2188,7 +2188,7 @@ For visible text like "Showing X of Y", use render props on sub-components:
 
 **Colors (kumo tokens used):**
 
-`border-notploy-hairline`, `ring-notploy-hairline`, `text-notploy-subtle`
+`border-company-hairline`, `ring-company-hairline`, `text-company-subtle`
 
 **Styling:**
 
@@ -2244,7 +2244,7 @@ Popover component for displaying accessible popup content anchored to a trigger.
 
 **Type:** component
 
-**Import:** `import { Popover } from "@notploy/kumo";`
+**Import:** `import { Popover } from "@company/kumo";`
 
 **Category:** Overlay
 
@@ -2258,7 +2258,7 @@ Popover component for displaying accessible popup content anchored to a trigger.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `fill-notploy-arrow-edge`, `fill-notploy-arrow-stroke`, `fill-notploy-base`, `outline-notploy-line`, `text-notploy-default`, `text-notploy-subtle`
+`bg-company-base`, `fill-company-arrow-edge`, `fill-company-arrow-stroke`, `fill-company-base`, `outline-company-line`, `text-company-default`, `text-company-subtle`
 
 **Sub-Components:**
 
@@ -2321,7 +2321,7 @@ Radio — radio button group for single-select choices.
 
 **Type:** component
 
-**Import:** `import { Radio } from "@notploy/kumo";`
+**Import:** `import { Radio } from "@company/kumo";`
 
 **Category:** Input
 
@@ -2359,7 +2359,7 @@ Radio — radio button group for single-select choices.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-contrast`, `bg-notploy-control`, `bg-notploy-elevated`, `bg-notploy-tint`, `border-notploy-danger`, `border-notploy-hairline`, `border-notploy-interact`, `border-notploy-line`, `outline-notploy-brand`, `ring-notploy-brand`, `ring-notploy-danger`, `ring-notploy-focus`, `ring-notploy-hairline`, `ring-notploy-line`, `text-notploy-danger`, `text-notploy-default`, `text-notploy-inverse`, `text-notploy-subtle`
+`bg-company-base`, `bg-company-contrast`, `bg-company-control`, `bg-company-elevated`, `bg-company-tint`, `border-company-danger`, `border-company-hairline`, `border-company-interact`, `border-company-line`, `outline-company-brand`, `ring-company-brand`, `ring-company-danger`, `ring-company-focus`, `ring-company-hairline`, `ring-company-line`, `text-company-danger`, `text-company-default`, `text-company-inverse`, `text-company-subtle`
 
 **Sub-Components:**
 
@@ -2405,7 +2405,7 @@ SankeyChart component
 
 **Type:** component
 
-**Import:** `import { SankeyChart } from "@notploy/kumo";`
+**Import:** `import { SankeyChart } from "@company/kumo";`
 
 **Category:** Data Visualization
 
@@ -2424,7 +2424,7 @@ Select component
 
 **Type:** component
 
-**Import:** `import { Select } from "@notploy/kumo";`
+**Import:** `import { Select } from "@company/kumo";`
 
 **Category:** Input
 
@@ -2527,7 +2527,7 @@ The function takes a `data` object parameter with the following properties:
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-control`, `bg-notploy-hairline`, `bg-notploy-tint`, `border-notploy-line`, `ring-notploy-brand`, `ring-notploy-danger`, `ring-notploy-focus`, `ring-notploy-line`, `text-notploy-danger`, `text-notploy-default`, `text-notploy-placeholder`, `text-notploy-subtle`
+`bg-company-base`, `bg-company-control`, `bg-company-hairline`, `bg-company-tint`, `border-company-line`, `ring-company-brand`, `ring-company-danger`, `ring-company-focus`, `ring-company-line`, `text-company-danger`, `text-company-default`, `text-company-placeholder`, `text-company-subtle`
 
 **Styling:**
 
@@ -2561,7 +2561,7 @@ Password/secret input that masks its value by default and reveals on click. Incl
 
 **Type:** component
 
-**Import:** `import { SensitiveInput } from "@notploy/kumo";`
+**Import:** `import { SensitiveInput } from "@company/kumo";`
 
 **Category:** Other
 
@@ -2606,7 +2606,7 @@ Password/secret input that masks its value by default and reveals on click. Incl
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-brand`, `bg-notploy-control`, `outline-notploy-focus`, `ring-notploy-brand`, `ring-notploy-focus`, `text-notploy-default`, `text-notploy-subtle`
+`bg-company-brand`, `bg-company-control`, `outline-company-focus`, `ring-company-brand`, `ring-company-focus`, `text-company-default`, `text-company-subtle`
 
 ---
 
@@ -2616,7 +2616,7 @@ Sidebar — responsive navigation panel with expand/collapse support.
 
 **Type:** component
 
-**Import:** `import { Sidebar } from "@notploy/kumo";`
+**Import:** `import { Sidebar } from "@company/kumo";`
 
 **Category:** Other
 
@@ -2660,7 +2660,7 @@ Sidebar — responsive navigation panel with expand/collapse support.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-brand`, `bg-notploy-hairline`, `bg-notploy-line`, `bg-notploy-recessed`, `border-notploy-line`, `ring-notploy-brand`, `text-notploy-default`, `text-notploy-strong`, `text-notploy-subtle`
+`bg-company-brand`, `bg-company-hairline`, `bg-company-line`, `bg-company-recessed`, `border-company-line`, `ring-company-brand`, `text-company-default`, `text-company-strong`, `text-company-subtle`
 
 **Styling:**
 
@@ -2897,7 +2897,7 @@ Slider component
 
 **Type:** component
 
-**Import:** `import { Slider } from "@notploy/kumo";`
+**Import:** `import { Slider } from "@company/kumo";`
 
 **Category:** Input
 
@@ -2929,7 +2929,7 @@ Slider component
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-contrast`, `bg-notploy-fill`, `bg-notploy-overlay`, `bg-notploy-recessed`, `ring-notploy-focus`, `ring-notploy-line`, `text-notploy-default`, `text-notploy-inverse`, `text-notploy-subtle`
+`bg-company-contrast`, `bg-company-fill`, `bg-company-overlay`, `bg-company-recessed`, `ring-company-focus`, `ring-company-line`, `text-company-default`, `text-company-inverse`, `text-company-subtle`
 
 ---
 
@@ -2939,7 +2939,7 @@ Surface component
 
 **Type:** component
 
-**Import:** `import { Surface } from "@notploy/kumo";`
+**Import:** `import { Surface } from "@company/kumo";`
 
 **Category:** Layout
 
@@ -2964,7 +2964,7 @@ Switch component
 
 **Type:** component
 
-**Import:** `import { Switch } from "@notploy/kumo";`
+**Import:** `import { Switch } from "@company/kumo";`
 
 **Category:** Input
 
@@ -3000,7 +3000,7 @@ Switch component
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `ring-notploy-brand`, `ring-notploy-focus`, `ring-notploy-hairline`, `text-notploy-danger`, `text-notploy-default`, `text-notploy-subtle`
+`bg-company-base`, `ring-company-brand`, `ring-company-focus`, `ring-company-hairline`, `text-company-danger`, `text-company-default`, `text-company-subtle`
 
 **Sub-Components:**
 
@@ -3040,7 +3040,7 @@ Table — semantic HTML table with styled rows, cells, and selection support.
 
 **Type:** component
 
-**Import:** `import { Table } from "@notploy/kumo";`
+**Import:** `import { Table } from "@company/kumo";`
 
 **Category:** Other
 
@@ -3062,7 +3062,7 @@ Table — semantic HTML table with styled rows, cells, and selection support.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-elevated`, `bg-notploy-hairline`, `bg-notploy-tint`, `border-notploy-fill`, `ring-notploy-brand`, `text-notploy-default`, `text-notploy-strong`
+`bg-company-base`, `bg-company-elevated`, `bg-company-hairline`, `bg-company-tint`, `border-company-fill`, `ring-company-brand`, `text-company-default`, `text-company-strong`
 
 **Sub-Components:**
 
@@ -3113,7 +3113,7 @@ TableOfContents — presentational compound component for section navigation.
 
 **Type:** component
 
-**Import:** `import { TableOfContents } from "@notploy/kumo";`
+**Import:** `import { TableOfContents } from "@company/kumo";`
 
 **Category:** Other
 
@@ -3127,7 +3127,7 @@ TableOfContents — presentational compound component for section navigation.
 
 **Colors (kumo tokens used):**
 
-`border-notploy-brand`, `border-notploy-hairline`, `border-notploy-line`, `text-notploy-default`, `text-notploy-subtle`
+`border-company-brand`, `border-company-hairline`, `border-company-line`, `text-company-default`, `text-company-subtle`
 
 **Sub-Components:**
 
@@ -3167,7 +3167,7 @@ Tab navigation component with segmented or underline style. Built on Base UI Tab
 
 **Type:** component
 
-**Import:** `import { Tabs } from "@notploy/kumo";`
+**Import:** `import { Tabs } from "@company/kumo";`
 
 **Category:** Navigation
 
@@ -3202,7 +3202,7 @@ Tab navigation component with segmented or underline style. Built on Base UI Tab
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-brand`, `bg-notploy-recessed`, `bg-notploy-tint`, `border-notploy-hairline`, `ring-notploy-brand`, `ring-notploy-focus`, `ring-notploy-hairline`, `ring-notploy-line`, `text-notploy-default`, `text-notploy-subtle`
+`bg-company-base`, `bg-company-brand`, `bg-company-recessed`, `bg-company-tint`, `border-company-hairline`, `ring-company-brand`, `ring-company-focus`, `ring-company-hairline`, `ring-company-line`, `text-company-default`, `text-company-subtle`
 
 **Styling:**
 
@@ -3215,7 +3215,7 @@ TagInput component
 
 **Type:** component
 
-**Import:** `import { TagInput } from "@notploy/kumo";`
+**Import:** `import { TagInput } from "@company/kumo";`
 
 **Category:** Other
 
@@ -3256,7 +3256,7 @@ TagInput component
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-overlay`, `ring-notploy-hairline`, `text-notploy-default`
+`bg-company-overlay`, `ring-company-hairline`, `text-company-default`
 
 **Styling:**
 
@@ -3269,7 +3269,7 @@ Text component
 
 **Type:** component
 
-**Import:** `import { Text } from "@notploy/kumo";`
+**Import:** `import { Text } from "@company/kumo";`
 
 **Category:** Display
 
@@ -3306,7 +3306,7 @@ Text component
 
 **Colors (kumo tokens used):**
 
-`text-notploy-danger`, `text-notploy-default`, `text-notploy-link`, `text-notploy-subtle`
+`text-company-danger`, `text-company-default`, `text-company-link`, `text-company-subtle`
 
 **Styling:**
 
@@ -3319,7 +3319,7 @@ TimeseriesChart — a time-series line or bar chart.
 
 **Type:** component
 
-**Import:** `import { TimeseriesChart } from "@notploy/kumo";`
+**Import:** `import { TimeseriesChart } from "@company/kumo";`
 
 **Category:** Data Visualization
 
@@ -3385,7 +3385,7 @@ TimeseriesChart — a time-series line or bar chart.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `outline-notploy-line`
+`bg-company-base`, `outline-company-line`
 
 ---
 
@@ -3395,7 +3395,7 @@ Toasty — toast notification provider and viewport.
 
 **Type:** component
 
-**Import:** `import { Toasty } from "@notploy/kumo";`
+**Import:** `import { Toasty } from "@company/kumo";`
 
 **Category:** Feedback
 
@@ -3416,7 +3416,7 @@ Toasty — toast notification provider and viewport.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `bg-notploy-control`, `bg-notploy-danger-tint`, `bg-notploy-info-tint`, `bg-notploy-success-tint`, `bg-notploy-warning-tint`, `border-notploy-fill`, `ring-notploy-danger`, `ring-notploy-hairline`, `ring-notploy-info`, `ring-notploy-line`, `ring-notploy-success`, `ring-notploy-warning`, `text-notploy-danger`, `text-notploy-default`, `text-notploy-info`, `text-notploy-subtle`, `text-notploy-success`, `text-notploy-warning`
+`bg-company-base`, `bg-company-control`, `bg-company-danger-tint`, `bg-company-info-tint`, `bg-company-success-tint`, `bg-company-warning-tint`, `border-company-fill`, `ring-company-danger`, `ring-company-hairline`, `ring-company-info`, `ring-company-line`, `ring-company-success`, `ring-company-warning`, `text-company-danger`, `text-company-default`, `text-company-info`, `text-company-subtle`, `text-company-success`, `text-company-warning`
 
 **Styling:**
 
@@ -3429,7 +3429,7 @@ Toolbar component
 
 **Type:** component
 
-**Import:** `import { Toolbar } from "@notploy/kumo";`
+**Import:** `import { Toolbar } from "@company/kumo";`
 
 **Category:** Other
 
@@ -3459,7 +3459,7 @@ Accepts a `ReactElement` or a function that returns the element to render.
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-control`, `border-notploy-line`, `ring-notploy-line`
+`bg-company-control`, `border-company-line`, `ring-company-line`
 
 **Sub-Components:**
 
@@ -3490,7 +3490,7 @@ Accessible popup that shows additional information on hover/focus. Wrap your app
 
 **Type:** component
 
-**Import:** `import { Tooltip } from "@notploy/kumo";`
+**Import:** `import { Tooltip } from "@company/kumo";`
 
 **Category:** Overlay
 
@@ -3510,7 +3510,7 @@ Accessible popup that shows additional information on hover/focus. Wrap your app
 
 **Colors (kumo tokens used):**
 
-`bg-notploy-base`, `fill-notploy-arrow-edge`, `fill-notploy-arrow-stroke`, `fill-notploy-base`, `outline-notploy-line`, `text-notploy-default`
+`bg-company-base`, `fill-company-arrow-edge`, `fill-company-arrow-stroke`, `fill-company-base`, `outline-company-line`, `text-company-default`
 
 **Sub-Components:**
 
@@ -3541,7 +3541,7 @@ Multi-line textarea input with Input variants and InputArea-specific dimensions
 
 **Type:** component
 
-**Import:** `import { InputArea } from "@notploy/kumo (synthetic - uses Input component)";`
+**Import:** `import { InputArea } from "@company/kumo (synthetic - uses Input component)";`
 
 **Category:** Input
 
@@ -3582,7 +3582,7 @@ Multi-line textarea input with Input variants and InputArea-specific dimensions
 ## Quick Reference
 
 **Components by Category:**
-- **Other:** NotployLogo, Autocomplete, DatePicker, Label, Link, SensitiveInput, Sidebar, Table, TableOfContents, TagInput, Toolbar, DeleteResource
+- **Other:** companyLogo, Autocomplete, DatePicker, Label, Link, SensitiveInput, Sidebar, Table, TableOfContents, TagInput, Toolbar, DeleteResource
 - **Display:** Badge, Breadcrumbs, Code, Collapsible, Empty, LayerCard, Meter, Text
 - **Feedback:** Banner, Loader, Toasty
 - **Data Visualization:** BubbleMap, Chart, ChoroplethMap, GlobeMap, SankeyChart, TimeseriesChart

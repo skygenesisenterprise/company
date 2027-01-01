@@ -1,6 +1,6 @@
-# Notploy marketing website (web/apps/website).
+# company marketing website (web/apps/website).
 #
-# One service, one image (`notploy-website:local`), with prod/dev selected by
+# One service, one image (`company-website:local`), with prod/dev selected by
 # profiles and build target — mirroring the root docker-compose.yml:
 #
 #   Production:  make docker-up website -> WEBSITE_BUILD_TARGET=runner \
@@ -16,7 +16,7 @@
 # The dev image runs from /usr/src/app and bind-mounts host sources there;
 # the production image runs from /app, so those mounts are inert in prod.
 
-name: notploy-website
+name: company-website
 
 x-website-build: &website-build
   context: ../../..
@@ -26,15 +26,15 @@ x-website-build: &website-build
     PNPM_VERSION: ${PNPM_VERSION:-12.23.0}
     NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
     NEXT_PUBLIC_OPENPANEL_CLIENT_ID: ${NEXT_PUBLIC_OPENPANEL_CLIENT_ID:-}
-    NEXT_PUBLIC_NOTPLOY_TRAFFIC_ENDPOINT: ${NEXT_PUBLIC_NOTPLOY_TRAFFIC_ENDPOINT:-}
-    NEXT_PUBLIC_NOTPLOY_TRAFFIC_KEY: ${NEXT_PUBLIC_NOTPLOY_TRAFFIC_KEY:-}
+    NEXT_PUBLIC_company_TRAFFIC_ENDPOINT: ${NEXT_PUBLIC_company_TRAFFIC_ENDPOINT:-}
+    NEXT_PUBLIC_company_TRAFFIC_KEY: ${NEXT_PUBLIC_company_TRAFFIC_KEY:-}
 
 services:
   website:
     profiles: ["prod", "dev"]
     build: *website-build
-    image: ${WEBSITE_IMAGE:-notploy-website:local}
-    container_name: notploy-website
+    image: ${WEBSITE_IMAGE:-company-website:local}
+    container_name: company-website
     restart: ${WEBSITE_RESTART_POLICY:-unless-stopped}
     environment:
       NODE_ENV: ${NODE_ENV:-production}

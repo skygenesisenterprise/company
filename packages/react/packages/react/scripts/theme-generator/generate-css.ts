@@ -1,8 +1,8 @@
 /**
- * CSS Generator for Notploy themes
+ * CSS Generator for company themes
  *
  * Generates theme CSS files from the centralized token config:
- * - theme-notploy.css   Base theme (@theme tokens + runtime light/dark vars)
+ * - theme-company.css   Base theme (@theme tokens + runtime light/dark vars)
  * - theme-fedramp.css Override layer for the fedramp theme
  * - themes/light.css  Explicit light-mode token values
  * - themes/dark.css   Explicit dark-mode token values
@@ -23,16 +23,16 @@ const GENERATED_FILE_HEADER = `/**
 `;
 
 const LIGHT_SELECTOR =
-  ':root, [data-notploy-theme="notploy"], [data-theme="notploy"], [data-theme="kumo"]';
+  ':root, [data-company-theme="company"], [data-theme="company"], [data-theme="kumo"]';
 
 const DARK_SELECTOR =
-  '[data-notploy-mode="dark"], [data-mode="dark"], [data-notploy-theme="notploy"][data-notploy-mode="dark"], [data-theme="notploy"][data-mode="dark"], [data-theme="kumo"][data-mode="dark"]';
+  '[data-company-mode="dark"], [data-mode="dark"], [data-company-theme="company"][data-company-mode="dark"], [data-theme="company"][data-mode="dark"], [data-theme="kumo"][data-mode="dark"]';
 
 const FEDRAMP_LIGHT_SELECTOR =
-  '[data-notploy-theme="fedramp"], [data-theme="fedramp"]';
+  '[data-company-theme="fedramp"], [data-theme="fedramp"]';
 
 const FEDRAMP_DARK_SELECTOR =
-  '[data-notploy-mode="dark"] [data-notploy-theme="fedramp"], [data-notploy-theme="fedramp"][data-notploy-mode="dark"], [data-mode="dark"] [data-theme="fedramp"], [data-theme="fedramp"][data-mode="dark"]';
+  '[data-company-mode="dark"] [data-company-theme="fedramp"], [data-company-theme="fedramp"][data-company-mode="dark"], [data-mode="dark"] [data-theme="fedramp"], [data-theme="fedramp"][data-mode="dark"]';
 
 /** Generate a light-dark() CSS function call. */
 function lightDark(light: string, dark: string): string {
@@ -88,7 +88,7 @@ function renderThemeSelectors(themeName: string): {
   light: string;
   dark: string;
 } {
-  if (themeName === "notploy") {
+  if (themeName === "company") {
     return { light: LIGHT_SELECTOR, dark: DARK_SELECTOR };
   }
 
@@ -99,14 +99,14 @@ function renderThemeSelectors(themeName: string): {
 }
 
 /**
- * Generate the base Notploy theme CSS.
+ * Generate the base company theme CSS.
  * This contains @theme tokens (for Tailwind utility generation) plus
  * explicit mode-scoped variables (avoids transient unresolved light-dark()
  * values during class/DOM mutations).
  */
-export function generateNotployThemeCSS(config: ThemeConfig): string {
+export function generatecompanyThemeCSS(config: ThemeConfig): string {
   const lines: string[] = [GENERATED_FILE_HEADER];
-  const entries = collectEntries(config, "notploy");
+  const entries = collectEntries(config, "company");
 
   lines.push("@theme {");
   for (const entry of entries.text) {
@@ -132,7 +132,7 @@ export function generateNotployThemeCSS(config: ThemeConfig): string {
     lines.push("@theme {");
     lines.push("  /* Typography - text sizes and line heights */");
     for (const [tokenName, def] of Object.entries(config.typography)) {
-      const value = def.theme.notploy;
+      const value = def.theme.company;
       if (value === undefined) continue;
       lines.push(`  --text-${tokenName}: ${value};`);
     }
@@ -156,7 +156,7 @@ export function generateNotployThemeCSS(config: ThemeConfig): string {
 export function generateModeThemeCSS(
   config: ThemeConfig,
   mode: "light" | "dark",
-  themeName = "notploy",
+  themeName = "company",
 ): string {
   const entries = collectEntries(config, themeName);
   const selector = renderThemeSelectors(themeName)[mode];
@@ -173,14 +173,14 @@ export function generateModeThemeCSS(
 
 /**
  * Generate a theme override CSS file.
- * Only includes tokens that differ from the base notploy theme.
+ * Only includes tokens that differ from the base company theme.
  */
 export function generateThemeOverrideCSS(
   config: ThemeConfig,
   themeName: string,
 ): string {
-  if (themeName === "notploy") {
-    throw new Error("Use generateNotployThemeCSS for the base notploy theme");
+  if (themeName === "company") {
+    throw new Error("Use generatecompanyThemeCSS for the base company theme");
   }
 
   const overrides: string[] = [];
@@ -236,27 +236,27 @@ export function generateThemeOverrideCSS(
 
 /**
  * Generate the legacy `kumo-*` alias layer. Every alias resolves to the new
- * `notploy-*` token, so applications migrating from `@notploy/kumo` keep
+ * `company-*` token, so applications migrating from `@company/kumo` keep
  * their variables working. Deprecated: remove in the next major release.
  */
 export function generateKumoCompatCSS(config: ThemeConfig): string {
-  const entries = collectEntries(config, "notploy");
+  const entries = collectEntries(config, "company");
   const lines: string[] = [
     GENERATED_FILE_HEADER,
-    "/* @deprecated Legacy kumo-* aliases. Use the notploy-* tokens instead. */",
+    "/* @deprecated Legacy kumo-* aliases. Use the company-* tokens instead. */",
     "@layer base {",
     `  ${LIGHT_SELECTOR} {`,
   ];
 
   for (const entry of entries.text) {
     lines.push(
-      `    --text-color-kumo-${entry.name.replace(/^notploy-/, "")}: var(--text-color-${entry.name});`,
+      `    --text-color-kumo-${entry.name.replace(/^company-/, "")}: var(--text-color-${entry.name});`,
     );
   }
 
   for (const entry of entries.color) {
     lines.push(
-      `    --color-kumo-${entry.name.replace(/^notploy-/, "")}: var(--color-${entry.name});`,
+      `    --color-kumo-${entry.name.replace(/^company-/, "")}: var(--color-${entry.name});`,
     );
   }
 
@@ -295,8 +295,8 @@ export function generateAllThemes(
   const { themes = [...AVAILABLE_THEMES] } = options;
   const files = new Map<string, string>();
 
-  if (themes.includes("notploy")) {
-    files.set("theme-notploy.css", generateNotployThemeCSS(THEME_CONFIG));
+  if (themes.includes("company")) {
+    files.set("theme-company.css", generatecompanyThemeCSS(THEME_CONFIG));
     files.set(
       "themes/light.css",
       generateModeThemeCSS(THEME_CONFIG, "light"),
@@ -306,7 +306,7 @@ export function generateAllThemes(
   }
 
   for (const themeName of themes) {
-    if (themeName !== "notploy") {
+    if (themeName !== "company") {
       files.set(
         `theme-${themeName}.css`,
         generateThemeOverrideCSS(THEME_CONFIG, themeName),

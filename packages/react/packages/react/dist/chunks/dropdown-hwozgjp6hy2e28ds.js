@@ -18,7 +18,7 @@ const KUMO_DROPDOWN_VARIANTS = { variant: {
 		description: "Default dropdown item appearance"
 	},
 	danger: {
-		classes: "text-notploy-danger data-highlighted:bg-notploy-danger/5 data-highlighted:text-notploy-danger",
+		classes: "text-company-danger data-highlighted:bg-company-danger/5 data-highlighted:text-company-danger",
 		description: "Destructive action item"
 	}
 } };
@@ -39,7 +39,7 @@ const renderIconNode = (iconProp) => {
 	if (React$1.isValidElement(IconComponent)) icon = React$1.cloneElement(IconComponent, { className: cn("h-4 w-4", IconComponent.props.className) });
 	else icon = /* @__PURE__ */ jsx(IconComponent, { className: "h-4 w-4" });
 	return /* @__PURE__ */ jsx("span", {
-		"data-notploy-part": "icon",
+		"data-company-part": "icon",
 		className: "inline-flex shrink-0 items-center",
 		children: icon
 	});
@@ -48,13 +48,13 @@ const renderIconNode = (iconProp) => {
 * Insets a row without an icon when another row in the same popup has one,
 * so the text of every row lines up. Same result as the `inset` prop.
 */
-const autoInsetClasses = "group-has-[[data-notploy-part=icon]]/menu:not-has-[[data-notploy-part=icon]]:pl-8";
+const autoInsetClasses = "group-has-[[data-company-part=icon]]/menu:not-has-[[data-company-part=icon]]:pl-8";
 /**
 * Shared layout and interaction styles for every selectable menu row
 * (Item, LinkItem, SubTrigger, CheckboxItem, RadioItem) so they highlight
 * with the same colour, radius and state.
 */
-const menuRowClasses = cn("relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-base outline-hidden select-none", "focus:text-notploy-default focus-visible:ring-2 focus-visible:ring-notploy-brand", "data-highlighted:bg-notploy-tint", "data-disabled:pointer-events-none data-disabled:opacity-50", autoInsetClasses);
+const menuRowClasses = cn("relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-base outline-hidden select-none", "focus:text-company-default focus-visible:ring-2 focus-visible:ring-company-brand", "data-highlighted:bg-company-tint", "data-disabled:pointer-events-none data-disabled:opacity-50", autoInsetClasses);
 function isBlockSide(side) {
 	return side === "top" || side === "bottom";
 }
@@ -69,9 +69,9 @@ const submenuSideOffset = ({ side }) => isBlockSide(side) ? 8 : 2;
 const submenuAlignOffset = ({ side }) => isBlockSide(side) ? 0 : -6;
 const DropdownMenuSubTrigger = React$1.forwardRef(({ className, inset, children, icon: IconComponent, ...props }, ref) => /* @__PURE__ */ jsxs(MenuSubmenuTrigger, {
 	ref,
-	"data-notploy-component": "DropdownMenu",
-	"data-notploy-part": "submenu-trigger",
-	className: cn(menuRowClasses, "data-popup-open:bg-notploy-tint", inset && "pl-8", className),
+	"data-company-component": "DropdownMenu",
+	"data-company-part": "submenu-trigger",
+	className: cn(menuRowClasses, "data-popup-open:bg-company-tint", inset && "pl-8", className),
 	...props,
 	children: [
 		renderIconNode(IconComponent),
@@ -104,8 +104,8 @@ DropdownMenuPortal.displayName = "DropdownMenuPortal";
 */
 const DropdownMenuPositioner = React$1.forwardRef(({ className, sideOffset = 8, ...props }, ref) => /* @__PURE__ */ jsx(MenuPositioner, {
 	ref,
-	"data-notploy-component": "DropdownMenu",
-	"data-notploy-part": "positioner",
+	"data-company-component": "DropdownMenu",
+	"data-company-part": "positioner",
 	className: (state) => cn("outline-hidden", typeof className === "function" ? className(state) : className),
 	sideOffset,
 	...props
@@ -119,9 +119,9 @@ DropdownMenuPositioner.displayName = "DropdownMenuPositioner";
 */
 const DropdownMenuPopup = React$1.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(MenuPopup, {
 	ref,
-	"data-notploy-component": "DropdownMenu",
-	"data-notploy-part": "popup",
-	className: cn("group/menu overflow-hidden bg-notploy-control text-notploy-default outline-hidden", "max-h-[var(--available-height)] overflow-y-auto", "rounded-lg shadow-lg ring ring-notploy-line", "min-w-36 p-1.5", "origin-(--transform-origin) transition-[transform,scale,opacity] duration-150 motion-reduce:transition-none", "data-starting-style:scale-95 data-starting-style:opacity-0", "data-ending-style:scale-95 data-ending-style:opacity-0", "data-instant:duration-0", className),
+	"data-company-component": "DropdownMenu",
+	"data-company-part": "popup",
+	className: cn("group/menu overflow-hidden bg-company-control text-company-default outline-hidden", "max-h-[var(--available-height)] overflow-y-auto", "rounded-lg shadow-lg ring ring-company-line", "min-w-36 p-1.5", "origin-(--transform-origin) transition-[transform,scale,opacity] duration-150 motion-reduce:transition-none", "data-starting-style:scale-95 data-starting-style:opacity-0", "data-ending-style:scale-95 data-ending-style:opacity-0", "data-instant:duration-0", className),
 	...props
 }));
 DropdownMenuPopup.displayName = "DropdownMenuPopup";
@@ -188,7 +188,7 @@ const DropdownMenuItem = React$1.forwardRef(({ className, inset, icon: IconCompo
 	const linkContent = React$1.useMemo(() => {
 		if (!href) return void 0;
 		const isExternal = /^(https?:)?\/\//.test(href);
-		const styles = cn("flex items-center gap-2", variant === "danger" && "text-notploy-danger data-highlighted:bg-notploy-danger/5 data-highlighted:text-notploy-danger");
+		const styles = cn("flex items-center gap-2", variant === "danger" && "text-company-danger data-highlighted:bg-company-danger/5 data-highlighted:text-company-danger");
 		if (isExternal) return /* @__PURE__ */ jsx("a", {
 			className: cn(styles, "w-full text-inherit! no-underline!"),
 			href,
@@ -213,8 +213,8 @@ const DropdownMenuItem = React$1.forwardRef(({ className, inset, icon: IconCompo
 	const useRenderProp = href || render;
 	return /* @__PURE__ */ jsx(MenuItem, {
 		ref,
-		"data-notploy-component": "DropdownMenu",
-		"data-notploy-part": "item",
+		"data-company-component": "DropdownMenu",
+		"data-company-part": "item",
 		className: cn(menuRowClasses, inset && "pl-8", dropdownVariants({ variant }), className),
 		render: href ? linkContent : render,
 		...props,
@@ -249,8 +249,8 @@ DropdownMenuItem.displayName = MenuItem.displayName;
 const DropdownMenuLinkItem = React$1.forwardRef(({ className, inset, icon: IconComponent, children, variant = "default", ...props }, ref) => {
 	return /* @__PURE__ */ jsxs(MenuLinkItem, {
 		ref,
-		"data-notploy-component": "DropdownMenu",
-		"data-notploy-part": "link-item",
+		"data-company-component": "DropdownMenu",
+		"data-company-part": "link-item",
 		className: cn(menuRowClasses, "text-inherit no-underline", inset && "pl-8", dropdownVariants({ variant }), className),
 		...props,
 		children: [IconComponent && renderIconNode(IconComponent), children]
@@ -259,8 +259,8 @@ const DropdownMenuLinkItem = React$1.forwardRef(({ className, inset, icon: IconC
 DropdownMenuLinkItem.displayName = "DropdownMenuLinkItem";
 const DropdownMenuCheckboxItem = React$1.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ jsxs(MenuCheckboxItem, {
 	ref,
-	"data-notploy-component": "DropdownMenu",
-	"data-notploy-part": "checkbox-item",
+	"data-company-component": "DropdownMenu",
+	"data-company-part": "checkbox-item",
 	className: cn(menuRowClasses, "pl-8 transition-colors", className),
 	checked,
 	...props,
@@ -281,7 +281,7 @@ const DropdownMenuLabel = React$1.forwardRef(({ className, inset, ...props }, re
 DropdownMenuLabel.displayName = MenuGroupLabel.displayName;
 const DropdownMenuSeparator = React$1.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(Separator, {
 	ref,
-	className: cn("-mx-1 my-1 h-px bg-notploy-hairline", className),
+	className: cn("-mx-1 my-1 h-px bg-company-hairline", className),
 	...props
 }));
 DropdownMenuSeparator.displayName = Separator.displayName;
@@ -294,8 +294,8 @@ const DropdownMenuShortcut = ({ className, ...props }) => {
 DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
 const DropdownMenuRadioItem = React$1.forwardRef(({ className, children, inset, icon: IconComponent, ...props }, ref) => /* @__PURE__ */ jsxs(MenuRadioItem, {
 	ref,
-	"data-notploy-component": "DropdownMenu",
-	"data-notploy-part": "radio-item",
+	"data-company-component": "DropdownMenu",
+	"data-company-part": "radio-item",
 	className: cn(menuRowClasses, inset && "pl-8", className),
 	...props,
 	children: [IconComponent && renderIconNode(IconComponent), children]

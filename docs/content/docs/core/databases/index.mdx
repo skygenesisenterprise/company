@@ -1,13 +1,13 @@
 ---
 title: Databases
-description: "Discover how to create and backup databases easily with Notploy, supporting a variety of database systems."
+description: "Discover how to create and backup databases easily with company, supporting a variety of database systems."
 ---
 
-Notploy simplifies the process of creating and managing databases, offering robust options for both setup and backups.
+company simplifies the process of creating and managing databases, offering robust options for both setup and backups.
 
 ## Database Support
 
-Notploy currently supports a range of popular database systems, ensuring compatibility and flexibility for your projects:
+company currently supports a range of popular database systems, ensuring compatibility and flexibility for your projects:
 
 - **Postgres**: Robust, SQL-compliant and highly reliable.
 - **MySQL**: Widely used relational database known for its performance and flexibility.
@@ -18,7 +18,7 @@ Notploy currently supports a range of popular database systems, ensuring compati
 
 ### Default images
 
-When you create a database, Notploy fills in the **Docker image** with these defaults. You can change it in the create dialog or later in **Settings → Deploy → Image & command**.
+When you create a database, company fills in the **Docker image** with these defaults. You can change it in the create dialog or later in **Settings → Deploy → Image & command**.
 
 | Database | Default image |
 | --- | --- |
@@ -31,7 +31,7 @@ When you create a database, Notploy fills in the **Docker image** with these def
 
 ### MongoDB replica sets
 
-When you create a MongoDB database you can turn on **Replica sets**. Notploy then starts MongoDB as a single-node replica set named `rs0`. Use it when your application needs transactions or change streams.
+When you create a MongoDB database you can turn on **Replica sets**. company then starts MongoDB as a single-node replica set named `rs0`. Use it when your application needs transactions or change streams.
 
 ## Service panel
 
@@ -56,7 +56,7 @@ Shows CPU, Memory, Network and Disk I/O charts for your database, read from the 
 If the monitoring agent isn't running, the tab shows **Monitoring is not set up** with a **Deploy agent** button. See [Monitoring](/docs/core/monitoring) for how the agent works.
 
 <Callout type="info">
-  On self-hosted Notploy, the Monitoring tab isn't shown for services that run on a remote server.
+  On self-hosted company, the Monitoring tab isn't shown for services that run on a remote server.
 </Callout>
 
 ## Backups
@@ -100,7 +100,7 @@ A Redis database runs with Redis' default persistence (RDB snapshots, no append-
 - **Command**: `/bin/sh`
 - **Arguments** (one entry each): `-c`, then `redis-server --requirepass "$REDIS_PASSWORD" --appendonly yes --save 3600 1`
 
-The `REDIS_PASSWORD` environment variable is set by Notploy, so the command can reference it instead of containing the password.
+The `REDIS_PASSWORD` environment variable is set by company, so the command can reference it instead of containing the password.
 
 Click **Deploy** after saving to apply the new command. To confirm:
 

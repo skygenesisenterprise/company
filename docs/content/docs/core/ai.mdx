@@ -5,10 +5,10 @@ description: "Connect your own AI provider and use it to analyze deployment and 
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Notploy integrates with AI providers so you can analyze deployment and runtime logs with AI: Notploy sends the logs to your provider and shows a summary, the likely root cause and suggested fixes.
+company integrates with AI providers so you can analyze deployment and runtime logs with AI: company sends the logs to your provider and shows a summary, the likely root cause and suggested fixes.
 
 <Callout type="info">
-Notploy does not include its own AI model. You need to connect an external provider (like OpenAI, Anthropic, or any OpenAI-compatible API) with your own API key.
+company does not include its own AI model. You need to connect an external provider (like OpenAI, Anthropic, or any OpenAI-compatible API) with your own API key.
 </Callout>
 
 ## Setting up an AI provider
@@ -23,7 +23,7 @@ Notploy does not include its own AI model. You need to connect an external provi
 | **Name** | A label for this provider (e.g., "OpenAI", "Claude", "Local LLM") |
 | **API URL** | The API endpoint (e.g., `https://api.openai.com/v1` for OpenAI) |
 | **API key** | Your API key for authentication (hidden when the API URL uses Ollama's port `11434`, which needs no key) |
-| **Model** | The model to use. Notploy loads the provider's model list; you can also type a custom model name |
+| **Model** | The model to use. company loads the provider's model list; you can also type a custom model name |
 | **Enabled** | Use this provider for AI features |
 
 4. Optionally click **Test connection**.
@@ -37,7 +37,7 @@ After you save a provider, its API key is never shown again, not even to admins:
 
 ### Compatible providers
 
-Any provider that exposes an **OpenAI-compatible API** works with Notploy. Some examples:
+Any provider that exposes an **OpenAI-compatible API** works with company. Some examples:
 
 | Provider | API URL | Models |
 |----------|---------|--------|
@@ -54,7 +54,7 @@ Once a provider is enabled, you can ask AI to explain a log and suggest a fix:
 1. Open a deployment log or a service's runtime logs.
 2. Click the **Analyze logs with AI** button (the Bot icon) in the log toolbar. The **Log Analysis** popover opens.
 3. Pick an enabled provider from **Select AI provider...**.
-4. Click **Analyze**. Notploy sends the logs currently loaded in the viewer (after your search and filters), up to the **last 200 lines**.
+4. Click **Analyze**. company sends the logs currently loaded in the viewer (after your search and filters), up to the **last 200 lines**.
 
 The answer includes a summary, the issues found, the likely root cause and suggested fixes. Use **Re-analyze** to run it again, the copy button to copy the result, or the close button to pick another provider.
 

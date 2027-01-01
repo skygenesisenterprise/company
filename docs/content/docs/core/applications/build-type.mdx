@@ -1,18 +1,18 @@
 ---
 title: Build Type
-description: "Learn about the different build types available in Notploy, including Nixpacks, Dockerfile, and Buildpack options."
+description: "Learn about the different build types available in company, including Nixpacks, Dockerfile, and Buildpack options."
 
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Notploy offers six build types for deploying applications (Nixpacks, Railpack, Dockerfile, Heroku Buildpacks, Paketo Buildpacks and Static), each suited to different development needs and preferences.
+company offers six build types for deploying applications (Nixpacks, Railpack, Dockerfile, Heroku Buildpacks, Paketo Buildpacks and Static), each suited to different development needs and preferences.
 
 Choose the build type in the application's **Settings** tab, in the **Build** section, with the **Builder** dropdown.
 
 ### Nixpacks
 
-This is the default build type in Notploy. When you select Nixpacks, Notploy builds your application as a Nixpack, which is optimized for ease of use and efficiency.
+This is the default build type in company. When you select Nixpacks, company builds your application as a Nixpack, which is optimized for ease of use and efficiency.
 
 Nixpacks expose multiples variables to be configured via environment variables. All of these variables are prefixed with `NIXPACKS_`, you can define them in the **Environment** tab.
 
@@ -36,10 +36,10 @@ Nixpacks support monorepo such as NX Monorepo, Turborepo, Moon Repo, you can rea
 
 You can read more about Nixpacks [here](https://nixpacks.com/).
 
-Since Nixpacks have a [static builder](https://nixpacks.com/docs/providers/staticfile) Notploy expose a field called `Publish Directory`  where basically you can specify
+Since Nixpacks have a [static builder](https://nixpacks.com/docs/providers/staticfile) company expose a field called `Publish Directory`  where basically you can specify
 the directory that you want to publish after the build process is finished, example:
 
-Astro applications after you build it usually create a `dist` directory, so you can specify the `dist` directory as the publish directory and then Notploy will
+Astro applications after you build it usually create a `dist` directory, so you can specify the `dist` directory as the publish directory and then company will
 copy all the files in the `dist` directory to the root of your application, and will use a NGINX Optimized Dockerfile to run your application.
 
 When you set a Publish Directory, a **Single Page Application (SPA)** checkbox appears. Enable it for client-side routed apps (React, Vue, etc.): NGINX then serves `index.html` for any path that isn't a file, so deep links and page reloads work.
@@ -71,10 +71,10 @@ When the builder is Railpack, the **Build** section shows a **Railpack Version**
 1. Open your application and go to **Settings → Build**
 2. Pick a version from the **Railpack Version** select
 3. If the version you need isn't listed, pick **Manual (Custom Version)** and type it (e.g., `0.15.4`)
-4. Save. Notploy will automatically download and use the selected version for your builds
+4. Save. company will automatically download and use the selected version for your builds
 
 <Callout type="warn">
-  If you specify an invalid version, Notploy will show an error. Make sure to use a valid version from the [Railpack releases page](https://github.com/railwayapp/railpack/releases).
+  If you specify an invalid version, company will show an error. Make sure to use a valid version from the [Railpack releases page](https://github.com/railwayapp/railpack/releases).
 </Callout>
 
 You can read more about Railpack [here](https://railpack.com/config/environment-variables).
@@ -83,9 +83,9 @@ Railpack supports Nodejs, Python, Go, PHP, StaticFile, Shell Scripts.
 
 ### Dockerfile
 
-If your project includes a Dockerfile, you can specify its path. Notploy will use this Dockerfile to build your application directly, giving you full control over the build environment and dependencies
+If your project includes a Dockerfile, you can specify its path. company will use this Dockerfile to build your application directly, giving you full control over the build environment and dependencies
 
-Notploy expose 3 Fields to be configured:
+company expose 3 Fields to be configured:
 
 - `Docker File` (required): The path to the Dockerfile to use for building the application, eg. If your Dockerfile is in the root of your application you can just specify the `Dockerfile` file.
 - `Docker Context Path`: This is where the Dockerfile is located, eg. If your Dockerfile is in the root of your application you can just specify the `.` (dot) character, is basically to tell docker what context will use to build your application, you can read [Dockerfile Context](https://docs.docker.com/build/concepts/context/) for more information.
@@ -99,7 +99,7 @@ When you enable the Dockerfile build type, these additional settings become avai
 
 - **Build secrets**: Configure [build secrets](https://docs.docker.com/build/building/secrets/) to securely pass sensitive information (such as API tokens, passwords, or SSH keys) to your build process. Unlike build arguments, secrets are not exposed in the final image or build history, making them the recommended way to handle sensitive data during builds.
 
-- **Create .env file**: When enabled, Notploy writes the environment variables to a `.env` file next to the Dockerfile during the build.
+- **Create .env file**: When enabled, company writes the environment variables to a `.env` file next to the Dockerfile during the build.
 
 <Callout type="info">
   Build arguments and environment variables are inappropriate for passing secrets, as they persist in the final image. Always use build-time secrets for sensitive information like API tokens or passwords.
@@ -107,9 +107,9 @@ When you enable the Dockerfile build type, these additional settings become avai
 
 ### Buildpack
 
-Notploy supports two types of buildpacks:
+company supports two types of buildpacks:
 
-- **Heroku**: Adapted from Heroku's popular cloud platform, these buildpacks are designed for compatibility and ease of migration, you can optional specify the Heroku Version to use, by default Notploy will use the 24.
+- **Heroku**: Adapted from Heroku's popular cloud platform, these buildpacks are designed for compatibility and ease of migration, you can optional specify the Heroku Version to use, by default company will use the 24.
 - **Paketo**: Provides cloud-native buildpacks that leverage modern standards and practices for building applications.
 
 By choosing the appropriate build type, you can tailor the deployment process to best fit your application's requirements and your operational preferences.
@@ -118,7 +118,7 @@ By choosing the appropriate build type, you can tailor the deployment process to
 
 Static build type is used to server static applications, it will use a NGINX Optimized Dockerfile to run your application.
 
-Notploy will copy everything from the `Root` directory and will mount it to the `/usr/share/nginx/html` directory, and will use a NGINX Optimized Dockerfile to run your application.
+company will copy everything from the `Root` directory and will mount it to the `/usr/share/nginx/html` directory, and will use a NGINX Optimized Dockerfile to run your application.
 
 Enable the **Single Page Application (SPA)** checkbox for client-side routed apps. NGINX then serves `index.html` for any path that isn't a file.
 

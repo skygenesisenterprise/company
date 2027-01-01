@@ -10,11 +10,11 @@ type RadioGroupChangeEventDetails = RadioGroup.ChangeEventDetails;
 declare const KUMO_RADIO_VARIANTS: {
   readonly variant: {
     readonly default: {
-      readonly classes: "ring-notploy-hairline";
+      readonly classes: "ring-company-hairline";
       readonly description: "Default radio appearance";
     };
     readonly error: {
-      readonly classes: "ring-notploy-danger";
+      readonly classes: "ring-company-danger";
       readonly description: "Error state for validation failures";
     };
   };
@@ -24,11 +24,11 @@ declare const KUMO_RADIO_VARIANTS: {
       readonly description: "Standard inline radio item";
     };
     readonly card: {
-      readonly classes: "rounded-lg border border-notploy-hairline bg-notploy-base p-3 hover:not-has-data-checked:bg-notploy-elevated has-data-checked:border-notploy-interact has-data-checked:bg-notploy-tint";
+      readonly classes: "rounded-lg border border-company-hairline bg-company-base p-3 hover:not-has-data-checked:bg-company-elevated has-data-checked:border-company-interact has-data-checked:bg-company-tint";
       readonly description: "Choice card appearance with border, padding, and highlighted selection state";
     };
     readonly segmented: {
-      readonly classes: "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-notploy-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-notploy-default select-none has-data-checked:text-notploy-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-notploy-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-notploy-contrast/7 has-data-checked:before:bg-notploy-contrast";
+      readonly classes: "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-company-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-company-default select-none has-data-checked:text-company-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-company-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-company-contrast/7 has-data-checked:before:bg-company-contrast";
       readonly description: "Compact grouped-button appearance for short, mutually exclusive options";
     };
   };

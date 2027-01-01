@@ -1,22 +1,22 @@
 ---
 title: Docker Compose
-description: "Learn how to use Docker Compose with Notploy"
+description: "Learn how to use Docker Compose with company"
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-Notploy integrates with Docker Compose and Docker Stack to provide flexible deployment solutions. Whether you are developing locally or deploying at scale, Notploy facilitates application management through these powerful Docker tools.
+company integrates with Docker Compose and Docker Stack to provide flexible deployment solutions. Whether you are developing locally or deploying at scale, company facilitates application management through these powerful Docker tools.
 
 ### Configuration Methods
 
-Notploy provides two methods for creating Docker Compose configurations:
+company provides two methods for creating Docker Compose configurations:
 
 - **Docker Compose**: Ideal for standard Docker Compose configurations.
 - **Stack**: Geared towards orchestrating applications using Docker Swarm. Note that some Docker Compose features, such as `build`, are not available in this mode.
 
 ### Service panel
 
-When you click a compose service on the project canvas, Notploy opens its service panel. The header has a terminal button, a **More actions** menu (Redeploy, Reload, Start, Stop, Move to…, Duplicate…, Delete service) and the **Deploy** button. Press `Esc` to close the panel.
+When you click a compose service on the project canvas, company opens its service panel. The header has a terminal button, a **More actions** menu (Redeploy, Reload, Start, Stop, Move to…, Duplicate…, Delete service) and the **Deploy** button. Press `Esc` to close the panel.
 
 The panel has these tabs: **Deployments**, **Containers**, **Logs**, **Monitoring**, **Environment** and **Settings**. The **Settings** tab is split into sections: Source, Networking, Deploy, Volumes, Backups, Schedules, Volume backups, Patches and Danger zone.
 
@@ -24,11 +24,11 @@ There are no per-tab keyboard shortcuts. Press `Cmd + J` (macOS) or `Ctrl + J` (
 
 ### Source
 
-Configure the source of your compose file (see [Providers](/docs/core/providers)) and toggle **Autodeploy**. Use **Preview Compose** to see the compose file Notploy will deploy, after it adds the domains and other settings.
+Configure the source of your compose file (see [Providers](/docs/core/providers)) and toggle **Autodeploy**. Use **Preview Compose** to see the compose file company will deploy, after it adds the domains and other settings.
 
 ### Environment
 
-The code editor in Notploy allows you to define environment variables for your Docker Compose deployment. By default, Notploy saves these variables to a `.env` file in the same directory as your `docker-compose.yml`.
+The code editor in company allows you to define environment variables for your Docker Compose deployment. By default, company saves these variables to a `.env` file in the same directory as your `docker-compose.yml`.
 
 <Callout type="warning">
 Environment variables set in the UI are written to the `.env` file, but are **not automatically injected into containers**. You have two options:
@@ -53,7 +53,7 @@ services:
 ```
 </Callout>
 
-For compose services that use a Git provider, the Environment tab has a **Create .env file** switch. When it's on, Notploy writes these variables next to the compose file on every deploy. Turn it off to keep the repository's own `.env` file.
+For compose services that use a Git provider, the Environment tab has a **Create .env file** switch. When it's on, company writes these variables next to the compose file on every deploy. Turn it off to keep the repository's own `.env` file.
 
 ### Monitoring
 
@@ -62,7 +62,7 @@ Shows CPU, Memory, Network and Disk I/O charts for each service of your compose,
 If the monitoring agent isn't running, the tab shows **Monitoring is not set up** with a **Deploy agent** button. See [Monitoring](/docs/core/monitoring) for how the agent works.
 
 <Callout type="info">
-  On self-hosted Notploy, the Monitoring tab isn't shown for services that run on a remote server.
+  On self-hosted company, the Monitoring tab isn't shown for services that run on a remote server.
 </Callout>
 
 ### Containers
@@ -71,7 +71,7 @@ The **Containers** tab lists the containers of the compose with their state. For
 
 ### Logs
 
-Access the logs of each service of your compose through the Notploy log viewer. Select the container first, then use:
+Access the logs of each service of your compose through the company log viewer. Select the container first, then use:
 
 - **Filter logs**: search box that only shows lines containing the text.
 - **Line count**: how many lines to load: `100` (default), `300`, `500`, `1000` or `5000`, or type a custom number.
@@ -102,7 +102,7 @@ The **Networking** section of the **Settings** tab has the **Domains** card (see
 The **Deploy** section of the **Settings** tab has:
 
 - **Pull latest images on deploy** (Docker Compose only): Adds `--pull always` to the default command, so Docker pulls the latest version of every image on each deploy.
-- **Command**: Notploy has a defined command to run the Docker Compose file, ensuring complete control through the UI. However, you can override it with a custom command. Note that the custom command fully replaces the default one (it does not append to it), so if you only need extra flags like `--force-recreate`, you must write the full command based on the default shown in the UI. The command always starts with `docker`, so a custom command like `compose -p <app-name> -f <compose-path> up -d --build --remove-orphans --force-recreate` will run as `docker compose ...`.
+- **Command**: company has a defined command to run the Docker Compose file, ensuring complete control through the UI. However, you can override it with a custom command. Note that the custom command fully replaces the default one (it does not append to it), so if you only need extra flags like `--force-recreate`, you must write the full command based on the default shown in the UI. The command always starts with `docker`, so a custom command like `compose -p <app-name> -f <compose-path> up -d --build --remove-orphans --force-recreate` will run as `docker compose ...`.
   
   <Callout type="info" title="Using Private Registries with Docker Stack">
   For **Docker Stack**, the default command is `docker stack deploy ... --prune --with-registry-auth`. The `--with-registry-auth` flag shares your registry credentials with all swarm nodes, so worker nodes can pull images from private registries (GitHub Container Registry, Docker Hub private repos, etc.).
@@ -121,7 +121,7 @@ To ensure data persistence across deployments, configure storage for your compos
 <Callout title="Volumes">
 Docker volumes are a way to persist data generated and used by Docker containers. They are particularly useful for maintaining data between container restarts or for sharing data among different containers.
 
-Notploy supports two methods for data persistence in Docker Compose:
+company supports two methods for data persistence in Docker Compose:
 
 ### Method 1: Bind Mounts (../files folder)
 
@@ -146,16 +146,16 @@ volumes:
 - You need simple data persistence
 - You're mounting configuration files or small datasets
 - You want direct file access on the host
-- You don't need automated backups via Notploy's Volume Backups feature
+- You don't need automated backups via company's Volume Backups feature
 
 ### Method 2: Docker Named Volumes
 
-Use Docker named volumes when you need automated backups, better portability, or Docker-managed storage. Named volumes are managed by Docker and can be backed up automatically using Notploy's [Volume Backups](/docs/core/volume-backups) feature.
+Use Docker named volumes when you need automated backups, better portability, or Docker-managed storage. Named volumes are managed by Docker and can be backed up automatically using company's [Volume Backups](/docs/core/volume-backups) feature.
 
 ```yaml
 services:
   app:
-    image: notploy/notploy:latest
+    image: company/company:latest
     volumes:
       - my-database:/var/lib/mysql
       - my-app-data:/app/data
@@ -184,7 +184,7 @@ volumes:
 | Best for config files | ✅ Yes | ⚠️ Possible but less common |
 | Best for databases | ⚠️ Possible | ✅ Recommended |
 
-**Important:** If you need to use files from your repository (configuration files, scripts, etc.), you must move them to Notploy's File Mounts (via **Settings → Volumes**) instead of mounting them directly from the repository. When using AutoDeploy, Notploy performs a `git clone` on each deployment, which clears the repository directory. Mounting files directly from your repository using relative paths (e.g., `./` or `./config/file.conf`) will cause them to be lost or empty in subsequent deployments. See the [Troubleshooting guide](/docs/core/troubleshooting/volumes-mounts#using-files-from-your-repository) for more details.
+**Important:** If you need to use files from your repository (configuration files, scripts, etc.), you must move them to company's File Mounts (via **Settings → Volumes**) instead of mounting them directly from the repository. When using AutoDeploy, company performs a `git clone` on each deployment, which clears the repository directory. Mounting files directly from your repository using relative paths (e.g., `./` or `./config/file.conf`) will cause them to be lost or empty in subsequent deployments. See the [Troubleshooting guide](/docs/core/troubleshooting/volumes-mounts#using-files-from-your-repository) for more details.
 
 </Callout>
 
@@ -193,7 +193,7 @@ volumes:
 To delete a Compose service, open it, click the **More actions** menu (`...`) in the header and choose **Delete service**. Type the service name to confirm. The dialog has an **Also delete its volumes** checkbox, unticked by default:
 
 - **Unticked**: the containers and networks are removed, and the Docker volumes are kept.
-- **Ticked**: Notploy runs `docker compose down --volumes`, which also removes the volumes created by your compose file. Their data can't be recovered.
+- **Ticked**: company runs `docker compose down --volumes`, which also removes the volumes created by your compose file. Their data can't be recovered.
 
 The checkbox has no effect on services deployed as a Docker Stack, since `docker stack rm` keeps volumes.
 

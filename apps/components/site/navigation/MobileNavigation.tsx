@@ -1,6 +1,6 @@
 "use client";
 
-import { Link, LinkButton } from "@notploy/react";
+import { Link, LinkButton } from "@company/react";
 import {
 	ArrowRight,
 	ArrowSquareOut,

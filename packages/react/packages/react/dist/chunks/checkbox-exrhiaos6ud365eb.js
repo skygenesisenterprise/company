@@ -13,11 +13,11 @@ import { CheckIcon, MinusIcon } from "@phosphor-icons/react";
 const KUMO_CHECKBOX_VARIANTS = {
 	variant: {
 		default: {
-			classes: "[&:focus-within>span]:ring-notploy-focus [&:hover>span]:ring-notploy-hairline",
+			classes: "[&:focus-within>span]:ring-company-focus [&:hover>span]:ring-company-hairline",
 			description: "Default checkbox appearance"
 		},
 		error: {
-			classes: "[&>span]:ring-notploy-danger",
+			classes: "[&>span]:ring-company-danger",
 			description: "Error state for validation failures"
 		}
 	},
@@ -27,7 +27,7 @@ const KUMO_CHECKBOX_VARIANTS = {
 			description: "Standard inline checkbox item"
 		},
 		card: {
-			classes: "rounded-lg border border-notploy-hairline bg-notploy-base p-3 hover:not-has-[[data-checked]]:bg-notploy-elevated has-[[data-checked]]:border-notploy-interact has-[[data-checked]]:bg-notploy-tint",
+			classes: "rounded-lg border border-company-hairline bg-company-base p-3 hover:not-has-[[data-checked]]:bg-company-elevated has-[[data-checked]]:border-company-interact has-[[data-checked]]:bg-company-tint",
 			description: "Choice card appearance with border, padding, and highlighted selection state"
 		}
 	}
@@ -50,17 +50,17 @@ const CheckboxBase = forwardRef(({ className, checked, indeterminate, disabled, 
 	}
 	const checkboxControl = /* @__PURE__ */ jsx(CheckboxRoot, {
 		ref,
-		"data-notploy-component": "Checkbox",
+		"data-company-component": "Checkbox",
 		name,
 		checked,
 		indeterminate,
 		disabled,
 		onCheckedChange,
-		className: cn("relative flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-notploy-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden", label && "mt-0.5", variant === "error" ? "ring-notploy-danger" : "ring-notploy-hairline", !disabled && "hover:ring-notploy-hairline focus:ring-2 focus:ring-notploy-focus focus-visible:ring-2 focus-visible:ring-notploy-brand", "data-[checked]:bg-notploy-contrast data-[checked]:ring-notploy-contrast data-[indeterminate]:bg-notploy-contrast data-[indeterminate]:ring-notploy-contrast", disabled && "cursor-not-allowed opacity-50", className),
+		className: cn("relative flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-company-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden", label && "mt-0.5", variant === "error" ? "ring-company-danger" : "ring-company-hairline", !disabled && "hover:ring-company-hairline focus:ring-2 focus:ring-company-focus focus-visible:ring-2 focus-visible:ring-company-brand", "data-[checked]:bg-company-contrast data-[checked]:ring-company-contrast data-[indeterminate]:bg-company-contrast data-[indeterminate]:ring-company-contrast", disabled && "cursor-not-allowed opacity-50", className),
 		...props,
 		children: /* @__PURE__ */ jsx(CheckboxIndicator, {
 			keepMounted: true,
-			className: "flex items-center justify-center text-notploy-inverse data-[unchecked]:invisible",
+			className: "flex items-center justify-center text-company-inverse data-[unchecked]:invisible",
 			render: (renderProps, state) => /* @__PURE__ */ jsx("span", {
 				...renderProps,
 				children: state.indeterminate ? /* @__PURE__ */ jsx(MinusIcon, {
@@ -95,7 +95,7 @@ const CheckboxItem = forwardRef(({ className, checked, indeterminate, disabled, 
 	const isJoined = isCard && groupAppearance === "card" && orientation !== null;
 	const indicator = /* @__PURE__ */ jsx(CheckboxIndicator, {
 		keepMounted: true,
-		className: "flex items-center justify-center text-notploy-inverse data-[unchecked]:invisible",
+		className: "flex items-center justify-center text-company-inverse data-[unchecked]:invisible",
 		render: (renderProps, state) => /* @__PURE__ */ jsx("span", {
 			...renderProps,
 			children: state.indeterminate ? /* @__PURE__ */ jsx(MinusIcon, {
@@ -108,50 +108,50 @@ const CheckboxItem = forwardRef(({ className, checked, indeterminate, disabled, 
 		})
 	});
 	if (isCard) return /* @__PURE__ */ jsxs("label", {
-		"data-notploy-component": "Checkbox",
-		"data-notploy-part": "item-label",
-		className: cn("group relative m-0 flex items-start gap-3 bg-notploy-base p-3 has-[[data-checked]]:bg-notploy-tint", isJoined ? cn("border-b border-notploy-line bg-clip-padding last:border-b-0", orientation === "horizontal" && "odd:border-r [&:last-child:nth-child(odd)]:border-r-0 [&:nth-last-child(2):nth-child(odd)]:border-b-0") : "rounded-lg border border-notploy-hairline has-[[data-checked]]:border-notploy-interact", controlFirst && "flex-row-reverse", variant === "error" && cn("has-[[data-checked]]:bg-notploy-base", !isJoined && "border-notploy-danger has-[[data-checked]]:border-notploy-danger"), disabled ? "cursor-not-allowed opacity-50" : cn("cursor-pointer has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50", variant !== "error" && "hover:not-has-[[data-disabled]]:not-has-[[data-checked]]:bg-notploy-elevated"), className),
+		"data-company-component": "Checkbox",
+		"data-company-part": "item-label",
+		className: cn("group relative m-0 flex items-start gap-3 bg-company-base p-3 has-[[data-checked]]:bg-company-tint", isJoined ? cn("border-b border-company-line bg-clip-padding last:border-b-0", orientation === "horizontal" && "odd:border-r [&:last-child:nth-child(odd)]:border-r-0 [&:nth-last-child(2):nth-child(odd)]:border-b-0") : "rounded-lg border border-company-hairline has-[[data-checked]]:border-company-interact", controlFirst && "flex-row-reverse", variant === "error" && cn("has-[[data-checked]]:bg-company-base", !isJoined && "border-company-danger has-[[data-checked]]:border-company-danger"), disabled ? "cursor-not-allowed opacity-50" : cn("cursor-pointer has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50", variant !== "error" && "hover:not-has-[[data-disabled]]:not-has-[[data-checked]]:bg-company-elevated"), className),
 		children: [/* @__PURE__ */ jsxs("div", {
 			className: "flex min-w-0 flex-1 flex-col gap-0.5",
 			children: [/* @__PURE__ */ jsx("span", {
-				className: "text-base font-medium text-notploy-default",
+				className: "text-base font-medium text-company-default",
 				children: label
 			}), description && /* @__PURE__ */ jsx("span", {
-				className: "text-sm leading-snug text-pretty text-notploy-subtle",
+				className: "text-sm leading-snug text-pretty text-company-subtle",
 				children: description
 			})]
 		}), /* @__PURE__ */ jsx(CheckboxRoot, {
 			ref,
-			"data-notploy-component": "Checkbox",
-			"data-notploy-part": "item",
+			"data-company-component": "Checkbox",
+			"data-company-part": "item",
 			value,
 			name,
 			checked,
 			indeterminate,
 			disabled,
 			onCheckedChange,
-			className: cn("relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-notploy-base ring focus:ring-notploy-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand", variant === "error" ? "ring-notploy-danger" : "ring-notploy-line", !disabled && variant !== "error" && "group-hover:ring-notploy-hairline", "data-[checked]:bg-notploy-contrast data-[checked]:ring-notploy-contrast data-[indeterminate]:bg-notploy-contrast data-[indeterminate]:ring-notploy-contrast"),
+			className: cn("relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-company-base ring focus:ring-company-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand", variant === "error" ? "ring-company-danger" : "ring-company-line", !disabled && variant !== "error" && "group-hover:ring-company-hairline", "data-[checked]:bg-company-contrast data-[checked]:ring-company-contrast data-[indeterminate]:bg-company-contrast data-[indeterminate]:ring-company-contrast"),
 			children: indicator
 		})]
 	});
 	return /* @__PURE__ */ jsxs("label", {
-		"data-notploy-component": "Checkbox",
-		"data-notploy-part": "item-label",
+		"data-company-component": "Checkbox",
+		"data-company-part": "item-label",
 		className: cn("relative m-0 inline-flex items-start gap-2", !controlFirst && "flex-row-reverse justify-end", disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer", className),
 		children: [/* @__PURE__ */ jsx(CheckboxRoot, {
 			ref,
-			"data-notploy-component": "Checkbox",
-			"data-notploy-part": "item",
+			"data-company-component": "Checkbox",
+			"data-company-part": "item",
 			value,
 			name,
 			checked,
 			indeterminate,
 			disabled,
 			onCheckedChange,
-			className: cn("peer relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-notploy-base ring after:absolute after:-inset-x-3 after:-inset-y-2", variant === "error" ? "ring-notploy-danger" : "ring-notploy-hairline", !disabled && "group-hover:ring-notploy-hairline hover:ring-notploy-hairline focus:ring-2 focus:ring-notploy-focus focus-visible:ring-2 focus-visible:ring-notploy-brand", "data-[checked]:bg-notploy-contrast data-[checked]:ring-notploy-contrast data-[indeterminate]:bg-notploy-contrast data-[indeterminate]:ring-notploy-contrast"),
+			className: cn("peer relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-company-base ring after:absolute after:-inset-x-3 after:-inset-y-2", variant === "error" ? "ring-company-danger" : "ring-company-hairline", !disabled && "group-hover:ring-company-hairline hover:ring-company-hairline focus:ring-2 focus:ring-company-focus focus-visible:ring-2 focus-visible:ring-company-brand", "data-[checked]:bg-company-contrast data-[checked]:ring-company-contrast data-[indeterminate]:bg-company-contrast data-[indeterminate]:ring-company-contrast"),
 			children: indicator
 		}), /* @__PURE__ */ jsx("span", {
-			className: "text-base text-notploy-default",
+			className: "text-base text-company-default",
 			children: label
 		})]
 	});
@@ -159,7 +159,7 @@ const CheckboxItem = forwardRef(({ className, checked, indeterminate, disabled, 
 CheckboxItem.displayName = "Checkbox.Item";
 function CheckboxLegend({ children, className }) {
 	return /* @__PURE__ */ jsx(FieldsetLegend, {
-		className: cn("text-base font-medium text-notploy-default", className),
+		className: cn("text-base font-medium text-company-default", className),
 		children
 	});
 }
@@ -181,19 +181,19 @@ function CheckboxGroup({ legend, children, error, description, defaultValue, val
 				className: cn("flex flex-col p-0", appearance === "card" ? "gap-2" : "gap-4", className),
 				children: [
 					legend && /* @__PURE__ */ jsx(FieldsetLegend, {
-						className: "text-base font-medium text-notploy-default",
+						className: "text-base font-medium text-company-default",
 						children: legend
 					}),
 					/* @__PURE__ */ jsx("div", {
-						className: cn(orientation === "vertical" ? appearance === "card" ? "flex flex-col overflow-hidden rounded-lg ring ring-notploy-line" : "flex flex-col gap-2" : appearance === "card" ? "grid grid-cols-2 overflow-hidden rounded-lg bg-notploy-base ring ring-notploy-line" : "flex flex-row flex-wrap gap-2"),
+						className: cn(orientation === "vertical" ? appearance === "card" ? "flex flex-col overflow-hidden rounded-lg ring ring-company-line" : "flex flex-col gap-2" : appearance === "card" ? "grid grid-cols-2 overflow-hidden rounded-lg bg-company-base ring ring-company-line" : "flex flex-row flex-wrap gap-2"),
 						children
 					}),
 					error && /* @__PURE__ */ jsx("p", {
-						className: "text-sm text-notploy-danger",
+						className: "text-sm text-company-danger",
 						children: error
 					}),
 					description && /* @__PURE__ */ jsx("p", {
-						className: "text-sm leading-snug text-pretty text-notploy-subtle",
+						className: "text-sm leading-snug text-pretty text-company-subtle",
 						children: description
 					})
 				]

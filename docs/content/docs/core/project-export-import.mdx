@@ -1,11 +1,11 @@
 ---
 title: Export and Import Projects
-description: "Move a project between Notploy instances with an encrypted export file."
+description: "Move a project between company instances with an encrypted export file."
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-You can export the configuration of a project to an encrypted file and import it into another Notploy instance — for example to move from a self-hosted instance to Notploy Cloud, or to copy a setup to a new installation.
+You can export the configuration of a project to an encrypted file and import it into another company instance — for example to move from a self-hosted instance to company Cloud, or to copy a setup to a new installation.
 
 <Callout type="info">
   Only organization **owners and admins** can export and import projects.
@@ -28,7 +28,7 @@ To move the data itself, use [database backups](/docs/core/databases/backups) an
 1. On the **Projects** page, open the menu of the project and click **Export project**.
 2. Select the environments and services to include.
 3. Enter a **passphrase** of at least 12 characters and confirm it, or click **Generate**.
-4. Download the file. It is named after the project and the date, with the `.notploy` extension.
+4. Download the file. It is named after the project and the date, with the `.company` extension.
 
 <Callout type="warn">
   Keep the passphrase. The file is encrypted with it and cannot be imported without it.
@@ -37,8 +37,8 @@ To move the data itself, use [database backups](/docs/core/databases/backups) an
 ## Importing a Project
 
 1. On the **Projects** page, click **Import project**.
-2. Select the `.notploy` **Export file** and enter the **Passphrase**.
-3. Choose the **Server** the services will run on. On Notploy Cloud a remote server is required.
+2. Select the `.company` **Export file** and enter the **Passphrase**.
+3. Choose the **Server** the services will run on. On company Cloud a remote server is required.
 4. Review the preview and its warnings, then confirm.
 
 The import always creates a **new project**. Services are created but **not deployed**, so you can review them first.

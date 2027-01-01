@@ -1,11 +1,11 @@
 ---
 title: Headless Mode
-description: "Run Notploy without the web interface and manage it only through the API, CLI, SDK or infrastructure as code."
+description: "Run company without the web interface and manage it only through the API, CLI, SDK or infrastructure as code."
 ---
 
-In headless mode, Notploy serves only its API. The web interface is never loaded, so the server runs with less memory and the dashboard isn't exposed. You manage everything through the [REST API](/docs/api), the [CLI](/docs/cli), the [SDK](/docs/sdk), or [Terraform](/docs/core/terraform) and [Pulumi](/docs/core/pulumi).
+In headless mode, company serves only its API. The web interface is never loaded, so the server runs with less memory and the dashboard isn't exposed. You manage everything through the [REST API](/docs/api), the [CLI](/docs/cli), the [SDK](/docs/sdk), or [Terraform](/docs/core/terraform) and [Pulumi](/docs/core/pulumi).
 
-It's useful when Notploy is the engine behind your own platform or automation, and nobody needs the dashboard.
+It's useful when company is the engine behind your own platform or automation, and nobody needs the dashboard.
 
 ## What is served
 
@@ -13,25 +13,25 @@ It's useful when Notploy is the engine behind your own platform or automation, a
 | --- | --- |
 | `/api/*` (REST API, tRPC, authentication, Git webhooks, deploy webhooks) | Served |
 | WebSockets (deployment logs, container logs, terminals) | Served |
-| Any other path (dashboard pages) | `404` with the message `Notploy is running headless: only /api is served.` |
+| Any other path (dashboard pages) | `404` with the message `company is running headless: only /api is served.` |
 
 Deployments, backups, schedules, monitoring and every other background feature keep working as usual.
 
 ## Enabling headless mode
 
-Set `NOTPLOY_HEADLESS=true` on the `notploy` service:
+Set `company_HEADLESS=true` on the `company` service:
 
 ```bash
-docker service update --env-add NOTPLOY_HEADLESS=true notploy
+docker service update --env-add company_HEADLESS=true company
 ```
 
 To turn the dashboard back on:
 
 ```bash
-docker service update --env-rm NOTPLOY_HEADLESS notploy
+docker service update --env-rm company_HEADLESS company
 ```
 
-The installation script doesn't read this variable. Install Notploy normally, then run the command above, or add `--env NOTPLOY_HEADLESS=true` to the `docker service create` command in a [manual installation](/docs/core/manual-installation).
+The installation script doesn't read this variable. Install company normally, then run the command above, or add `--env company_HEADLESS=true` to the `docker service create` command in a [manual installation](/docs/core/manual-installation).
 
 ## Creating the first admin
 

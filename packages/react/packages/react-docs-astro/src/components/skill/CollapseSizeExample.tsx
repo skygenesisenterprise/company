@@ -1,4 +1,4 @@
-import { Button, cn, LayerCard, Text } from "@notploy/kumo";
+import { Button, cn, LayerCard, Text } from "@company/kumo";
 import { motion } from "motion/react";
 import { useState } from "react";
 

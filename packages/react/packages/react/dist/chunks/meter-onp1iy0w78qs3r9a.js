@@ -19,15 +19,15 @@ function Meter({ value, customValue, label, showValue = true, className, trackCl
 		children: [/* @__PURE__ */ jsxs("div", {
 			className: "flex items-center justify-between gap-4",
 			children: [/* @__PURE__ */ jsx(MeterLabel, {
-				className: "text-xs text-notploy-subtle",
+				className: "text-xs text-company-subtle",
 				children: label
 			}), customValue ? /* @__PURE__ */ jsx("span", {
-				className: "text-sm font-medium text-notploy-default tabular-nums",
+				className: "text-sm font-medium text-company-default tabular-nums",
 				children: customValue
-			}) : /* @__PURE__ */ jsx(Fragment, { children: showValue && /* @__PURE__ */ jsx(MeterValue, { className: "text-sm font-medium text-notploy-default tabular-nums" }) })]
+			}) : /* @__PURE__ */ jsx(Fragment, { children: showValue && /* @__PURE__ */ jsx(MeterValue, { className: "text-sm font-medium text-company-default tabular-nums" }) })]
 		}), /* @__PURE__ */ jsx(MeterTrack, {
-			className: cn("relative h-2 w-full overflow-hidden rounded-full bg-notploy-fill", trackClassName),
-			children: /* @__PURE__ */ jsx(MeterIndicator, { className: cn("absolute inset-y-0 left-0 rounded-full bg-linear-to-r from-notploy-brand via-notploy-brand to-notploy-brand transition-[width] duration-300 ease-out", indicatorClassName) })
+			className: cn("relative h-2 w-full overflow-hidden rounded-full bg-company-fill", trackClassName),
+			children: /* @__PURE__ */ jsx(MeterIndicator, { className: cn("absolute inset-y-0 left-0 rounded-full bg-linear-to-r from-company-brand via-company-brand to-company-brand transition-[width] duration-300 ease-out", indicatorClassName) })
 		})]
 	});
 }

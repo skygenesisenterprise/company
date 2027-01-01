@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@notploy/react/components/button";
+import { Button } from "@company/react/components/button";
 import { useCopyButton } from "fumadocs-ui/utils/use-copy-button";
 import { Check, Copy } from "lucide-react";
 
@@ -14,7 +14,7 @@ export function CopyMarkdownButton({ markdown }: { markdown: string }) {
 			type="button"
 			variant="ghost"
 			size="sm"
-			className="h-8 gap-2 px-2 text-fd-muted-foreground hover:text-fd-foreground data-[checked]:text-[var(--text-color-notploy-success)]"
+			className="h-8 gap-2 px-2 text-fd-muted-foreground hover:text-fd-foreground data-[checked]:text-[var(--text-color-company-success)]"
 			data-checked={checked || undefined}
 			aria-live="polite"
 			onClick={onClick}

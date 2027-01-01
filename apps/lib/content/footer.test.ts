@@ -36,9 +36,9 @@ const VALID_ANCHORS = new Set([
 const LEGACY_LABELS = [
 	"Project Galileo",
 	"Athenian Project",
-	"Notploy for Campaigns",
+	"company for Campaigns",
 	"Project Fairshot",
-	"Notploy Radar",
+	"company Radar",
 	"App Innovation Report",
 	"Under attack?",
 	"Find a partner",
@@ -62,7 +62,7 @@ describe("footer configuration", () => {
 		}
 		expect(getVisibleFooterGroups().map((group) => group.title)).toEqual([
 			"Platform",
-			"Notploy",
+			"company",
 			"Solutions",
 			"Open Source",
 			"Developers",
@@ -155,7 +155,7 @@ describe("footer configuration", () => {
 				.every((social) => social.href?.startsWith("https://")),
 		).toBe(true);
 		expect(footerSocials.find((social) => social.name === "X")?.href).toBe(
-			"https://x.com/getnotploy",
+			"https://x.com/getcompany",
 		);
 		expect(footerLegal.copyrightHolder).toBe("Sky Genesis Enterprise");
 		const labels = collectFooterLinks().map((link) => link.label);

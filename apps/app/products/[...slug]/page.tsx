@@ -124,7 +124,7 @@ export default async function ProductRoutePage({ params }: PageProps) {
 		description: legacy.summary,
 		serviceType: family.name,
 		url: `${SITE_URL}${legacy.route}`,
-		provider: { "@type": "Organization", name: "Notploy", url: SITE_URL },
+		provider: { "@type": "Organization", name: "company", url: SITE_URL },
 	};
 
 	return (
@@ -182,7 +182,7 @@ export default async function ProductRoutePage({ params }: PageProps) {
 				<div className="space-y-4 text-base leading-relaxed text-muted-foreground">
 					<p>{legacy.description}</p>
 					<p className="rounded-lg border border-border bg-card/40 p-4 text-sm">
-						This is a legacy product destination. For current Notploy capabilities, visit the{" "}
+						This is a legacy product destination. For current company capabilities, visit the{" "}
 						<Link href="/products" className="text-primary underline-offset-4 hover:underline">
 							product catalogue
 						</Link>

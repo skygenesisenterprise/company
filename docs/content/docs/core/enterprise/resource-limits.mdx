@@ -36,7 +36,7 @@ To change a profile, click its edit button and click **Save**. Changes apply on 
 
 Under **Servers**, pick a profile for each server, or **No profile** to remove it. Each server uses one profile, and one profile can be used by several servers.
 
-The list includes your [remote servers](/docs/core/remote-servers) and, on self-hosted instances, the **Notploy server** itself (shown as **Local**). Only one profile per organization can apply to the Notploy server, so assigning a profile to it replaces the previous one.
+The list includes your [remote servers](/docs/core/remote-servers) and, on self-hosted instances, the **company server** itself (shown as **Local**). Only one profile per organization can apply to the company server, so assigning a profile to it replaces the previous one.
 
 ## How Limits Are Applied
 
@@ -53,7 +53,7 @@ In the service's **Resources** card, a notice shows the server's profile and its
 
 ### Docker Compose
 
-Notploy doesn't rewrite your compose file. After each deploy (and start), it applies the limits to every container that is running:
+company doesn't rewrite your compose file. After each deploy (and start), it applies the limits to every container that is running:
 
 - **Docker Compose**: with `docker update` on each container of the project.
 - **Docker Stack**: with `docker service update` on each service of the stack, keeping other resource settings such as the PIDs limit.

@@ -183,7 +183,7 @@ export function DeploymentOptionsSection() {
 					<div className="flex flex-col gap-3 border border-foreground/80 bg-foreground/[0.03] p-5">
 						<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 							<span className="whitespace-nowrap text-[15px] font-medium text-foreground">
-								Notploy, self-hosted
+								company, self-hosted
 							</span>
 							<span className="whitespace-nowrap text-3xl font-medium tracking-[-0.03em] text-foreground">
 								$0
@@ -221,7 +221,7 @@ export function DeploymentOptionsSection() {
 
 					<div className="flex flex-col gap-2 text-xs leading-relaxed text-muted-foreground">
 						<p>
-							Estimate assumes {BASE_GB} GB for Notploy itself, {APP_SIZES[input.size].memory} per
+							Estimate assumes {BASE_GB} GB for company itself, {APP_SIZES[input.size].memory} per
 							app or worker, {DATABASE_GB} GB per database and {CACHE_GB * 1024} MB per cache.
 							Your actual usage depends on your workloads.
 						</p>
@@ -246,7 +246,7 @@ export function DeploymentOptionsSection() {
 								rel="noreferrer"
 								className="underline underline-offset-2 hover:text-foreground"
 							>
-								About Notploy Cloud
+								About company Cloud
 							</a>
 						</p>
 					</div>

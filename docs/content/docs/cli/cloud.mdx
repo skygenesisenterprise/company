@@ -1,11 +1,11 @@
 ---
 title: Cloud
-description: Inspect, update, recover and roll back a Notploy Cloud installation from its host.
+description: Inspect, update, recover and roll back a company Cloud installation from its host.
 ---
 
-`notploy cloud` administers the installation that hosts Notploy Cloud itself. It is not part of the generated API commands and does not use `NOTPLOY_URL` or an API key. It talks to the host Docker daemon, reads installation state under `/etc/notploy`, and resolves published artifacts from GitHub Releases and the container registry.
+`company cloud` administers the installation that hosts company Cloud itself. It is not part of the generated API commands and does not use `company_URL` or an API key. It talks to the host Docker daemon, reads installation state under `/etc/company`, and resolves published artifacts from GitHub Releases and the container registry.
 
-Application, project, environment, deployment and database commands continue to use the Notploy API. Cloud commands never redirect them.
+Application, project, environment, deployment and database commands continue to use the company API. Cloud commands never redirect them.
 
 Installation itself uses `install.sh --cloud`. The CLI validates the resulting installation before changing anything.
 
@@ -16,7 +16,7 @@ Installation itself uses `install.sh --cloud`. The CLI validates the resulting i
 | Docker Swarm (`install.sh --cloud`) | Supported | `status`, `version`, `doctor`, `update`, `logs`, `recover` and image rollback |
 | Docker Compose (repository stack) | Detected, read-only | `status`, `version` and `doctor` report it; `update` refuses |
 | Kubernetes or other orchestrators | Unsupported | Commands fail explicitly |
-| Notploy Self or Console | Refused | Cloud maintenance never mutates another product |
+| company Self or Console | Refused | Cloud maintenance never mutates another product |
 
 ## Requirements
 
@@ -25,32 +25,32 @@ Installation itself uses `install.sh --cloud`. The CLI validates the resulting i
 | Host | Cloud server or reachable Docker Swarm manager |
 | Node.js | 20.19 or newer |
 | Docker | Docker CLI and reachable daemon; Swarm active and node is a manager |
-| Installation | `notploy` and `notploy-postgres` Swarm services and `notploy-traefik` container |
+| Installation | `company` and `company-postgres` Swarm services and `company-traefik` container |
 | Privileges | Docker socket access; `sudo -n` only when the daemon is not directly reachable |
 | Network | HTTPS access to `api.github.com` and `ghcr.io` for release checks and updates |
 | Signature tool | `cosign` for keyless signature verification |
-| State directory | `/etc/notploy/cli` by default; override with `--state-dir` or `NOTPLOY_CLOUD_STATE_DIR` |
+| State directory | `/etc/company/cli` by default; override with `--state-dir` or `company_CLOUD_STATE_DIR` |
 | Backup tooling | `pg_dump` and `pg_restore` in the official PostgreSQL container |
 
 ## Status and diagnostics
 
 ```bash
-notploy cloud status
-notploy cloud status --check --json
-notploy cloud version
-notploy cloud version --check --json
-notploy cloud doctor
-notploy cloud doctor --offline --json
+company cloud status
+company cloud status --check --json
+company cloud version
+company cloud version --check --json
+company cloud doctor
+company cloud doctor --offline --json
 ```
 
-`cloud status` is read-only. `--check` also resolves the newest published release. `cloud doctor` checks Docker and Swarm access, product detection, installed version, `/etc/notploy` permissions, services, health, release source, registry digest, disk space, backup capability, maintenance lock and the last operation.
+`cloud status` is read-only. `--check` also resolves the newest published release. `cloud doctor` checks Docker and Swarm access, product detection, installed version, `/etc/company` permissions, services, health, release source, registry digest, disk space, backup capability, maintenance lock and the last operation.
 
 ## Check and simulate an update
 
 ```bash
-notploy cloud update --check
-notploy cloud update --dry-run
-notploy cloud update --dry-run --json --to 1.2.0
+company cloud update --check
+company cloud update --dry-run
+company cloud update --dry-run --json --to 1.2.0
 ```
 
 `--check` resolves the installed version, newest release, compatibility, target digest and blockers without changing anything. `--dry-run` adds local preflight checks and does not pull the image, create a backup, write to the installation or acquire the lock.
@@ -58,21 +58,21 @@ notploy cloud update --dry-run --json --to 1.2.0
 ## Apply an update
 
 ```bash
-notploy cloud update
-notploy cloud update --yes --json
-notploy cloud update --yes --to 1.2.0
+company cloud update
+company cloud update --yes --json
+company cloud update --yes --to 1.2.0
 ```
 
 The update runs a fixed, journaled order:
 
 1. Verify installation identity, product, deployment and versions.
-2. Verify Docker, Swarm manager role, the `notploy` service and the PostgreSQL container.
+2. Verify Docker, Swarm manager role, the `company` service and the PostgreSQL container.
 3. Acquire the maintenance lock.
 4. Check disk space, then create and verify a PostgreSQL backup. No backup means no update.
 5. Resolve the release to an immutable digest and pull `image@sha256:...`.
 6. Verify the image digest and, when required, its cosign keyless signature.
 7. Inspect migration state around the new container entrypoint.
-8. Update every Notploy service to the same image and set `RELEASE_TAG`.
+8. Update every company service to the same image and set `RELEASE_TAG`.
 9. Wait for Swarm convergence.
 10. Probe `/api/trpc/settings.health` and verify the running digest and tag.
 11. Record the final state in the journal.
@@ -95,23 +95,23 @@ Useful flags:
 
 ## Backups and rollback
 
-Each update creates `<state-dir>/backups/notploy-<timestamp>.dump` in PostgreSQL custom format and verifies its header before changing the service. Old backups are not deleted automatically.
+Each update creates `<state-dir>/backups/company-<timestamp>.dump` in PostgreSQL custom format and verifies its header before changing the service. Old backups are not deleted automatically.
 
 An image rollback is offered only when the journal records a previous image and the update applied zero migrations. If migrations were applied, or their counts are unknown, the CLI refuses and prints the manual restore procedure.
 
 ```bash
-notploy cloud logs
-notploy cloud recover
-notploy cloud rollback --plan
-notploy cloud rollback --confirm 1.1.5
+company cloud logs
+company cloud recover
+company cloud rollback --plan
+company cloud rollback --confirm 1.1.5
 ```
 
 ## Automation
 
 ```bash
-notploy cloud doctor --json > doctor.json
-notploy cloud update --check --json | jq -e '.updateAvailable == true'
-notploy cloud update --yes --json > update.json
+company cloud doctor --json > doctor.json
+company cloud update --check --json | jq -e '.updateAvailable == true'
+company cloud update --yes --json > update.json
 jq -e '.status == "succeeded"' update.json
 ```
 
@@ -121,4 +121,4 @@ jq -e '.status == "succeeded"' update.json
 
 - [CLI automation](/docs/cli/automation)
 - [Cloud overview](/docs/core/cloud)
-- [Updating Notploy](/docs/core/installation#updating-notploy)
+- [Updating company](/docs/core/installation#updating-company)

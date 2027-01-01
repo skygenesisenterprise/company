@@ -68,7 +68,7 @@ describe("Tabs", () => {
     fireEvent.scroll(list);
 
     const endControl = container.querySelector(
-      '[data-notploy-part="overflow-control"][data-side="end"]',
+      '[data-company-part="overflow-control"][data-side="end"]',
     );
 
     await waitFor(() =>

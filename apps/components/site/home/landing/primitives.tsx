@@ -6,7 +6,7 @@ type Pattern = "dots" | "grid" | "diag" | "hl";
 
 /**
  * Section background: faint moving scan lines under a slow spotlight, exactly
- * like the Dokploy landing system. Colours stay in Notploy tokens.
+ * like the Dokploy landing system. Colours stay in company tokens.
  */
 export function SectionBg({
 	reverse,

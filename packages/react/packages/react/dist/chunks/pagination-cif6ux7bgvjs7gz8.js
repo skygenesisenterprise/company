@@ -51,7 +51,7 @@ function PaginationInfo({ children, className }) {
 	] }) : null;
 	return /* @__PURE__ */ jsx("div", {
 		"data-slot": "pagination-info",
-		className: cn("text-sm text-notploy-subtle", className),
+		className: cn("text-sm text-company-subtle", className),
 		children: content
 	});
 }
@@ -62,7 +62,7 @@ function PaginationPageSize({ value, onChange, options = DEFAULT_PAGE_SIZE_OPTIO
 		"data-slot": "pagination-page-size",
 		className: cn("flex items-center gap-2", className),
 		children: [label && /* @__PURE__ */ jsx("span", {
-			className: "text-sm text-notploy-subtle",
+			className: "text-sm text-company-subtle",
 			children: label
 		}), /* @__PURE__ */ jsx(Select, {
 			"aria-label": labels.pageSize,
@@ -120,7 +120,7 @@ function PaginationControls({ controls = KUMO_PAGINATION_DEFAULT_VARIANTS.contro
 				}),
 				showFullControls && (pageSelector === "dropdown" ? /* @__PURE__ */ jsx(Select, {
 					"aria-label": labels.pageNumber,
-					className: "rounded-none ring-notploy-hairline",
+					className: "rounded-none ring-company-hairline",
 					value: page,
 					onValueChange: (value) => {
 						const num = value;
@@ -177,7 +177,7 @@ PaginationControls.displayName = "Pagination.Controls";
 function PaginationSeparator({ className }) {
 	return /* @__PURE__ */ jsx("div", {
 		"data-slot": "pagination-separator",
-		className: cn("mx-2 h-6 border-l border-notploy-hairline", className)
+		className: cn("mx-2 h-6 border-l border-company-hairline", className)
 	});
 }
 PaginationSeparator.displayName = "Pagination.Separator";
@@ -279,7 +279,7 @@ function PaginationRoot(props) {
 				"aria-live": "polite",
 				"aria-atomic": "true",
 				"data-slot": "pagination-info",
-				className: "grow text-sm text-notploy-subtle",
+				className: "grow text-sm text-company-subtle",
 				children: getPaginationText()
 			}), /* @__PURE__ */ jsx(PaginationControls, { controls })]
 		})

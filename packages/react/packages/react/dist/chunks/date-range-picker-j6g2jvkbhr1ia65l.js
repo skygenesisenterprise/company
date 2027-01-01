@@ -37,11 +37,11 @@ const KUMO_DATE_RANGE_PICKER_VARIANTS = {
 	},
 	variant: {
 		default: {
-			classes: "bg-notploy-overlay",
+			classes: "bg-company-overlay",
 			description: "Default calendar appearance"
 		},
 		subtle: {
-			classes: "bg-notploy-base",
+			classes: "bg-company-base",
 			description: "Subtle calendar with minimal background"
 		}
 	}
@@ -164,7 +164,7 @@ function DateRangePicker({ onStartDateChange, onEndDateChange, size = KUMO_DATE_
 					/* @__PURE__ */ jsx("button", {
 						type: "button",
 						"aria-label": "Previous month",
-						className: "absolute top-0 left-0 cursor-pointer rounded bg-notploy-interact/85 p-1.5 hover:bg-notploy-interact",
+						className: "absolute top-0 left-0 cursor-pointer rounded bg-company-interact/85 p-1.5 hover:bg-company-interact",
 						onClick: () => adjustMonth(-1),
 						children: /* @__PURE__ */ jsx(CaretLeftIcon, { size: sizeConfig.iconSize })
 					}),
@@ -200,7 +200,7 @@ function DateRangePicker({ onStartDateChange, onEndDateChange, size = KUMO_DATE_
 					/* @__PURE__ */ jsx("button", {
 						type: "button",
 						"aria-label": "Next month",
-						className: "absolute top-0 right-0 cursor-pointer rounded bg-notploy-interact/85 p-1.5 hover:bg-notploy-interact",
+						className: "absolute top-0 right-0 cursor-pointer rounded bg-company-interact/85 p-1.5 hover:bg-company-interact",
 						onClick: () => adjustMonth(1),
 						children: /* @__PURE__ */ jsx(CaretRightIcon, { size: sizeConfig.iconSize })
 					}),
@@ -252,19 +252,19 @@ function DateRangeDayCell({ date, mode, size = KUMO_DATE_RANGE_PICKER_DEFAULT_VA
 		switch (mode) {
 			case 0: return "bg-transparent";
 			case 1: return "bg-transparent";
-			case 2: return "!bg-notploy-contrast rounded-tl-[5px] rounded-bl-[5px]";
-			case 3: return "!bg-notploy-contrast rounded-tr-[5px] rounded-br-[5px]";
-			case 4: return "bg-notploy-interact";
-			case 5: return "bg-notploy-fill";
+			case 2: return "!bg-company-contrast rounded-tl-[5px] rounded-bl-[5px]";
+			case 3: return "!bg-company-contrast rounded-tr-[5px] rounded-br-[5px]";
+			case 4: return "bg-company-interact";
+			case 5: return "bg-company-fill";
 		}
 	}, [mode]);
 	const getTextColor = useCallback(() => {
 		switch (mode) {
 			case 0:
-			case 5: return "!text-notploy-subtle";
+			case 5: return "!text-company-subtle";
 			case 2:
-			case 3: return "!text-notploy-inverse";
-			default: return "text-notploy-default";
+			case 3: return "!text-company-inverse";
+			default: return "text-company-default";
 		}
 	}, [mode]);
 	const getAriaLabel = useCallback(() => {
@@ -285,7 +285,7 @@ function DateRangeDayCell({ date, mode, size = KUMO_DATE_RANGE_PICKER_DEFAULT_VA
 		type: "button",
 		"aria-label": getAriaLabel(),
 		id: date.toDateString(),
-		className: cn(sizeConfig.cellHeight, sizeConfig.cellWidth, sizeConfig.textSize, "cursor-pointer text-center text-notploy-default transition-all duration-[50]", `leading-[${sizeConfig.cellHeight.replace("h-[", "").replace("]", "")}]`, mode !== 0 && mode !== 5 ? "hover:bg-notploy-interact" : "", getBackgroundColor(), getTextColor()),
+		className: cn(sizeConfig.cellHeight, sizeConfig.cellWidth, sizeConfig.textSize, "cursor-pointer text-center text-company-default transition-all duration-[50]", `leading-[${sizeConfig.cellHeight.replace("h-[", "").replace("]", "")}]`, mode !== 0 && mode !== 5 ? "hover:bg-company-interact" : "", getBackgroundColor(), getTextColor()),
 		onClick: () => onClick?.(date),
 		onMouseOver: () => isHoveringDate?.(date),
 		onFocus: () => isHoveringDate?.(date),
@@ -299,7 +299,7 @@ function DateRangeMonthHeader({ month, year, size = KUMO_DATE_RANGE_PICKER_DEFAU
 		children: /* @__PURE__ */ jsx("input", {
 			"aria-label": "Edit month and year",
 			defaultValue: `${month} ${year}`,
-			className: cn("w-full rounded-md border-none bg-transparent py-1.5 text-center font-semibold text-notploy-default transition-all duration-200 focus:ring-[1.5px] focus:ring-notploy-focus/50 focus:outline-hidden", sizeConfig.textSize),
+			className: cn("w-full rounded-md border-none bg-transparent py-1.5 text-center font-semibold text-company-default transition-all duration-200 focus:ring-[1.5px] focus:ring-company-focus/50 focus:outline-hidden", sizeConfig.textSize),
 			onBlur: (e) => {
 				if (e.currentTarget.value.length === 0) return;
 				updateCurrentMonth?.(e.currentTarget.value);
@@ -308,7 +308,7 @@ function DateRangeMonthHeader({ month, year, size = KUMO_DATE_RANGE_PICKER_DEFAU
 	}), /* @__PURE__ */ jsx("div", {
 		className: "mt-2 grid grid-cols-7 gap-1",
 		children: DAYS_OF_WEEK.map((day) => /* @__PURE__ */ jsx("div", {
-			className: cn("h-[22px] text-center text-notploy-subtle", sizeConfig.cellWidth, sizeConfig.textSize),
+			className: cn("h-[22px] text-center text-company-subtle", sizeConfig.cellWidth, sizeConfig.textSize),
 			children: day
 		}, day))
 	})] });
@@ -316,7 +316,7 @@ function DateRangeMonthHeader({ month, year, size = KUMO_DATE_RANGE_PICKER_DEFAU
 function DateRangeFooter({ timezone, size = KUMO_DATE_RANGE_PICKER_DEFAULT_VARIANTS.size, reset }) {
 	const sizeConfig = getSizeConfig(size);
 	return /* @__PURE__ */ jsxs("div", {
-		className: cn("flex items-center gap-2 text-notploy-subtle", sizeConfig.textSize),
+		className: cn("flex items-center gap-2 text-company-subtle", sizeConfig.textSize),
 		children: [
 			/* @__PURE__ */ jsx(GlobeHemisphereWestIcon, { size: sizeConfig.iconSize }),
 			/* @__PURE__ */ jsxs("span", {
@@ -326,7 +326,7 @@ function DateRangeFooter({ timezone, size = KUMO_DATE_RANGE_PICKER_DEFAULT_VARIA
 			/* @__PURE__ */ jsx("button", {
 				type: "button",
 				onClick: reset,
-				className: "cursor-pointer font-semibold text-notploy-default underline underline-offset-2",
+				className: "cursor-pointer font-semibold text-company-default underline underline-offset-2",
 				children: "Reset Dates"
 			})
 		]

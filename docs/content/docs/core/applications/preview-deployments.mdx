@@ -34,10 +34,10 @@ Open the application, go to **Settings → Preview deployments** and click **Con
 | **Environment** | Environment variables for the previews. |
 | **Build arguments** / **Build secrets** | Only for Dockerfile builds. Build arguments and secrets for the previews. |
 
-By default, Notploy generates dynamic domains using sslip.io domains, which are free and require no additional configuration.
+By default, company generates dynamic domains using sslip.io domains, which are free and require no additional configuration.
 
 <Callout type="warn">
-  Previews use the **Environment** and **Build arguments** set in this dialog instead of the application's own variables. Add every variable the preview needs here. Notploy also adds `NOTPLOY_DEPLOY_URL` with the preview domain.
+  Previews use the **Environment** and **Build arguments** set in this dialog instead of the application's own variables. Add every variable the preview needs here. company also adds `company_DEPLOY_URL` with the preview domain.
 </Callout>
 
 ### Custom Domains
@@ -48,7 +48,7 @@ If you prefer using a custom domain, you can configure it like this:
 *.mydomain.com
 ```
 
-Notploy will generate domains following this pattern:
+company will generate domains following this pattern:
 
 ```
 preview-${appName}-${uniqueId}.mydomain.com
@@ -59,7 +59,7 @@ Long application names are shortened so the preview name fits the 63-character l
 To make this work, you need to point your wildcard DNS record (*) to your server's IP address.
 
 <Callout type="info">
-**Hint:** If you need to reference the generated domain in the preview deployment's environment variables, you can do so utilising `${{NOTPLOY_DEPLOY_URL}}`. See [variables documentation](/docs/core/variables#service-level-variables) for more information.
+**Hint:** If you need to reference the generated domain in the preview deployment's environment variables, you can do so utilising `${{company_DEPLOY_URL}}`. See [variables documentation](/docs/core/variables#service-level-variables) for more information.
 </Callout>
 
 ### Isolated volumes
@@ -92,8 +92,8 @@ If the branch or tag already has a preview, it is updated instead of creating a 
 Use `previewDeployment.create` to deploy a preview from CI. Generate an API key in **Settings → Profile** (the **API keys** card) and send it in the `x-api-key` header. Send `branch` for Git applications or `tag` for Docker applications.
 
 ```bash
-curl -s -X POST "$NOTPLOY_URL/api/previewDeployment.create" \
-  -H "x-api-key: $NOTPLOY_KEY" -H "content-type: application/json" \
+curl -s -X POST "$company_URL/api/previewDeployment.create" \
+  -H "x-api-key: $company_KEY" -H "content-type: application/json" \
   -d '{"applicationId": "APPLICATION_ID", "branch": "feature/login"}'
 ```
 
@@ -106,8 +106,8 @@ Calling it again for the same branch or tag deploys the preview again with the l
 When the branch is merged or the review is done, delete the preview from CI:
 
 ```bash
-curl -s -X POST "$NOTPLOY_URL/api/previewDeployment.delete" \
-  -H "x-api-key: $NOTPLOY_KEY" -H "content-type: application/json" \
+curl -s -X POST "$company_URL/api/previewDeployment.delete" \
+  -H "x-api-key: $company_KEY" -H "content-type: application/json" \
   -d '{"previewDeploymentId": "PREVIEW_DEPLOYMENT_ID"}'
 ```
 
@@ -126,12 +126,12 @@ For example:
 
 Note: Pull requests to branches other than your configured target branch will not trigger preview deployments.
 
-Pull requests from forks are supported. Notploy fetches their code through `refs/pull/<number>/head`, so a fork's branch is never confused with a branch of the same name in your repository.
+Pull requests from forks are supported. company fetches their code through `refs/pull/<number>/head`, so a fork's branch is never confused with a branch of the same name in your repository.
 
 ### Filtering labels
 
 If you only want pull requests with a specific label to create preview deployments, you can specify one or multiple in **Trigger labels**.
-Notploy will check that at least one of the labels is present on the pull request. If you leave the settings field empty, Notploy will create
+company will check that at least one of the labels is present on the pull request. If you leave the settings field empty, company will create
 preview deployments for all pull requests, regardless of labels.
 
 ### Monitoring Deployments

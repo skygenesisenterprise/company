@@ -43,7 +43,7 @@ export type FooterStatusValue =
 	| "unknown";
 
 export const footerBrand = {
-	name: "Notploy",
+	name: "company",
 	description:
 		"Open-source application deployment and infrastructure management platform built for Docker.",
 } as const;
@@ -51,7 +51,7 @@ export const footerBrand = {
 export const footerSocials: FooterSocialLink[] = [
 	{ name: "GitHub", href: links.github, icon: "github" },
 	{ name: "Discord", href: links.discord, icon: "discord" },
-	{ name: "X", href: "https://x.com/getnotploy", icon: "x" },
+	{ name: "X", href: "https://x.com/getcompany", icon: "x" },
 	{ name: "Twitch", icon: "twitch" },
 	{ name: "Slack", icon: "slack" },
 ];
@@ -77,9 +77,9 @@ export const footerColumns: FooterColumn[] = [
 				],
 			},
 			{
-				title: "Notploy",
+				title: "company",
 				links: [
-					{ label: "About Notploy", href: "/company/about" },
+					{ label: "About company", href: "/company/about" },
 					{ label: "Deployment options", href: "/#deployments" },
 					{ label: "Contact sales", href: "/contact-sales" },
 					{ label: "Partners", href: "/company/partners" },
@@ -93,7 +93,7 @@ export const footerColumns: FooterColumn[] = [
 				title: "Solutions",
 				links: [
 					{ label: "Self-Hosted", href: destinationHref("self-hosted") },
-					{ label: "Notploy Cloud", href: destinationHref("cloud") },
+					{ label: "company Cloud", href: destinationHref("cloud") },
 					{ label: "For Developers", href: destinationHref("solution-developers") },
 					{ label: "For Startups", href: destinationHref("solution-startups") },
 					{ label: "For Enterprises", href: destinationHref("solution-enterprise") },
@@ -212,7 +212,7 @@ export const footerLegal = {
 
 export const footerStatus = {
 	pageUrl: "https://status.skygenesisenterprise.com",
-	endpoint: "https://status.skygenesisenterprise.com/api/v1/pages/notploy/status",
+	endpoint: "https://status.skygenesisenterprise.com/api/v1/pages/company/status",
 	fallbackLabel: "System Status",
 } as const;
 
@@ -250,7 +250,7 @@ export function formatFooterRelease(version: string | null): string {
 export const footerRelease = {
 	latestUrl: `${links.releases}/latest`,
 	label: "Latest release",
-	applicationPackagePath: "apps/notploy/package.json",
+	applicationPackagePath: "apps/company/package.json",
 } as const;
 
 /** Remove disabled links and links with no valid destination. */

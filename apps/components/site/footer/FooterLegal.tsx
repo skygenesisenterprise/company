@@ -1,4 +1,4 @@
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { footerLegal, footerLegalLinks } from "@/lib/content/footer";
 import { FooterPreferences } from "./FooterPreferences";
 

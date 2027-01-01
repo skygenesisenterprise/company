@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Drawer } from '@notploy/kumo/primitives/drawer';
+ * import { Drawer } from '@company/kumo/primitives/drawer';
  * ```
  */
 

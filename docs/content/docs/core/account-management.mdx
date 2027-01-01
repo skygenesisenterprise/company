@@ -19,7 +19,7 @@ Click the revoke button on a session to force a logout. Use it when a device is 
 ## Connected Accounts
 
 <Callout type="info">
-  Connected accounts are available on **Notploy Cloud**, where Google and GitHub sign-in are offered.
+  Connected accounts are available on **company Cloud**, where Google and GitHub sign-in are offered.
 </Callout>
 
 In the **Connected accounts** block of **Settings → Profile** you can link your **Google** or **GitHub** account to sign in with it instead of your password.
@@ -29,7 +29,7 @@ You can unlink a provider as long as another sign-in method remains on the accou
 ## Delete Your Account
 
 <Callout type="info">
-  Self-service account deletion is available on **Notploy Cloud** for organization **owners**. On self-hosted instances, users are removed by an owner or admin from **Settings → Members** (see [Removing a member](#removing-a-member)).
+  Self-service account deletion is available on **company Cloud** for organization **owners**. On self-hosted instances, users are removed by an owner or admin from **Settings → Members** (see [Removing a member](#removing-a-member)).
 </Callout>
 
 In **Settings → Profile**, the **Danger zone** block permanently removes your account and all the data associated with it:
@@ -39,7 +39,7 @@ In **Settings → Profile**, the **Danger zone** block permanently removes your 
 - In organizations you belong to but do not own, only your membership, API keys and the Git providers you connected are removed. Applications using those providers keep running but must be reconnected to redeploy.
 - Containers already running on your servers are not touched.
 
-To confirm, enter your password (if the account has one) and the confirmation code Notploy emails you. The code is valid for 10 minutes.
+To confirm, enter your password (if the account has one) and the confirmation code company emails you. The code is valid for 10 minutes.
 
 <Callout type="warn">
   This action cannot be undone. Deleting the account does not stop the containers on your servers — remove those yourself if you no longer need them.
@@ -47,14 +47,14 @@ To confirm, enter your password (if the account has one) and the confirmation co
 
 ## Removing a Member
 
-Owners and admins remove members from **Settings → Members**: open the member's ⋯ menu and choose **Delete user** (self-hosted) or **Remove from organization** (Notploy Cloud). Admins can't remove the owner or other admins.
+Owners and admins remove members from **Settings → Members**: open the member's ⋯ menu and choose **Delete user** (self-hosted) or **Remove from organization** (company Cloud). Admins can't remove the owner or other admins.
 
 The dialog lists everything assigned to that user. Reassign, stop, start or delete what you need first; anything you leave stays as it is and keeps running. Git providers the user connected move to the organization owner, so services deploying from them keep working.
 
 ## Allow Impersonation
 
 <Callout type="info">
-  Available on **Notploy Cloud** only.
+  Available on **company Cloud** only.
 </Callout>
 
-In **Settings → Profile → Security**, the **Allow impersonation** toggle lets Notploy Cloud support temporarily access your account to troubleshoot issues. It is off unless you turn it on.
+In **Settings → Profile → Security**, the **Allow impersonation** toggle lets company Cloud support temporarily access your account to troubleshoot issues. It is off unless you turn it on.

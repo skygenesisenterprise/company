@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { ArrowSquareOut } from "@phosphor-icons/react";
 import type { NavigationItem } from "@/lib/content/navigation";
 import { cn } from "@/lib/utils";

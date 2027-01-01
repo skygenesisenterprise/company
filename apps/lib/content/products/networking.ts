@@ -16,7 +16,7 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/domains",
 		shortDescription: "Connect custom domains to applications and Compose services.",
 		description:
-			"Attach a custom domain that you control to an application or a Compose service. Notploy stores the routing configuration, connects it with Traefik and supports TLS certificate configuration for HTTPS.",
+			"Attach a custom domain that you control to an application or a Compose service. company stores the routing configuration, connects it with Traefik and supports TLS certificate configuration for HTTPS.",
 		icon: "globe",
 		heroTitle: "Connect your applications to the world.",
 		heroDescription:
@@ -30,7 +30,7 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		workflow: [
 			{ title: "Add the domain", description: "Enter a domain for an application or Compose service." },
 			{ title: "Configure DNS", description: "Create the DNS record so the domain resolves to your server." },
-			{ title: "Route through Traefik", description: "Notploy generates the routing configuration for the service." },
+			{ title: "Route through Traefik", description: "company generates the routing configuration for the service." },
 			{ title: "Enable HTTPS", description: "Request a certificate through the TLS configuration or apply an uploaded certificate." },
 		],
 		demos: [{ title: "Domain resolution preview", description: "Select an example application and follow a reserved example domain from DNS to service routing." }],
@@ -41,16 +41,16 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		],
 		integrations: ["Traefik reverse proxy", "Application and Compose service domains", "TLS certificate configuration"],
 		faq: [
-			{ question: "Who manages DNS records?", answer: "You keep control of your DNS provider. Notploy shows the prerequisites and your domain must resolve to the server running the service." },
+			{ question: "Who manages DNS records?", answer: "You keep control of your DNS provider. company shows the prerequisites and your domain must resolve to the server running the service." },
 			{ question: "Can I connect a domain to a Compose service?", answer: "Yes. Domains can be attached to applications and to Compose services that expose a port." },
-			{ question: "Can I use my own TLS certificate?", answer: "Yes. Notploy supports automatic Let's Encrypt certificates and uploaded custom certificates." },
+			{ question: "Can I use my own TLS certificate?", answer: "Yes. company supports automatic Let's Encrypt certificates and uploaded custom certificates." },
 		],
 		availability: availability("Domains and DNS remain under the customer's control."),
 		documentationUrl: links.docs.domains,
 		demoId: "domains",
 		relatedProducts: ["ssl", "reverse-proxy", "networks", "applications"],
 		searchAliases: ["domain", "dns", "custom domain", "subdomain", "hostname"],
-		seo: { title: "Domains", description: "Connect custom domains to Notploy applications and Compose services with Traefik and TLS." },
+		seo: { title: "Domains", description: "Connect custom domains to company applications and Compose services with Traefik and TLS." },
 		published: true,
 	},
 	{
@@ -61,7 +61,7 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/ssl",
 		shortDescription: "Automate HTTPS certificates for your applications.",
 		description:
-			"Configure HTTPS for connected domains with Let's Encrypt certificates or uploaded custom certificates. Notploy manages the certificate request through Traefik and shows the certificate state for each domain.",
+			"Configure HTTPS for connected domains with Let's Encrypt certificates or uploaded custom certificates. company manages the certificate request through Traefik and shows the certificate state for each domain.",
 		icon: "shield-check",
 		heroTitle: "Automate HTTPS for your applications.",
 		heroDescription:
@@ -88,14 +88,14 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		faq: [
 			{ question: "Which certificate authority is used?", answer: "Automatic certificates use Let's Encrypt through ACME. You can also upload a certificate and key issued by another certificate authority." },
 			{ question: "What is required for DNS validation?", answer: "DNS validation requires the DNS challenge to be configured for your provider or handled manually. HTTP validation requires the domain to resolve to the server." },
-			{ question: "Does Notploy perform ACME requests in the demonstration?", answer: "No. The product demonstration is local and illustrative. Certificate requests run only from your Notploy installation." },
+			{ question: "Does company perform ACME requests in the demonstration?", answer: "No. The product demonstration is local and illustrative. Certificate requests run only from your company installation." },
 		],
 		availability: availability("Certificates are configured on domains pointed to your server."),
 		documentationUrl: links.docs.certificates,
 		demoId: "ssl",
 		relatedProducts: ["domains", "reverse-proxy", "networks"],
 		searchAliases: ["tls", "https", "certificate", "letsencrypt", "acme"],
-		seo: { title: "SSL Certificates", description: "Configure automatic Let's Encrypt HTTPS and custom certificates for Notploy domains." },
+		seo: { title: "SSL Certificates", description: "Configure automatic Let's Encrypt HTTPS and custom certificates for company domains." },
 		published: true,
 	},
 	{
@@ -106,20 +106,20 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/reverse-proxy",
 		shortDescription: "Route HTTP and HTTPS traffic to your services with Traefik.",
 		description:
-			"Notploy uses Traefik to route incoming requests to application and Compose services. Domain associations, service ports and TLS settings generate the routing configuration on the server.",
+			"company uses Traefik to route incoming requests to application and Compose services. Domain associations, service ports and TLS settings generate the routing configuration on the server.",
 		icon: "route",
 		heroTitle: "Route traffic to the right services.",
 		heroDescription:
 			"Use Traefik routing to connect domains to application ports, serve HTTP and HTTPS and keep routing configuration aligned with deployments.",
 		capabilities: [
-			{ id: "traefik", title: "Traefik integration", description: "Notploy generates Traefik routing configuration for services.", icon: "route" },
+			{ id: "traefik", title: "Traefik integration", description: "company generates Traefik routing configuration for services.", icon: "route" },
 			{ id: "domains", title: "Domain association", description: "Bind a domain to the application or Compose service that should answer it.", icon: "globe" },
 			{ id: "ports", title: "Service ports", description: "Target the container port where the application listens.", icon: "plug" },
 			{ id: "tls", title: "HTTP and HTTPS", description: "Serve TLS-terminated traffic with automatic or uploaded certificates.", icon: "lock" },
 		],
 		workflow: [
 			{ title: "Service receives a domain", description: "Attach a domain to the application or Compose service and set its port." },
-			{ title: "Traefik configuration", description: "Notploy creates the router and service configuration for the target container." },
+			{ title: "Traefik configuration", description: "company creates the router and service configuration for the target container." },
 			{ title: "Request arrives", description: "Traefik terminates TLS and forwards the request to the service port." },
 			{ title: "Response returns", description: "The application response is returned to the visitor through Traefik." },
 		],
@@ -131,7 +131,7 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		],
 		integrations: ["Traefik", "Application and Compose service domains", "SSL certificate configuration"],
 		faq: [
-			{ question: "Is Traefik always used for routing?", answer: "Notploy uses Traefik for HTTP and HTTPS routing of applications and Compose services with domains." },
+			{ question: "Is Traefik always used for routing?", answer: "company uses Traefik for HTTP and HTTPS routing of applications and Compose services with domains." },
 			{ question: "Can I route to a non-web service?", answer: "Traefik routing targets an HTTP service port. Databases and caches normally communicate over internal Docker networks instead." },
 			{ question: "Does DNS resolution happen in Traefik?", answer: "No. DNS translates the domain to your server address. Traefik handles HTTP routing after the request reaches the server." },
 		],
@@ -140,7 +140,7 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		demoId: "reverse-proxy",
 		relatedProducts: ["domains", "ssl", "networks", "applications"],
 		searchAliases: ["traefik", "proxy", "routing", "http", "https"],
-		seo: { title: "Reverse Proxy", description: "Route domains and service ports through Traefik with Notploy." },
+		seo: { title: "Reverse Proxy", description: "Route domains and service ports through Traefik with company." },
 		published: true,
 	},
 	{
@@ -151,7 +151,7 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/networks",
 		shortDescription: "Connect services across Docker networks.",
 		description:
-			"Docker networks connect containers on the same host. Use Notploy projects and Compose definitions to attach services to internal networks, expose published ports and keep internal communication separate from public entry points.",
+			"Docker networks connect containers on the same host. Use company projects and Compose definitions to attach services to internal networks, expose published ports and keep internal communication separate from public entry points.",
 		icon: "network",
 		heroTitle: "Connect your services across Docker networks.",
 		heroDescription:
@@ -185,7 +185,7 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		demoId: "networks",
 		relatedProducts: ["docker-compose", "reverse-proxy", "servers", "domains"],
 		searchAliases: ["docker network", "bridge", "internal", "port", "connectivity"],
-		seo: { title: "Networking", description: "Connect services with Docker networks and route public traffic through Traefik in Notploy." },
+		seo: { title: "Networking", description: "Connect services with Docker networks and route public traffic through Traefik in company." },
 		published: true,
 	},
 	{
@@ -196,13 +196,13 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/access-control",
 		shortDescription: "Manage users, roles and permissions in your workspace.",
 		description:
-			"Notploy includes user management and role-based access control for organisation resources. Review the role definitions in your installation and assign the access each team member needs.",
+			"company includes user management and role-based access control for organisation resources. Review the role definitions in your installation and assign the access each team member needs.",
 		icon: "users",
 		heroTitle: "Give your team the right access.",
 		heroDescription:
 			"Manage users, organise access to projects and servers, and use roles to control administrative responsibilities.",
 		capabilities: [
-			{ id: "users", title: "User management", description: "Manage the users who can sign in to the Notploy workspace.", icon: "users" },
+			{ id: "users", title: "User management", description: "Manage the users who can sign in to the company workspace.", icon: "users" },
 			{ id: "roles", title: "Roles", description: "Assign supported roles to control workspace actions.", icon: "shield-check" },
 			{ id: "permissions", title: "Resource permissions", description: "Limit access to projects, servers and deployment operations.", icon: "key" },
 			{ id: "audit", title: "Audit logs", description: "Review recorded workspace operations where audit logging is enabled.", icon: "file-text" },
@@ -219,18 +219,18 @@ export const networkingProducts: readonly ProductDefinition[] = [
 			"Separate staging and production responsibilities across team members.",
 			"Review who can manage users, secrets and server configuration.",
 		],
-		integrations: ["Notploy user and role settings", "Projects, servers and applications", "Audit logs"],
+		integrations: ["company user and role settings", "Projects, servers and applications", "Audit logs"],
 		faq: [
-			{ question: "Which roles are available?", answer: "Role names and permissions depend on the current Notploy installation and its configuration. Review the access control settings in your instance." },
-			{ question: "Does Notploy support external identity providers?", answer: "Single sign-on integration depends on the installed edition and configuration. Do not assume an external identity provider is connected by default." },
-			{ question: "What do audit logs record?", answer: "Audit logs record supported workspace operations with the user and action. Available event types depend on the Notploy version." },
+			{ question: "Which roles are available?", answer: "Role names and permissions depend on the current company installation and its configuration. Review the access control settings in your instance." },
+			{ question: "Does company support external identity providers?", answer: "Single sign-on integration depends on the installed edition and configuration. Do not assume an external identity provider is connected by default." },
+			{ question: "What do audit logs record?", answer: "Audit logs record supported workspace operations with the user and action. Available event types depend on the company version." },
 		],
 		availability: availability("Access control is configured by the workspace owner."),
 		documentationUrl: links.docs.accessControl,
 		demoId: "access-control",
 		relatedProducts: ["environments", "secrets", "deployment-history"],
 		searchAliases: ["users", "roles", "permissions", "rbac", "team"],
-		seo: { title: "Access Control", description: "Manage users, roles, permissions and audit logs in Notploy." },
+		seo: { title: "Access Control", description: "Manage users, roles, permissions and audit logs in company." },
 		published: true,
 	},
 	{
@@ -241,7 +241,7 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		canonicalPath: "/products/secrets",
 		shortDescription: "Manage sensitive application configuration and environment variables.",
 		description:
-			"Store application configuration as environment variables and sensitive values in the Notploy application settings. Keep credentials out of source files and control who can view or change configuration.",
+			"Store application configuration as environment variables and sensitive values in the company application settings. Keep credentials out of source files and control who can view or change configuration.",
 		icon: "key",
 		heroTitle: "Manage sensitive application configuration.",
 		heroDescription:
@@ -266,16 +266,16 @@ export const networkingProducts: readonly ProductDefinition[] = [
 		],
 		integrations: ["Application and Compose environment configuration", "Access control roles", "Environment-specific settings"],
 		faq: [
-			{ question: "Is this a dedicated secret vault?", answer: "Notploy manages environment variables and sensitive application configuration. It should not be treated as a dedicated secret-management vault or key-management service unless your installation documents that integration." },
-			{ question: "Are values encrypted at rest?", answer: "Storage behaviour depends on the Notploy version and your infrastructure. Protect the server, database and backups that hold configuration data." },
+			{ question: "Is this a dedicated secret vault?", answer: "company manages environment variables and sensitive application configuration. It should not be treated as a dedicated secret-management vault or key-management service unless your installation documents that integration." },
+			{ question: "Are values encrypted at rest?", answer: "Storage behaviour depends on the company version and your infrastructure. Protect the server, database and backups that hold configuration data." },
 			{ question: "Can I use secrets in Compose services?", answer: "Yes. Environment variables can be passed to Compose services. Avoid hardcoding credentials in the Compose file stored in Git." },
 		],
-		availability: availability("Sensitive configuration is stored in your Notploy installation."),
+		availability: availability("Sensitive configuration is stored in your company installation."),
 		documentationUrl: links.docs.secrets,
 		demoId: "secrets",
 		relatedProducts: ["applications", "environments", "access-control"],
 		searchAliases: ["environment", "env", "credentials", "password", "api key"],
-		seo: { title: "Secrets", description: "Manage sensitive application configuration and environment variables in Notploy." },
+		seo: { title: "Secrets", description: "Manage sensitive application configuration and environment variables in company." },
 		published: true,
 	},
 ];

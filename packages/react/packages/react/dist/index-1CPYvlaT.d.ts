@@ -36,23 +36,23 @@ type BannerActionProps = BannerActionButtonProps | BannerActionLinkProps;
 declare const KUMO_BANNER_VARIANTS: {
   readonly variant: {
     readonly default: {
-      readonly classes: "bg-notploy-info-tint text-notploy-info";
-      readonly iconClasses: "fill-notploy-info";
+      readonly classes: "bg-company-info-tint text-company-info";
+      readonly iconClasses: "fill-company-info";
       readonly description: "Informational banner for general messages";
     };
     readonly alert: {
-      readonly classes: "bg-notploy-warning-tint text-notploy-warning";
-      readonly iconClasses: "fill-notploy-warning";
+      readonly classes: "bg-company-warning-tint text-company-warning";
+      readonly iconClasses: "fill-company-warning";
       readonly description: "Warning banner for cautionary messages";
     };
     readonly error: {
-      readonly classes: "bg-notploy-danger-tint text-notploy-danger";
-      readonly iconClasses: "fill-notploy-danger";
+      readonly classes: "bg-company-danger-tint text-company-danger";
+      readonly iconClasses: "fill-company-danger";
       readonly description: "Error banner for critical issues";
     };
     readonly secondary: {
-      readonly classes: "bg-notploy-contrast/5 text-notploy-default/70";
-      readonly iconClasses: "fill-notploy-interact";
+      readonly classes: "bg-company-contrast/5 text-company-default/70";
+      readonly iconClasses: "fill-company-interact";
       readonly description: "Neutral banner for secondary messages";
     };
   };

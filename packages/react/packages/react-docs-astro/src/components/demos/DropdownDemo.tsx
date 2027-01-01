@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DropdownMenu, Button } from "@notploy/kumo";
+import { DropdownMenu, Button } from "@company/kumo";
 import {
   PlusIcon,
   UserIcon,
@@ -287,7 +287,7 @@ export function DropdownLinkItemDemo() {
         </DropdownMenu.LinkItem>
         <DropdownMenu.Separator />
         <DropdownMenu.LinkItem
-          href="https://github.com/skygenesisenterprise/notploy"
+          href="https://github.com/skygenesisenterprise/company"
           target="_blank"
           icon={ArrowSquareOutIcon}
         >

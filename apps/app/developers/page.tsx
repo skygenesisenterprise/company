@@ -10,7 +10,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMetadata({
 	title: "Developers",
 	description:
-		"Developer hub for Notploy: documentation, API, CLI, integrations and open-source resources.",
+		"Developer hub for company: documentation, API, CLI, integrations and open-source resources.",
 	path: "/developers",
 });
 
@@ -22,7 +22,7 @@ export default function DevelopersPage() {
 		<>
 			<PageHeader
 				eyebrow="Developers"
-				title="Build and automate with Notploy."
+				title="Build and automate with company."
 				description="Use the documentation, API, CLI, webhooks and integrations to manage deployments from your own workflow."
 				breadcrumbs={[{ name: "Developers", path: "/developers" }]}
 				actions={
@@ -67,8 +67,8 @@ export default function DevelopersPage() {
 			))}
 
 			<CtaBand
-				title="Start with Notploy"
-				description="Install Notploy on your own server or discover the hosted Cloud experience."
+				title="Start with company"
+				description="Install company on your own server or discover the hosted Cloud experience."
 				primary={{ href: "/get-started", label: "Get started" }}
 				secondary={{ href: links.docs.home, label: "Documentation", external: true }}
 			/>

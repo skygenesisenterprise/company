@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import clsx from "clsx";
 import { useState } from "react";
 import { homeFeatures, type HomeFeatureCategory } from "@/lib/content/home";
@@ -38,7 +38,7 @@ export function PlatformOverview() {
 					title={
 						<span id="platform-title">Powerful deployment tailored to you</span>
 					}
-					description="From the first Git push to a multi-server infrastructure, every Notploy feature uses the same control plane, API and audit trail."
+					description="From the first Git push to a multi-server infrastructure, every company feature uses the same control plane, API and audit trail."
 				/>
 				<div
 					role="group"

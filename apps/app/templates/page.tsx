@@ -1,4 +1,4 @@
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { ExternalLink, Terminal } from "lucide-react";
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site/SiteFrame";
@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/domain/queries";
 export const metadata: Metadata = pageMetadata({
 	title: "Templates",
 	description:
-		"Browse Notploy Docker Compose templates for self-hosted applications, automation, media, observability, analytics and security.",
+		"Browse company Docker Compose templates for self-hosted applications, automation, media, observability, analytics and security.",
 	path: "/templates",
 });
 
@@ -77,7 +77,7 @@ export default function TemplatesPage() {
 								Deploy from a template on your own server.
 							</h2>
 							<ol className="mt-4 flex flex-col gap-2.5 text-sm leading-relaxed text-muted-foreground">
-								<li>1. Install Notploy from the installation guide.</li>
+								<li>1. Install company from the installation guide.</li>
 								<li>2. Connect the Docker server or cluster that will run the application.</li>
 								<li>3. Open the template Compose definition, review its services, variables and volumes.</li>
 								<li>4. Deploy the stack and configure domains, routing and backups as needed.</li>
@@ -88,7 +88,7 @@ export default function TemplatesPage() {
 									<ExternalLink className="size-3.5" aria-hidden="true" />
 								</Link>
 								<Link href="/products/docker-compose" variant="plain" className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-4 text-sm font-medium text-foreground no-underline hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-									Docker Compose in Notploy
+									Docker Compose in company
 								</Link>
 							</div>
 						</article>
@@ -129,7 +129,7 @@ export default function TemplatesPage() {
 						Ready to deploy from a template?
 					</h2>
 					<p className="max-w-xl text-balance text-base leading-relaxed text-muted-foreground">
-						Install Notploy on your server or choose the deployment model that
+						Install company on your server or choose the deployment model that
 						fits your team.
 					</p>
 					<div className="mt-1 flex flex-col items-center gap-3 sm:flex-row">

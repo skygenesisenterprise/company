@@ -1,13 +1,13 @@
 /**
- * @module @notploy/react
+ * @module @company/react
  *
- * Notploy's React component library built on Base UI and Tailwind CSS v4.
+ * company's React component library built on Base UI and Tailwind CSS v4.
  *
  * **Key rules:**
- * - Use **semantic tokens only** (`bg-notploy-base`, `text-notploy-default`, etc.) — never raw Tailwind colors.
+ * - Use **semantic tokens only** (`bg-company-base`, `text-company-default`, etc.) — never raw Tailwind colors.
  * - **No `dark:` variant** — light/dark mode is handled automatically via CSS `light-dark()`.
  * - Merge custom classes with the `cn()` utility exported from this package.
- * - Import the precompiled stylesheet once: `import "@notploy/react/styles.css"`.
+ * - Import the precompiled stylesheet once: `import "@company/react/styles.css"`.
  *   Tailwind is not required in the consuming application.
  *
  * **Component categories:**
@@ -21,12 +21,12 @@
  * - **Other:** Label, Link
  *
  * **Blocks** (composite page-level components) are NOT exported here.
- * Install them via the CLI: `npx @notploy/react add <block-name>`.
+ * Install them via the CLI: `npx @company/react add <block-name>`.
  *
- * **AI resources:** See `@notploy/react/ai/component-registry.json` for full
+ * **AI resources:** See `@company/react/ai/component-registry.json` for full
  * component metadata including prop descriptions, variant values, and examples.
  *
- * @see {@link https://github.com/skygenesisenterprise/notploy} — Documentation
+ * @see {@link https://github.com/skygenesisenterprise/company} — Documentation
  */
 
 // Components
@@ -232,21 +232,21 @@ export {
   type KumoGridGap,
 } from "./components/grid";
 export {
-  NotployLogo,
-  KUMO_NOTPLOY_LOGO_VARIANTS,
-  KUMO_NOTPLOY_LOGO_DEFAULT_VARIANTS,
-  type NotployLogoProps,
-  type NotployLogoVariant,
-  type NotployLogoColor,
-  // PoweredByNotploy component
-  PoweredByNotploy,
-  type PoweredByNotployProps,
+  companyLogo,
+  KUMO_company_LOGO_VARIANTS,
+  KUMO_company_LOGO_DEFAULT_VARIANTS,
+  type companyLogoProps,
+  type companyLogoVariant,
+  type companyLogoColor,
+  // PoweredBycompany component
+  PoweredBycompany,
+  type PoweredBycompanyProps,
   // SVG generation helper
-  generateNotployLogoSvg,
-  type GenerateNotployLogoSvgOptions,
-  type NotployLogoSvgVariant,
-  type NotployLogoSvgColor,
-} from "./components/notploy-logo";
+  generatecompanyLogoSvg,
+  type GeneratecompanyLogoSvgOptions,
+  type companyLogoSvgVariant,
+  type companyLogoSvgColor,
+} from "./components/company-logo";
 // DatePicker
 export {
   DatePicker,

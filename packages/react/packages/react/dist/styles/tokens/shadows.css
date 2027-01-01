@@ -1,5 +1,5 @@
 /**
- * Notploy — shadow tokens
+ * company — shadow tokens
  *
  * Aligned with Fluent 2 elevation: a soft ambient shadow (drop) plus a sharper
  * key shadow (edge) combined into the official shadow2 → shadow64 ramp.
@@ -9,33 +9,33 @@
  * https://github.com/microsoft/fluentui/blob/master/packages/tokens/src/utils/shadows.ts
  */
 @theme {
-  --shadow-notploy-none: none;
+  --shadow-company-none: none;
   /* Fluent shadow2 */
-  --shadow-notploy-xs:
-    0 0 2px var(--color-notploy-shadow-drop),
-    0 1px 2px var(--color-notploy-shadow-edge);
+  --shadow-company-xs:
+    0 0 2px var(--color-company-shadow-drop),
+    0 1px 2px var(--color-company-shadow-edge);
   /* Fluent shadow4 */
-  --shadow-notploy-sm:
-    0 0 2px var(--color-notploy-shadow-drop),
-    0 2px 4px var(--color-notploy-shadow-edge);
+  --shadow-company-sm:
+    0 0 2px var(--color-company-shadow-drop),
+    0 2px 4px var(--color-company-shadow-edge);
   /* Fluent shadow8 */
-  --shadow-notploy-md:
-    0 0 2px var(--color-notploy-shadow-drop),
-    0 4px 8px var(--color-notploy-shadow-edge);
+  --shadow-company-md:
+    0 0 2px var(--color-company-shadow-drop),
+    0 4px 8px var(--color-company-shadow-edge);
   /* Fluent shadow16 */
-  --shadow-notploy-lg:
-    0 0 2px var(--color-notploy-shadow-drop),
-    0 8px 16px var(--color-notploy-shadow-edge);
+  --shadow-company-lg:
+    0 0 2px var(--color-company-shadow-drop),
+    0 8px 16px var(--color-company-shadow-edge);
   /* Fluent shadow28 */
-  --shadow-notploy-xl:
-    0 0 8px var(--color-notploy-shadow-drop),
-    0 14px 28px var(--color-notploy-shadow-edge);
+  --shadow-company-xl:
+    0 0 8px var(--color-company-shadow-drop),
+    0 14px 28px var(--color-company-shadow-edge);
   /* Fluent shadow28 — overlays and dialogs */
-  --shadow-notploy-overlay:
-    0 0 8px var(--color-notploy-shadow-drop),
-    0 14px 28px var(--color-notploy-shadow-edge);
+  --shadow-company-overlay:
+    0 0 8px var(--color-company-shadow-drop),
+    0 14px 28px var(--color-company-shadow-edge);
   /* Fluent shadow64 — large surfaces */
-  --shadow-notploy-2xl:
-    0 0 8px var(--color-notploy-shadow-drop),
-    0 32px 64px var(--color-notploy-shadow-edge);
+  --shadow-company-2xl:
+    0 0 8px var(--color-company-shadow-drop),
+    0 32px 64px var(--color-company-shadow-edge);
 }

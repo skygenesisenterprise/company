@@ -27,19 +27,19 @@ const KUMO_TEXT_VARIANTS = {
 			description: "Deprecated small heading for subsections; use heading instead"
 		},
 		body: {
-			classes: "text-notploy-default",
+			classes: "text-company-default",
 			description: "Default body text"
 		},
 		secondary: {
-			classes: "text-notploy-subtle",
+			classes: "text-company-subtle",
 			description: "Muted text for secondary information"
 		},
 		success: {
-			classes: "text-notploy-link",
+			classes: "text-company-link",
 			description: "Success state text"
 		},
 		error: {
-			classes: "text-notploy-danger",
+			classes: "text-company-danger",
 			description: "Error state text"
 		},
 		mono: {
@@ -47,7 +47,7 @@ const KUMO_TEXT_VARIANTS = {
 			description: "Monospace text for code"
 		},
 		"mono-secondary": {
-			classes: "font-mono text-notploy-subtle",
+			classes: "font-mono text-company-subtle",
 			description: "Muted monospace text"
 		}
 	},
@@ -115,7 +115,7 @@ function _Text({ variant = "body", bold = false, size = "base", truncate = false
 	}, [variant, as]);
 	return /* @__PURE__ */ jsx(Component, {
 		ref,
-		className: cn("text-notploy-default", resolveVariant(KUMO_TEXT_VARIANTS.variant, variant, KUMO_TEXT_DEFAULT_VARIANTS.variant).classes, resolveTextSizeClasses(variant, size), isCopy && bold ? "font-medium" : "", truncate && "min-w-0 truncate", DANGEROUS_className),
+		className: cn("text-company-default", resolveVariant(KUMO_TEXT_VARIANTS.variant, variant, KUMO_TEXT_DEFAULT_VARIANTS.variant).classes, resolveTextSizeClasses(variant, size), isCopy && bold ? "font-medium" : "", truncate && "min-w-0 truncate", DANGEROUS_className),
 		style: DANGEROUS_style,
 		...props,
 		children

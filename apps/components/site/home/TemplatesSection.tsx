@@ -67,7 +67,7 @@ export function TemplatesSection() {
 						["Ready to run", "Compose files with services, volumes and env vars."],
 						["Yours to edit", "Every template is a plain Docker Compose file."],
 						["Databases included", "PostgreSQL, MySQL, MongoDB, Redis and more."],
-						["Open source catalog", "Browse every blueprint at templates.notploy.com."],
+						["Open source catalog", "Browse every blueprint at templates.company.com."],
 					]}
 					footer={
 						<a

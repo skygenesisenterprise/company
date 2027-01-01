@@ -6557,7 +6557,7 @@ const MeterPropsSchema = object({
 	max: number().optional(),
 	min: number().optional()
 });
-const NotployLogoPropsSchema = object({
+const companyLogoPropsSchema = object({
 	children: union([
 		string(),
 		number(),
@@ -7442,7 +7442,7 @@ const KumoComponentTypeSchema = _enum([
 	"Loader",
 	"MenuBar",
 	"Meter",
-	"NotployLogo",
+	"companyLogo",
 	"Pagination",
 	"Popover",
 	"Radio",
@@ -7501,7 +7501,7 @@ const ComponentPropsSchemas = {
 	Loader: LoaderPropsSchema,
 	MenuBar: MenuBarPropsSchema,
 	Meter: MeterPropsSchema,
-	NotployLogo: NotployLogoPropsSchema,
+	companyLogo: companyLogoPropsSchema,
 	Pagination: PaginationPropsSchema,
 	Popover: PopoverPropsSchema,
 	Radio: RadioPropsSchema,
@@ -7600,7 +7600,7 @@ const KUMO_COMPONENT_NAMES = [
 	"Loader",
 	"MenuBar",
 	"Meter",
-	"NotployLogo",
+	"companyLogo",
 	"Pagination",
 	"Popover",
 	"Radio",
@@ -7622,4 +7622,4 @@ const KUMO_COMPONENT_NAMES = [
 	"Tooltip"
 ];
 //#endregion
-export { ActionConfirmSchema, ActionSchema, AutocompletePropsSchema, BadgePropsSchema, BannerPropsSchema, BreadcrumbsPropsSchema, BubbleMapPropsSchema, ButtonGroupPropsSchema, ButtonPropsSchema, ChartPropsSchema, CheckboxPropsSchema, ChoroplethMapPropsSchema, ClipboardTextPropsSchema, CodePropsSchema, CollapsiblePropsSchema, ComboboxPropsSchema, CommandPalettePropsSchema, ComponentPropsSchemas, DatePickerPropsSchema, DateRangePickerPropsSchema, DialogPropsSchema, DropdownMenuPropsSchema, DynamicValueSchema, EmptyPropsSchema, FieldPropsSchema, GlobeMapPropsSchema, GridPropsSchema, InlineCopyTextPropsSchema, InputAreaPropsSchema, InputGroupPropsSchema, InputPropsSchema, KUMO_COMPONENT_NAMES, KumoComponentTypeSchema, LabelPropsSchema, LayerCardPropsSchema, LayerDialogPropsSchema, LinkPropsSchema, LoaderPropsSchema, MenuBarPropsSchema, MeterPropsSchema, NotployLogoPropsSchema, PaginationPropsSchema, PopoverPropsSchema, RadioPropsSchema, SankeyChartPropsSchema, SelectPropsSchema, SensitiveInputPropsSchema, SidebarPropsSchema, SliderPropsSchema, SurfacePropsSchema, SwitchPropsSchema, TableOfContentsPropsSchema, TablePropsSchema, TabsPropsSchema, TagInputPropsSchema, TextPropsSchema, TimeseriesChartPropsSchema, ToastyPropsSchema, ToolbarPropsSchema, TooltipPropsSchema, UIElementBaseSchema, UITreeSchema, VisibilityConditionSchema, validateElementProps, validateUITree };
+export { ActionConfirmSchema, ActionSchema, AutocompletePropsSchema, BadgePropsSchema, BannerPropsSchema, BreadcrumbsPropsSchema, BubbleMapPropsSchema, ButtonGroupPropsSchema, ButtonPropsSchema, ChartPropsSchema, CheckboxPropsSchema, ChoroplethMapPropsSchema, ClipboardTextPropsSchema, CodePropsSchema, CollapsiblePropsSchema, ComboboxPropsSchema, CommandPalettePropsSchema, ComponentPropsSchemas, DatePickerPropsSchema, DateRangePickerPropsSchema, DialogPropsSchema, DropdownMenuPropsSchema, DynamicValueSchema, EmptyPropsSchema, FieldPropsSchema, GlobeMapPropsSchema, GridPropsSchema, InlineCopyTextPropsSchema, InputAreaPropsSchema, InputGroupPropsSchema, InputPropsSchema, KUMO_COMPONENT_NAMES, KumoComponentTypeSchema, LabelPropsSchema, LayerCardPropsSchema, LayerDialogPropsSchema, LinkPropsSchema, LoaderPropsSchema, MenuBarPropsSchema, MeterPropsSchema, companyLogoPropsSchema, PaginationPropsSchema, PopoverPropsSchema, RadioPropsSchema, SankeyChartPropsSchema, SelectPropsSchema, SensitiveInputPropsSchema, SidebarPropsSchema, SliderPropsSchema, SurfacePropsSchema, SwitchPropsSchema, TableOfContentsPropsSchema, TablePropsSchema, TabsPropsSchema, TagInputPropsSchema, TextPropsSchema, TimeseriesChartPropsSchema, ToastyPropsSchema, ToolbarPropsSchema, TooltipPropsSchema, UIElementBaseSchema, UITreeSchema, VisibilityConditionSchema, validateElementProps, validateUITree };

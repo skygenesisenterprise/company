@@ -55,7 +55,7 @@ describe("navigation configuration", () => {
 		const solutions = getMegaMenus().find((menu) => menu.id === "solutions");
 		expect(products?.footer?.map((item) => item.title)).toEqual([
 			"Self-Hosted",
-			"Notploy Cloud",
+			"company Cloud",
 		]);
 		expect(products?.primary.label).toBe("Explore all products");
 		expect(solutions?.aside?.heading).toBe("Featured resources");
@@ -122,7 +122,7 @@ describe("navigation configuration", () => {
 
 
 	it("keeps every mega menu destination on an internal page", () => {
-		const allowedExternalHosts = ["github.com", "discord.gg", "app.notploy.com"];
+		const allowedExternalHosts = ["github.com", "discord.gg", "app.company.com"];
 		for (const entry of collectNavigationLinks()) {
 			if (isExternalHref(entry.href)) {
 				expect(allowedExternalHosts).toContain(new URL(entry.href).hostname);
@@ -147,10 +147,10 @@ describe("navigation configuration", () => {
 		expect(headerActions.signIn.label).toBe("Sign in");
 		expect(headerActions.contactSales.label).toBe("Contact sales");
 		expect(headerActions.signUp.label).toBe("Get started");
-		expect(headerActions.signIn.href).toBe("https://app.notploy.com");
+		expect(headerActions.signIn.href).toBe("https://app.company.com");
 		expect(headerActions.signUp.href).toBe("/get-started");
 		expect(headerActions.contactSales.href).toBe("/contact-sales");
-		expect(headerActions.github.href).toBe("https://github.com/skygenesisenterprise/notploy");
+		expect(headerActions.github.href).toBe("https://github.com/skygenesisenterprise/company");
 	});
 });
 

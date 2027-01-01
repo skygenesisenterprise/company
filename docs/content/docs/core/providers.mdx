@@ -3,7 +3,7 @@ title: Providers
 description: Learn how to use providers in your application or docker compose.
 ---
 
-Notploy offers several deployment methods, streamlining the process whether you're utilizing GitHub, any Git provider, Docker, or automated deployments.
+company offers several deployment methods, streamlining the process whether you're utilizing GitHub, any Git provider, Docker, or automated deployments.
 
 You choose the source of a service in its **Settings → Source**:
 
@@ -73,9 +73,9 @@ For automatic deployments, the **Public Git URL** source accepts push webhooks f
 
 Every Git source (GitHub, GitLab, Bitbucket, Gitea, Azure DevOps and Public Git URL) has an **Enable Submodules** switch, for applications and Docker Compose services. It's off by default.
 
-When it's on, Notploy clones the repository with `git clone --recurse-submodules`, so the submodules are checked out together with the repository. Private submodules need credentials that reach them:
+When it's on, company clones the repository with `git clone --recurse-submodules`, so the submodules are checked out together with the repository. Private submodules need credentials that reach them:
 
-- **GitHub, GitLab, Gitea and Azure DevOps**: Notploy passes the provider's token to Git for the provider's host only. Private submodules on the same host work if the token can read them. Submodules on other hosts must be public.
+- **GitHub, GitLab, Gitea and Azure DevOps**: company passes the provider's token to Git for the provider's host only. Private submodules on the same host work if the token can read them. Submodules on other hosts must be public.
 - **Bitbucket**: the credentials are part of the clone URL of the main repository. Submodules with a relative URL (e.g. `../other-repo.git`) resolve against that URL and use the same credentials. Submodules with an absolute URL must be public.
 - **Public Git URL**: the selected **SSH Key** is used for every SSH connection of the clone, so private submodules with SSH URLs work if the key has access to them.
 
@@ -97,11 +97,11 @@ You can upload a `.zip` file directly from your computer and deploy it. In the a
 - **Build path**: the folder inside the archive to build from, e.g. `/` (the root of the archive) or `apps/api`. It works like **Build Path** for a repository. It can only contain letters, numbers and `.` `_` `-` `@` `+` `/`, with no spaces and no `..`.
 - **Zip file**: the archive to deploy. Only `.zip` files are accepted.
 
-Click **Deploy**. Notploy saves the build path, extracts the archive and queues a deployment. Each upload replaces the code of the previous one.
+Click **Deploy**. company saves the build path, extracts the archive and queues a deployment. Each upload replaces the code of the previous one.
 
-When Notploy extracts the archive:
+When company extracts the archive:
 
-- If the archive has a single folder at its root, Notploy uses the contents of that folder, so a zip of `my-app/` behaves like a zip of the files inside `my-app/`.
+- If the archive has a single folder at its root, company uses the contents of that folder, so a zip of `my-app/` behaves like a zip of the files inside `my-app/`.
 - `__MACOSX` entries are skipped.
 - Archives that contain symbolic links, device files or paths that point outside the application folder are rejected.
 

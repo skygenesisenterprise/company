@@ -10,43 +10,43 @@ import { Toast, ToastManagerAddOptions, ToastManagerUpdateOptions, ToastObject }
  */
 declare const KUMO_TOAST_VARIANTS: {
   readonly root: {
-    readonly classes: "rounded-lg border border-notploy-fill bg-notploy-control p-4 shadow-lg text-notploy-default";
+    readonly classes: "rounded-lg border border-company-fill bg-company-control p-4 shadow-lg text-company-default";
     readonly description: "Toast container with background, border, and shadow";
   };
   readonly title: {
-    readonly classes: "text-[0.975rem] leading-5 font-medium text-notploy-default";
+    readonly classes: "text-[0.975rem] leading-5 font-medium text-company-default";
     readonly description: "Toast title with primary text color";
   };
   readonly description: {
-    readonly classes: "text-[0.925rem] leading-5 text-notploy-subtle";
+    readonly classes: "text-[0.925rem] leading-5 text-company-subtle";
     readonly description: "Toast description with muted text color";
   };
   readonly close: {
-    readonly classes: "absolute top-2 right-2 size-5 rounded text-notploy-subtle hover:bg-current/15";
+    readonly classes: "absolute top-2 right-2 size-5 rounded text-company-subtle hover:bg-current/15";
     readonly description: "Button-based close control with variant-aware hover tint";
   };
   readonly variant: {
     readonly default: {
-      readonly classes: "border-notploy-fill bg-notploy-base";
+      readonly classes: "border-company-fill bg-company-base";
       readonly description: "Default toast style";
     };
     readonly success: {
-      readonly classes: "ring-[0.3px] ring-notploy-success bg-notploy-base [&_[data-toast-icon]]:text-notploy-success [&_[data-toast-title]]:text-notploy-success";
+      readonly classes: "ring-[0.3px] ring-company-success bg-company-base [&_[data-toast-icon]]:text-company-success [&_[data-toast-title]]:text-company-success";
       readonly description: "Success toast for confirmations and positive outcomes";
       readonly icon: import("@phosphor-icons/react").Icon;
     };
     readonly error: {
-      readonly classes: "ring-[0.3px] ring-notploy-danger bg-notploy-base [&_[data-toast-icon]]:text-notploy-danger [&_[data-toast-title]]:text-notploy-danger";
+      readonly classes: "ring-[0.3px] ring-company-danger bg-company-base [&_[data-toast-icon]]:text-company-danger [&_[data-toast-title]]:text-company-danger";
       readonly description: "Error toast for critical issues";
       readonly icon: import("@phosphor-icons/react").Icon;
     };
     readonly warning: {
-      readonly classes: "ring-[0.3px] ring-notploy-warning bg-notploy-base [&_[data-toast-icon]]:text-notploy-warning [&_[data-toast-title]]:text-notploy-warning";
+      readonly classes: "ring-[0.3px] ring-company-warning bg-company-base [&_[data-toast-icon]]:text-company-warning [&_[data-toast-title]]:text-company-warning";
       readonly description: "Warning toast for cautionary messages";
       readonly icon: import("@phosphor-icons/react").Icon;
     };
     readonly info: {
-      readonly classes: "ring-[0.3px] ring-notploy-info bg-notploy-control [&_[data-toast-icon]]:text-notploy-info [&_[data-toast-title]]:text-notploy-info";
+      readonly classes: "ring-[0.3px] ring-company-info bg-company-control [&_[data-toast-icon]]:text-company-info [&_[data-toast-title]]:text-company-info";
       readonly description: "Info toast for neutral informational messages";
       readonly icon: import("@phosphor-icons/react").Icon;
     };
@@ -77,7 +77,7 @@ interface KumoToastVariantsProps {
  * @example Dispatching toasts from non-React-component code
  * ```tsx
  * // 1. Create a manager at module scope
- * import { createKumoToastManager } from "@notploy/kumo";
+ * import { createKumoToastManager } from "@company/kumo";
  * export const appToastManager = createKumoToastManager();
  *
  * // 2. Pass it to <Toasty>

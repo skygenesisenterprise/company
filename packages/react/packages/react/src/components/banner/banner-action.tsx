@@ -64,37 +64,37 @@ const BANNER_ACTION_ACCENTS: Record<
   { accent: string; secondary: string; ghost: string }
 > = {
   default: {
-    accent: "var(--color-notploy-info)",
+    accent: "var(--color-company-info)",
     secondary:
-      "text-inherit ring-notploy-info/50 fill-notploy-info hover:!text-inherit hover:!ring-notploy-info/50 hover:bg-notploy-info/10",
-    ghost: "text-inherit fill-notploy-info hover:bg-notploy-info/10",
+      "text-inherit ring-company-info/50 fill-company-info hover:!text-inherit hover:!ring-company-info/50 hover:bg-company-info/10",
+    ghost: "text-inherit fill-company-info hover:bg-company-info/10",
   },
   alert: {
-    accent: "var(--color-notploy-warning)",
+    accent: "var(--color-company-warning)",
     secondary:
-      "text-inherit ring-notploy-warning/50 fill-notploy-warning hover:!text-inherit hover:!ring-notploy-warning/50 hover:bg-notploy-warning/10",
-    ghost: "text-inherit fill-notploy-warning hover:bg-notploy-warning/10",
+      "text-inherit ring-company-warning/50 fill-company-warning hover:!text-inherit hover:!ring-company-warning/50 hover:bg-company-warning/10",
+    ghost: "text-inherit fill-company-warning hover:bg-company-warning/10",
   },
   error: {
-    accent: "var(--color-notploy-danger)",
+    accent: "var(--color-company-danger)",
     secondary:
-      "text-inherit ring-notploy-danger/50 fill-notploy-danger hover:!text-inherit hover:!ring-notploy-danger/50 hover:bg-notploy-danger/10",
-    ghost: "text-inherit fill-notploy-danger hover:bg-notploy-danger/10",
+      "text-inherit ring-company-danger/50 fill-company-danger hover:!text-inherit hover:!ring-company-danger/50 hover:bg-company-danger/10",
+    ghost: "text-inherit fill-company-danger hover:bg-company-danger/10",
   },
   secondary: {
-    accent: "var(--color-notploy-grey-26, #424242)",
+    accent: "var(--color-company-grey-26, #424242)",
     secondary:
-      "text-inherit ring-notploy-focus/20 fill-notploy-subtle hover:!text-inherit hover:!ring-notploy-focus/20 hover:bg-notploy-contrast/10",
-    ghost: "text-inherit fill-notploy-subtle hover:bg-notploy-contrast/10",
+      "text-inherit ring-company-focus/20 fill-company-subtle hover:!text-inherit hover:!ring-company-focus/20 hover:bg-company-contrast/10",
+    ghost: "text-inherit fill-company-subtle hover:bg-company-contrast/10",
   },
 };
 
 function bannerActionAccentVars(accent: string) {
   return {
-    "--notploy-button-emphasis-ring": `color-mix(in oklch, ${accent}, black 10%)`,
-    "--notploy-button-emphasis-bg": `color-mix(in oklch, ${accent}, white 30%)`,
-    "--notploy-button-emphasis-gradient-start": `color-mix(in oklch, ${accent}, white 15%)`,
-    "--notploy-button-emphasis-gradient-end": accent,
+    "--company-button-emphasis-ring": `color-mix(in oklch, ${accent}, black 10%)`,
+    "--company-button-emphasis-bg": `color-mix(in oklch, ${accent}, white 30%)`,
+    "--company-button-emphasis-gradient-start": `color-mix(in oklch, ${accent}, white 15%)`,
+    "--company-button-emphasis-gradient-end": accent,
   } satisfies CSSProperties & Record<`--${string}`, string>;
 }
 

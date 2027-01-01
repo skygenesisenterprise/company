@@ -270,7 +270,7 @@ export declare function loadSchemas(): Promise<SchemasModule>;
  * - Generates AI prompts describing available components
  *
  * @example
- * import { createKumoCatalog, initCatalog } from '@notploy/kumo/catalog';
+ * import { createKumoCatalog, initCatalog } from '@company/kumo/catalog';
  *
  * const catalog = createKumoCatalog({
  *   actions: {

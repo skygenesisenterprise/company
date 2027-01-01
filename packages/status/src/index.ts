@@ -1,5 +1,5 @@
 /**
- * `@notploy/status` — engine of the Notploy Status platform.
+ * `@company/status` — engine of the company Status platform.
  *
  * Responsibilities (see README.md for the full architecture):
  * - Status Core: domain types, validation contracts, state engine;
@@ -9,7 +9,7 @@
  *   Next.js status application mounts through a catch-all route.
  *
  * A separate status web interface can consume this package; the
- * platform has no dependency on Notploy Console and keeps serving the last
+ * platform has no dependency on company Console and keeps serving the last
  * known public state when the control plane (or its own storage) is down.
  */
 
@@ -24,7 +24,7 @@ export {
 export { loadConfig, type StatusConfig } from "./config";
 export {
 	type CatalogComponent,
-	NOTPLOY_STATUS_CATALOG,
+	company_STATUS_CATALOG,
 	type StatusCatalog,
 } from "./core/catalog";
 export * from "./core/dto";

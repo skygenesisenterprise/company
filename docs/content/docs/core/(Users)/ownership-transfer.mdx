@@ -1,17 +1,17 @@
 ---
 title: Ownership Transfer
-description: "Hand your Notploy instance and its organizations over to another user."
+description: "Hand your company instance and its organizations over to another user."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-When you host Notploy yourself, the instance has a single **instance owner**. It starts as the account created during setup, and only the instance owner can create organizations.
+When you host company yourself, the instance has a single **instance owner**. It starts as the account created during setup, and only the instance owner can create organizations.
 
 When the instance owner leaves, they can transfer ownership to another user. The new owner takes over the instance and every organization the previous owner owned.
 
 <Callout type="info">
-Ownership transfer is only available when you host Notploy yourself. Notploy Cloud works differently and isn't affected.
+Ownership transfer is only available when you host company yourself. company Cloud works differently and isn't affected.
 </Callout>
 
 ## Before you start
@@ -33,12 +33,12 @@ Select the new owner in the **New owner** list, which shows the members of all t
 </Step>
 <Step>
 
-Enter your password to confirm. Notploy creates the invitation and copies its link to your clipboard.
+Enter your password to confirm. company creates the invitation and copies its link to your clipboard.
 
 </Step>
 <Step>
 
-Send the link to the new owner. The link points to `/ownership-transfer` on your Notploy instance.
+Send the link to the new owner. The link points to `/ownership-transfer` on your company instance.
 
 </Step>
 </Steps>
@@ -59,13 +59,13 @@ The page shows which organizations will be transferred. Click **Accept Ownership
 
 ## What changes
 
-When the new owner accepts, Notploy applies all of these changes together. If any of them fails, nothing changes.
+When the new owner accepts, company applies all of these changes together. If any of them fails, nothing changes.
 
 - The new owner becomes the instance owner.
 - The new owner becomes the owner of every organization the previous owner owned, and is added to any of those organizations they weren't a member of.
 - The previous owner stays in those organizations as a **member**. The new owner can change their role and permissions like any other member's.
 - The previous owner's Git providers and pending invitations in those organizations move to the new owner. Deployments keep working even if the previous owner's account is deleted later.
-- The Notploy backups configured in **Settings → Web Server** move to the new owner.
+- The company backups configured in **Settings → Web Server** move to the new owner.
 - The enterprise license key, enterprise features and SSO trusted origins move to the new owner. If both accounts have a license key, a valid license is kept over an invalid one.
 
 The previous owner can't undo the transfer. The new owner can transfer it back.
@@ -76,7 +76,7 @@ API keys created by the previous owner keep working, but with member permissions
 
 ## Transfer from the command line
 
-If the instance owner is no longer available, or their account has no password, anyone with access to the server can transfer ownership from inside the Notploy container. The transfer applies immediately, without an invitation or a password, and makes the [same changes](#what-changes) as accepting an invitation.
+If the instance owner is no longer available, or their account has no password, anyone with access to the server can transfer ownership from inside the company container. The transfer applies immediately, without an invitation or a password, and makes the [same changes](#what-changes) as accepting an invitation.
 
 The new owner must have an account on the instance that isn't deactivated.
 
@@ -88,7 +88,7 @@ Log in to your VPS.
 </Step>
 <Step>
 
-Get the container ID of the Notploy container.
+Get the container ID of the company container.
 
 ```bash
 docker ps

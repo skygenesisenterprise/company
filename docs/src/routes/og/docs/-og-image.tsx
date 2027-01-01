@@ -1,7 +1,7 @@
 // Not a route (`-` prefix): the Open Graph card rendered by `og/docs/$.ts`.
 import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?inline";
 import { ImageResponse } from "takumi-js/response";
-import logoPng from "../../../../public/notploy.png?inline";
+import logoPng from "../../../../public/company.png?inline";
 
 const logoSrc = logoPng;
 
@@ -75,7 +75,7 @@ export function renderOGImage({
 			>
 				<div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
 					<img src={logoSrc} width={44} height={44} alt="" />
-					<span style={{ fontSize: "30px", fontWeight: 600 }}>Notploy</span>
+					<span style={{ fontSize: "30px", fontWeight: 600 }}>company</span>
 					<span style={{ fontSize: "30px", color: "#3a3a3a" }}>/</span>
 					<span
 						style={{
@@ -96,7 +96,7 @@ export function renderOGImage({
 						color: MUTED,
 					}}
 				>
-					docs.notploy.com
+					docs.company.com
 				</span>
 			</div>
 

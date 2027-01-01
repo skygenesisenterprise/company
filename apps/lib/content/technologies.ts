@@ -3,7 +3,7 @@ import type { TechnologyReference } from "@/lib/types/ecosystem";
 /**
  * Central technology catalogue for the "Works with" strip.
  * Only technologies with a local logo asset and verified support in the
- * repository are listed. A relationship describes how Notploy supports it.
+ * repository are listed. A relationship describes how company supports it.
  */
 export const technologies: TechnologyReference[] = [
 	{
@@ -86,7 +86,7 @@ export const technologies: TechnologyReference[] = [
 		logo: "/logos/mysql.svg",
 		category: "databases",
 		relationship: "deployable",
-		description: "Run MySQL on your Notploy servers.",
+		description: "Run MySQL on your company servers.",
 		destinationId: "databases",
 		enabled: true,
 	},
@@ -96,7 +96,7 @@ export const technologies: TechnologyReference[] = [
 		logo: "/logos/mariadb.svg",
 		category: "databases",
 		relationship: "deployable",
-		description: "Run MariaDB on your Notploy servers.",
+		description: "Run MariaDB on your company servers.",
 		destinationId: "databases",
 		enabled: true,
 	},

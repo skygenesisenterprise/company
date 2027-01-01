@@ -15,9 +15,9 @@ Application Authentication puts a Single Sign-On login gate in front of your dep
 
 Application Authentication is built on top of [oauth2-proxy](https://oauth2-proxy.github.io/oauth2-proxy/) and Traefik's `forwardAuth` middleware:
 
-1. Notploy deploys a dedicated `notploy-forward-auth` service (oauth2-proxy) on a server, configured with one of your OIDC providers.
+1. company deploys a dedicated `company-forward-auth` service (oauth2-proxy) on a server, configured with one of your OIDC providers.
 2. A shared **auth domain** (e.g. `auth.acme.com`) is registered in Traefik, pointing to that oauth2-proxy instance.
-3. On any application domain where you enable SSO protection, Notploy adds a `forwardAuth` middleware to that domain's Traefik router, pointing at the auth domain.
+3. On any application domain where you enable SSO protection, company adds a `forwardAuth` middleware to that domain's Traefik router, pointing at the auth domain.
 4. When a visitor requests the protected app, Traefik first checks with oauth2-proxy. If they're not authenticated, they are redirected to log in via your identity provider on the shared auth domain, then redirected back to the app once authenticated.
 
 This is deployed **per server**: one oauth2-proxy instance handles authentication for every protected application domain on that server. Individual applications "opt in" by enabling the toggle on their domain.
@@ -34,7 +34,7 @@ By default, any user who can authenticate against the configured identity provid
 ## Setting Up the Authentication Proxy
 
 1. Go to **Settings → SSO**.
-2. Under **Application authentication**, find the server you want to protect applications on (this can be a remote server or, if self-hosted, the local Notploy server) and click **Set up** (or **Configure** if it's already running).
+2. Under **Application authentication**, find the server you want to protect applications on (this can be a remote server or, if self-hosted, the local company server) and click **Set up** (or **Configure** if it's already running).
 3. In the **Auth proxy · \<server\>** dialog, set the **Auth domain** (e.g. `auth.acme.com`, or click the generator button to use an `sslip.io` domain), the **HTTPS** toggle, and the **Certificate** (**None**, **Let's Encrypt** or **Custom resolver**).
 4. Pick the OIDC provider under **Identity provider**.
 5. Register the **Callback URL** the dialog shows with your identity provider if it isn't already covered by your OIDC application configuration.
@@ -93,4 +93,4 @@ Every existing and future preview domain gets the forward-auth middleware, inclu
 ## Removing Protection
 
 - To stop protecting a single domain, toggle it off from the same **Domains** tab.
-- To tear down the authentication proxy for an entire server, go back to **Settings → SSO → Application authentication** and click the remove (trash) button for that server. This removes the `notploy-forward-auth` service, applications on that server will no longer be able to enable SSO protection until it's redeployed.
+- To tear down the authentication proxy for an entire server, go back to **Settings → SSO → Application authentication** and click the remove (trash) button for that server. This removes the `company-forward-auth` service, applications on that server will no longer be able to enable SSO protection until it's redeployed.

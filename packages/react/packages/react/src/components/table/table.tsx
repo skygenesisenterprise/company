@@ -19,11 +19,11 @@ export const KUMO_TABLE_VARIANTS = {
   variant: {
     default: {
       classes:
-        "even:bg-notploy-elevated [--notploy-table-row-bg:var(--color-notploy-base)] even:[--notploy-table-row-bg:var(--color-notploy-elevated)]",
+        "even:bg-company-elevated [--company-table-row-bg:var(--color-company-base)] even:[--company-table-row-bg:var(--color-company-elevated)]",
       description: "Default row variant",
     },
     selected: {
-      classes: "bg-notploy-tint [--notploy-table-row-bg:var(--color-notploy-tint)]",
+      classes: "bg-company-tint [--company-table-row-bg:var(--color-company-tint)]",
       description: "Selected row variant",
     },
   },
@@ -52,7 +52,7 @@ export type KumoTableStickyColumn = keyof typeof KUMO_TABLE_VARIANTS.sticky;
  *   - `z-2` — sticky header cells (`<th>`) so they sit above sticky body cells
  *
  * Header cells use `:has()` to detect if they're in a compact header (which has
- * `bg-notploy-elevated`) and adjust both the background and gradient fade colors.
+ * `bg-company-elevated`) and adjust both the background and gradient fade colors.
  */
 const stickyColumnClasses = (
   side: KumoTableStickyColumn,
@@ -70,25 +70,25 @@ const stickyColumnClasses = (
     // Body cells match their row, including striped and selected backgrounds
     const fade =
       side === "right"
-        ? "before:bg-gradient-to-r before:from-transparent before:to-(--notploy-table-row-bg)"
-        : "before:bg-gradient-to-l before:from-transparent before:to-(--notploy-table-row-bg)";
+        ? "before:bg-gradient-to-r before:from-transparent before:to-(--company-table-row-bg)"
+        : "before:bg-gradient-to-l before:from-transparent before:to-(--company-table-row-bg)";
     return cn(
       base,
       z,
-      "bg-(--notploy-table-row-bg)",
+      "bg-(--company-table-row-bg)",
       fadeBase,
       fadePosition,
       fade,
     );
   }
 
-  // Header cells: use notploy-base by default, notploy-elevated when in compact header
+  // Header cells: use company-base by default, company-elevated when in compact header
   // The compact header applies a data attribute we can target with :has()
-  const bg = "bg-notploy-base group-data-[compact]/header:bg-notploy-elevated";
+  const bg = "bg-company-base group-data-[compact]/header:bg-company-elevated";
   const fade =
     side === "right"
-      ? "before:bg-gradient-to-r before:from-transparent before:to-notploy-base group-data-[compact]/header:before:to-notploy-elevated"
-      : "before:bg-gradient-to-l before:from-transparent before:to-notploy-base group-data-[compact]/header:before:to-notploy-elevated";
+      ? "before:bg-gradient-to-r before:from-transparent before:to-company-base group-data-[compact]/header:before:to-company-elevated"
+      : "before:bg-gradient-to-l before:from-transparent before:to-company-base group-data-[compact]/header:before:to-company-elevated";
 
   return cn(base, z, bg, fadeBase, fadePosition, fade);
 };
@@ -142,9 +142,9 @@ const TableRoot = forwardRef<
       KUMO_TABLE_DEFAULT_VARIANTS.layout,
     ).classes,
     "[&_td]:p-3", // Cell padding
-    "[&_th]:border-b [&_th]:border-notploy-fill [&_th]:p-3 [&_th]:text-base [&_th]:font-semibold", // Header styles
-    "[&_th]:bg-notploy-base", // Header background color
-    "text-left text-base text-notploy-default",
+    "[&_th]:border-b [&_th]:border-company-fill [&_th]:p-3 [&_th]:text-base [&_th]:font-semibold", // Header styles
+    "[&_th]:bg-company-base", // Header background color
+    "text-left text-base text-company-default",
     props.className,
   );
 
@@ -166,7 +166,7 @@ const TableHeader = forwardRef<
   const isCompact = variant === "compact";
   const className = cn(
     "group/header",
-    isCompact && "text-xs text-notploy-strong [&_th]:bg-notploy-elevated [&_th]:py-2",
+    isCompact && "text-xs text-company-strong [&_th]:bg-company-elevated [&_th]:py-2",
     sticky && "[&_th]:sticky [&_th]:top-0 [&_th]:z-1",
     props.className,
   );
@@ -267,11 +267,11 @@ const TableResizeHandle = forwardRef<
         "flex items-center justify-center", // Center the handle
         "cursor-col-resize touch-none select-none", // Prevent selection and touch events
         "absolute top-0 right-0", // Position the handle
-        "m-0 bg-notploy-base p-0", // Override the stratus button styles
-        "focus-visible:ring-2 focus-visible:ring-notploy-brand", // Consistent keyboard focus styling
+        "m-0 bg-company-base p-0", // Override the stratus button styles
+        "focus-visible:ring-2 focus-visible:ring-company-brand", // Consistent keyboard focus styling
       )}
     >
-      <span className="h-5 w-[2px] rounded bg-notploy-hairline" />
+      <span className="h-5 w-[2px] rounded bg-company-hairline" />
     </button>
   );
 });

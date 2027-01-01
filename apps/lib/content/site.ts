@@ -10,48 +10,48 @@
  */
 
 
-const githubRepo = 'https://github.com/skygenesisenterprise/notploy'
+const githubRepo = 'https://github.com/skygenesisenterprise/company'
 
 export const links = {
 	docs: {
-		home: 'https://docs.notploy.com',
-		buildType: 'https://docs.notploy.com/docs/core/applications/build-type',
-		cloud: 'https://docs.notploy.com/docs/core/cloud',
-		api: 'https://docs.notploy.com/api',
-		tutorials: 'https://docs.notploy.com/tutorials',
-		support: 'https://docs.notploy.com/support',
-		differences: 'https://docs.notploy.com/docs/core/differences',
-		installation: 'https://docs.notploy.com/docs/core/installation',
-		core: 'https://docs.notploy.com/docs/core',
-		applications: 'https://docs.notploy.com/docs/core/applications',
-		environments: 'https://docs.notploy.com/docs/core/environments',
-		compose: 'https://docs.notploy.com/docs/core/docker-compose',
-		databases: 'https://docs.notploy.com/docs/core/databases',
-		remoteServers: 'https://docs.notploy.com/docs/core/remote-servers',
-		cluster: 'https://docs.notploy.com/docs/core/cluster',
-		docker: 'https://docs.notploy.com/docs/core/docker-dashboard',
-		registry: 'https://docs.notploy.com/docs/core/registry',
-		backups: 'https://docs.notploy.com/docs/core/backups',
-		domains: 'https://docs.notploy.com/docs/core/domains',
-		certificates: 'https://docs.notploy.com/docs/core/certificates',
-		networks: 'https://docs.notploy.com/docs/core/networks',
-		secrets: 'https://docs.notploy.com/docs/core/secrets-providers',
-		accessControl: 'https://docs.notploy.com/docs/core/enterprise/custom-roles',
-		auditLogs: 'https://docs.notploy.com/docs/core/enterprise/audit-logs',
-		monitoring: 'https://docs.notploy.com/docs/core/monitoring',
-		logs: 'https://docs.notploy.com/docs/core/logs-and-metrics',
-		notifications: 'https://docs.notploy.com/docs/core/notifications',
-		autoDeploy: 'https://docs.notploy.com/docs/core/auto-deploy',
-		deploymentOptions: 'https://docs.notploy.com/docs/core/deployment-options',
-		gitProviders: 'https://docs.notploy.com/docs/core/github',
-		cli: 'https://docs.notploy.com/docs/cli',
+		home: 'https://docs.company.com',
+		buildType: 'https://docs.company.com/docs/core/applications/build-type',
+		cloud: 'https://docs.company.com/docs/core/cloud',
+		api: 'https://docs.company.com/api',
+		tutorials: 'https://docs.company.com/tutorials',
+		support: 'https://docs.company.com/support',
+		differences: 'https://docs.company.com/docs/core/differences',
+		installation: 'https://docs.company.com/docs/core/installation',
+		core: 'https://docs.company.com/docs/core',
+		applications: 'https://docs.company.com/docs/core/applications',
+		environments: 'https://docs.company.com/docs/core/environments',
+		compose: 'https://docs.company.com/docs/core/docker-compose',
+		databases: 'https://docs.company.com/docs/core/databases',
+		remoteServers: 'https://docs.company.com/docs/core/remote-servers',
+		cluster: 'https://docs.company.com/docs/core/cluster',
+		docker: 'https://docs.company.com/docs/core/docker-dashboard',
+		registry: 'https://docs.company.com/docs/core/registry',
+		backups: 'https://docs.company.com/docs/core/backups',
+		domains: 'https://docs.company.com/docs/core/domains',
+		certificates: 'https://docs.company.com/docs/core/certificates',
+		networks: 'https://docs.company.com/docs/core/networks',
+		secrets: 'https://docs.company.com/docs/core/secrets-providers',
+		accessControl: 'https://docs.company.com/docs/core/enterprise/custom-roles',
+		auditLogs: 'https://docs.company.com/docs/core/enterprise/audit-logs',
+		monitoring: 'https://docs.company.com/docs/core/monitoring',
+		logs: 'https://docs.company.com/docs/core/logs-and-metrics',
+		notifications: 'https://docs.company.com/docs/core/notifications',
+		autoDeploy: 'https://docs.company.com/docs/core/auto-deploy',
+		deploymentOptions: 'https://docs.company.com/docs/core/deployment-options',
+		gitProviders: 'https://docs.company.com/docs/core/github',
+		cli: 'https://docs.company.com/docs/cli',
 	},
-	status: 'https://status.notploy.com',
-	console: 'https://dash.notploy.com',
-	app: 'https://app.notploy.com',
-	templates: 'https://templates.notploy.com',
+	status: 'https://status.company.com',
+	console: 'https://dash.company.com',
+	app: 'https://app.company.com',
+	templates: 'https://templates.company.com',
 	discord: 'https://discord.gg/GUkDugVh34',
-	blog: 'https://blog.notploy.com',
+	blog: 'https://blog.company.com',
 	github: githubRepo,
 	releases: `${githubRepo}/releases`,
 	issues: `${githubRepo}/issues`,
@@ -255,14 +255,14 @@ export const mainNav: NavGroup[] = [
 			{
 				title: 'Documentation',
 				links: [
-					{ href: '/developers/getting-started', label: 'Getting Started', description: 'Begin your journey with notploy' },
+					{ href: '/developers/getting-started', label: 'Getting Started', description: 'Begin your journey with company' },
 					{ href: links.docs.home, label: 'Product Guides', description: 'Comprehensive product documentation', external: true },
 					{ href: '/developers/documentation', label: 'Architecture Guides', description: 'Best practices and patterns' },
 					{ href: links.docs.tutorials, label: 'Tutorials', description: 'Step-by-step walkthroughs', external: true },
 				],
 			},
 			{
-				title: 'Build with notploy',
+				title: 'Build with company',
 				links: [
 					{ href: links.docs.api, label: 'API Reference', description: 'Complete API documentation', external: true },
 					{ href: '/developers/sdks', label: 'SDKs', description: 'Language-specific libraries' },
@@ -313,7 +313,7 @@ export const mainNav: NavGroup[] = [
 					},
 					{
 						href: '/resources',
-						label: 'notploy Radar',
+						label: 'company Radar',
 						description: 'Internet traffic and security trends',
 					},
 				],
@@ -330,7 +330,7 @@ export const mainNav: NavGroup[] = [
 					{
 						href: links.docs.api,
 						label: 'API Reference',
-						description: 'notploy API documentation',
+						description: 'company API documentation',
 						external: true,
 					},
 					{
@@ -368,7 +368,7 @@ export const mainNav: NavGroup[] = [
 		href: '/company',
 		columns: [
 			{
-				title: 'About notploy',
+				title: 'About company',
 				links: [
 					{ href: '/company/about', label: 'About Us', description: 'Who we are and what we do' },
 					{ href: '/company/mission', label: 'Our Mission', description: 'Our purpose and values' },
@@ -399,7 +399,7 @@ export const mainNav: NavGroup[] = [
 			{
 				title: 'Work with us',
 				links: [
-					{ href: '/company/partners', label: 'Partners', description: 'Partner with notploy' },
+					{ href: '/company/partners', label: 'Partners', description: 'Partner with company' },
 					{ href: '/company/careers', label: 'Careers', description: 'Join our team' },
 					{ href: '/company/newsroom', label: 'Newsroom', description: 'Latest news and announcements' },
 					{ href: '/company/contact', label: 'Contact', description: 'Get in touch' },
@@ -452,7 +452,7 @@ export const footerSections: { title: string; links: NavLink[] }[] = [
 		links: [
 			{ href: '/solutions/ai-research', label: 'Project Galileo' },
 			{ href: '/solutions/small-business', label: 'Athenian Project' },
-			{ href: '/solutions/enterprise', label: 'notploy for Campaigns' },
+			{ href: '/solutions/enterprise', label: 'company for Campaigns' },
 			{ href: '/solutions/startups', label: 'Project Fairshot' },
 			{ href: '/company/about', label: 'Impact' },
 		],
@@ -461,7 +461,7 @@ export const footerSections: { title: string; links: NavLink[] }[] = [
 		title: 'Resources',
 		links: [
 			{ href: '/resources/blog', label: 'App Innovation report' },
-			{ href: '/resources', label: 'notploy Radar' },
+			{ href: '/resources', label: 'company Radar' },
 			{ href: '/resources', label: 'Case studies' },
 			{ href: links.status, label: 'Status', external: true },
 			{ href: '/resources/support', label: 'Support' },
@@ -515,10 +515,10 @@ export const footerSections: { title: string; links: NavLink[] }[] = [
 ];
 
 export const organisation = {
-	name: 'notploy',
+	name: 'company',
 	legalName: 'Sky Genesis Enterprise',
 	positioning: 'European Integrated Cloud Infrastructure',
 	supporting: 'European roots. Global ambitions.',
 	description:
-		'notploy is a European integrated cloud infrastructure provider building compute, storage, networking, developer and security services on owned and partner infrastructure.',
+		'company is a European integrated cloud infrastructure provider building compute, storage, networking, developer and security services on owned and partner infrastructure.',
 } as const

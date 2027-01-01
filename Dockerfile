@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
 
-# Notploy website (web/apps/website) — prod (`runner`) and dev (`dev`) images.
+# company website (web/apps/website) — prod (`runner`) and dev (`dev`) images.
 # Build context: repository root.
 #
 # Stack: Next.js (App Router), standalone output.
 #
-#   docker build -f web/apps/website/Dockerfile --target runner -t notploy-website .
-#   docker run --rm -p 3000:80 notploy-website
+#   docker build -f web/apps/website/Dockerfile --target runner -t company-website .
+#   docker run --rm -p 3000:80 company-website
 #   make docker-up website    # --profile prod, target runner
 #   make docker-dev website   # --profile dev,  target dev (hot reload)
 
@@ -25,14 +25,14 @@ FROM base AS deps
 # Workspace manifests (needed for a frozen, workspace-aware install).
 COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
 COPY web/apps/website/package.json ./web/apps/website/package.json
-# @notploy/react is a workspace dependency of the website.
+# @company/react is a workspace dependency of the website.
 COPY packages/react/packages/react/package.json ./packages/react/packages/react/package.json
 
 # --ignore-scripts: workspace packages are built from source in the builder
 # stage, after source files are copied. Native binaries (sharp, swc) come from
 # prebuilt optional dependencies and do not need lifecycle scripts.
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
-    pnpm install --frozen-lockfile --filter=@notploy/website... --ignore-scripts
+    pnpm install --frozen-lockfile --filter=@company/website... --ignore-scripts
 
 # ---------------------------------------------------------------------------
 # Build (Next.js standalone output)
@@ -56,18 +56,18 @@ ENV NEXT_OUTPUT=standalone
 # Public build-time envs (inlined by Next.js when present).
 ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_OPENPANEL_CLIENT_ID
-ARG NEXT_PUBLIC_NOTPLOY_TRAFFIC_ENDPOINT
-ARG NEXT_PUBLIC_NOTPLOY_TRAFFIC_KEY
+ARG NEXT_PUBLIC_company_TRAFFIC_ENDPOINT
+ARG NEXT_PUBLIC_company_TRAFFIC_KEY
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_OPENPANEL_CLIENT_ID=$NEXT_PUBLIC_OPENPANEL_CLIENT_ID
-ENV NEXT_PUBLIC_NOTPLOY_TRAFFIC_ENDPOINT=$NEXT_PUBLIC_NOTPLOY_TRAFFIC_ENDPOINT
-ENV NEXT_PUBLIC_NOTPLOY_TRAFFIC_KEY=$NEXT_PUBLIC_NOTPLOY_TRAFFIC_KEY
+ENV NEXT_PUBLIC_company_TRAFFIC_ENDPOINT=$NEXT_PUBLIC_company_TRAFFIC_ENDPOINT
+ENV NEXT_PUBLIC_company_TRAFFIC_KEY=$NEXT_PUBLIC_company_TRAFFIC_KEY
 
-# The website imports @notploy/react, whose dist/ is gitignored and excluded from
+# The website imports @company/react, whose dist/ is gitignored and excluded from
 # the build context. Build its CSS and JS from source first.
-RUN pnpm --filter=@notploy/react exec sh -c "tsx scripts/css-build.ts && node scripts/run-pack.mjs"
+RUN pnpm --filter=@company/react exec sh -c "tsx scripts/css-build.ts && node scripts/run-pack.mjs"
 # Next.js standalone build: emits web/apps/website/.next/standalone/
-RUN pnpm --filter=@notploy/website run build
+RUN pnpm --filter=@company/website run build
 
 # ---------------------------------------------------------------------------
 # Development (Next.js dev server, hot reload through Compose bind mounts)
@@ -88,15 +88,15 @@ COPY web/apps/website ./web/apps/website
 # Public build-time envs (inlined by Next.js when present).
 ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_OPENPANEL_CLIENT_ID
-ARG NEXT_PUBLIC_NOTPLOY_TRAFFIC_ENDPOINT
-ARG NEXT_PUBLIC_NOTPLOY_TRAFFIC_KEY
+ARG NEXT_PUBLIC_company_TRAFFIC_ENDPOINT
+ARG NEXT_PUBLIC_company_TRAFFIC_KEY
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_OPENPANEL_CLIENT_ID=$NEXT_PUBLIC_OPENPANEL_CLIENT_ID
-ENV NEXT_PUBLIC_NOTPLOY_TRAFFIC_ENDPOINT=$NEXT_PUBLIC_NOTPLOY_TRAFFIC_ENDPOINT
-ENV NEXT_PUBLIC_NOTPLOY_TRAFFIC_KEY=$NEXT_PUBLIC_NOTPLOY_TRAFFIC_KEY
+ENV NEXT_PUBLIC_company_TRAFFIC_ENDPOINT=$NEXT_PUBLIC_company_TRAFFIC_ENDPOINT
+ENV NEXT_PUBLIC_company_TRAFFIC_KEY=$NEXT_PUBLIC_company_TRAFFIC_KEY
 
-# @notploy/react's dist/ is gitignored and excluded from the build context.
-RUN pnpm --filter=@notploy/react exec sh -c "tsx scripts/css-build.ts && node scripts/run-pack.mjs"
+# @company/react's dist/ is gitignored and excluded from the build context.
+RUN pnpm --filter=@company/react exec sh -c "tsx scripts/css-build.ts && node scripts/run-pack.mjs"
 
 WORKDIR /usr/src/app/web/apps/website
 EXPOSE 3000
@@ -104,7 +104,7 @@ ENV NODE_ENV=development
 ENV WEBSITE_MODE=development
 ENV NEXT_TELEMETRY_DISABLED=1
 
-CMD ["sh", "-c", "pnpm --filter=@notploy/website exec next dev --hostname 0.0.0.0 --port ${PORT:-3000}"]
+CMD ["sh", "-c", "pnpm --filter=@company/website exec next dev --hostname 0.0.0.0 --port ${PORT:-3000}"]
 
 # ---------------------------------------------------------------------------
 # Runtime (Next.js standalone server + nginx + supervisor)

@@ -1,16 +1,16 @@
 ---
 title: Authentication
-description: Create an API key and send it with x-api-key in @notploy/sdk.
+description: Create an API key and send it with x-api-key in @company/sdk.
 ---
 
-The Notploy API authenticates requests with an API key sent in the `x-api-key` header. The SDK does not have a separate login flow.
+The company API authenticates requests with an API key sent in the `x-api-key` header. The SDK does not have a separate login flow.
 
 ## Create an API key
 
-1. Sign in to your Notploy instance.
+1. Sign in to your company instance.
 2. Open **Profile** and find the **API keys** section.
 3. Select **Add API key**, give it a name and choose its permissions.
-4. Copy the key when it is shown. Notploy shows it only once.
+4. Copy the key when it is shown. company shows it only once.
 
 Owners and admins can always create API keys. Other members need the `api` read permission. For the permission model, see [API keys and permissions](/docs/api/permissions).
 
@@ -19,12 +19,12 @@ Owners and admins can always create API keys. Other members need the `api` read 
 Use `client.setConfig()` once for the singleton client:
 
 ```ts
-import { client } from "@notploy/sdk";
+import { client } from "@company/sdk";
 
 client.setConfig({
-  baseUrl: "https://notploy.example.com/api",
+  baseUrl: "https://company.example.com/api",
   headers: {
-    "x-api-key": process.env.NOTPLOY_API_KEY ?? "",
+    "x-api-key": process.env.company_API_KEY ?? "",
   },
 });
 ```
@@ -32,11 +32,11 @@ client.setConfig({
 Or pass the header to a dedicated client:
 
 ```ts
-import { createClient } from "@notploy/sdk";
+import { createClient } from "@company/sdk";
 
 const client = createClient({
-  baseUrl: "https://notploy.example.com/api",
-  headers: { "x-api-key": process.env.NOTPLOY_API_KEY ?? "" },
+  baseUrl: "https://company.example.com/api",
+  headers: { "x-api-key": process.env.company_API_KEY ?? "" },
 });
 ```
 

@@ -168,7 +168,7 @@ export function NotificationsDemo() {
 			</div>
 			<div className="mt-4 grid gap-2">
 				<DemoField label="Event" value={event.label} />
-				<DemoField label="Route" value={`Notploy event → ${provider === "email" ? "email provider" : provider === "chat" ? "chat provider" : "HTTP webhook"}`} />
+				<DemoField label="Route" value={`company event → ${provider === "email" ? "email provider" : provider === "chat" ? "chat provider" : "HTTP webhook"}`} />
 				<DemoField label="Preview message" value={event.message} />
 			</div>
 			<p className="mt-3 text-[11px] text-muted-foreground">

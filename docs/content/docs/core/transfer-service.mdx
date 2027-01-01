@@ -20,11 +20,11 @@ The transfer copies the data directly between the two servers over SSH — no S3
 ## Transferring a Service
 
 1. Open the service and click the **Transfer to another server** button in the service header.
-2. Select the **Target server**. Only servers you have access to are listed. On self-hosted instances the Notploy server itself can also be the target.
+2. Select the **Target server**. Only servers you have access to are listed. On self-hosted instances the company server itself can also be the target.
 3. Optionally enable **Remove volumes from the source server after the transfer**.
 4. Confirm. A log drawer shows each step as it runs.
 
-Notploy then stops the service on the source server, copies the volumes and bind mounts, switches the service to the target server and deploys it there.
+company then stops the service on the source server, copies the volumes and bind mounts, switches the service to the target server and deploys it there.
 
 <Callout type="warn">
   The service is stopped while its data is copied, so plan for downtime proportional to the size of the volumes.

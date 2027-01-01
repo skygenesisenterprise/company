@@ -22,7 +22,7 @@ const PIPELINE: GraphNode[] = [
 	{ id: "git", name: "GitHub Repository", technology: "main · aether-office", kind: "pipeline" },
 	{ id: "build", name: "Build Pipeline", technology: "Nixpacks / Dockerfile", kind: "pipeline" },
 	{ id: "image", name: "Container Image", technology: "registry", kind: "pipeline" },
-	{ id: "notploy", name: "Notploy Deployment", technology: "control plane", kind: "pipeline" },
+	{ id: "company", name: "company Deployment", technology: "control plane", kind: "pipeline" },
 	{ id: "host", name: "Docker Host", technology: "production-01", kind: "pipeline" },
 ];
 
@@ -117,8 +117,8 @@ export function InfrastructureGraph({
 	const edges: { from: string; to: string; tone: "deploy" | "traffic" }[] = [
 		{ from: "git", to: "build", tone: "deploy" },
 		{ from: "build", to: "image", tone: "deploy" },
-		{ from: "image", to: "notploy", tone: "deploy" },
-		{ from: "notploy", to: "host", tone: "deploy" },
+		{ from: "image", to: "company", tone: "deploy" },
+		{ from: "company", to: "host", tone: "deploy" },
 		{ from: "traffic", to: "traefik", tone: "traffic" },
 		{ from: "traefik", to: "aether-web", tone: "traffic" },
 	];
@@ -217,7 +217,7 @@ export function InfrastructureGraph({
 
 				<div className="flex flex-col gap-3 p-4 lg:hidden">
 					<div className="flex flex-wrap gap-1.5">
-						{["GitHub", "Build", "Container image", "Notploy", "Docker host"].map(
+						{["GitHub", "Build", "Container image", "company", "Docker host"].map(
 							(label, index) => (
 								<span
 									key={label}

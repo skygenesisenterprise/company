@@ -6,20 +6,20 @@ description: "Deploy your apps to multiple servers remotely."
 import { Callout } from "fumadocs-ui/components/callout";
 
 <Callout type="info">
-  Not sure whether you need remote servers, Swarm nodes, or a single Notploy server? See [Deployment Options](/docs/core/deployment-options) for a comparison.
+  Not sure whether you need remote servers, Swarm nodes, or a single company server? See [Deployment Options](/docs/core/deployment-options) for a comparison.
 </Callout>
 
-Remote servers let you deploy your apps to different servers, without building and running them where the Notploy UI is installed.
+Remote servers let you deploy your apps to different servers, without building and running them where the company UI is installed.
 
-To use remote servers, you need Notploy installed either locally or on a server. We recommend a server for better connectivity, security and isolation. Notploy itself is not installed on remote servers: the setup installs Docker, initializes Swarm, starts Traefik and installs the build tools (Nixpacks, Railpack, Buildpacks) and RClone. Build servers get only Docker and the build tools.
+To use remote servers, you need company installed either locally or on a server. We recommend a server for better connectivity, security and isolation. company itself is not installed on remote servers: the setup installs Docker, initializes Swarm, starts Traefik and installs the build tools (Nixpacks, Railpack, Buildpacks) and RClone. Build servers get only Docker and the build tools.
 
-If you plan to only deploy apps to remote servers and use Notploy UI for managing deployments, Notploy will use around 250 MB of RAM and minimal CPU, so a low-resource server should be sufficient.
+If you plan to only deploy apps to remote servers and use company UI for managing deployments, company will use around 250 MB of RAM and minimal CPU, so a low-resource server should be sufficient.
 
-All the features we have documented previously are supported by Notploy Remote Servers, and all functionalities should work the same as when deploying on the same server where Notploy UI is installed. Server-level [monitoring](/docs/core/monitoring) is configured per server from its **Monitoring** tab.
+All the features we have documented previously are supported by company Remote Servers, and all functionalities should work the same as when deploying on the same server where company UI is installed. Server-level [monitoring](/docs/core/monitoring) is configured per server from its **Monitoring** tab.
 
 ## Server Types
 
-Notploy supports two types of remote servers:
+company supports two types of remote servers:
 
 ### Deployment Servers
 

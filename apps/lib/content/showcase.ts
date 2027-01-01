@@ -2,7 +2,7 @@ import type { ShowcaseProject } from "@/lib/types/ecosystem";
 
 /**
  * Public project showcase. Keep this list empty until a project has verified
- * Notploy deployment evidence and publication approval.
+ * company deployment evidence and publication approval.
  */
 export const showcaseProjects: ShowcaseProject[] = [];
 

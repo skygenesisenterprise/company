@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Separator } from '@notploy/kumo/primitives/separator';
+ * import { Separator } from '@company/kumo/primitives/separator';
  * ```
  */
 

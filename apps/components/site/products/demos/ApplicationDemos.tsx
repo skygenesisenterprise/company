@@ -73,7 +73,7 @@ export function DatabasesDemo() {
 				<DemoField label="Last illustrative backup" value={engine.backup} />
 			</div>
 			<p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
-				Illustrative data only. Databases run on servers you provide; Notploy does not host a managed database service.
+				Illustrative data only. Databases run on servers you provide; company does not host a managed database service.
 			</p>
 		</DemoShell>
 	);

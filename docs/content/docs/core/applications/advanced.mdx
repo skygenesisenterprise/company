@@ -21,7 +21,7 @@ The **Build server** card is in the **Build** section. You can configure your ap
 
 When you enable a custom build server:
 
-1. **Build Phase**: Notploy connects to your build server via SSH, clones your repository, and builds the Docker image on the build server
+1. **Build Phase**: company connects to your build server via SSH, clones your repository, and builds the Docker image on the build server
 2. **Push Phase**: The built image is pushed to your configured Docker registry
 3. **Deploy Phase**: Your deployment server(s) pull the image from the registry and deploy it
 
@@ -30,7 +30,7 @@ When you enable a custom build server:
 </Callout>
 
 <Callout type="warn">
-  **Required Configuration**: When using a build server, you must configure a Docker registry in your Notploy settings. The built image needs to be stored in a registry that's accessible to your deployment servers. See [Docker Registry](/docs/core/registry) for configuration details.
+  **Required Configuration**: When using a build server, you must configure a Docker registry in your company settings. The built image needs to be stored in a registry that's accessible to your deployment servers. See [Docker Registry](/docs/core/registry) for configuration details.
 </Callout>
 
 **For complete setup instructions, configuration details, and best practices, please read the comprehensive [Build Server guide](/docs/core/remote-servers/build-server).**
@@ -61,7 +61,7 @@ Always click 'Redeploy' after modifying the Swarm settings to apply the changes.
 
 Below the replicas and registry, the **Swarm** card lists the Docker Swarm settings. Each row shows **Default** or **Custom**. Click a row to open its form. Changes apply on the next deploy.
 
-All durations in these forms are entered in **seconds** (decimals are allowed). Notploy converts them to the nanoseconds the Docker API expects.
+All durations in these forms are entered in **seconds** (decimals are allowed). company converts them to the nanoseconds the Docker API expects.
 
 #### Health check
 
@@ -162,7 +162,7 @@ The **Resources** card is in the **Deploy** section. It has a **Limit** and a **
 
 #### Memory
 
-Memory is entered in **MB**. Notploy converts the value to the bytes the Docker API expects.
+Memory is entered in **MB**. company converts the value to the bytes the Docker API expects.
 
 - **Limit**: The maximum amount of memory the container can use. If the container tries to use more memory than this limit, it will be killed by the Docker daemon. For example `1024` limits the container to 1 GB.
 - **Reservation**: The minimum amount of memory guaranteed to the container. Docker will try to ensure this amount is always available, but the container can use more if available. For example `256` reserves 256 MB.
@@ -173,7 +173,7 @@ Memory is entered in **MB**. Notploy converts the value to the bytes the Docker 
 
 #### CPU
 
-CPU is entered in **CPUs** (cores), and decimals are allowed. Notploy converts the value to the nanoCPUs the Docker API expects (1 CPU = `1000000000` nanoCPUs).
+CPU is entered in **CPUs** (cores), and decimals are allowed. company converts the value to the nanoCPUs the Docker API expects (1 CPU = `1000000000` nanoCPUs).
 
 - **Limit**: The maximum number of CPU cores the container can use. This is a hard limit enforced by the Docker daemon. For example `2` or `0.5`.
 - **Reservation**: The minimum number of CPU cores reserved for the container. Docker will try to ensure this amount is always available. For example `0.25`.
@@ -191,7 +191,7 @@ Click **Shared memory & ulimits** to show more options:
 
 #### Docker API Reference
 
-When Notploy communicates with the Docker API, the converted values are sent in the service specification:
+When company communicates with the Docker API, the converted values are sent in the service specification:
 
 ```json
 {
@@ -210,7 +210,7 @@ When Notploy communicates with the Docker API, the converted values are sent in 
 }
 ```
 
-This JSON is what Notploy sends when you enter:
+This JSON is what company sends when you enter:
 - **CPU Limit**: `2` (2000000000 nanoCPUs)
 - **Memory Limit**: `1024` MB (1073741824 bytes)
 - **CPU Reservation**: `1` (1000000000 nanoCPUs)
@@ -247,9 +247,9 @@ Configure persistent storage for your application to ensure data remains intact 
 2. **File Path**: The name of the file.
 3. **Mount Path**: Path in the container where the file is placed. **The path must also contain the filename.**
 
-File mounts are a Notploy feature. When you create a file mount, Notploy stores the file in a folder called `files` inside your project directory. This file is created once when you set up the file mount and persists across deployments.
+File mounts are a company feature. When you create a file mount, company stores the file in a folder called `files` inside your project directory. This file is created once when you set up the file mount and persists across deployments.
 
-Your application can also write to a mounted file, for example to save its settings. When you open a file mount to edit it, Notploy reads the current file from the server (over SSH for remote servers), so those changes show up in the editor. If the file is missing or can't be read, the editor shows the content stored in Notploy instead.
+Your application can also write to a mounted file, for example to save its settings. When you open a file mount to edit it, company reads the current file from the server (over SSH for remote servers), so those changes show up in the editor. If the file is missing or can't be read, the editor shows the content stored in company instead.
 
 If the file changes on the server after you open the editor, saving is refused so your edit doesn't overwrite those changes. Reopen the editor to load the latest version, then make your edit again.
 

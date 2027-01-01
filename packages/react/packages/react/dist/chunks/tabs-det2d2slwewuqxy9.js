@@ -46,12 +46,12 @@ function Tabs({ tabs, value, selectedValue, onValueChange, activateOnFocus, clas
 	const bindDrag = useHorizontalDragScroll(listRef, isOverflowing);
 	return /* @__PURE__ */ jsxs(TabsRoot, {
 		...rootProps,
-		className: cn("relative isolate min-w-0 font-medium", isSegmented && (isSm ? "rounded-md" : "rounded-lg") + " ring ring-notploy-hairline/70", className),
+		className: cn("relative isolate min-w-0 font-medium", isSegmented && (isSm ? "rounded-md" : "rounded-lg") + " ring ring-company-hairline/70", className),
 		onValueChange: (nextValue) => {
 			onValueChange?.(String(nextValue));
 		},
 		children: [
-			isSegmented && /* @__PURE__ */ jsx("div", { className: cn("absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 rounded-lg bg-notploy-recessed", isSm ? "h-6.5" : "h-9") }),
+			isSegmented && /* @__PURE__ */ jsx("div", { className: cn("absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 rounded-lg bg-company-recessed", isSm ? "h-6.5" : "h-9") }),
 			/* @__PURE__ */ jsxs(TabsList, {
 				ref: listRef,
 				activateOnFocus,
@@ -59,10 +59,10 @@ function Tabs({ tabs, value, selectedValue, onValueChange, activateOnFocus, clas
 				"data-overflow-start": canScrollStart ? "" : void 0,
 				"data-overflow-end": canScrollEnd ? "" : void 0,
 				...bindDrag(),
-				className: cn("notploy-tabs-list relative flex min-w-0 shrink scroll-px-(--scroll-fade-width) items-stretch overflow-x-auto overflow-y-hidden [--scroll-fade-width:3rem]", isSegmented && "rounded-lg bg-notploy-recessed px-0.5", isSegmented && (isSm ? "h-6.5 rounded-md" : "h-9"), isOverflowing && "cursor-grab active:cursor-grabbing", isUnderline && "gap-4 border-b border-notploy-hairline pb-2", isUnderline && (isSm ? "h-6.5" : "h-7.5"), listClassName),
+				className: cn("company-tabs-list relative flex min-w-0 shrink scroll-px-(--scroll-fade-width) items-stretch overflow-x-auto overflow-y-hidden [--scroll-fade-width:3rem]", isSegmented && "rounded-lg bg-company-recessed px-0.5", isSegmented && (isSm ? "h-6.5 rounded-md" : "h-9"), isOverflowing && "cursor-grab active:cursor-grabbing", isUnderline && "gap-4 border-b border-company-hairline pb-2", isUnderline && (isSm ? "h-6.5" : "h-7.5"), listClassName),
 				children: [items.map((tab) => /* @__PURE__ */ jsx(TabsTab, {
-					"data-notploy-component": "Tabs",
-					"data-notploy-part": "tab",
+					"data-company-component": "Tabs",
+					"data-company-part": "tab",
 					value: tab.value,
 					render: tab.render,
 					nativeButton: tab.nativeButton,
@@ -73,11 +73,11 @@ function Tabs({ tabs, value, selectedValue, onValueChange, activateOnFocus, clas
 							inline: "nearest"
 						});
 					},
-					className: cn("relative z-2 flex items-center rounded bg-transparent whitespace-nowrap focus:ring-notploy-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand", "forced-colors:focus-visible:-outline-offset-2", isOverflowing ? "cursor-grab active:cursor-grabbing" : "cursor-pointer", isSm ? "text-xs" : "text-base", isSegmented && "my-0.5 text-notploy-subtle hover:text-notploy-default focus-visible:ring-inset aria-selected:text-notploy-default", isSegmented && (isSm ? "rounded-sm px-2" : "rounded-md px-2.5"), isUnderline && "text-notploy-subtle hover:bg-notploy-tint hover:text-notploy-default aria-selected:font-medium aria-selected:text-notploy-default aria-selected:hover:bg-notploy-tint", isUnderline && (isSm ? "px-1.5 py-2.5" : "px-2 py-3"), tab.className),
+					className: cn("relative z-2 flex items-center rounded bg-transparent whitespace-nowrap focus:ring-company-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand", "forced-colors:focus-visible:-outline-offset-2", isOverflowing ? "cursor-grab active:cursor-grabbing" : "cursor-pointer", isSm ? "text-xs" : "text-base", isSegmented && "my-0.5 text-company-subtle hover:text-company-default focus-visible:ring-inset aria-selected:text-company-default", isSegmented && (isSm ? "rounded-sm px-2" : "rounded-md px-2.5"), isUnderline && "text-company-subtle hover:bg-company-tint hover:text-company-default aria-selected:font-medium aria-selected:text-company-default aria-selected:hover:bg-company-tint", isUnderline && (isSm ? "px-1.5 py-2.5" : "px-2 py-3"), tab.className),
 					children: tab.label
 				}, tab.value)), /* @__PURE__ */ jsx(TabsIndicator, { render: (props) => /* @__PURE__ */ jsx("div", {
 					...props,
-					className: cn("absolute left-0 z-1", "w-(--active-tab-width) translate-x-(--active-tab-left) transition-all duration-200", isSegmented && cn("top-(--active-tab-top) h-(--active-tab-height) bg-notploy-base shadow-sm ring ring-notploy-line", isSm ? "rounded" : "rounded-md"), isUnderline && "bottom-0 h-0.5 bg-notploy-brand", indicatorClassName)
+					className: cn("absolute left-0 z-1", "w-(--active-tab-width) translate-x-(--active-tab-left) transition-all duration-200", isSegmented && cn("top-(--active-tab-top) h-(--active-tab-height) bg-company-base shadow-sm ring ring-company-line", isSm ? "rounded" : "rounded-md"), isUnderline && "bottom-0 h-0.5 bg-company-brand", indicatorClassName)
 				}) })]
 			}),
 			isSegmented && /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx(TabsOverflowControl, {
@@ -103,16 +103,16 @@ function TabsOverflowControl({ side, visible, variant, size, label, onClick }) {
 	const isSegmented = variant === "segmented";
 	return /* @__PURE__ */ jsx("button", {
 		type: "button",
-		"data-notploy-component": "Tabs",
-		"data-notploy-part": "overflow-control",
+		"data-company-component": "Tabs",
+		"data-company-part": "overflow-control",
 		"data-side": side,
 		"aria-label": label,
 		"aria-hidden": !visible,
 		tabIndex: visible ? 0 : -1,
 		onClick,
-		className: cn("absolute inset-y-0 z-3 flex items-center border-0 bg-transparent p-0 transition-opacity duration-150 focus:outline-hidden focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-notploy-brand", isStart ? "left-0 justify-start bg-linear-to-r" : "right-0 justify-end bg-linear-to-l", visible ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0", isSegmented ? "from-notploy-recessed via-notploy-recessed/95 to-transparent" : "from-notploy-base via-notploy-base/95 to-transparent", isSegmented && (size === "sm" ? "w-8 rounded-md" : "w-10 rounded-lg"), !isSegmented && "w-8"),
+		className: cn("absolute inset-y-0 z-3 flex items-center border-0 bg-transparent p-0 transition-opacity duration-150 focus:outline-hidden focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-company-brand", isStart ? "left-0 justify-start bg-linear-to-r" : "right-0 justify-end bg-linear-to-l", visible ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0", isSegmented ? "from-company-recessed via-company-recessed/95 to-transparent" : "from-company-base via-company-base/95 to-transparent", isSegmented && (size === "sm" ? "w-8 rounded-md" : "w-10 rounded-lg"), !isSegmented && "w-8"),
 		children: /* @__PURE__ */ jsx("span", {
-			className: cn("flex items-center justify-center text-notploy-subtle transition-colors hover:text-notploy-default", size === "sm" ? "size-5" : "size-6", isSegmented ? size === "sm" ? "rounded-sm" : "rounded-md" : "rounded", isStart ? "ml-1" : "mr-1"),
+			className: cn("flex items-center justify-center text-company-subtle transition-colors hover:text-company-default", size === "sm" ? "size-5" : "size-6", isSegmented ? size === "sm" ? "rounded-sm" : "rounded-md" : "rounded", isStart ? "ml-1" : "mr-1"),
 			children: /* @__PURE__ */ jsx("svg", {
 				viewBox: "0 0 16 16",
 				fill: "none",
@@ -132,7 +132,7 @@ function TabsOverflowControl({ side, visible, variant, size, label, onClick }) {
 function scrollTabs(ref, direction) {
 	const el = ref.current;
 	if (!el) return;
-	const tabEls = Array.from(el.querySelectorAll("[data-notploy-part=\"tab\"]"));
+	const tabEls = Array.from(el.querySelectorAll("[data-company-part=\"tab\"]"));
 	const distance = getTabsScrollSize(el.clientWidth, tabEls);
 	el.scrollBy({
 		left: direction === "start" ? -distance : distance,

@@ -82,8 +82,8 @@ export default async function DeveloperDetailPage({ params }: PageProps) {
 				</div>
 			</Section>
 			<CtaBand
-				title="Start with Notploy"
-				description="Install Notploy on your own server or discover the hosted Cloud experience."
+				title="Start with company"
+				description="Install company on your own server or discover the hosted Cloud experience."
 				primary={{ href: "/get-started", label: "Get started" }}
 				secondary={{ href: "/developers", label: "Developer Hub" }}
 			/>

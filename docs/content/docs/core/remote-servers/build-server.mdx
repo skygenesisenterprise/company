@@ -13,7 +13,7 @@ Build servers allow you to separate the build process from your deployment serve
 
 ## Overview
 
-A **Build Server** is a remote server dedicated to building and compiling your applications. Instead of building your application on the deployment server, Notploy will:
+A **Build Server** is a remote server dedicated to building and compiling your applications. Instead of building your application on the deployment server, company will:
 
 1. Connect to the build server
 2. Clone your repository and build your application
@@ -31,10 +31,10 @@ This approach offers several benefits:
 
 Before setting up a build server, ensure you have:
 
-1. A Notploy instance running
+1. A company instance running
 2. A remote server for builds (VPS, cloud instance, or dedicated server)
 3. SSH access to the build server
-4. Docker installed on the build server (or use Notploy's automatic setup)
+4. Docker installed on the build server (or use company's automatic setup)
 5. A Docker registry to store your built images (Docker Hub, GitHub Container Registry, etc.)
 
 <Callout type="info">
@@ -93,13 +93,13 @@ Set both back to **None** to build on the deployment server again.
 When you deploy an application with a custom build server:
 
 1. **Build Phase**:
-   - Notploy connects to your build server via SSH
+   - company connects to your build server via SSH
    - Clones your repository on the build server
    - Builds the Docker image on the build server
    - Pushes the image to your configured registry
 
 2. **Deploy Phase**:
-   - Notploy connects to your deployment server(s)
+   - company connects to your deployment server(s)
    - Pulls the built image from the registry
    - Deploys the container on your deployment server(s)
 

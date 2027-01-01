@@ -8,7 +8,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMetadata({
 	title: "Resources",
 	description:
-		"notploy documentation, API reference, tutorials, blog, support routes and service status.",
+		"company documentation, API reference, tutorials, blog, support routes and service status.",
 	path: "/resources",
 });
 
@@ -45,7 +45,7 @@ export default function ResourcesPage() {
 					{[
 						{
 							title: "Documentation",
-							body: "Answers product and API questions without an notploy. It is the first support route.",
+							body: "Answers product and API questions without an company. It is the first support route.",
 						},
 						{
 							title: "Status page",
@@ -68,7 +68,7 @@ export default function ResourcesPage() {
 
 			<CtaBand
 				title="Cannot find an answer?"
-				description="Send the product, region and a short description of the problem. notploy-specific requests are handled through the support channel in your agreement."
+				description="Send the product, region and a short description of the problem. company-specific requests are handled through the support channel in your agreement."
 				primary={{ href: "/company/contact", label: "Contact us" }}
 				secondary={{ href: "/resources/support", label: "Support routes" }}
 			/>

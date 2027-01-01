@@ -24,7 +24,7 @@ export const KUMO_DROPDOWN_VARIANTS = {
     },
     danger: {
       classes:
-        "text-notploy-danger data-highlighted:bg-notploy-danger/5 data-highlighted:text-notploy-danger",
+        "text-company-danger data-highlighted:bg-company-danger/5 data-highlighted:text-company-danger",
       description: "Destructive action item",
     },
   },
@@ -78,7 +78,7 @@ const renderIconNode = (iconProp?: Icon | React.ReactNode) => {
     icon = <Comp className="h-4 w-4" />;
   }
   return (
-    <span data-notploy-part="icon" className="inline-flex shrink-0 items-center">
+    <span data-company-part="icon" className="inline-flex shrink-0 items-center">
       {icon}
     </span>
   );
@@ -89,7 +89,7 @@ const renderIconNode = (iconProp?: Icon | React.ReactNode) => {
  * so the text of every row lines up. Same result as the `inset` prop.
  */
 const autoInsetClasses =
-  "group-has-[[data-notploy-part=icon]]/menu:not-has-[[data-notploy-part=icon]]:pl-8";
+  "group-has-[[data-company-part=icon]]/menu:not-has-[[data-company-part=icon]]:pl-8";
 
 /**
  * Shared layout and interaction styles for every selectable menu row
@@ -98,8 +98,8 @@ const autoInsetClasses =
  */
 const menuRowClasses = cn(
   "relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-base outline-hidden select-none", // base styles
-  "focus:text-notploy-default focus-visible:ring-2 focus-visible:ring-notploy-brand", // focus state
-  "data-highlighted:bg-notploy-tint", // highlight state
+  "focus:text-company-default focus-visible:ring-2 focus-visible:ring-company-brand", // focus state
+  "data-highlighted:bg-company-tint", // highlight state
   "data-disabled:pointer-events-none data-disabled:opacity-50", // disabled state
   autoInsetClasses,
 );
@@ -136,11 +136,11 @@ const DropdownMenuSubTrigger = React.forwardRef<
 >(({ className, inset, children, icon: IconComponent, ...props }, ref) => (
   <DropdownMenuPrimitive.SubmenuTrigger
     ref={ref}
-    data-notploy-component="DropdownMenu"
-    data-notploy-part="submenu-trigger"
+    data-company-component="DropdownMenu"
+    data-company-part="submenu-trigger"
     className={cn(
       menuRowClasses,
-      "data-popup-open:bg-notploy-tint", // keep highlighted while the submenu is open
+      "data-popup-open:bg-company-tint", // keep highlighted while the submenu is open
       inset && "pl-8", // conditional inset
       className,
     )}
@@ -196,8 +196,8 @@ const DropdownMenuPositioner = React.forwardRef<
 >(({ className, sideOffset = 8, ...props }, ref) => (
   <DropdownMenuPrimitive.Positioner
     ref={ref}
-    data-notploy-component="DropdownMenu"
-    data-notploy-part="positioner"
+    data-company-component="DropdownMenu"
+    data-company-part="positioner"
     className={(state) =>
       cn(
         "outline-hidden",
@@ -225,12 +225,12 @@ const DropdownMenuPopup = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Popup
     ref={ref}
-    data-notploy-component="DropdownMenu"
-    data-notploy-part="popup"
+    data-company-component="DropdownMenu"
+    data-company-part="popup"
     className={cn(
-      "group/menu overflow-hidden bg-notploy-control text-notploy-default outline-hidden", // background; Base UI focuses the popup when the pointer leaves the items
+      "group/menu overflow-hidden bg-company-control text-company-default outline-hidden", // background; Base UI focuses the popup when the pointer leaves the items
       "max-h-[var(--available-height)] overflow-y-auto", // limit height when list is too long and might go off screen
-      "rounded-lg shadow-lg ring ring-notploy-line", // border part
+      "rounded-lg shadow-lg ring ring-company-line", // border part
       "min-w-36 p-1.5", // spacing
       "origin-(--transform-origin) transition-[transform,scale,opacity] duration-150 motion-reduce:transition-none", // animation
       "data-starting-style:scale-95 data-starting-style:opacity-0", // enter
@@ -372,7 +372,7 @@ const DropdownMenuItem = React.forwardRef<
       const styles = cn(
         "flex items-center gap-2",
         variant === "danger" &&
-          "text-notploy-danger data-highlighted:bg-notploy-danger/5 data-highlighted:text-notploy-danger",
+          "text-company-danger data-highlighted:bg-company-danger/5 data-highlighted:text-company-danger",
       );
       if (isExternal) {
         return (
@@ -406,8 +406,8 @@ const DropdownMenuItem = React.forwardRef<
     return (
       <DropdownMenuPrimitive.Item
         ref={ref}
-        data-notploy-component="DropdownMenu"
-        data-notploy-part="item"
+        data-company-component="DropdownMenu"
+        data-company-part="item"
         className={cn(
           menuRowClasses,
           inset && "pl-8",
@@ -471,8 +471,8 @@ const DropdownMenuLinkItem = React.forwardRef<
     return (
       <DropdownMenuPrimitive.LinkItem
         ref={ref}
-        data-notploy-component="DropdownMenu"
-        data-notploy-part="link-item"
+        data-company-component="DropdownMenu"
+        data-company-part="link-item"
         className={cn(
           menuRowClasses,
           "text-inherit no-underline",
@@ -497,8 +497,8 @@ const DropdownMenuCheckboxItem = React.forwardRef<
 >(({ className, children, checked, ...props }, ref) => (
   <DropdownMenuPrimitive.CheckboxItem
     ref={ref}
-    data-notploy-component="DropdownMenu"
-    data-notploy-part="checkbox-item"
+    data-company-component="DropdownMenu"
+    data-company-part="checkbox-item"
     className={cn(menuRowClasses, "pl-8 transition-colors", className)}
     checked={checked}
     {...props}
@@ -537,7 +537,7 @@ const DropdownMenuSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Separator
     ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-notploy-hairline", className)}
+    className={cn("-mx-1 my-1 h-px bg-company-hairline", className)}
     {...props}
   />
 ));
@@ -565,8 +565,8 @@ const DropdownMenuRadioItem = React.forwardRef<
 >(({ className, children, inset, icon: IconComponent, ...props }, ref) => (
   <DropdownMenuPrimitive.RadioItem
     ref={ref}
-    data-notploy-component="DropdownMenu"
-    data-notploy-part="radio-item"
+    data-company-component="DropdownMenu"
+    data-company-part="radio-item"
     className={cn(menuRowClasses, inset && "pl-8", className)}
     {...props}
   >

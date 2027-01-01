@@ -1,4 +1,4 @@
-import { Text } from "@notploy/kumo";
+import { Text } from "@company/kumo";
 
 export function TextVariantsDemo() {
   return (

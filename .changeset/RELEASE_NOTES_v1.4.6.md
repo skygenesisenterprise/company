@@ -1,4 +1,4 @@
-# Notploy v1.4.6 — HTTPS, ACME, Domains & Email Reliability
+# company v1.4.6 — HTTPS, ACME, Domains & Email Reliability
 
 ## Root cause corrections
 
@@ -13,7 +13,7 @@
   single-organization installation. In a multi-organization installation an
   owner membership is not accepted as proof; the route reports
   `TLS_PLAN_OWNERSHIP_UNRESOLVED` until a verified persisted owner exists.
-- **DNS diagnostics**: when `NOTPLOY_PUBLIC_DNS` is unset, the public view uses
+- **DNS diagnostics**: when `company_PUBLIC_DNS` is unset, the public view uses
   the system resolver but is marked `SYSTEM / unverified`, never a verified
   `PUBLIC` view. Validation errors describe each view and give remediation
   hints. Private and public views are evaluated separately for split-horizon
@@ -24,7 +24,7 @@
   and unverified public views.
 - **DNS-01 discovery/propagation**: uses the configured public resolver when
   present, otherwise the delegated authoritative nameservers or system
-  discovery. DNS-01 no longer requires `NOTPLOY_PUBLIC_DNS`, while explicit
+  discovery. DNS-01 no longer requires `company_PUBLIC_DNS`, while explicit
   resolvers are still honored for split-horizon diagnostics and propagation.
 - **Direct-origin TLS verification**: runtime probes can target the authorized
   origin address even when public DNS points at a CDN/proxy, so an external
@@ -56,7 +56,7 @@
   DNS-01 only through an explicit policy gate based on persisted evidence:
   the certificate must not be safely valid, HTTP-01 must be explicitly
   unavailable or persistently failed, an authorized DNS provider must exist,
-  and `NOTPLOY_OWNERSHIP_TRANSITION` must not be `disabled`. Temporary DNS
+  and `company_OWNERSHIP_TRANSITION` must not be `disabled`. Temporary DNS
   failures or a single timeout never trigger migration, a private-only DNS
   answer alone is not proof that HTTP-01 is permanently unusable, and
   transitions preserve rollback metadata and avoid repeated oscillation.
@@ -111,7 +111,7 @@
   issuance without public A records, split-horizon diagnosis, wildcard
   multi-SNI with partial-failure detection, concurrent TXT values, failed
   validation cleanup, unrelated TXT preservation and restart persistence.
-  This harness uses an isolated test adapter and Notploy's native
+  This harness uses an isolated test adapter and company's native
   `completeOrder`/DNS diagnostics; it does not boot the full backend worker
   with a persisted DNS provider row.
 - **PostgreSQL-backed upgrade**: actual v1.4.5 migration history extracted
@@ -122,7 +122,7 @@
   reused; expired certificates enter recovery; missing DNS prerequisites
   block and then resume automatically; repeated startup is idempotent and
   concurrent workers cannot acquire the same lease.
-- **Regression suites**: `apps/notploy/__test__/v146/` covers assessment and
+- **Regression suites**: `apps/company/__test__/v146/` covers assessment and
   strategy, recovery lifecycle and transition gates, runtime verification and
   inventory, Compose/Swarm confirmation generation races, v1.4.5 mocked
   upgrade fixtures, domain creation/ACME email, certificate lifecycle,
@@ -131,20 +131,20 @@
 
 ## Environment variables
 
-- `NOTPLOY_OWNERSHIP_TRANSITION`: optional. Set to `disabled` to prevent
+- `company_OWNERSHIP_TRANSITION`: optional. Set to `disabled` to prevent
   automatic legacy HTTP-01 → DNS-01 ownership transitions; blocked cases then
   expose an explicit manual requirement.
-- `NOTPLOY_PUBLIC_DNS`: optional, comma-separated IPs (optionally with port).
+- `company_PUBLIC_DNS`: optional, comma-separated IPs (optionally with port).
   Unset = system resolver reported as unverified, never as a verified public
   view.
-- `NOTPLOY_PRIVATE_DNS`: optional, comma-separated IPs (optionally with port).
+- `company_PRIVATE_DNS`: optional, comma-separated IPs (optionally with port).
   Unset = system/container resolver.
-- `NOTPLOY_CERTIFICATE_VERIFY_TTL_MS`: optional runtime inventory probe cache
+- `company_CERTIFICATE_VERIFY_TTL_MS`: optional runtime inventory probe cache
   TTL in milliseconds (default 60000 ms, minimum 1000 ms).
-- `NOTPLOY_TLS_RECOVERY_RETRY_MS`: optional minimum interval in milliseconds
+- `company_TLS_RECOVERY_RETRY_MS`: optional minimum interval in milliseconds
   between bounded route recovery repair attempts (default 60000 ms).
-- `NOTPLOY_ACME_STAGING`, `NOTPLOY_DNS01_HOSTS`, `NOTPLOY_HTTP01`,
-  `NOTPLOY_INGRESS_ADDRESSES`, `NOTPLOY_LOCAL_INGRESS_ADDRESSES`: unchanged,
+- `company_ACME_STAGING`, `company_DNS01_HOSTS`, `company_HTTP01`,
+  `company_INGRESS_ADDRESSES`, `company_LOCAL_INGRESS_ADDRESSES`: unchanged,
   optional.
 
 ## Administrator prerequisites
@@ -153,8 +153,8 @@
   write the challenge zone. Public ACME still requires the challenge TXT
   record to be resolvable by the CA; the application's own A/AAAA records can
   remain private.
-- For split-horizon networks, configure `NOTPLOY_PUBLIC_DNS` and
-  `NOTPLOY_PRIVATE_DNS` (or rely on the system/container resolver for the
+- For split-horizon networks, configure `company_PUBLIC_DNS` and
+  `company_PRIVATE_DNS` (or rely on the system/container resolver for the
   private view). Existing domains, custom certificates, ACME accounts and
   `acme.json` are not deleted or recreated; no reinstall is required.
 - For Compose/Swarm routes, the authorized Docker/Traefik runtime must be
@@ -175,7 +175,7 @@
 4. If a DNS challenge provider is missing, storage is unreadable or ownership
    cannot be resolved, the UI exposes the exact code/blocked state. No domain
    recreation or reinstall is required. Transitions follow the explicit
-   policy gate; set `NOTPLOY_OWNERSHIP_TRANSITION=disabled` to require manual
+   policy gate; set `company_OWNERSHIP_TRANSITION=disabled` to require manual
    approval.
 5. Recovery repair attempts are bounded and durable; missing prerequisites
    resume automatically when they become available.
@@ -199,20 +199,20 @@
 
 ## Automated test evidence (executed)
 
-- `apps/notploy/__test__/v146/recovery-lifecycle.test.ts` (11 tests): recovery
+- `apps/company/__test__/v146/recovery-lifecycle.test.ts` (11 tests): recovery
   requirement mapping, blocked states, transition policy, bounded repairs.
-- `apps/notploy/__test__/v146/compose-confirmation.test.ts` (15 tests):
+- `apps/company/__test__/v146/compose-confirmation.test.ts` (15 tests):
   Compose/Swarm runtime evidence, stale labels/generations, rolling/failed/
   cancelled deployments, concurrency guard, retry.
-- `apps/notploy/__test__/v146/upgrade-v145.test.ts`: legacy fixture,
+- `apps/company/__test__/v146/upgrade-v145.test.ts`: legacy fixture,
   dashboard recovery, custom certificates, transition allowed/denied/
   valid-cert/unreadable-storage cases.
-- `apps/notploy/__test__/v146/upgrade-v145-postgres.test.ts` (2 tests, run via
-  `bash apps/notploy/__test__/integration/v146/postgres-upgrade/run.sh`):
+- `apps/company/__test__/v146/upgrade-v145-postgres.test.ts` (2 tests, run via
+  `bash apps/company/__test__/integration/v146/postgres-upgrade/run.sh`):
   real PostgreSQL migration/reconciliation and worker lease contention.
-- `bash apps/notploy/__test__/integration/v146/run.sh`: real HTTP-01
+- `bash apps/company/__test__/integration/v146/run.sh`: real HTTP-01
   Traefik/Pebble issuance, persistence, restart reuse and verifier rejections.
-- `bash apps/notploy/__test__/integration/v146/dns01/run.sh`: isolated
+- `bash apps/company/__test__/integration/v146/dns01/run.sh`: isolated
   DNS-01 CoreDNS/Pebble/Traefik scenarios A–G described above.
 - Existing `assessment-strategy`, `runtime-verification`, `runtime-inventory`,
   `verify-helpers`, `certificate-lifecycle`, `phase2-reliability`,
@@ -232,13 +232,13 @@
   and deployment-generation races, full worker recovery/tick orchestration and
   provider selection, legacy ownership transition persistence/rollback in the
   service layer.
-- **Not executed / unverified here**: full Notploy backend worker boot against
+- **Not executed / unverified here**: full company backend worker boot against
   PostgreSQL + a real persisted DNS provider during DNS-01 issuance;
   production Let's Encrypt issuance (never contacted; no public DNS or real
   credentials were used); browser/visual UI review (no browser available in
   this environment); remote Docker daemon integration for Compose/Swarm
   (mocked remote execution only); real Aether Mailer/Aether Identity integration
-  (deferred future Cloud work; Notploy Self does not require either).
+  (deferred future Cloud work; company Self does not require either).
 - **Known limitations**: public ACME CAs always require domain ownership
   validation and cannot issue public certificates without the challenge TXT
   being resolvable; private applications must not expose A records publicly;

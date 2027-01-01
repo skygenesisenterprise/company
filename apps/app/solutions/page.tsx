@@ -8,7 +8,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMetadata({
 	title: "Solutions",
 	description:
-		"Notploy solutions by use case, organisation and deployment model for application deployment and infrastructure management.",
+		"company solutions by use case, organisation and deployment model for application deployment and infrastructure management.",
 	path: "/solutions",
 });
 
@@ -20,8 +20,8 @@ export default function SolutionsPage() {
 		<>
 			<PageHeader
 				eyebrow="Solutions"
-				title="How teams use Notploy."
-				description="Find the Notploy approach for your workload, your organisation and your deployment model."
+				title="How teams use company."
+				description="Find the company approach for your workload, your organisation and your deployment model."
 				breadcrumbs={[{ name: "Solutions", path: "/solutions" }]}
 			/>
 
@@ -54,7 +54,7 @@ export default function SolutionsPage() {
 
 			<CtaBand
 				title="Find the right fit"
-				description="Tell us about your workload and how you want to run Notploy."
+				description="Tell us about your workload and how you want to run company."
 				primary={{ href: "/get-started", label: "Get started" }}
 				secondary={{ href: "/contact-sales", label: "Contact sales" }}
 			/>

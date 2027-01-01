@@ -197,7 +197,7 @@ describe("Flow", () => {
             render={
               <li
                 data-testid="custom-circle"
-                className="size-4 rounded-full bg-notploy-hairline"
+                className="size-4 rounded-full bg-company-hairline"
               />
             }
           />
@@ -205,7 +205,7 @@ describe("Flow", () => {
             render={
               <li
                 data-testid="custom-label"
-                className="rounded-lg bg-notploy-contrast px-3 py-2 font-medium text-notploy-inverse"
+                className="rounded-lg bg-company-contrast px-3 py-2 font-medium text-company-inverse"
               >
                 my-worker
               </li>

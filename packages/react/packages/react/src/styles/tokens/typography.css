@@ -1,5 +1,5 @@
 /**
- * Notploy — typography tokens
+ * company — typography tokens
  *
  * Aligned with Microsoft Fluent 2 global typography and the Teams font stack:
  * - Sans: Teams font family stack (`teamsFontFamilies.ts`)
@@ -10,50 +10,50 @@
  * https://fluent2.microsoft.design/typography
  * https://github.com/microsoft/fluentui/blob/master/packages/tokens/src/global/fonts.ts
  *
- * `--text-notploy-*` sizes are the public API. The legacy `--text-xs/sm/base/lg`
+ * `--text-company-*` sizes are the public API. The legacy `--text-xs/sm/base/lg`
  * scale stays available for backward compatibility with existing components.
  */
 @theme {
-  --font-notploy-sans:
+  --font-company-sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
     "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
-  --font-notploy-mono: Consolas, "Courier New", Courier, monospace;
-  --font-notploy-numeric:
+  --font-company-mono: Consolas, "Courier New", Courier, monospace;
+  --font-company-numeric:
     Bahnschrift, "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui,
     sans-serif;
 
   /* Caption 1 — Base 200 */
-  --text-notploy-xs: 12px;
-  --text-notploy-xs--line-height: 16px;
+  --text-company-xs: 12px;
+  --text-company-xs--line-height: 16px;
   /* Body 1 — Base 300 */
-  --text-notploy-sm: 14px;
-  --text-notploy-sm--line-height: 20px;
-  --text-notploy-base: 14px;
-  --text-notploy-base--line-height: 20px;
+  --text-company-sm: 14px;
+  --text-company-sm--line-height: 20px;
+  --text-company-base: 14px;
+  --text-company-base--line-height: 20px;
   /* Subtitle 2 — Base 400 */
-  --text-notploy-lg: 16px;
-  --text-notploy-lg--line-height: 22px;
+  --text-company-lg: 16px;
+  --text-company-lg--line-height: 22px;
   /* Subtitle 1 — Base 500 */
-  --text-notploy-xl: 20px;
-  --text-notploy-xl--line-height: 28px;
+  --text-company-xl: 20px;
+  --text-company-xl--line-height: 28px;
   /* Title 3 — Base 600 */
-  --text-notploy-2xl: 24px;
-  --text-notploy-2xl--line-height: 32px;
+  --text-company-2xl: 24px;
+  --text-company-2xl--line-height: 32px;
   /* Title 2 — Hero 700 */
-  --text-notploy-3xl: 28px;
-  --text-notploy-3xl--line-height: 36px;
+  --text-company-3xl: 28px;
+  --text-company-3xl--line-height: 36px;
   /* Title 1 — Hero 800 */
-  --text-notploy-4xl: 32px;
-  --text-notploy-4xl--line-height: 40px;
+  --text-company-4xl: 32px;
+  --text-company-4xl--line-height: 40px;
 
-  --font-weight-notploy-regular: 400;
-  --font-weight-notploy-medium: 500;
-  --font-weight-notploy-semibold: 600;
-  --font-weight-notploy-bold: 700;
+  --font-weight-company-regular: 400;
+  --font-weight-company-medium: 500;
+  --font-weight-company-semibold: 600;
+  --font-weight-company-bold: 700;
 
   /* Segoe UI does not rely on negative tracking. */
-  --tracking-notploy-tighter: 0em;
-  --tracking-notploy-tight: 0em;
-  --tracking-notploy-normal: 0em;
-  --tracking-notploy-wide: 0.01em;
+  --tracking-company-tighter: 0em;
+  --tracking-company-tight: 0em;
+  --tracking-company-normal: 0em;
+  --tracking-company-wide: 0.01em;
 }

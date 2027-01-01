@@ -5,7 +5,7 @@ import type { HomePoint } from "@/lib/content/home";
 /**
  * Shared layout primitives for the homepage, aligned with Dokploy's display
  * approach: bordered sections, centered 1200px rail, mono eyebrows, split
- * text/visual layout and 2x2 point grids. Colours remain Notploy tokens.
+ * text/visual layout and 2x2 point grids. Colours remain company tokens.
  */
 
 export function SectionBackground({ className }: { className?: string }) {

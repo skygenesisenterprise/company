@@ -28,11 +28,11 @@ const KUMO_INPUT_VARIANTS = {
 	},
 	variant: {
 		default: {
-			classes: "focus:ring-notploy-focus/50 focus:ring-[1.5px]",
+			classes: "focus:ring-company-focus/50 focus:ring-[1.5px]",
 			description: "Default input appearance"
 		},
 		error: {
-			classes: "!ring-notploy-danger focus:ring-notploy-danger/50 focus:ring-[1.5px]",
+			classes: "!ring-company-danger focus:ring-company-danger/50 focus:ring-[1.5px]",
 			description: "Error state for validation failures"
 		}
 	}
@@ -42,7 +42,7 @@ const KUMO_INPUT_DEFAULT_VARIANTS = {
 	variant: "default"
 };
 function inputVariants({ variant = KUMO_INPUT_DEFAULT_VARIANTS.variant, size = KUMO_INPUT_DEFAULT_VARIANTS.size, parentFocusIndicator = false, focusIndicator = false } = {}) {
-	return cn("border-0 bg-notploy-control text-notploy-default ring ring-notploy-line outline-none focus:outline-hidden", "notploy-input-placeholder disabled:text-notploy-inactive", resolveVariant(KUMO_INPUT_VARIANTS.size, size, KUMO_INPUT_DEFAULT_VARIANTS.size).classes, resolveVariant(KUMO_INPUT_VARIANTS.variant, variant, KUMO_INPUT_DEFAULT_VARIANTS.variant).classes, parentFocusIndicator && "has-focus-visible:outline-hidden", parentFocusIndicator && (variant === "error" ? "focus-within:ring-[1.5px] focus-within:ring-notploy-danger/50" : "focus-within:ring-[1.5px] focus-within:ring-notploy-focus/50"), focusIndicator && (variant === "error" ? "focus:ring-[1.5px] focus:ring-notploy-danger/50" : "focus:ring-[1.5px] focus:ring-notploy-focus/50"));
+	return cn("border-0 bg-company-control text-company-default ring ring-company-line outline-none focus:outline-hidden", "company-input-placeholder disabled:text-company-inactive", resolveVariant(KUMO_INPUT_VARIANTS.size, size, KUMO_INPUT_DEFAULT_VARIANTS.size).classes, resolveVariant(KUMO_INPUT_VARIANTS.variant, variant, KUMO_INPUT_DEFAULT_VARIANTS.variant).classes, parentFocusIndicator && "has-focus-visible:outline-hidden", parentFocusIndicator && (variant === "error" ? "focus-within:ring-[1.5px] focus-within:ring-company-danger/50" : "focus-within:ring-[1.5px] focus-within:ring-company-focus/50"), focusIndicator && (variant === "error" ? "focus:ring-[1.5px] focus:ring-company-danger/50" : "focus:ring-[1.5px] focus:ring-company-focus/50"));
 }
 const Input = forwardRef((props, ref) => {
 	const { className, size = "base", variant: variantProp, label, labelTooltip, description, error, passwordManagerIgnore = false, ...inputProps } = props;

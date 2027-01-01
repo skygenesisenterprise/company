@@ -231,7 +231,7 @@ declare const SidebarRoot: React.ForwardRefExoticComponent<SidebarRootProps & Re
  * @example
  * ```tsx
  * <Sidebar.Header>
- *   <NotployLogo />
+ *   <companyLogo />
  *   <span>Design Engineering</span>
  *   <Button shape="square" icon={CaretUpDownIcon} aria-label="Switch" />
  * </Sidebar.Header>
@@ -394,7 +394,7 @@ interface SidebarMenuButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
 declare const SidebarMenuButton: React.ForwardRefExoticComponent<SidebarMenuButtonProps & React.RefAttributes<HTMLButtonElement>>;
 /**
  * Badge pill displayed inside a menu button (e.g., "Beta", "New").
- * Uses dashed border styling matching the Notploy design system.
+ * Uses dashed border styling matching the company design system.
  *
  * @example
  * ```tsx

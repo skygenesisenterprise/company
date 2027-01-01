@@ -1,5 +1,5 @@
 ---
-"@notploy/cli": patch
+"@company/cli": patch
 ---
 
 cloud command support

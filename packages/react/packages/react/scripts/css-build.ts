@@ -78,7 +78,7 @@ ensureDir(join(distDir, "themes"));
 
 // ---------------------------------------------------------------------------
 // 1. Copy the raw Tailwind source tree into dist so that
-//    `@notploy/react/styles/tailwind` resolves its relative imports.
+//    `@company/react/styles/tailwind` resolves its relative imports.
 // ---------------------------------------------------------------------------
 const RAW_ENTRY_FILES = new Set(["index.css", "tokens.css"]);
 
@@ -124,11 +124,11 @@ try {
 const distTailwindEntry = join(distDir, "tailwind.css");
 writeFileSync(
   join(distDir, "kumo.css"),
-  '/**\n * @deprecated Use "@notploy/react/styles/tailwind".\n */\n@import "./tailwind.css";\n',
+  '/**\n * @deprecated Use "@company/react/styles/tailwind".\n */\n@import "./tailwind.css";\n',
 );
 writeFileSync(
   join(distDir, "kumo-binding.css"),
-  '/**\n * @deprecated Use "@notploy/react/styles/tailwind".\n */\n@import "./tailwind.css";\n',
+  '/**\n * @deprecated Use "@company/react/styles/tailwind".\n */\n@import "./tailwind.css";\n',
 );
 
 if (existsSync(join(distDir, "styles.css"))) {
@@ -145,7 +145,7 @@ const REQUIRED_DIST_FILES = [
   "styles.css",
   "tokens.css",
   "tailwind.css",
-  "theme-notploy.css",
+  "theme-company.css",
   "theme-fedramp.css",
   "theme-kumo.css",
   "themes/light.css",
@@ -165,11 +165,11 @@ for (const file of REQUIRED_DIST_FILES) {
 assertContains(
   join(distDir, "styles.css"),
   [
-    "--color-notploy-base",
-    "--text-color-notploy-default",
-    ".bg-notploy-base",
-    ".text-notploy-default",
-    ".ring-notploy-line",
+    "--color-company-base",
+    "--text-color-company-default",
+    ".bg-company-base",
+    ".text-company-default",
+    ".ring-company-line",
     "@layer theme, base, components, utilities;",
   ],
   "compiled styles.css",
@@ -187,23 +187,23 @@ for (const forbidden of ['@import "tailwindcss"', "@import 'tailwindcss'", "@sou
 
 assertContains(
   join(distDir, "tokens.css"),
-  ["--color-notploy-base", "--text-color-notploy-default"],
+  ["--color-company-base", "--text-color-company-default"],
   "compiled tokens.css",
 );
 
 assertContains(
   join(distDir, "themes/light.css"),
-  ["--color-notploy-base"],
+  ["--color-company-base"],
   "themes/light.css",
 );
 assertContains(
   join(distDir, "themes/dark.css"),
-  ["--color-notploy-base"],
+  ["--color-company-base"],
   "themes/dark.css",
 );
 assertContains(
   join(distDir, "theme-kumo.css"),
-  ["--color-kumo-base: var(--color-notploy-base)"],
+  ["--color-kumo-base: var(--color-company-base)"],
   "legacy theme-kumo.css",
 );
 

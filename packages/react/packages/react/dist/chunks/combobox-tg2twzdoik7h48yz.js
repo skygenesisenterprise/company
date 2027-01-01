@@ -58,7 +58,7 @@ function Content({ children, className, align = "start", sideOffset = 4, alignOf
 			sticky,
 			disableAnchorTracking,
 			children: /* @__PURE__ */ jsx(ComboboxPopup, {
-				className: cn("flex flex-col", "max-h-[min(var(--available-height),24rem)] max-w-(--available-width) min-w-(--anchor-width) py-1.5", "bg-notploy-base text-notploy-default", "rounded-lg shadow-lg ring ring-notploy-line", className),
+				className: cn("flex flex-col", "max-h-[min(var(--available-height),24rem)] max-w-(--available-width) min-w-(--anchor-width) py-1.5", "bg-company-base text-company-default", "rounded-lg shadow-lg ring ring-company-line", className),
 				children
 			})
 		})
@@ -98,18 +98,18 @@ function TriggerValue({ className, children, placeholder, ...triggerProps }) {
 	const { size, hasError } = useContext(ComboboxContext);
 	const iconStyles = triggerValueIconStyles[size];
 	return /* @__PURE__ */ jsxs(ComboboxTrigger, {
-		"data-notploy-component": "Combobox",
-		"data-notploy-part": "trigger",
+		"data-company-component": "Combobox",
+		"data-company-part": "trigger",
 		...omitUndefined(triggerProps),
 		className: cn(inputVariants({
 			size,
 			variant: hasError ? "error" : "default"
-		}), "relative flex items-center", "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50", "data-[placeholder]:text-notploy-placeholder", iconStyles.padding, className),
+		}), "relative flex items-center", "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50", "data-[placeholder]:text-company-placeholder", iconStyles.padding, className),
 		children: [/* @__PURE__ */ jsx(ComboboxValue, {
 			placeholder,
 			children
 		}), /* @__PURE__ */ jsx(ComboboxIcon, {
-			className: cn("absolute top-1/2 flex -translate-y-1/2 items-center text-notploy-subtle", iconStyles.iconRight),
+			className: cn("absolute top-1/2 flex -translate-y-1/2 items-center text-company-subtle", iconStyles.iconRight),
 			children: /* @__PURE__ */ jsx(CaretUpDownIcon, {
 				size: iconStyles.iconSize,
 				className: "fill-current"
@@ -157,17 +157,17 @@ function TriggerInput({ clearLabel = "Clear selection", showOptionsLabel = "Show
 				}), "w-full", iconStyles.padding, "disabled:cursor-not-allowed")
 			}),
 			/* @__PURE__ */ jsx(ComboboxClear, {
-				"data-notploy-component": "Combobox",
-				"data-notploy-part": "clear",
+				"data-company-component": "Combobox",
+				"data-company-part": "clear",
 				"aria-label": clearLabel,
 				className: cn("absolute top-1/2 flex -translate-y-1/2 cursor-pointer bg-transparent p-0", "data-[disabled]:pointer-events-none data-[disabled]:opacity-0", iconStyles.clearRight),
 				children: /* @__PURE__ */ jsx(XIcon, { size: iconStyles.iconSize })
 			}),
 			/* @__PURE__ */ jsx(ComboboxTrigger, {
-				"data-notploy-component": "Combobox",
-				"data-notploy-part": "trigger",
+				"data-company-component": "Combobox",
+				"data-company-part": "trigger",
 				"aria-label": showOptionsLabel,
-				className: cn("absolute top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center text-notploy-subtle", "m-0 bg-transparent p-0", iconStyles.caretRight),
+				className: cn("absolute top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center text-company-subtle", "m-0 bg-transparent p-0", iconStyles.caretRight),
 				children: /* @__PURE__ */ jsx(ComboboxIcon, {
 					className: "flex items-center",
 					children: /* @__PURE__ */ jsx(CaretUpDownIcon, {
@@ -181,10 +181,10 @@ function TriggerInput({ clearLabel = "Clear selection", showOptionsLabel = "Show
 }
 function Item({ children, className, ...props }) {
 	return /* @__PURE__ */ jsxs(ComboboxItem, {
-		"data-notploy-component": "Combobox",
-		"data-notploy-part": "item",
+		"data-company-component": "Combobox",
+		"data-company-part": "item",
 		...props,
-		className: cn("group mx-1.5 grid grid-cols-[1fr_16px] gap-2 rounded px-2 py-1.5 text-base", "cursor-pointer data-highlighted:bg-notploy-tint", "data-[disabled]:cursor-not-allowed data-[disabled]:text-notploy-subtle data-[disabled]:opacity-60 data-[disabled]:data-highlighted:bg-transparent", className),
+		className: cn("group mx-1.5 grid grid-cols-[1fr_16px] gap-2 rounded px-2 py-1.5 text-base", "cursor-pointer data-highlighted:bg-company-tint", "data-[disabled]:cursor-not-allowed data-[disabled]:text-company-subtle data-[disabled]:opacity-60 data-[disabled]:data-highlighted:bg-transparent", className),
 		children: [/* @__PURE__ */ jsx("div", {
 			className: "col-start-1",
 			children
@@ -197,7 +197,7 @@ function Item({ children, className, ...props }) {
 function Empty(props) {
 	return /* @__PURE__ */ jsx(ComboboxEmpty, {
 		...props,
-		className: cn("mx-1.5 shrink-0 px-4 py-2 text-[0.925rem] leading-4 text-notploy-subtle empty:m-0 empty:p-0"),
+		className: cn("mx-1.5 shrink-0 px-4 py-2 text-[0.925rem] leading-4 text-company-subtle empty:m-0 empty:p-0"),
 		children: props.children ?? "No labels found."
 	});
 }
@@ -216,24 +216,24 @@ function List({ className, ...props }) {
 function GroupLabel(props) {
 	return /* @__PURE__ */ jsx(ComboboxGroupLabel, {
 		...props,
-		className: cn("mx-1.5 px-2 py-1.5 text-sm text-notploy-subtle", props.className)
+		className: cn("mx-1.5 px-2 py-1.5 text-sm text-company-subtle", props.className)
 	});
 }
 function Group(props) {
 	return /* @__PURE__ */ jsx(ComboboxGroup, {
 		...props,
-		className: "mt-2 border-t border-notploy-hairline pt-2 first:mt-0 first:border-t-0 first:pt-0"
+		className: "mt-2 border-t border-company-hairline pt-2 first:mt-0 first:border-t-0 first:pt-0"
 	});
 }
 function Chip({ removeLabel = "Remove", ...props }) {
 	return /* @__PURE__ */ jsxs(ComboboxChip, {
 		...props,
-		className: cn("flex items-center gap-2.5", "h-6 pr-[3px] pl-2", "rounded-sm ring-1 ring-notploy-hairline", "bg-notploy-overlay", "text-sm"),
+		className: cn("flex items-center gap-2.5", "h-6 pr-[3px] pl-2", "rounded-sm ring-1 ring-company-hairline", "bg-company-overlay", "text-sm"),
 		children: [props.children, /* @__PURE__ */ jsx(ComboboxChipRemove, {
-			"data-notploy-component": "Combobox",
-			"data-notploy-part": "chip-remove",
+			"data-company-component": "Combobox",
+			"data-company-part": "chip-remove",
 			"aria-label": removeLabel,
-			className: cn("cursor-pointer rounded-md p-1 hover:bg-notploy-fill-hover", "flex bg-transparent"),
+			className: cn("cursor-pointer rounded-md p-1 hover:bg-company-fill-hover", "flex bg-transparent"),
 			children: /* @__PURE__ */ jsx(XIcon, { size: 10 })
 		})]
 	});

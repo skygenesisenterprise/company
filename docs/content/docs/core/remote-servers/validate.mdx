@@ -7,11 +7,11 @@ import { Callout } from 'fumadocs-ui/components/callout';
 
 To run the checks, open the server in **Infrastructure**, open the ⋯ menu in the header, click **Setup server** and go to the **2. Check** tab.
 
-Notploy validates different components depending on the type of remote server you're configuring. The validation requirements differ between **Deployment Servers** and **Build Servers**.
+company validates different components depending on the type of remote server you're configuring. The validation requirements differ between **Deployment Servers** and **Build Servers**.
 
 ## Deployment Servers
 
-For **Deployment Servers**, Notploy requires the following components to be properly configured:
+For **Deployment Servers**, company requires the following components to be properly configured:
 
 1. **Docker Installed**: Docker must be installed on the remote server.
 2. **RClone Installed**: RClone must be installed on the remote server.
@@ -19,7 +19,7 @@ For **Deployment Servers**, Notploy requires the following components to be prop
 4. **Railpack Installed**: Railpack must be installed on the remote server.
 5. **Buildpacks Installed**: Buildpacks must be installed on the remote server.
 6. **Docker Swarm Initialized**: Docker Swarm must be initialized on the remote server.
-7. **Notploy Network Created**: A Docker network for Notploy must be created on the remote server.
+7. **company Network Created**: A Docker network for company must be created on the remote server.
 8. **Traefik Installed**: Traefik must be installed on the remote server to route traffic to your applications. The installed Traefik version is shown next to it.
 9. **Main Directory Created**: A directory must be created on the remote server to store applications.
 
@@ -29,7 +29,7 @@ For **Deployment Servers**, Notploy requires the following components to be prop
 
 ## Build Servers
 
-For **Build Servers**, Notploy only validates the following components:
+For **Build Servers**, company only validates the following components:
 
 1. **Docker Installed**: Docker must be installed on the remote server.
 2. **Nixpacks Installed**: Nixpacks must be installed on the remote server.
@@ -43,7 +43,7 @@ For **Build Servers**, Notploy only validates the following components:
 
 ## User Checks
 
-Two more rows, shown for both server types, check the user Notploy connects as:
+Two more rows, shown for both server types, check the user company connects as:
 
 - **Privilege Mode**: **Running as root**, **Running with sudo**, or **No sudo access (required for non-root)**. A non-root user needs passwordless `sudo`; see [Deployments](/docs/core/remote-servers/deployments) for how to configure it.
 - **Docker Group**: whether the user is in the `docker` group. The setup script adds a non-root user to it; if the row is red for a non-root user, run **Setup server** again or run `sudo usermod -aG docker <user>` on the server and reconnect.

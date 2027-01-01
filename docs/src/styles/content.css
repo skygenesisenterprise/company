@@ -3,8 +3,8 @@
  * tables, images, headings) and the OpenAPI reference.
  *
  * Unlayered on purpose: it has to win over the Fumadocs utility classes.
- * Colors build exclusively on the Fumadocs tokens mapped to Notploy tokens in
- * `notploy-adapter.css` (`--color-fd-*`, `--docs-*`, `--color-notploy-*`).
+ * Colors build exclusively on the Fumadocs tokens mapped to company tokens in
+ * `company-adapter.css` (`--color-fd-*`, `--docs-*`, `--color-company-*`).
  */
 
 /* ---------------------------------------------------------------------------
@@ -14,16 +14,16 @@
 .prose {
   --tw-prose-body: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 88%,
+    var(--text-color-company-default) 88%,
     transparent
   );
   --tw-prose-headings: var(--color-fd-foreground);
-  --tw-prose-links: var(--text-color-notploy-link);
+  --tw-prose-links: var(--text-color-company-link);
   --tw-prose-bold: var(--color-fd-foreground);
   --tw-prose-counters: var(--color-fd-muted-foreground);
   --tw-prose-bullets: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 32%,
+    var(--text-color-company-default) 32%,
     transparent
   );
   --tw-prose-hr: var(--docs-line);
@@ -37,7 +37,7 @@
 .prose :where(p, li):not(:where(.not-prose *)) {
   color: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 88%,
+    var(--text-color-company-default) 88%,
     transparent
   );
   line-height: 1.75;
@@ -73,19 +73,19 @@
 .prose :where(h1, h2, h3, h4, h5, h6) svg {
   color: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 45%,
+    var(--text-color-company-default) 45%,
     transparent
   );
 }
 
-/* Links: Notploy link color with a quiet underline, solid on hover. */
+/* Links: company link color with a quiet underline, solid on hover. */
 .prose :where(a):not(:where(.not-prose *, [data-card], h1 *, h2 *, h3 *, h4 *, h5 *, h6 *)) {
-  color: var(--text-color-notploy-link);
+  color: var(--text-color-company-link);
   font-weight: 450;
   text-decoration-line: underline;
   text-decoration-color: color-mix(
     in srgb,
-    var(--text-color-notploy-link) 40%,
+    var(--text-color-company-link) 40%,
     transparent
   );
   text-decoration-thickness: 1px;
@@ -93,7 +93,7 @@
   transition: color 0.15s, text-decoration-color 0.15s;
 }
 .prose :where(a):not(:where(.not-prose *, [data-card], h1 *, h2 *, h3 *, h4 *, h5 *, h6 *)):hover {
-  color: var(--text-color-notploy-brand);
+  color: var(--text-color-company-brand);
   text-decoration-color: currentColor;
 }
 
@@ -105,7 +105,7 @@
 .prose :where(ul > li)::marker {
   color: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 32%,
+    var(--text-color-company-default) 32%,
     transparent
   );
 }
@@ -114,7 +114,7 @@
   font-size: 0.8em;
   color: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 45%,
+    var(--text-color-company-default) 45%,
     transparent
   );
 }
@@ -127,7 +127,7 @@
 .prose :where(:not(pre) > code):not(:where(.not-prose *, [data-docs-code] *)) {
   padding: 0.1em 0.4em;
   border: 1px solid var(--docs-line);
-  border-radius: var(--radius-notploy-sm);
+  border-radius: var(--radius-company-sm);
   background: var(--docs-panel-header);
   color: var(--color-fd-foreground);
   font-family: var(--docs-mono);
@@ -146,11 +146,11 @@
   margin-block: 1.5rem;
   padding: 0.75rem 1.25rem;
   border-inline-start: 2px solid
-    color-mix(in srgb, var(--text-color-notploy-default) 35%, transparent);
+    color-mix(in srgb, var(--text-color-company-default) 35%, transparent);
   background: var(--docs-panel);
   color: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 85%,
+    var(--text-color-company-default) 85%,
     transparent
   );
   font-style: normal;
@@ -199,7 +199,7 @@ figure.shiki[data-title] figcaption {
   height: 0.875rem;
   color: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 45%,
+    var(--text-color-company-default) 45%,
     transparent
   );
 }
@@ -213,13 +213,13 @@ figure.shiki button[aria-live="polite"] {
   width: 1.75rem;
   height: 1.75rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-notploy-md);
+  border-radius: var(--radius-company-md);
   color: var(--color-fd-muted-foreground);
   transition: color 0.15s, border-color 0.15s, background-color 0.15s;
 }
 figure.shiki button[aria-live="polite"]:hover {
   border-color: var(--docs-line-strong);
-  background: var(--color-notploy-tint);
+  background: var(--color-company-tint);
   color: var(--color-fd-foreground);
 }
 figure.shiki button[aria-live="polite"][data-checked] {
@@ -247,11 +247,11 @@ figure.shiki .line {
 figure.shiki .highlighted {
   background: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 5%,
+    var(--text-color-company-default) 5%,
     transparent
   );
   box-shadow: inset 2px 0 0
-    color-mix(in srgb, var(--text-color-notploy-default) 50%, transparent);
+    color-mix(in srgb, var(--text-color-company-default) 50%, transparent);
 }
 
 /* Code block tabs (```bash tab="npm"`) */
@@ -324,7 +324,7 @@ div[style*="--callout-color"] > div:last-child > p:first-child {
 div[style*="--callout-color"] :where(p, li) {
   color: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 82%,
+    var(--text-color-company-default) 82%,
     transparent
   );
 }
@@ -362,7 +362,7 @@ div[style*="--callout-color"] figure.shiki {
 .prose [role="tablist"] > button[role="tab"][data-active],
 .prose [role="tablist"] > button[role="tab"][aria-selected="true"] {
   color: var(--color-fd-foreground);
-  border-color: var(--color-notploy-brand);
+  border-color: var(--color-company-brand);
 }
 .prose [role="tabpanel"] {
   border-radius: 0 0 var(--docs-radius) var(--docs-radius);
@@ -385,7 +385,7 @@ div[style*="--callout-color"] figure.shiki {
 }
 .prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *):hover {
   border-color: var(--docs-line-strong);
-  background: var(--color-notploy-tint);
+  background: var(--color-company-tint);
 }
 .prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *)::after {
   content: "→";
@@ -396,7 +396,7 @@ div[style*="--callout-color"] figure.shiki {
   font-size: 13px;
   color: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 40%,
+    var(--text-color-company-default) 40%,
     transparent
   );
   transition: transform 0.15s, color 0.15s;
@@ -406,9 +406,9 @@ div[style*="--callout-color"] figure.shiki {
   transform: translateX(2px);
 }
 .prose [data-card] > div:first-child:has(svg) {
-  border-radius: var(--radius-notploy-md);
+  border-radius: var(--radius-company-md);
   border-color: var(--docs-line);
-  background: var(--color-notploy-fill);
+  background: var(--color-company-fill);
   box-shadow: none;
 }
 .prose [data-card] h3 {
@@ -430,8 +430,8 @@ div[style*="--callout-color"] figure.shiki {
   width: 2rem;
   height: 2rem;
   border: 1px solid var(--docs-line-strong);
-  border-radius: var(--radius-notploy-md);
-  background: var(--color-notploy-base);
+  border-radius: var(--radius-company-md);
+  background: var(--color-company-base);
   color: var(--color-fd-foreground);
   font-family: var(--docs-mono);
   font-size: 11px;
@@ -479,7 +479,7 @@ div[style*="--callout-color"] figure.shiki {
   vertical-align: top;
   color: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 82%,
+    var(--text-color-company-default) 82%,
     transparent
   );
   border: 0;
@@ -494,34 +494,34 @@ div[style*="--callout-color"] figure.shiki {
 .prose .docs-table tbody tr:hover {
   background: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 3%,
+    var(--text-color-company-default) 3%,
     transparent
   );
 }
 
 /* Support markers in comparison tables (comparison-table.tsx) */
 .docs-support-yes {
-  color: var(--text-color-notploy-success);
+  color: var(--text-color-company-success);
 }
 .docs-support-no {
   color: color-mix(
     in srgb,
-    var(--text-color-notploy-subtle) 55%,
+    var(--text-color-company-subtle) 55%,
     transparent
   );
 }
 .docs-support-partial {
-  color: var(--text-color-notploy-warning);
+  color: var(--text-color-company-warning);
 }
 .docs-tag-unique {
   border: 1px solid
-    color-mix(in srgb, var(--text-color-notploy-success) 30%, transparent);
+    color-mix(in srgb, var(--text-color-company-success) 30%, transparent);
   background: color-mix(
     in srgb,
-    var(--text-color-notploy-success) 10%,
+    var(--text-color-company-success) 10%,
     transparent
   );
-  color: var(--text-color-notploy-success);
+  color: var(--text-color-company-success);
 }
 
 /* ---------------------------------------------------------------------------
@@ -543,7 +543,7 @@ div[style*="--callout-color"] figure.shiki {
   text-transform: uppercase;
   color: color-mix(
     in srgb,
-    var(--text-color-notploy-default) 45%,
+    var(--text-color-company-default) 45%,
     transparent
   );
 }
@@ -551,7 +551,7 @@ div[style*="--callout-color"] figure.shiki {
 [data-rmiz-modal-overlay="visible"] {
   background: color-mix(
     in srgb,
-    var(--color-notploy-black) 90%,
+    var(--color-company-black) 90%,
     transparent
   ) !important;
 }
@@ -601,7 +601,7 @@ div[style*="--callout-color"] figure.shiki {
   height: 1.375rem;
   padding-inline: 0.375rem;
   border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-  border-radius: var(--radius-notploy-sm);
+  border-radius: var(--radius-company-sm);
   background: color-mix(in srgb, currentColor 10%, transparent);
   font-size: 10.5px;
   font-weight: 600;
@@ -609,12 +609,12 @@ div[style*="--callout-color"] figure.shiki {
   line-height: 1;
   text-transform: uppercase;
 }
-#nd-page .text-green-600 { color: var(--color-notploy-emerald-400); }
-#nd-page .text-blue-600 { color: var(--text-color-notploy-info); }
-#nd-page .text-yellow-600 { color: var(--color-notploy-yellow-500); }
-#nd-page .text-orange-600 { color: var(--color-notploy-orange-400); }
-#nd-page .text-red-600 { color: var(--color-notploy-red-400); }
-#nd-page .text-cyan-600 { color: var(--color-notploy-teal-200); }
+#nd-page .text-green-600 { color: var(--color-company-emerald-400); }
+#nd-page .text-blue-600 { color: var(--text-color-company-info); }
+#nd-page .text-yellow-600 { color: var(--color-company-yellow-500); }
+#nd-page .text-orange-600 { color: var(--color-company-orange-400); }
+#nd-page .text-red-600 { color: var(--color-company-red-400); }
+#nd-page .text-cyan-600 { color: var(--color-company-teal-200); }
 
 /* endpoint bar: method + path + "Try in Playground" */
 #nd-page .not-prose.min-h-11 {
@@ -623,7 +623,7 @@ div[style*="--callout-color"] figure.shiki {
   font-family: var(--docs-mono);
 }
 #nd-page .not-prose.min-h-11 > button[aria-haspopup="dialog"] {
-  border-radius: var(--radius-notploy-md);
+  border-radius: var(--radius-company-md);
   font-weight: 500;
 }
 
@@ -675,7 +675,7 @@ div[style*="--callout-color"] figure.shiki {
 }
 
 /* ---------------------------------------------------------------------------
- * Integration hero (Notploy ⟷ provider) — connector line with a moving pulse
+ * Integration hero (company ⟷ provider) — connector line with a moving pulse
  * ------------------------------------------------------------------------- */
 .integration-link {
   background-image: linear-gradient(90deg, var(--color-fd-border) 50%, transparent 50%);

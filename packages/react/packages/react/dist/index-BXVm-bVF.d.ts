@@ -14,11 +14,11 @@ declare const KUMO_TABLE_VARIANTS: {
   };
   readonly variant: {
     readonly default: {
-      readonly classes: "even:bg-notploy-elevated [--notploy-table-row-bg:var(--color-notploy-base)] even:[--notploy-table-row-bg:var(--color-notploy-elevated)]";
+      readonly classes: "even:bg-company-elevated [--company-table-row-bg:var(--color-company-base)] even:[--company-table-row-bg:var(--color-company-elevated)]";
       readonly description: "Default row variant";
     };
     readonly selected: {
-      readonly classes: "bg-notploy-tint [--notploy-table-row-bg:var(--color-notploy-tint)]";
+      readonly classes: "bg-company-tint [--company-table-row-bg:var(--color-company-tint)]";
       readonly description: "Selected row variant";
     };
   };

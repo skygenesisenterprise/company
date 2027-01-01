@@ -250,14 +250,14 @@ describe("Button", () => {
     for (const variant of ["primary", "destructive"] as const) {
       const className = buttonVariants({ variant });
 
-      expect(className).toContain("ring-(--notploy-button-emphasis-ring)");
-      expect(className).toContain("focus:ring-(--notploy-button-emphasis-ring)");
+      expect(className).toContain("ring-(--company-button-emphasis-ring)");
+      expect(className).toContain("focus:ring-(--company-button-emphasis-ring)");
       expect(className).toContain(
-        "focus-visible:ring-(--notploy-button-emphasis-ring)",
+        "focus-visible:ring-(--company-button-emphasis-ring)",
       );
-      expect(className).toContain("active:ring-(--notploy-button-emphasis-ring)");
-      expect(className).not.toContain("focus:ring-notploy-focus/50");
-      expect(className).not.toContain("focus-visible:ring-notploy-brand");
+      expect(className).toContain("active:ring-(--company-button-emphasis-ring)");
+      expect(className).not.toContain("focus:ring-company-focus/50");
+      expect(className).not.toContain("focus-visible:ring-company-brand");
     }
   });
 });
@@ -362,7 +362,7 @@ describe("LinkButton", () => {
         </LinkButton>,
       );
       const button = screen.getByRole("button", { name: "Home" });
-      expect(button.getAttribute("data-notploy-component")).toBe("LinkButton");
+      expect(button.getAttribute("data-company-component")).toBe("LinkButton");
     });
 
     it("allows text selection", () => {

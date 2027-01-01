@@ -1,7 +1,7 @@
 {
-	"name": "@notploy/status",
+	"name": "@company/status",
 	"version": "0.1.0",
-	"description": "Notploy Status — independent status page platform engine for the Notploy and SGE ecosystems: domain model, state computation, persistence, public/admin/integration HTTP API, notification outbox and integration client.",
+	"description": "company Status — independent status page platform engine for the company and SGE ecosystems: domain model, state computation, persistence, public/admin/integration HTTP API, notification outbox and integration client.",
 	"type": "module",
 	"license": "Apache-2.0",
 	"private": false,
@@ -17,12 +17,12 @@
 	],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/skygenesisenterprise/notploy.git",
+		"url": "https://github.com/skygenesisenterprise/company.git",
 		"directory": "packages/status"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/notploy/tree/master/packages/status#readme",
+	"homepage": "https://github.com/skygenesisenterprise/company/tree/master/packages/status#readme",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/notploy/issues"
+		"url": "https://github.com/skygenesisenterprise/company/issues"
 	},
 	"publishConfig": {
 		"access": "public"

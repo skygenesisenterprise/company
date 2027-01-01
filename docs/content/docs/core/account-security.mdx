@@ -1,15 +1,15 @@
 ---
 title: Account Security
-description: "Protect your Notploy account with passkeys (WebAuthn) and two-factor authentication."
+description: "Protect your company account with passkeys (WebAuthn) and two-factor authentication."
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-Notploy supports two mechanisms to secure panel access, and they can be combined: **passkeys** for passwordless sign-in and **two-factor authentication (2FA)** on top of password logins.
+company supports two mechanisms to secure panel access, and they can be combined: **passkeys** for passwordless sign-in and **two-factor authentication (2FA)** on top of password logins.
 
 ## Passkeys
 
-Passkeys are a passwordless sign-in method based on WebAuthn. Instead of typing a password (and a 2FA code), you authenticate with your device — Touch ID, Face ID, Windows Hello, or a hardware security key like a YubiKey. The credential never leaves your device and is resistant to phishing: it only works on your Notploy panel's domain.
+Passkeys are a passwordless sign-in method based on WebAuthn. Instead of typing a password (and a 2FA code), you authenticate with your device — Touch ID, Face ID, Windows Hello, or a hardware security key like a YubiKey. The credential never leaves your device and is resistant to phishing: it only works on your company panel's domain.
 
 ### Registering a passkey
 
@@ -50,7 +50,7 @@ Once enabled, password sign-ins require the current code from your app. The code
 
 ## Organization Security Policies
 
-The organization owner can apply security rules to every member in **Settings → Members → Security**. These settings are available on self-hosted instances and Notploy Cloud.
+The organization owner can apply security rules to every member in **Settings → Members → Security**. These settings are available on self-hosted instances and company Cloud.
 
 ### Sign-in requirement
 
@@ -62,7 +62,7 @@ Choose which sign-in methods members must use to access the organization:
 | **Two-factor authentication** | Members who have a password must set up 2FA before they can use the organization. Members without a password (SSO or social sign-in only) are not affected. |
 | **Passkey** | Members must sign in with a passkey or with the organization's SSO. Password and social sign-ins are blocked until they sign in again with a passkey. |
 
-Before applying a requirement, Notploy shows which members don't meet it yet. Sessions that don't comply are blocked right away, including current ones. Existing API keys keep working, so revoke them if those members should lose access until they comply. The **Members** tab shows whether each member meets the requirement: members who don't are marked **Not compliant** (hover the label to see how many API keys they still have).
+Before applying a requirement, company shows which members don't meet it yet. Sessions that don't comply are blocked right away, including current ones. Existing API keys keep working, so revoke them if those members should lose access until they comply. The **Members** tab shows whether each member meets the requirement: members who don't are marked **Not compliant** (hover the label to see how many API keys they still have).
 
 A few rules apply:
 
@@ -91,14 +91,14 @@ Until they comply, API requests made with their session, WebSocket connections (
 
 When enabled, members must confirm their identity before deleting resources or changing access. This setting is off by default, and only the organization owner can change it.
 
-When a protected action needs confirmation, Notploy opens a **Confirm your identity** dialog with the methods available for the account:
+When a protected action needs confirmation, company opens a **Confirm your identity** dialog with the methods available for the account:
 
 - **Password**: if the member has two-factor authentication enabled, they must also enter the 6-digit **Authenticator code**. Backup codes are not accepted here.
-- **Use a passkey**, **Continue with SSO**, or (on Notploy Cloud) **Continue with GitHub** / **Continue with Google**: these sign the member in again. The page reloads afterwards, and the action has to be retried.
+- **Use a passkey**, **Continue with SSO**, or (on company Cloud) **Continue with GitHub** / **Continue with Google**: these sign the member in again. The page reloads afterwards, and the action has to be retried.
 
 When SSO is enforced, the password and passkey options are not offered, so members confirm by signing in through SSO.
 
-A confirmation lasts 5 minutes, and a session that signed in less than 5 minutes ago counts as confirmed. After 5 failed password attempts within 5 minutes, Notploy rejects new attempts with "Too many failed attempts. Try again in a few minutes." Requests made with API keys are not affected. Impersonated sessions can't confirm, so they can't run protected actions.
+A confirmation lasts 5 minutes, and a session that signed in less than 5 minutes ago counts as confirmed. After 5 failed password attempts within 5 minutes, company rejects new attempts with "Too many failed attempts. Try again in a few minutes." Requests made with API keys are not affected. Impersonated sessions can't confirm, so they can't run protected actions.
 
 Protected actions include:
 

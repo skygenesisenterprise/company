@@ -6848,7 +6848,7 @@ const navButtonClassName = cn(buttonVariants({
 	variant: "ghost",
 	shape: "square"
 }), "size-(--cell-size) rounded-md aria-disabled:cursor-not-allowed aria-disabled:opacity-50");
-const dayButtonClassName = cn("flex size-(--cell-size) items-center justify-center rounded-md text-base text-notploy-default tabular-nums transition-colors outline-none focus-visible:outline-hidden", "cursor-pointer hover:bg-notploy-tint", "focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-notploy-brand", "[td[data-day][data-disabled]_&]:cursor-not-allowed [td[data-day][data-disabled]_&]:text-notploy-inactive [td[data-day][data-disabled]_&]:hover:bg-transparent", "[td[data-day][data-outside]:not([data-selected])_&]:text-notploy-inactive", "[td[data-day][data-today]:not([data-selected],[data-outside])_&]:font-semibold [td[data-day][data-today]:not([data-selected],[data-outside],[data-disabled])_&]:text-notploy-link", "[td[data-day][data-selected]:not([data-range-middle])_&]:bg-notploy-contrast [td[data-day][data-selected]:not([data-range-middle])_&]:text-notploy-inverse [td[data-day][data-selected]:not([data-range-middle])_&]:hover:bg-notploy-contrast", "[td[data-day][data-range-middle]:not([data-disabled])_&]:hover:bg-notploy-interact", "[td[data-day][data-range-start]:not([data-range-end],:last-of-type)_&]:rounded-e-none", "[td[data-day][data-range-end]:not([data-range-start],:first-of-type)_&]:rounded-s-none");
+const dayButtonClassName = cn("flex size-(--cell-size) items-center justify-center rounded-md text-base text-company-default tabular-nums transition-colors outline-none focus-visible:outline-hidden", "cursor-pointer hover:bg-company-tint", "focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-company-brand", "[td[data-day][data-disabled]_&]:cursor-not-allowed [td[data-day][data-disabled]_&]:text-company-inactive [td[data-day][data-disabled]_&]:hover:bg-transparent", "[td[data-day][data-outside]:not([data-selected])_&]:text-company-inactive", "[td[data-day][data-today]:not([data-selected],[data-outside])_&]:font-semibold [td[data-day][data-today]:not([data-selected],[data-outside],[data-disabled])_&]:text-company-link", "[td[data-day][data-selected]:not([data-range-middle])_&]:bg-company-contrast [td[data-day][data-selected]:not([data-range-middle])_&]:text-company-inverse [td[data-day][data-selected]:not([data-range-middle])_&]:hover:bg-company-contrast", "[td[data-day][data-range-middle]:not([data-disabled])_&]:hover:bg-company-interact", "[td[data-day][data-range-start]:not([data-range-end],:last-of-type)_&]:rounded-e-none", "[td[data-day][data-range-end]:not([data-range-start],:first-of-type)_&]:rounded-s-none");
 /**
 * DatePicker — a date selection calendar.
 *
@@ -6894,25 +6894,25 @@ function DatePicker({ className, classNames, onChange, ...props }) {
 			button_previous: cn(defaults.button_previous, navButtonClassName, hasNavAround && "absolute start-0.5 top-0 z-1"),
 			button_next: cn(defaults.button_next, navButtonClassName, hasNavAround && "absolute end-0.5 top-0 z-1"),
 			month_caption: cn(defaults.month_caption, "flex h-(--cell-size) items-center px-0.5", hasNavAround && "justify-center px-(--cell-size)"),
-			caption_label: cn(defaults.caption_label, "text-base font-medium text-notploy-default", hasDropdowns && "flex h-7 items-center gap-1 rounded-md ps-2 pe-1 [&>svg]:text-notploy-subtle"),
+			caption_label: cn(defaults.caption_label, "text-base font-medium text-company-default", hasDropdowns && "flex h-7 items-center gap-1 rounded-md ps-2 pe-1 [&>svg]:text-company-subtle"),
 			dropdowns: cn(defaults.dropdowns, "flex items-center gap-1.5"),
-			dropdown_root: cn(defaults.dropdown_root, "relative rounded-md ring ring-notploy-line has-focus-visible:ring-2 has-focus-visible:ring-notploy-brand"),
+			dropdown_root: cn(defaults.dropdown_root, "relative rounded-md ring ring-company-line has-focus-visible:ring-2 has-focus-visible:ring-company-brand"),
 			dropdown: cn(defaults.dropdown, "absolute inset-0 cursor-pointer opacity-0"),
 			month_grid: cn(defaults.month_grid, "border-collapse"),
 			weekdays: cn(defaults.weekdays, "flex"),
-			weekday: cn(defaults.weekday, "flex h-5 w-(--cell-width) items-center justify-center text-xs font-normal text-notploy-subtle"),
+			weekday: cn(defaults.weekday, "flex h-5 w-(--cell-width) items-center justify-center text-xs font-normal text-company-subtle"),
 			week: cn(defaults.week, "mt-2 flex"),
 			week_number_header: cn(defaults.week_number_header, "w-(--cell-width)"),
-			week_number: cn(defaults.week_number, "flex h-(--cell-size) w-(--cell-width) items-center justify-center text-xs text-notploy-subtle"),
+			week_number: cn(defaults.week_number, "flex h-(--cell-size) w-(--cell-width) items-center justify-center text-xs text-company-subtle"),
 			day: cn(defaults.day, "relative flex h-(--cell-size) w-(--cell-width) justify-center p-0 text-center", "data-selected:first-of-type:rounded-s-md data-selected:last-of-type:rounded-e-md", "data-range-start:data-range-end:bg-none"),
 			day_button: cn(defaults.day_button, dayButtonClassName),
-			range_start: cn(defaults.range_start, "bg-linear-to-r from-transparent from-50% to-notploy-fill to-50% last-of-type:bg-none rtl:bg-linear-to-l"),
-			range_middle: cn(defaults.range_middle, "bg-notploy-fill"),
-			range_end: cn(defaults.range_end, "bg-linear-to-l from-transparent from-50% to-notploy-fill to-50% first-of-type:bg-none rtl:bg-linear-to-r"),
+			range_start: cn(defaults.range_start, "bg-linear-to-r from-transparent from-50% to-company-fill to-50% last-of-type:bg-none rtl:bg-linear-to-l"),
+			range_middle: cn(defaults.range_middle, "bg-company-fill"),
+			range_end: cn(defaults.range_end, "bg-linear-to-l from-transparent from-50% to-company-fill to-50% first-of-type:bg-none rtl:bg-linear-to-r"),
 			hidden: cn(defaults.hidden, "invisible"),
 			footer: cn(defaults.footer, "w-0 min-w-full pt-3"),
 			...classNames,
-			root: cn(defaults.root, "w-fit rounded-xl bg-notploy-base text-sm select-none [--cell-size:--spacing(8)] [--cell-width:--spacing(9)]", classNames?.root, className)
+			root: cn(defaults.root, "w-fit rounded-xl bg-company-base text-sm select-none [--cell-size:--spacing(8)] [--cell-width:--spacing(9)]", classNames?.root, className)
 		},
 		components: {
 			Chevron,

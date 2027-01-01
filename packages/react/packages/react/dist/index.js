@@ -49,7 +49,7 @@ import "./components/link.js";
 import { t as Breadcrumb } from "./chunks/breadcrumbs-e1ozzzs35q64g47x.js";
 import { t as Empty } from "./chunks/empty-oe8gdtycesv5uook.js";
 import { a as gridItemVariants, i as KUMO_GRID_VARIANTS, n as GridItem, o as gridVariants, r as KUMO_GRID_DEFAULT_VARIANTS, t as Grid } from "./chunks/grid-f9x77ukkwkusvnq3.js";
-import { a as generateNotployLogoSvg, i as PoweredByNotploy, n as KUMO_NOTPLOY_LOGO_VARIANTS, r as NotployLogo, t as KUMO_NOTPLOY_LOGO_DEFAULT_VARIANTS } from "./chunks/notploy-logo-lqvsqcviyxuosqw8.js";
+import { a as generatecompanyLogoSvg, i as PoweredBycompany, n as KUMO_company_LOGO_VARIANTS, r as companyLogo, t as KUMO_company_LOGO_DEFAULT_VARIANTS } from "./chunks/company-logo-lqvsqcviyxuosqw8.js";
 import { t as DatePicker } from "./chunks/date-picker-iem80huzkkpk0bmq.js";
 import { t as Flow } from "./chunks/flow-fdicgy9b8cjd5e7i.js";
 import { a as ChartLegend, c as ChartPalette, i as SankeyChart, n as BubbleMap, o as TimeseriesChart, r as ChoroplethMap, s as Chart, t as GlobeMap } from "./chunks/chart-ojz7qzbh46jt7p0p.js";
@@ -109,7 +109,7 @@ function DeleteResource({ open, onOpenChange, resourceType, resourceName, onDele
 			className: cn("p-0", className),
 			children: [
 				/* @__PURE__ */ jsxs("div", {
-					className: "flex items-center justify-between border-b border-notploy-line px-6 py-4",
+					className: "flex items-center justify-between border-b border-company-line px-6 py-4",
 					children: [/* @__PURE__ */ jsxs(DialogTitle, {
 						className: "text-lg font-semibold",
 						children: ["Delete ", resourceName]
@@ -132,12 +132,12 @@ function DeleteResource({ open, onOpenChange, resourceType, resourceName, onDele
 							variant: "error",
 							children: errorMessage
 						}), /* @__PURE__ */ jsxs("p", {
-							className: "max-w-prose text-base text-pretty text-notploy-subtle",
+							className: "max-w-prose text-base text-pretty text-company-subtle",
 							children: [
 								"This action cannot be undone. This will permanently delete the",
 								" ",
 								/* @__PURE__ */ jsx("span", {
-									className: "font-medium text-notploy-default",
+									className: "font-medium text-company-default",
 									children: resourceName
 								}),
 								" ",
@@ -153,7 +153,7 @@ function DeleteResource({ open, onOpenChange, resourceType, resourceName, onDele
 								"Type",
 								" ",
 								/* @__PURE__ */ jsxs("button", {
-									className: "group inline rounded-md bg-notploy-tint px-2 py-1 font-mono text-sm font-semibold hover:cursor-pointer hover:bg-notploy-fill",
+									className: "group inline rounded-md bg-company-tint px-2 py-1 font-mono text-sm font-semibold hover:cursor-pointer hover:bg-company-fill",
 									onClick: handleCopy,
 									"aria-label": `Copy ${resourceName} to clipboard`,
 									children: [resourceName, copied ? /* @__PURE__ */ jsx(CheckIcon, {
@@ -163,7 +163,7 @@ function DeleteResource({ open, onOpenChange, resourceType, resourceName, onDele
 									}) : /* @__PURE__ */ jsx(CopyIcon, {
 										size: 12,
 										weight: "bold",
-										className: "ml-1.5 inline text-notploy-subtle group-hover:text-notploy-default"
+										className: "ml-1.5 inline text-company-subtle group-hover:text-company-default"
 									})]
 								}),
 								" ",
@@ -184,7 +184,7 @@ function DeleteResource({ open, onOpenChange, resourceType, resourceName, onDele
 					})]
 				}),
 				/* @__PURE__ */ jsxs("div", {
-					className: "flex justify-end gap-3 border-t border-notploy-line px-6 py-4",
+					className: "flex justify-end gap-3 border-t border-company-line px-6 py-4",
 					children: [/* @__PURE__ */ jsx(DialogClose, { render: (props) => /* @__PURE__ */ jsx(Button, {
 						...props,
 						variant: "secondary",
@@ -204,4 +204,4 @@ function DeleteResource({ open, onOpenChange, resourceType, resourceName, onDele
 }
 DeleteResource.displayName = "DeleteResource";
 //#endregion
-export { Autocomplete, Badge, Banner, BannerVariant, Breadcrumb as Breadcrumbs, BubbleMap, Button, ButtonGroup, Chart, ChartLegend, ChartPalette, Checkbox, ChoroplethMap, ClipboardText, Code, CodeBlock, Collapsible, Combobox, CommandPalette, DatePicker, DateRangePicker, DeleteResource, Dialog, DialogClose, DialogDescription, DialogRoot, DialogTitle, DialogTrigger, DropdownMenu, Empty, Field, Flow, GlobeMap, Grid, GridItem, InlineCopyText, Input, InputArea, InputGroup, KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS, KUMO_AUTOCOMPLETE_VARIANTS, KUMO_BUTTON_GROUP_DEFAULT_VARIANTS, KUMO_BUTTON_GROUP_STYLING, KUMO_BUTTON_GROUP_VARIANTS, KUMO_COMMAND_PALETTE_DEFAULT_VARIANTS, KUMO_COMMAND_PALETTE_VARIANTS, KUMO_DELETE_RESOURCE_DEFAULT_VARIANTS, KUMO_DELETE_RESOURCE_VARIANTS, KUMO_FIELD_DEFAULT_VARIANTS, KUMO_FIELD_VARIANTS, KUMO_GRID_DEFAULT_VARIANTS, KUMO_GRID_VARIANTS, KUMO_INLINE_COPY_TEXT_DEFAULT_VARIANTS, KUMO_INLINE_COPY_TEXT_STYLING, KUMO_INLINE_COPY_TEXT_VARIANTS, KUMO_LABEL_DEFAULT_VARIANTS, KUMO_LABEL_VARIANTS, KUMO_LINK_DEFAULT_VARIANTS, KUMO_LINK_VARIANTS, KUMO_NOTPLOY_LOGO_DEFAULT_VARIANTS, KUMO_NOTPLOY_LOGO_VARIANTS, KUMO_POPOVER_DEFAULT_VARIANTS, KUMO_POPOVER_VARIANTS, KUMO_RADIO_DEFAULT_VARIANTS, KUMO_RADIO_VARIANTS, KUMO_SENSITIVE_INPUT_DEFAULT_VARIANTS, KUMO_SENSITIVE_INPUT_VARIANTS, KUMO_SIDEBAR_DEFAULT_VARIANTS, KUMO_SIDEBAR_STYLING, KUMO_SIDEBAR_VARIANTS, KUMO_SLIDER_DEFAULT_VARIANTS, KUMO_SLIDER_VARIANTS, KUMO_TABLE_OF_CONTENTS_DEFAULT_VARIANTS, KUMO_TABLE_OF_CONTENTS_VARIANTS, KUMO_TOOLBAR_DEFAULT_VARIANTS, KUMO_TOOLBAR_VARIANTS, KumoLocaleProvider, KumoPortalProvider, Label, LayerCard, LayerDialog, Link, LinkButton, LinkProvider, Loader, MenuBar, Meter, NotployLogo, Pagination, Popover, PoweredByNotploy, Radio, RadioGroup, RefreshButton, SankeyChart, Select, SensitiveInput, Sidebar, SidebarCollapsible, SidebarCollapsibleContent, SidebarCollapsibleTrigger, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarLoading, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuChevron, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarResizeHandle, SidebarRoot, SidebarSeparator, SidebarSlidingView, SidebarSlidingViews, SidebarTrigger, SkeletonLine, Slider, Surface, Switch, Table, TableOfContents, Tabs, TagInput, Text, Textarea, TimeseriesChart, index_parts_exports as Toast, ToastProvider, Toasty, Toolbar, Tooltip, TooltipProvider, autocompleteVariants, buttonVariants, cn, createKumoToastManager, fieldVariants, generateNotployLogoSvg, gridItemVariants, gridVariants, inputVariants, labelContentVariants, labelVariants, linkVariants, radioVariants, safeRandomId, sliderVariants, useKumoToastManager, useLinkComponent, useMenuNavigation, useSidebar, useTableOfContentsActiveId };
+export { Autocomplete, Badge, Banner, BannerVariant, Breadcrumb as Breadcrumbs, BubbleMap, Button, ButtonGroup, Chart, ChartLegend, ChartPalette, Checkbox, ChoroplethMap, ClipboardText, Code, CodeBlock, Collapsible, Combobox, CommandPalette, DatePicker, DateRangePicker, DeleteResource, Dialog, DialogClose, DialogDescription, DialogRoot, DialogTitle, DialogTrigger, DropdownMenu, Empty, Field, Flow, GlobeMap, Grid, GridItem, InlineCopyText, Input, InputArea, InputGroup, KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS, KUMO_AUTOCOMPLETE_VARIANTS, KUMO_BUTTON_GROUP_DEFAULT_VARIANTS, KUMO_BUTTON_GROUP_STYLING, KUMO_BUTTON_GROUP_VARIANTS, KUMO_COMMAND_PALETTE_DEFAULT_VARIANTS, KUMO_COMMAND_PALETTE_VARIANTS, KUMO_DELETE_RESOURCE_DEFAULT_VARIANTS, KUMO_DELETE_RESOURCE_VARIANTS, KUMO_FIELD_DEFAULT_VARIANTS, KUMO_FIELD_VARIANTS, KUMO_GRID_DEFAULT_VARIANTS, KUMO_GRID_VARIANTS, KUMO_INLINE_COPY_TEXT_DEFAULT_VARIANTS, KUMO_INLINE_COPY_TEXT_STYLING, KUMO_INLINE_COPY_TEXT_VARIANTS, KUMO_LABEL_DEFAULT_VARIANTS, KUMO_LABEL_VARIANTS, KUMO_LINK_DEFAULT_VARIANTS, KUMO_LINK_VARIANTS, KUMO_company_LOGO_DEFAULT_VARIANTS, KUMO_company_LOGO_VARIANTS, KUMO_POPOVER_DEFAULT_VARIANTS, KUMO_POPOVER_VARIANTS, KUMO_RADIO_DEFAULT_VARIANTS, KUMO_RADIO_VARIANTS, KUMO_SENSITIVE_INPUT_DEFAULT_VARIANTS, KUMO_SENSITIVE_INPUT_VARIANTS, KUMO_SIDEBAR_DEFAULT_VARIANTS, KUMO_SIDEBAR_STYLING, KUMO_SIDEBAR_VARIANTS, KUMO_SLIDER_DEFAULT_VARIANTS, KUMO_SLIDER_VARIANTS, KUMO_TABLE_OF_CONTENTS_DEFAULT_VARIANTS, KUMO_TABLE_OF_CONTENTS_VARIANTS, KUMO_TOOLBAR_DEFAULT_VARIANTS, KUMO_TOOLBAR_VARIANTS, KumoLocaleProvider, KumoPortalProvider, Label, LayerCard, LayerDialog, Link, LinkButton, LinkProvider, Loader, MenuBar, Meter, companyLogo, Pagination, Popover, PoweredBycompany, Radio, RadioGroup, RefreshButton, SankeyChart, Select, SensitiveInput, Sidebar, SidebarCollapsible, SidebarCollapsibleContent, SidebarCollapsibleTrigger, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarLoading, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuChevron, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarResizeHandle, SidebarRoot, SidebarSeparator, SidebarSlidingView, SidebarSlidingViews, SidebarTrigger, SkeletonLine, Slider, Surface, Switch, Table, TableOfContents, Tabs, TagInput, Text, Textarea, TimeseriesChart, index_parts_exports as Toast, ToastProvider, Toasty, Toolbar, Tooltip, TooltipProvider, autocompleteVariants, buttonVariants, cn, createKumoToastManager, fieldVariants, generatecompanyLogoSvg, gridItemVariants, gridVariants, inputVariants, labelContentVariants, labelVariants, linkVariants, radioVariants, safeRandomId, sliderVariants, useKumoToastManager, useLinkComponent, useMenuNavigation, useSidebar, useTableOfContentsActiveId };

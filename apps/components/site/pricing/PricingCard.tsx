@@ -1,4 +1,4 @@
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { Check } from "lucide-react";
 import clsx from "clsx";
 import type {

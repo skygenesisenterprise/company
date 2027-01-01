@@ -135,43 +135,43 @@ e.displayName = "XIcon";
 */
 const KUMO_TOAST_VARIANTS = {
 	root: {
-		classes: "rounded-lg border border-notploy-fill bg-notploy-control p-4 shadow-lg text-notploy-default",
+		classes: "rounded-lg border border-company-fill bg-company-control p-4 shadow-lg text-company-default",
 		description: "Toast container with background, border, and shadow"
 	},
 	title: {
-		classes: "text-[0.975rem] leading-5 font-medium text-notploy-default",
+		classes: "text-[0.975rem] leading-5 font-medium text-company-default",
 		description: "Toast title with primary text color"
 	},
 	description: {
-		classes: "text-[0.925rem] leading-5 text-notploy-subtle",
+		classes: "text-[0.925rem] leading-5 text-company-subtle",
 		description: "Toast description with muted text color"
 	},
 	close: {
-		classes: "absolute top-2 right-2 size-5 rounded text-notploy-subtle hover:bg-current/15",
+		classes: "absolute top-2 right-2 size-5 rounded text-company-subtle hover:bg-current/15",
 		description: "Button-based close control with variant-aware hover tint"
 	},
 	variant: {
 		default: {
-			classes: "border-notploy-fill bg-notploy-base",
+			classes: "border-company-fill bg-company-base",
 			description: "Default toast style"
 		},
 		success: {
-			classes: "ring-[0.3px] ring-notploy-success bg-notploy-base [&_[data-toast-icon]]:text-notploy-success [&_[data-toast-title]]:text-notploy-success",
+			classes: "ring-[0.3px] ring-company-success bg-company-base [&_[data-toast-icon]]:text-company-success [&_[data-toast-title]]:text-company-success",
 			description: "Success toast for confirmations and positive outcomes",
 			icon: r
 		},
 		error: {
-			classes: "ring-[0.3px] ring-notploy-danger bg-notploy-base [&_[data-toast-icon]]:text-notploy-danger [&_[data-toast-title]]:text-notploy-danger",
+			classes: "ring-[0.3px] ring-company-danger bg-company-base [&_[data-toast-icon]]:text-company-danger [&_[data-toast-title]]:text-company-danger",
 			description: "Error toast for critical issues",
 			icon: a$1
 		},
 		warning: {
-			classes: "ring-[0.3px] ring-notploy-warning bg-notploy-base [&_[data-toast-icon]]:text-notploy-warning [&_[data-toast-title]]:text-notploy-warning",
+			classes: "ring-[0.3px] ring-company-warning bg-company-base [&_[data-toast-icon]]:text-company-warning [&_[data-toast-title]]:text-company-warning",
 			description: "Warning toast for cautionary messages",
 			icon: o
 		},
 		info: {
-			classes: "ring-[0.3px] ring-notploy-info bg-notploy-control [&_[data-toast-icon]]:text-notploy-info [&_[data-toast-title]]:text-notploy-info",
+			classes: "ring-[0.3px] ring-company-info bg-company-control [&_[data-toast-icon]]:text-company-info [&_[data-toast-title]]:text-company-info",
 			description: "Info toast for neutral informational messages",
 			icon: e$3
 		}
@@ -179,9 +179,9 @@ const KUMO_TOAST_VARIANTS = {
 };
 const KUMO_TOAST_DEFAULT_VARIANTS = { variant: "default" };
 function toastVariants({ variant = KUMO_TOAST_DEFAULT_VARIANTS.variant } = {}) {
-	return cn("rounded-xl ring ring-notploy-line bg-clip-padding p-4 shadow-lg", resolveVariant(KUMO_TOAST_VARIANTS.variant, variant, KUMO_TOAST_DEFAULT_VARIANTS.variant).classes);
+	return cn("rounded-xl ring ring-company-line bg-clip-padding p-4 shadow-lg", resolveVariant(KUMO_TOAST_VARIANTS.variant, variant, KUMO_TOAST_DEFAULT_VARIANTS.variant).classes);
 }
-const KUMO_TOAST_AUTO_BUMP = Symbol("notploy-toast-auto-bump");
+const KUMO_TOAST_AUTO_BUMP = Symbol("company-toast-auto-bump");
 function withBumpIntent(options, autoBump) {
 	return {
 		...options,
@@ -258,7 +258,7 @@ const ToastProvider = Toasty;
 function getBumpAnimation(toast) {
 	const updateKey = toast.updateKey ?? 0;
 	const internalToast = toast;
-	return (toast.bump === true || toast.bump !== false && internalToast[KUMO_TOAST_AUTO_BUMP] === true && updateKey > 0) && (updateKey % 2 === 0 ? "notploy-animate-toast-bump-alternate" : "notploy-animate-toast-bump");
+	return (toast.bump === true || toast.bump !== false && internalToast[KUMO_TOAST_AUTO_BUMP] === true && updateKey > 0) && (updateKey % 2 === 0 ? "company-animate-toast-bump-alternate" : "company-animate-toast-bump");
 }
 function ToastList() {
 	const { toasts } = useKumoToastManager();
@@ -266,7 +266,7 @@ function ToastList() {
 		toast,
 		className: cn("absolute right-0 bottom-0 left-auto z-[calc(1000-var(--toast-index))] mr-0 h-[var(--height)] w-full origin-bottom rounded-xl select-none motion-reduce:[transition-property:opacity]", "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]", "[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_0.5s_cubic-bezier(0.22,1,0.36,1),opacity_0.5s,height_0.15s]", "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']", "data-[ending-style]:opacity-0 data-[expanded]:h-[var(--toast-height)] data-[expanded]:[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--offset-y)))] data-[limited]:opacity-0 data-[starting-style]:[transform:translateY(150%)]", "data-[ending-style]:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))] data-[expanded]:data-[ending-style]:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]", "data-[ending-style]:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))] data-[expanded]:data-[ending-style]:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]", "data-[ending-style]:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))] data-[expanded]:data-[ending-style]:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]", "data-[ending-style]:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))] data-[expanded]:data-[ending-style]:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]", "[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]"),
 		children: /* @__PURE__ */ jsxs("div", {
-			"data-notploy-part": "surface",
+			"data-company-part": "surface",
 			className: cn("relative h-full w-full", toastVariants({ variant: toast.variant }), getBumpAnimation(toast)),
 			children: [/* @__PURE__ */ jsx(ToastBackground, { variant: toast.variant }), /* @__PURE__ */ jsxs(ToastContent, {
 				className: "isolate flex flex-col gap-1 transition-opacity [transition-duration:250ms] data-[behind]:pointer-events-none data-[behind]:opacity-0 data-[expanded]:pointer-events-auto data-[expanded]:opacity-100",
@@ -277,9 +277,9 @@ function ToastList() {
 						children: [
 							/* @__PURE__ */ jsx(ToastTitle, {
 								"data-toast-title": true,
-								className: "text-[0.975rem] leading-5 font-medium text-notploy-default"
+								className: "text-[0.975rem] leading-5 font-medium text-company-default"
 							}),
-							/* @__PURE__ */ jsx(ToastDescription, { className: "text-[0.925rem] leading-5 text-notploy-default/70" }),
+							/* @__PURE__ */ jsx(ToastDescription, { className: "text-[0.925rem] leading-5 text-company-default/70" }),
 							!!toast.actions && /* @__PURE__ */ jsx("div", {
 								className: "mt-2 flex min-w-0 flex-nowrap gap-2 overflow-x-auto p-px",
 								children: toast.actions.map((actionProps, idx) => /* @__PURE__ */ jsx(Button, { ...actionProps }, idx))
@@ -287,14 +287,14 @@ function ToastList() {
 						]
 					})]
 				}) }), /* @__PURE__ */ jsx(ToastClose, {
-					"data-notploy-part": "close",
+					"data-company-part": "close",
 					"aria-label": "Close",
 					render: /* @__PURE__ */ jsx(Button, {
 						variant: "ghost",
 						size: "sm",
 						shape: "square",
 						"aria-label": "Close",
-						className: cn("absolute top-2 right-2 size-5 rounded text-notploy-subtle hover:bg-current/15", toast.variant && TOAST_CLOSE_CLASSES[toast.variant]),
+						className: cn("absolute top-2 right-2 size-5 rounded text-company-subtle hover:bg-current/15", toast.variant && TOAST_CLOSE_CLASSES[toast.variant]),
 						icon: /* @__PURE__ */ jsx(e, { className: "h-3 w-3" })
 					})
 				})]
@@ -303,20 +303,20 @@ function ToastList() {
 	}, toast.id));
 }
 const TOAST_CLOSE_CLASSES = {
-	success: "text-notploy-success",
-	error: "text-notploy-danger",
-	warning: "text-notploy-warning",
-	info: "text-notploy-info"
+	success: "text-company-success",
+	error: "text-company-danger",
+	warning: "text-company-warning",
+	info: "text-company-info"
 };
 const TOAST_BACKGROUND_CLASSES = {
-	success: "bg-notploy-success-tint/20",
-	error: "bg-notploy-danger-tint/50",
-	warning: "bg-notploy-warning-tint/50",
-	info: "bg-notploy-info-tint/50"
+	success: "bg-company-success-tint/20",
+	error: "bg-company-danger-tint/50",
+	warning: "bg-company-warning-tint/50",
+	info: "bg-company-info-tint/50"
 };
 function ToastBackground({ variant }) {
 	const background = variant && TOAST_BACKGROUND_CLASSES[variant];
-	return /* @__PURE__ */ jsx("div", { className: cn("absolute inset-0 rounded-xl bg-notploy-base/90", background) });
+	return /* @__PURE__ */ jsx("div", { className: cn("absolute inset-0 rounded-xl bg-company-base/90", background) });
 }
 function ToastIcon({ variant }) {
 	if (!variant || variant === "default") return null;

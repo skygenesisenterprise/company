@@ -13,8 +13,8 @@ export const productionPricingConfig: PricingConfig = {
 	freeSubdomains: {
 		availability: "hidden",
 		title: "Your first address is on us.",
-		description: "Free .notploy.app subdomains are planned.",
-		exampleSubdomain: "my-project.notploy.app",
+		description: "Free .company.app subdomains are planned.",
+		exampleSubdomain: "my-project.company.app",
 		benefits: [],
 		href: "/products/domains",
 	},

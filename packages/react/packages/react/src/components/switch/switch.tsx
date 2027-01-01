@@ -275,24 +275,24 @@ const SwitchBase = forwardRef<HTMLButtonElement, SwitchProps>(
           // Track colors based on variant
           const trackColors = isNeutral
             ? state.checked
-              ? "bg-notploy-contrast dark:bg-notploy-fill ring-notploy-line"
-              : "bg-notploy-fill dark:bg-notploy-base ring-notploy-hairline"
+              ? "bg-company-contrast dark:bg-company-fill ring-company-line"
+              : "bg-company-fill dark:bg-company-base ring-company-hairline"
             : state.checked
-              ? "bg-notploy-brand ring-notploy-brand"
-              : "bg-notploy-fill dark:bg-notploy-base ring-notploy-line";
+              ? "bg-company-brand ring-company-brand"
+              : "bg-company-fill dark:bg-company-base ring-company-line";
 
           // Thumb colors based on variant
           const thumbColors = isNeutral
             ? state.checked
-              ? "bg-[var(--color-notploy-white,#fff)]"
-              : "bg-notploy-recessed"
+              ? "bg-[var(--color-company-white,#fff)]"
+              : "bg-company-recessed"
             : state.checked
-              ? "bg-[var(--color-notploy-white,#fff)]"
-              : "bg-notploy-recessed";
+              ? "bg-[var(--color-company-white,#fff)]"
+              : "bg-company-recessed";
 
           const trackClassName = cn(
             "relative inline-flex cursor-pointer items-center border-none p-0 ring",
-            "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand",
+            "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand",
             "transition-colors duration-150 ease-out motion-reduce:transition-none",
             "disabled:cursor-not-allowed disabled:opacity-50",
             s.track,
@@ -303,7 +303,7 @@ const SwitchBase = forwardRef<HTMLButtonElement, SwitchProps>(
           );
 
           const thumbClassName = cn(
-            "absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-notploy-shadow-edge),0_1px_2px_var(--color-notploy-shadow-drop)]",
+            "absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-company-shadow-edge),0_1px_2px_var(--color-company-shadow-drop)]",
             s.thumb,
             squircleRadius,
             thumbColors,
@@ -323,7 +323,7 @@ const SwitchBase = forwardRef<HTMLButtonElement, SwitchProps>(
               {...restRootProps}
               {...props}
               ref={rootRef}
-              data-notploy-component="Switch"
+              data-company-component="Switch"
               type="button"
               role={role}
               {...checkedA11yProps}
@@ -378,8 +378,8 @@ const SwitchItem = forwardRef<HTMLButtonElement, SwitchItemProps>(
 
     return (
       <label
-        data-notploy-component="Switch"
-        data-notploy-part="item-label"
+        data-company-component="Switch"
+        data-company-part="item-label"
         className={cn(
           "relative m-0 inline-flex items-center gap-2",
           // Control first (default): switch before label
@@ -428,8 +428,8 @@ const SwitchItem = forwardRef<HTMLButtonElement, SwitchItemProps>(
             // Track colors based on variant
             const trackColors = isNeutral
               ? state.checked
-                ? "bg-neutral-500 dark:bg-notploy-base ring-neutral-600 dark:ring-neutral-700"
-                : "bg-neutral-150 dark:bg-notploy-base ring-notploy-hairline"
+                ? "bg-neutral-500 dark:bg-company-base ring-neutral-600 dark:ring-neutral-700"
+                : "bg-neutral-150 dark:bg-company-base ring-company-hairline"
               : state.checked
                 ? "bg-blue-500 dark:bg-blue-600 ring-blue-600 dark:ring-blue-500"
                 : "bg-neutral-200 dark:bg-neutral-700 ring-neutral-300 dark:ring-neutral-600";
@@ -437,15 +437,15 @@ const SwitchItem = forwardRef<HTMLButtonElement, SwitchItemProps>(
             // Thumb colors based on variant
             const thumbColors = isNeutral
               ? state.checked
-                ? "bg-notploy-base dark:bg-neutral-400"
-                : "bg-notploy-base dark:bg-neutral-850"
+                ? "bg-company-base dark:bg-neutral-400"
+                : "bg-company-base dark:bg-neutral-850"
               : state.checked
-                ? "bg-notploy-base dark:bg-blue-300"
-                : "bg-notploy-base dark:bg-neutral-850";
+                ? "bg-company-base dark:bg-blue-300"
+                : "bg-company-base dark:bg-neutral-850";
 
             const trackClassName = cn(
               "relative inline-flex cursor-pointer items-center border-none p-0 ring",
-              "focus:ring-notploy-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand",
+              "focus:ring-company-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand",
               "transition-colors duration-150 ease-out motion-reduce:transition-none",
               "disabled:cursor-not-allowed disabled:opacity-50",
               s.track,
@@ -455,7 +455,7 @@ const SwitchItem = forwardRef<HTMLButtonElement, SwitchItemProps>(
             );
 
             const thumbClassName = cn(
-              "absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-notploy-shadow-edge),0_1px_2px_var(--color-notploy-shadow-drop)]",
+              "absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-company-shadow-edge),0_1px_2px_var(--color-company-shadow-drop)]",
               s.thumb,
               squircleRadius,
               thumbColors,
@@ -473,8 +473,8 @@ const SwitchItem = forwardRef<HTMLButtonElement, SwitchItemProps>(
               <button
                 {...restRootProps}
                 ref={rootRef}
-                data-notploy-component="Switch"
-                data-notploy-part="item"
+                data-company-component="Switch"
+                data-company-part="item"
                 type="button"
                 role={role}
                 {...checkedA11yProps}
@@ -486,7 +486,7 @@ const SwitchItem = forwardRef<HTMLButtonElement, SwitchItemProps>(
             );
           }}
         />
-        <span className="text-base font-medium text-notploy-default">{label}</span>
+        <span className="text-base font-medium text-company-default">{label}</span>
       </label>
     );
   },
@@ -498,7 +498,7 @@ SwitchItem.displayName = "Switch.Item";
 function SwitchLegend({ children, className }: SwitchLegendProps) {
   return (
     <Fieldset.Legend
-      className={cn("text-base font-medium text-notploy-default", className)}
+      className={cn("text-base font-medium text-company-default", className)}
     >
       {children}
     </Fieldset.Legend>
@@ -524,14 +524,14 @@ function SwitchGroup({
         disabled={disabled}
       >
         {legend && (
-          <Fieldset.Legend className="text-base font-medium text-notploy-default">
+          <Fieldset.Legend className="text-base font-medium text-company-default">
             {legend}
           </Fieldset.Legend>
         )}
         <div className="flex flex-col gap-2">{children}</div>
-        {error && <p className="text-sm text-notploy-danger">{error}</p>}
+        {error && <p className="text-sm text-company-danger">{error}</p>}
         {description && (
-          <p className="text-sm leading-snug text-pretty text-notploy-subtle">
+          <p className="text-sm leading-snug text-pretty text-company-subtle">
             {description}
           </p>
         )}

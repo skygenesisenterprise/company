@@ -8,72 +8,72 @@
 
 @layer base {
   :root,
-  [data-notploy-theme="notploy"],
-  [data-theme="notploy"],
+  [data-company-theme="company"],
+  [data-theme="company"],
   [data-theme="kumo"] {
-    --text-color-notploy-default: var(--color-notploy-grey-14, #242424);
-    --text-color-notploy-inverse: var(--color-notploy-white, #ffffff);
-    --text-color-notploy-strong: var(--color-notploy-grey-10, #1a1a1a);
-    --text-color-notploy-subtle: var(--color-notploy-grey-38, #616161);
-    --text-color-notploy-inactive: var(--color-notploy-grey-74, #bdbdbd);
-    --text-color-notploy-placeholder: var(--color-notploy-grey-44, #707070);
-    --text-color-notploy-brand: var(--color-notploy-brand-80, #5b5fc7);
-    --text-color-notploy-link: var(--color-notploy-brand-70, #4f52b2);
-    --text-color-notploy-info: #005a9e;
-    --text-color-notploy-success: var(--color-notploy-emerald-700, #0e700e);
-    --text-color-notploy-danger: var(--color-notploy-red-700, #bc2f32);
-    --text-color-notploy-warning: #bc4b09;
-    --text-color-notploy-badge-orange-subtle: var(
-      --color-notploy-orange-800,
+    --text-color-company-default: var(--color-company-grey-14, #242424);
+    --text-color-company-inverse: var(--color-company-white, #ffffff);
+    --text-color-company-strong: var(--color-company-grey-10, #1a1a1a);
+    --text-color-company-subtle: var(--color-company-grey-38, #616161);
+    --text-color-company-inactive: var(--color-company-grey-74, #bdbdbd);
+    --text-color-company-placeholder: var(--color-company-grey-44, #707070);
+    --text-color-company-brand: var(--color-company-brand-80, #5b5fc7);
+    --text-color-company-link: var(--color-company-brand-70, #4f52b2);
+    --text-color-company-info: #005a9e;
+    --text-color-company-success: var(--color-company-emerald-700, #0e700e);
+    --text-color-company-danger: var(--color-company-red-700, #bc2f32);
+    --text-color-company-warning: #bc4b09;
+    --text-color-company-badge-orange-subtle: var(
+      --color-company-orange-800,
       #8a3707
     );
-    --text-color-notploy-badge-teal-subtle: var(
-      --color-notploy-teal-800,
+    --text-color-company-badge-teal-subtle: var(
+      --color-company-teal-800,
       #02494c
     );
-    --text-color-notploy-badge-neutral-subtle: var(
-      --color-notploy-grey-26,
+    --text-color-company-badge-neutral-subtle: var(
+      --color-company-grey-26,
       #424242
     );
-    --text-color-notploy-badge-inverted: var(--color-notploy-white, #ffffff);
-    --color-notploy-canvas: var(--color-notploy-grey-98, #fafafa);
-    --color-notploy-elevated: var(--color-notploy-white, #ffffff);
-    --color-notploy-recessed: var(--color-notploy-grey-96, #f5f5f5);
-    --color-notploy-base: var(--color-notploy-white, #ffffff);
-    --color-notploy-tint: var(--color-notploy-grey-96, #f5f5f5);
-    --color-notploy-contrast: var(--color-notploy-grey-16, #292929);
-    --color-notploy-overlay: var(--color-notploy-white, #ffffff);
-    --color-notploy-control: var(--color-notploy-white, #ffffff);
-    --color-notploy-interact: var(--color-notploy-grey-88, #e0e0e0);
-    --color-notploy-fill: var(--color-notploy-grey-90, #e6e6e6);
-    --color-notploy-fill-hover: var(--color-notploy-grey-96, #f5f5f5);
-    --color-notploy-brand: var(--color-notploy-brand-80, #5b5fc7);
-    --color-notploy-brand-hover: var(--color-notploy-brand-70, #4f52b2);
-    --color-notploy-brand-subtle: var(--color-notploy-brand-160, #e8ebfa);
-    --color-notploy-line: var(--color-notploy-grey-88, #e0e0e0);
-    --color-notploy-hairline: var(--color-notploy-grey-94, #f0f0f0);
-    --color-notploy-focus: var(--color-notploy-black, #000000);
-    --color-notploy-shadow-edge: rgba(0, 0, 0, 0.14);
-    --color-notploy-shadow-drop: rgba(0, 0, 0, 0.12);
-    --color-notploy-arrow-edge: rgba(0, 0, 0, 0.1);
-    --color-notploy-arrow-stroke: transparent;
-    --color-notploy-info-tint: #0078d414;
-    --color-notploy-info: #0078d4;
-    --color-notploy-warning-tint: var(--color-notploy-yellow-100, #fff4ce);
-    --color-notploy-warning: var(--color-notploy-orange-500, #f7630c);
-    --color-notploy-danger-tint: #d134381a;
-    --color-notploy-danger: var(--color-notploy-red-500, #d13438);
-    --color-notploy-success-tint: #107c101a;
-    --color-notploy-success: var(--color-notploy-emerald-600, #107c10);
-    --color-notploy-banner-info: #f3f9fd;
-    --color-notploy-banner-warning: var(--color-notploy-yellow-100, #fff4ce);
-    --color-notploy-badge-red: var(--color-notploy-red-500, #d13438);
-    --color-notploy-badge-green: var(--color-notploy-emerald-600, #107c10);
-    --color-notploy-badge-orange: var(--color-notploy-orange-650, #ca5010);
-    --color-notploy-badge-purple: var(--color-notploy-purple-600, #5c2e91);
-    --color-notploy-badge-teal: var(--color-notploy-teal-650, #038387);
-    --color-notploy-badge-blue: #0078d4;
-    --color-notploy-badge-neutral: var(--color-notploy-grey-40, #666666);
-    --color-notploy-badge-inverted: var(--color-notploy-grey-14, #242424);
+    --text-color-company-badge-inverted: var(--color-company-white, #ffffff);
+    --color-company-canvas: var(--color-company-grey-98, #fafafa);
+    --color-company-elevated: var(--color-company-white, #ffffff);
+    --color-company-recessed: var(--color-company-grey-96, #f5f5f5);
+    --color-company-base: var(--color-company-white, #ffffff);
+    --color-company-tint: var(--color-company-grey-96, #f5f5f5);
+    --color-company-contrast: var(--color-company-grey-16, #292929);
+    --color-company-overlay: var(--color-company-white, #ffffff);
+    --color-company-control: var(--color-company-white, #ffffff);
+    --color-company-interact: var(--color-company-grey-88, #e0e0e0);
+    --color-company-fill: var(--color-company-grey-90, #e6e6e6);
+    --color-company-fill-hover: var(--color-company-grey-96, #f5f5f5);
+    --color-company-brand: var(--color-company-brand-80, #5b5fc7);
+    --color-company-brand-hover: var(--color-company-brand-70, #4f52b2);
+    --color-company-brand-subtle: var(--color-company-brand-160, #e8ebfa);
+    --color-company-line: var(--color-company-grey-88, #e0e0e0);
+    --color-company-hairline: var(--color-company-grey-94, #f0f0f0);
+    --color-company-focus: var(--color-company-black, #000000);
+    --color-company-shadow-edge: rgba(0, 0, 0, 0.14);
+    --color-company-shadow-drop: rgba(0, 0, 0, 0.12);
+    --color-company-arrow-edge: rgba(0, 0, 0, 0.1);
+    --color-company-arrow-stroke: transparent;
+    --color-company-info-tint: #0078d414;
+    --color-company-info: #0078d4;
+    --color-company-warning-tint: var(--color-company-yellow-100, #fff4ce);
+    --color-company-warning: var(--color-company-orange-500, #f7630c);
+    --color-company-danger-tint: #d134381a;
+    --color-company-danger: var(--color-company-red-500, #d13438);
+    --color-company-success-tint: #107c101a;
+    --color-company-success: var(--color-company-emerald-600, #107c10);
+    --color-company-banner-info: #f3f9fd;
+    --color-company-banner-warning: var(--color-company-yellow-100, #fff4ce);
+    --color-company-badge-red: var(--color-company-red-500, #d13438);
+    --color-company-badge-green: var(--color-company-emerald-600, #107c10);
+    --color-company-badge-orange: var(--color-company-orange-650, #ca5010);
+    --color-company-badge-purple: var(--color-company-purple-600, #5c2e91);
+    --color-company-badge-teal: var(--color-company-teal-650, #038387);
+    --color-company-badge-blue: #0078d4;
+    --color-company-badge-neutral: var(--color-company-grey-40, #666666);
+    --color-company-badge-inverted: var(--color-company-grey-14, #242424);
   }
 }

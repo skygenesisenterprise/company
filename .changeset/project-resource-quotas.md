@@ -1,6 +1,6 @@
 ---
-"@notploy/server": minor
-"@notploy/app": minor
+"@company/server": minor
+"@company/app": minor
 ---
 
 Add logical CPU/memory quotas per project. Service limit updates, quota

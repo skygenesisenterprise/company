@@ -148,7 +148,7 @@ const SensitiveInput = forwardRef(({ value: controlledValue, defaultValue = "", 
 		size,
 		variant,
 		parentFocusIndicator: true
-	}), "group/container relative flex w-full items-center", "focus-within:outline-2 focus-within:outline-notploy-focus", isMaskedWithValue && !disabled && "cursor-pointer", disabled && "cursor-not-allowed", className);
+	}), "group/container relative flex w-full items-center", "focus-within:outline-2 focus-within:outline-company-focus", isMaskedWithValue && !disabled && "cursor-pointer", disabled && "cursor-not-allowed", className);
 	const containerContent = /* @__PURE__ */ jsxs(Fragment$1, { children: [
 		/* @__PURE__ */ jsx(Input, {
 			ref: mergedRef,
@@ -162,12 +162,12 @@ const SensitiveInput = forwardRef(({ value: controlledValue, defaultValue = "", 
 			readOnly: readOnly || isMaskedWithValue,
 			autoComplete,
 			tabIndex: isMaskedWithValue ? -1 : 0,
-			className: cn("notploy-input-placeholder w-full border-0 bg-transparent p-0 text-notploy-default ring-0 outline-none disabled:cursor-not-allowed disabled:text-notploy-subtle", size === "xs" && "pr-5", size === "sm" && "pr-6", size === "base" && "pr-8", size === "lg" && "pr-10", isMaskedWithValue && "pointer-events-none text-transparent"),
+			className: cn("company-input-placeholder w-full border-0 bg-transparent p-0 text-company-default ring-0 outline-none disabled:cursor-not-allowed disabled:text-company-subtle", size === "xs" && "pr-5", size === "sm" && "pr-6", size === "base" && "pr-8", size === "lg" && "pr-10", isMaskedWithValue && "pointer-events-none text-transparent"),
 			"aria-hidden": isMaskedWithValue,
 			...inputProps
 		}),
 		/* @__PURE__ */ jsx("span", {
-			className: cn("pointer-events-none absolute inset-y-0 left-0 flex items-center overflow-hidden select-none", size === "xs" && "right-5", size === "sm" && "right-6", size === "base" && "right-8", size === "lg" && "right-10", size === "xs" && "px-1.5", size === "sm" && "px-2", size === "base" && "px-3", size === "lg" && "px-4", !isMaskedWithValue && "invisible", isMaskedWithValue && "pointer-events-auto", "text-notploy-default", "group/mask"),
+			className: cn("pointer-events-none absolute inset-y-0 left-0 flex items-center overflow-hidden select-none", size === "xs" && "right-5", size === "sm" && "right-6", size === "base" && "right-8", size === "lg" && "right-10", size === "xs" && "px-1.5", size === "sm" && "px-2", size === "base" && "px-3", size === "lg" && "px-4", !isMaskedWithValue && "invisible", isMaskedWithValue && "pointer-events-auto", "text-company-default", "group/mask"),
 			"aria-hidden": "true",
 			children: /* @__PURE__ */ jsxs("span", {
 				className: "relative",
@@ -175,30 +175,30 @@ const SensitiveInput = forwardRef(({ value: controlledValue, defaultValue = "", 
 					className: cn(isMaskedWithValue && !disabled && "group-focus-within/container:invisible group-hover/mask:invisible"),
 					children: "••••••••"
 				}), isMaskedWithValue && !disabled && /* @__PURE__ */ jsx("span", {
-					className: "invisible absolute top-0 left-0 whitespace-nowrap text-notploy-subtle group-focus-within/container:visible group-hover/mask:visible",
+					className: "invisible absolute top-0 left-0 whitespace-nowrap text-company-subtle group-focus-within/container:visible group-hover/mask:visible",
 					children: "Click to reveal"
 				})]
 			})
 		}),
 		/* @__PURE__ */ jsx("button", {
 			type: "button",
-			"data-notploy-component": "SensitiveInput",
-			"data-notploy-part": "toggle-visibility",
+			"data-company-component": "SensitiveInput",
+			"data-company-part": "toggle-visibility",
 			onClick: handleToggleVisibility,
 			onKeyDown: (e) => e.stopPropagation(),
 			"aria-label": mode === "revealed" ? "Hide value" : "Reveal value",
 			tabIndex: showEyeButton ? 0 : -1,
-			className: cn("absolute top-1/2 right-0 -translate-y-1/2 cursor-pointer text-notploy-subtle hover:text-notploy-default focus:text-notploy-default focus:ring-notploy-focus/50 focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-notploy-brand", "m-0 inline-flex h-auto min-h-0 items-center justify-center border-none bg-transparent p-0 shadow-none", size === "xs" && "right-1.5", size === "sm" && "right-2", size === "base" && "right-3", size === "lg" && "right-4", iconSize, !showEyeButton && "pointer-events-none opacity-0"),
+			className: cn("absolute top-1/2 right-0 -translate-y-1/2 cursor-pointer text-company-subtle hover:text-company-default focus:text-company-default focus:ring-company-focus/50 focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-company-brand", "m-0 inline-flex h-auto min-h-0 items-center justify-center border-none bg-transparent p-0 shadow-none", size === "xs" && "right-1.5", size === "sm" && "right-2", size === "base" && "right-3", size === "lg" && "right-4", iconSize, !showEyeButton && "pointer-events-none opacity-0"),
 			children: mode === "revealed" ? /* @__PURE__ */ jsx(EyeSlash, { className: "size-full" }) : /* @__PURE__ */ jsx(Eye, { className: "size-full" })
 		}),
 		hasValue && !disabled && /* @__PURE__ */ jsx("button", {
 			type: "button",
-			"data-notploy-component": "SensitiveInput",
-			"data-notploy-part": "copy",
+			"data-company-component": "SensitiveInput",
+			"data-company-part": "copy",
 			onClick: copyToClipboard,
 			onKeyDown: (e) => e.stopPropagation(),
 			"aria-label": copied ? "Copied" : "Copy to clipboard",
-			className: cn("absolute -top-px right-2 -translate-y-full cursor-pointer rounded-t-md bg-notploy-brand px-2 py-0.5 text-xs text-white opacity-0 transition-opacity group-focus-within/container:opacity-100 group-hover/container:opacity-100 hover:brightness-120 focus:ring-notploy-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand", "m-0 h-auto min-h-0 border-none shadow-none"),
+			className: cn("absolute -top-px right-2 -translate-y-full cursor-pointer rounded-t-md bg-company-brand px-2 py-0.5 text-xs text-white opacity-0 transition-opacity group-focus-within/container:opacity-100 group-hover/container:opacity-100 hover:brightness-120 focus:ring-company-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand", "m-0 h-auto min-h-0 border-none shadow-none"),
 			children: copied ? "Copied" : "Copy"
 		})
 	] });
@@ -206,8 +206,8 @@ const SensitiveInput = forwardRef(({ value: controlledValue, defaultValue = "", 
 		isMaskedWithValue ? /* @__PURE__ */ jsx("div", {
 			ref: containerRef,
 			role: "button",
-			"data-notploy-component": "SensitiveInput",
-			"data-notploy-part": "masked-container",
+			"data-company-component": "SensitiveInput",
+			"data-company-part": "masked-container",
 			tabIndex: disabled ? -1 : 0,
 			className: containerClassName,
 			onClick: handleContainerClick,

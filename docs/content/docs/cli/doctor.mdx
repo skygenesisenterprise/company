@@ -3,15 +3,15 @@ title: Doctor
 description: Diagnose CLI configuration, connectivity, authentication and manifest problems.
 ---
 
-`notploy doctor` checks the connection path before a deployment or CI pipeline fails partway through.
+`company doctor` checks the connection path before a deployment or CI pipeline fails partway through.
 
 ## Usage
 
 ```bash
-notploy doctor
-notploy doctor --json
-notploy doctor --offline
-notploy doctor --profile production --json
+company doctor
+company doctor --json
+company doctor --offline
+company doctor --profile production --json
 ```
 
 | Option | Purpose |
@@ -26,7 +26,7 @@ notploy doctor --profile production --json
 - Presence and permissions of the configuration file.
 - Timeout configuration.
 - Profile and credential resolution.
-- `notploy.yaml` validity, when present.
+- `company.yaml` validity, when present.
 - Connectivity and authentication against `user.get`.
 - Legacy configuration migration notices.
 

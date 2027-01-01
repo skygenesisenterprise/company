@@ -37,7 +37,7 @@ const clipboardTextAnimations = { slide: {
 	end: "pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 -translate-y-full"
 } };
 function clipboardTextVariants({ size = KUMO_CLIPBOARD_TEXT_DEFAULT_VARIANTS.size } = {}) {
-	return cn("flex items-center gap-0 overflow-hidden bg-notploy-base px-0 font-mono", resolveVariant(KUMO_CLIPBOARD_TEXT_VARIANTS.size, size, KUMO_CLIPBOARD_TEXT_DEFAULT_VARIANTS.size).classes);
+	return cn("flex items-center gap-0 overflow-hidden bg-company-base px-0 font-mono", resolveVariant(KUMO_CLIPBOARD_TEXT_VARIANTS.size, size, KUMO_CLIPBOARD_TEXT_DEFAULT_VARIANTS.size).classes);
 }
 /**
 * Anchored toasts viewport - renders "Copied" toasts anchored to buttons
@@ -53,7 +53,7 @@ function AnchoredToasts() {
 				className: "absolute",
 				children: /* @__PURE__ */ jsx(ToastRoot, {
 					toast,
-					className: cn("flex origin-[var(--transform-origin)] flex-col rounded-md bg-notploy-base px-3 py-1.5 font-sans text-xs text-notploy-default", "shadow-lg outline outline-notploy-line", updateKey > 0 && "notploy-animate-clipboard-toast-bump"),
+					className: cn("flex origin-[var(--transform-origin)] flex-col rounded-md bg-company-base px-3 py-1.5 font-sans text-xs text-company-default", "shadow-lg outline outline-company-line", updateKey > 0 && "company-animate-clipboard-toast-bump"),
 					children: /* @__PURE__ */ jsx(ToastDescription, {})
 				}, updateKey)
 			}, toast.id);
@@ -153,7 +153,7 @@ const ClipboardText = forwardRef(({ text, textToCopy, masked = false, className,
 		ref: buttonRef,
 		size: sizeConfig.buttonSize,
 		variant: "ghost",
-		className: cn("relative isolate overflow-hidden rounded-l-none rounded-r-[inherit] border-l! border-notploy-line! px-3 transition-all duration-200", "focus:ring-notploy-focus/50 focus:ring-inset", "focus-visible:ring-2 focus-visible:ring-notploy-brand focus-visible:ring-inset"),
+		className: cn("relative isolate overflow-hidden rounded-l-none rounded-r-[inherit] border-l! border-company-line! px-3 transition-all duration-200", "focus:ring-company-focus/50 focus:ring-inset", "focus-visible:ring-2 focus-visible:ring-company-brand focus-visible:ring-inset"),
 		onClick: copyToClipboard,
 		"aria-label": copyAction,
 		children: [/* @__PURE__ */ jsx("span", {
@@ -167,7 +167,7 @@ const ClipboardText = forwardRef(({ text, textToCopy, masked = false, className,
 	const visibilityButton = masked ? /* @__PURE__ */ jsx(Button, {
 		size: sizeConfig.buttonSize,
 		variant: "ghost",
-		className: cn("rounded-none border-l! border-notploy-line! px-3", "focus:ring-notploy-focus/50 focus:ring-inset", "focus-visible:ring-2 focus-visible:ring-notploy-brand focus-visible:ring-inset"),
+		className: cn("rounded-none border-l! border-company-line! px-3", "focus:ring-company-focus/50 focus:ring-inset", "focus-visible:ring-2 focus-visible:ring-company-brand focus-visible:ring-inset"),
 		onClick: () => setRevealed((value) => !value),
 		"aria-label": revealed ? hideAction : revealAction,
 		"aria-pressed": revealed,
@@ -191,7 +191,7 @@ const ClipboardText = forwardRef(({ text, textToCopy, masked = false, className,
 					side: tooltipSide,
 					sideOffset: 8,
 					children: /* @__PURE__ */ jsx(TooltipPopup, {
-						className: cn("flex origin-[var(--transform-origin)] flex-col rounded-md bg-notploy-base px-3 py-1.5 text-xs text-notploy-default", "shadow-md outline outline-notploy-line"),
+						className: cn("flex origin-[var(--transform-origin)] flex-col rounded-md bg-company-base px-3 py-1.5 text-xs text-company-default", "shadow-md outline outline-company-line"),
 						children: tooltipText
 					})
 				}) })]

@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import clsx from "clsx";
 import * as React from "react";
 import { links } from "@/lib/content/site";
@@ -19,7 +19,7 @@ export function GithubStars({ className }: { className?: string }) {
 		async function load() {
 			try {
 				const response = await fetch(
-					"https://api.github.com/repos/skygenesisenterprise/notploy",
+					"https://api.github.com/repos/skygenesisenterprise/company",
 					{ headers: { Accept: "application/vnd.github+json" } },
 				);
 				if (!response.ok) return;
@@ -44,7 +44,7 @@ export function GithubStars({ className }: { className?: string }) {
 			target="_blank"
 			rel="noopener noreferrer"
 			aria-label={count ? `GitHub Stars: ${count}` : "GitHub Stars"}
-			title="View Notploy on GitHub"
+			title="View company on GitHub"
 			className={clsx(
 				"inline-flex h-8 items-center gap-2 rounded-md border border-border px-2.5 text-[13px] text-muted-foreground no-underline! transition-colors hover:border-input hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
 				className,

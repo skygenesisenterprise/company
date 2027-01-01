@@ -141,7 +141,7 @@ export function PermissionsDemo() {
 				))}
 			</ul>
 			<p className="mt-4 text-[11px] text-muted-foreground">
-				Illustrative roles only. Review the role definitions in your Notploy installation before configuring access.
+				Illustrative roles only. Review the role definitions in your company installation before configuring access.
 			</p>
 		</DemoShell>
 	);
@@ -175,7 +175,7 @@ export function SecretsDemo() {
 				))}
 			</ul>
 			<p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
-				All values are fictional demonstration data. Notploy manages environment configuration; this preview is not a dedicated vault or key-management service.
+				All values are fictional demonstration data. company manages environment configuration; this preview is not a dedicated vault or key-management service.
 			</p>
 		</DemoShell>
 	);

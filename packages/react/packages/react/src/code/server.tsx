@@ -9,7 +9,7 @@
  * @example
  * ```tsx
  * // Next.js RSC
- * import { highlightCode, CodeBlock } from "@notploy/kumo/code/server";
+ * import { highlightCode, CodeBlock } from "@company/kumo/code/server";
  *
  * export default async function Page() {
  *   const html = await highlightCode(`const x = 1;`, "tsx");
@@ -219,7 +219,7 @@ export interface CodeBlockProps {
  *
  * @example
  * ```tsx
- * import { highlightCode, CodeBlock } from "@notploy/kumo/code/server";
+ * import { highlightCode, CodeBlock } from "@company/kumo/code/server";
  *
  * export default async function Page() {
  *   const html = await highlightCode(`const x = 1;`, "tsx");
@@ -244,14 +244,14 @@ export interface CodeBlockProps {
  */
 export function CodeBlock({ html, className }: CodeBlockProps): ReactNode {
   const containerClass = className
-    ? `group relative w-full min-w-0 rounded-md border border-notploy-fill bg-notploy-base ${className}`
-    : "group relative w-full min-w-0 rounded-md border border-notploy-fill bg-notploy-base";
+    ? `group relative w-full min-w-0 rounded-md border border-company-fill bg-company-base ${className}`
+    : "group relative w-full min-w-0 rounded-md border border-company-fill bg-company-base";
 
   return (
     <div className={containerClass}>
       <div className="overflow-x-auto">
         <div
-          className="notploy-shiki [&>pre]:p-4 [&>pre]:font-mono [&>pre]:text-sm [&>pre]:leading-relaxed"
+          className="company-shiki [&>pre]:p-4 [&>pre]:font-mono [&>pre]:text-sm [&>pre]:leading-relaxed"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </div>

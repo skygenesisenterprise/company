@@ -60,7 +60,7 @@ const SPECS: EntrySpec[] = [
 	["scheduled-tasks", "Products", ["schedules", "cron", "automation"]],
 	["deployment-history", "Products", ["history", "rollback"]],
 	["self-hosted", "Products", ["self hosted", "install", "on premise"]],
-	["cloud", "Products", ["notploy cloud", "hosted"]],
+	["cloud", "Products", ["company cloud", "hosted"]],
 	["getting-started", "Products", ["start", "onboarding", "install"]],
 	["pricing", "Products", ["plans", "editions"]],
 
@@ -117,7 +117,7 @@ const SPECS: EntrySpec[] = [
 	["changelog", "Resources", ["releases", "updates"]],
 	["support", "Resources", ["help", "support", "abuse"]],
 	["system-status", "Resources", ["status", "uptime", "incidents"]],
-	["about", "Resources", ["company", "notploy"]],
+	["about", "Resources", ["company", "company"]],
 	["sky-genesis", "Resources", ["company", "sky genesis"]],
 	["contact", "Resources", ["contact", "sales", "abuse"]],
 	["partners", "Resources", ["partners"]],

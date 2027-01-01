@@ -1,9 +1,9 @@
 /**
- * Notploy Theme Configuration
+ * company Theme Configuration
  *
  * Single source of truth for all semantic color tokens and typography.
  * This config is used to generate:
- * - theme-notploy.css (base theme)
+ * - theme-company.css (base theme)
  * - theme-fedramp.css (fedramp overrides)
  * - Any future theme files
  *
@@ -30,121 +30,121 @@ export const THEME_CONFIG: ThemeConfig = {
    * CSS variable: --text-color-{token}
    */
   text: {
-    "notploy-default": {
+    "company-default": {
       newName: "",
       description: "Fluent colorNeutralForeground1",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-14, #242424)",
-          dark: "var(--color-notploy-white, #ffffff)",
+        company: {
+          light: "var(--color-company-grey-14, #242424)",
+          dark: "var(--color-company-white, #ffffff)",
         },
       },
     },
-    "notploy-inverse": {
+    "company-inverse": {
       newName: "",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-white, #ffffff)",
-          dark: "var(--color-notploy-grey-14, #242424)",
+        company: {
+          light: "var(--color-company-white, #ffffff)",
+          dark: "var(--color-company-grey-14, #242424)",
         },
       },
     },
-    "notploy-strong": {
+    "company-strong": {
       newName: "",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-10, #1a1a1a)",
-          dark: "var(--color-notploy-white, #ffffff)",
+        company: {
+          light: "var(--color-company-grey-10, #1a1a1a)",
+          dark: "var(--color-company-white, #ffffff)",
         },
       },
     },
-    "notploy-subtle": {
+    "company-subtle": {
       newName: "",
       description: "Fluent colorNeutralForeground3",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-38, #616161)",
-          dark: "var(--color-notploy-grey-68, #adadad)",
+        company: {
+          light: "var(--color-company-grey-38, #616161)",
+          dark: "var(--color-company-grey-68, #adadad)",
         },
       },
     },
-    "notploy-inactive": {
+    "company-inactive": {
       newName: "",
       description: "Fluent colorNeutralForegroundDisabled",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-74, #bdbdbd)",
-          dark: "var(--color-notploy-grey-36, #5c5c5c)",
+        company: {
+          light: "var(--color-company-grey-74, #bdbdbd)",
+          dark: "var(--color-company-grey-36, #5c5c5c)",
         },
       },
     },
-    "notploy-placeholder": {
+    "company-placeholder": {
       newName: "",
       description: "Fluent colorNeutralForeground4",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-44, #707070)",
-          dark: "var(--color-notploy-grey-60, #999999)",
+        company: {
+          light: "var(--color-company-grey-44, #707070)",
+          dark: "var(--color-company-grey-60, #999999)",
         },
       },
     },
-    "notploy-brand": {
+    "company-brand": {
       newName: "",
       description: "Teams brand foreground (Fluent colorBrandForeground1)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-brand-80, #5b5fc7)",
-          dark: "var(--color-notploy-brand-100, #7f85f5)",
+        company: {
+          light: "var(--color-company-brand-80, #5b5fc7)",
+          dark: "var(--color-company-brand-100, #7f85f5)",
         },
       },
     },
-    "notploy-link": {
+    "company-link": {
       newName: "",
       description: "Fluent colorBrandForegroundLink (Teams brand)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-brand-70, #4f52b2)",
-          dark: "var(--color-notploy-brand-100, #7f85f5)",
+        company: {
+          light: "var(--color-company-brand-70, #4f52b2)",
+          dark: "var(--color-company-brand-100, #7f85f5)",
         },
       },
     },
-    "notploy-info": {
+    "company-info": {
       newName: "",
       description: "Fluent blue informational foreground",
       theme: {
-        notploy: {
+        company: {
           light: "#005a9e",
           dark: "#479ef5",
         },
       },
     },
-    "notploy-success": {
+    "company-success": {
       newName: "",
       description: "Fluent colorStatusSuccessForeground1",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-emerald-700, #0e700e)",
-          dark: "var(--color-notploy-emerald-400, #54b054)",
+        company: {
+          light: "var(--color-company-emerald-700, #0e700e)",
+          dark: "var(--color-company-emerald-400, #54b054)",
         },
       },
     },
-    "notploy-danger": {
+    "company-danger": {
       newName: "",
       description: "Fluent colorStatusDangerForeground1",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-red-700, #bc2f32)",
-          dark: "var(--color-notploy-red-400, #e37d80)",
+        company: {
+          light: "var(--color-company-red-700, #bc2f32)",
+          dark: "var(--color-company-red-400, #e37d80)",
         },
       },
     },
-    "notploy-warning": {
+    "company-warning": {
       newName: "",
       description: "Fluent warning foreground",
       theme: {
-        notploy: {
+        company: {
           light: "#bc4b09",
-          dark: "var(--color-notploy-orange-300, #faa06b)",
+          dark: "var(--color-company-orange-300, #faa06b)",
         },
       },
     },
@@ -153,44 +153,44 @@ export const THEME_CONFIG: ThemeConfig = {
      * Badge text color tokens
      * Subtle variants need colored text; inverted needs flipping text
      */
-    "notploy-badge-orange-subtle": {
+    "company-badge-orange-subtle": {
       newName: "",
       description: "Text color for subtle orange badge",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-orange-800, #8a3707)",
-          dark: "var(--color-notploy-orange-200, #fdcfb4)",
+        company: {
+          light: "var(--color-company-orange-800, #8a3707)",
+          dark: "var(--color-company-orange-200, #fdcfb4)",
         },
       },
     },
-    "notploy-badge-teal-subtle": {
+    "company-badge-teal-subtle": {
       newName: "",
       description: "Text color for subtle teal badge",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-teal-800, #02494c)",
-          dark: "var(--color-notploy-teal-200, #9bd9db)",
+        company: {
+          light: "var(--color-company-teal-800, #02494c)",
+          dark: "var(--color-company-teal-200, #9bd9db)",
         },
       },
     },
-    "notploy-badge-neutral-subtle": {
+    "company-badge-neutral-subtle": {
       newName: "",
       description: "Text color for subtle neutral badge",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-26, #424242)",
-          dark: "var(--color-notploy-grey-84, #d6d6d6)",
+        company: {
+          light: "var(--color-company-grey-26, #424242)",
+          dark: "var(--color-company-grey-84, #d6d6d6)",
         },
       },
     },
-    "notploy-badge-inverted": {
+    "company-badge-inverted": {
       newName: "",
       description:
         "Text color for inverted badge (white in light, black in dark)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-white, #ffffff)",
-          dark: "var(--color-notploy-black, #000000)",
+        company: {
+          light: "var(--color-company-white, #ffffff)",
+          dark: "var(--color-company-black, #000000)",
         },
       },
     },
@@ -202,13 +202,13 @@ export const THEME_CONFIG: ThemeConfig = {
    * CSS variable: --color-{token}
    */
   color: {
-    "notploy-canvas": {
+    "company-canvas": {
       newName: "",
       description: "Fluent colorNeutralBackground2",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-98, #fafafa)",
-          dark: "var(--color-notploy-grey-14, #242424)",
+        company: {
+          light: "var(--color-company-grey-98, #fafafa)",
+          dark: "var(--color-company-grey-14, #242424)",
         },
         fedramp: {
           light: "#5b697c",
@@ -216,33 +216,33 @@ export const THEME_CONFIG: ThemeConfig = {
         },
       },
     },
-    "notploy-elevated": {
+    "company-elevated": {
       newName: "",
       description: "Fluent elevated/card surface",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-white, #ffffff)",
-          dark: "var(--color-notploy-grey-20, #333333)",
+        company: {
+          light: "var(--color-company-white, #ffffff)",
+          dark: "var(--color-company-grey-20, #333333)",
         },
       },
     },
-    "notploy-recessed": {
+    "company-recessed": {
       newName: "",
       description: "Fluent colorNeutralBackground3",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-96, #f5f5f5)",
-          dark: "var(--color-notploy-grey-12, #1f1f1f)",
+        company: {
+          light: "var(--color-company-grey-96, #f5f5f5)",
+          dark: "var(--color-company-grey-12, #1f1f1f)",
         },
       },
     },
-    "notploy-base": {
+    "company-base": {
       newName: "",
       description: "Fluent colorNeutralBackground1",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-white, #ffffff)",
-          dark: "var(--color-notploy-grey-16, #292929)",
+        company: {
+          light: "var(--color-company-white, #ffffff)",
+          dark: "var(--color-company-grey-16, #292929)",
         },
         fedramp: {
           light: "#5b697c",
@@ -250,122 +250,122 @@ export const THEME_CONFIG: ThemeConfig = {
         },
       },
     },
-    "notploy-tint": {
+    "company-tint": {
       newName: "",
       description: "Fluent subtle background hover",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-96, #f5f5f5)",
-          dark: "var(--color-notploy-grey-22, #383838)",
+        company: {
+          light: "var(--color-company-grey-96, #f5f5f5)",
+          dark: "var(--color-company-grey-22, #383838)",
         },
       },
     },
-    "notploy-contrast": {
+    "company-contrast": {
       newName: "",
       description: "Fluent colorNeutralBackgroundInverted",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-16, #292929)",
-          dark: "var(--color-notploy-white, #ffffff)",
+        company: {
+          light: "var(--color-company-grey-16, #292929)",
+          dark: "var(--color-company-white, #ffffff)",
         },
       },
     },
-    "notploy-overlay": {
+    "company-overlay": {
       newName: "",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-white, #ffffff)",
-          dark: "var(--color-notploy-grey-16, #292929)",
+        company: {
+          light: "var(--color-company-white, #ffffff)",
+          dark: "var(--color-company-grey-16, #292929)",
         },
       },
     },
-    "notploy-control": {
+    "company-control": {
       newName: "",
       description: "Input and control surface",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-white, #ffffff)",
-          dark: "var(--color-notploy-grey-16, #292929)",
+        company: {
+          light: "var(--color-company-white, #ffffff)",
+          dark: "var(--color-company-grey-16, #292929)",
         },
       },
     },
-    "notploy-interact": {
+    "company-interact": {
       newName: "",
       description: "Fluent pressed/selected neutral surface",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-88, #e0e0e0)",
-          dark: "var(--color-notploy-grey-24, #3d3d3d)",
+        company: {
+          light: "var(--color-company-grey-88, #e0e0e0)",
+          dark: "var(--color-company-grey-24, #3d3d3d)",
         },
       },
     },
-    "notploy-fill": {
+    "company-fill": {
       newName: "",
       description: "Fluent neutral fill",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-90, #e6e6e6)",
-          dark: "var(--color-notploy-grey-20, #333333)",
+        company: {
+          light: "var(--color-company-grey-90, #e6e6e6)",
+          dark: "var(--color-company-grey-20, #333333)",
         },
       },
     },
-    "notploy-fill-hover": {
+    "company-fill-hover": {
       newName: "",
       description: "Fluent neutral fill hover",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-96, #f5f5f5)",
-          dark: "var(--color-notploy-grey-22, #383838)",
+        company: {
+          light: "var(--color-company-grey-96, #f5f5f5)",
+          dark: "var(--color-company-grey-22, #383838)",
         },
       },
     },
-    "notploy-brand": {
+    "company-brand": {
       newName: "",
       description: "Fluent colorBrandBackground (Teams brand[80]/[70])",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-brand-80, #5b5fc7)",
-          dark: "var(--color-notploy-brand-70, #4f52b2)",
+        company: {
+          light: "var(--color-company-brand-80, #5b5fc7)",
+          dark: "var(--color-company-brand-70, #4f52b2)",
         },
       },
     },
-    "notploy-brand-hover": {
+    "company-brand-hover": {
       newName: "",
       description: "Fluent colorBrandBackgroundHover (Teams brand[70]/[80])",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-brand-70, #4f52b2)",
-          dark: "var(--color-notploy-brand-80, #5b5fc7)",
+        company: {
+          light: "var(--color-company-brand-70, #4f52b2)",
+          dark: "var(--color-company-brand-80, #5b5fc7)",
         },
       },
     },
-    "notploy-brand-subtle": {
+    "company-brand-subtle": {
       newName: "",
       description: "Fluent colorBrandBackground2 (Teams brand[160]/[20])",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-brand-160, #e8ebfa)",
-          dark: "var(--color-notploy-brand-20, #2f2f4a)",
+        company: {
+          light: "var(--color-company-brand-160, #e8ebfa)",
+          dark: "var(--color-company-brand-20, #2f2f4a)",
         },
       },
     },
-    "notploy-line": {
+    "company-line": {
       newName: "",
       description: "Fluent colorNeutralStroke2",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-88, #e0e0e0)",
-          dark: "var(--color-notploy-grey-32, #525252)",
+        company: {
+          light: "var(--color-company-grey-88, #e0e0e0)",
+          dark: "var(--color-company-grey-32, #525252)",
         },
       },
     },
-    "notploy-hairline": {
+    "company-hairline": {
       newName: "",
       description: "Fluent colorNeutralStroke3",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-94, #f0f0f0)",
-          dark: "var(--color-notploy-grey-24, #3d3d3d)",
+        company: {
+          light: "var(--color-company-grey-94, #f0f0f0)",
+          dark: "var(--color-company-grey-24, #3d3d3d)",
         },
         fedramp: {
           light: "#c8d4e5",
@@ -373,132 +373,132 @@ export const THEME_CONFIG: ThemeConfig = {
         },
       },
     },
-    "notploy-focus": {
+    "company-focus": {
       newName: "",
       description: "Fluent colorStrokeFocus2",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-black, #000000)",
-          dark: "var(--color-notploy-white, #ffffff)",
+        company: {
+          light: "var(--color-company-black, #000000)",
+          dark: "var(--color-company-white, #ffffff)",
         },
       },
     },
-    "notploy-shadow-edge": {
+    "company-shadow-edge": {
       newName: "",
       description: "Fluent shadow key color",
       theme: {
-        notploy: {
+        company: {
           light: "rgba(0, 0, 0, 0.14)",
           dark: "rgba(0, 0, 0, 0.28)",
         },
       },
     },
-    "notploy-shadow-drop": {
+    "company-shadow-drop": {
       newName: "",
       description: "Fluent shadow ambient color",
       theme: {
-        notploy: {
+        company: {
           light: "rgba(0, 0, 0, 0.12)",
           dark: "rgba(0, 0, 0, 0.24)",
         },
       },
     },
-    "notploy-arrow-edge": {
+    "company-arrow-edge": {
       newName: "",
       description:
         "Arrow border edge fill for popover/tooltip arrows (visible in light mode). Matches the popup outline.",
       theme: {
-        notploy: {
+        company: {
           light: "rgba(0, 0, 0, 0.1)",
           dark: "transparent",
         },
       },
     },
-    "notploy-arrow-stroke": {
+    "company-arrow-stroke": {
       newName: "",
       description:
         "Arrow border stroke fill for popover/tooltip arrows (visible in dark mode). Matches the popup outline.",
       theme: {
-        notploy: {
+        company: {
           light: "transparent",
-          dark: "var(--color-notploy-grey-32, #525252)",
+          dark: "var(--color-company-grey-32, #525252)",
         },
       },
     },
-    "notploy-info-tint": {
+    "company-info-tint": {
       newName: "",
       theme: {
-        notploy: {
+        company: {
           light: "#0078d414",
           dark: "#479ef526",
         },
       },
     },
-    "notploy-info": {
+    "company-info": {
       newName: "",
       description: "Fluent blue primary",
       theme: {
-        notploy: {
+        company: {
           light: "#0078d4",
           dark: "#479ef5",
         },
       },
     },
-    "notploy-warning-tint": {
+    "company-warning-tint": {
       newName: "",
       description: "Fluent warning background (light #fff4ce, dark #433519)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-yellow-100, #fff4ce)",
+        company: {
+          light: "var(--color-company-yellow-100, #fff4ce)",
           dark: "#433519",
         },
       },
     },
-    "notploy-warning": {
+    "company-warning": {
       newName: "",
       description: "Fluent orange primary",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-orange-500, #f7630c)",
-          dark: "var(--color-notploy-orange-300, #faa06b)",
+        company: {
+          light: "var(--color-company-orange-500, #f7630c)",
+          dark: "var(--color-company-orange-300, #faa06b)",
         },
       },
     },
-    "notploy-danger-tint": {
+    "company-danger-tint": {
       newName: "",
       theme: {
-        notploy: {
+        company: {
           light: "#d134381a",
           dark: "#e37d801f",
         },
       },
     },
-    "notploy-danger": {
+    "company-danger": {
       newName: "",
       description: "Fluent colorStatusDangerBackground3",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-red-500, #d13438)",
-          dark: "var(--color-notploy-red-500, #d13438)",
+        company: {
+          light: "var(--color-company-red-500, #d13438)",
+          dark: "var(--color-company-red-500, #d13438)",
         },
       },
     },
-    "notploy-success-tint": {
+    "company-success-tint": {
       newName: "",
       theme: {
-        notploy: {
+        company: {
           light: "#107c101a",
           dark: "#54b0541f",
         },
       },
     },
-    "notploy-success": {
+    "company-success": {
       newName: "",
       description: "Fluent colorStatusSuccessBackground3",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-emerald-600, #107c10)",
-          dark: "var(--color-notploy-emerald-600, #107c10)",
+        company: {
+          light: "var(--color-company-emerald-600, #107c10)",
+          dark: "var(--color-company-emerald-600, #107c10)",
         },
       },
     },
@@ -507,22 +507,22 @@ export const THEME_CONFIG: ThemeConfig = {
      * Banner background tokens
      * Pre-baked opacity per mode so banners don't need dark: overrides.
      */
-    "notploy-banner-info": {
+    "company-banner-info": {
       newName: "",
       description: "Info banner background (Fluent blue tint60)",
       theme: {
-        notploy: {
+        company: {
           light: "#f3f9fd",
           dark: "#082338",
         },
       },
     },
-    "notploy-banner-warning": {
+    "company-banner-warning": {
       newName: "",
       description: "Warning banner background (Fluent warning)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-yellow-100, #fff4ce)",
+        company: {
+          light: "var(--color-company-yellow-100, #fff4ce)",
           dark: "#433519",
         },
       },
@@ -533,84 +533,84 @@ export const THEME_CONFIG: ThemeConfig = {
      * Solid variants: vivid background, white text
      * Subtle variants: tinted background, darker text (flips in dark mode)
      */
-    "notploy-badge-red": {
+    "company-badge-red": {
       newName: "",
       description: "Red badge background (Fluent status red)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-red-500, #d13438)",
-          dark: "var(--color-notploy-red-500, #d13438)",
+        company: {
+          light: "var(--color-company-red-500, #d13438)",
+          dark: "var(--color-company-red-500, #d13438)",
         },
       },
     },
-    "notploy-badge-green": {
+    "company-badge-green": {
       newName: "",
       description: "Green badge background (Fluent status green)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-emerald-600, #107c10)",
-          dark: "var(--color-notploy-emerald-600, #107c10)",
+        company: {
+          light: "var(--color-company-emerald-600, #107c10)",
+          dark: "var(--color-company-emerald-600, #107c10)",
         },
       },
     },
-    "notploy-badge-orange": {
+    "company-badge-orange": {
       newName: "",
       description: "Orange badge background (Fluent pumpkin primary)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-orange-650, #ca5010)",
-          dark: "var(--color-notploy-orange-650, #ca5010)",
+        company: {
+          light: "var(--color-company-orange-650, #ca5010)",
+          dark: "var(--color-company-orange-650, #ca5010)",
         },
       },
     },
-    "notploy-badge-purple": {
+    "company-badge-purple": {
       newName: "",
       description: "Purple badge background (Fluent purple primary)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-purple-600, #5c2e91)",
-          dark: "var(--color-notploy-purple-600, #5c2e91)",
+        company: {
+          light: "var(--color-company-purple-600, #5c2e91)",
+          dark: "var(--color-company-purple-600, #5c2e91)",
         },
       },
     },
-    "notploy-badge-teal": {
+    "company-badge-teal": {
       newName: "",
       description: "Teal badge background (Fluent teal primary)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-teal-650, #038387)",
-          dark: "var(--color-notploy-teal-650, #038387)",
+        company: {
+          light: "var(--color-company-teal-650, #038387)",
+          dark: "var(--color-company-teal-650, #038387)",
         },
       },
     },
-    "notploy-badge-blue": {
+    "company-badge-blue": {
       newName: "",
       description: "Blue badge background (Fluent blue primary)",
       theme: {
-        notploy: {
+        company: {
           light: "#0078d4",
           dark: "#0078d4",
         },
       },
     },
-    "notploy-badge-neutral": {
+    "company-badge-neutral": {
       newName: "",
       description: "Neutral badge background (Fluent grey40)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-40, #666666)",
-          dark: "var(--color-notploy-grey-40, #666666)",
+        company: {
+          light: "var(--color-company-grey-40, #666666)",
+          dark: "var(--color-company-grey-40, #666666)",
         },
       },
     },
-    "notploy-badge-inverted": {
+    "company-badge-inverted": {
       newName: "",
       description:
         "Inverted badge background (Fluent grey14 in light, white in dark)",
       theme: {
-        notploy: {
-          light: "var(--color-notploy-grey-14, #242424)",
-          dark: "var(--color-notploy-white, #ffffff)",
+        company: {
+          light: "var(--color-company-grey-14, #242424)",
+          dark: "var(--color-company-white, #ffffff)",
         },
       },
     },
@@ -632,102 +632,102 @@ export const THEME_CONFIG: ThemeConfig = {
     xs: {
       newName: "",
       theme: {
-        notploy: "12px",
+        company: "12px",
       },
     },
     "xs--line-height": {
       newName: "",
       theme: {
-        notploy: "16px",
+        company: "16px",
       },
     },
     sm: {
       newName: "",
       theme: {
-        notploy: "14px",
+        company: "14px",
       },
     },
     "sm--line-height": {
       newName: "",
       theme: {
-        notploy: "20px",
+        company: "20px",
       },
     },
     base: {
       newName: "",
       theme: {
-        notploy: "14px",
+        company: "14px",
       },
     },
     "base--line-height": {
       newName: "",
       theme: {
-        notploy: "20px",
+        company: "20px",
       },
     },
     lg: {
       newName: "",
       theme: {
-        notploy: "16px",
+        company: "16px",
       },
     },
     "lg--line-height": {
       newName: "",
       theme: {
-        notploy: "22px",
+        company: "22px",
       },
     },
     xl: {
       newName: "",
       theme: {
-        notploy: "20px",
+        company: "20px",
       },
     },
     "xl--line-height": {
       newName: "",
       theme: {
-        notploy: "28px",
+        company: "28px",
       },
     },
     "2xl": {
       newName: "",
       theme: {
-        notploy: "24px",
+        company: "24px",
       },
     },
     "2xl--line-height": {
       newName: "",
       theme: {
-        notploy: "32px",
+        company: "32px",
       },
     },
     "3xl": {
       newName: "",
       theme: {
-        notploy: "28px",
+        company: "28px",
       },
     },
     "3xl--line-height": {
       newName: "",
       theme: {
-        notploy: "36px",
+        company: "36px",
       },
     },
     "4xl": {
       newName: "",
       theme: {
-        notploy: "32px",
+        company: "32px",
       },
     },
     "4xl--line-height": {
       newName: "",
       theme: {
-        notploy: "40px",
+        company: "40px",
       },
     },
   },
 };
 
 /** List of all available themes */
-export const AVAILABLE_THEMES = ["notploy", "fedramp"] as const;
+export const AVAILABLE_THEMES = ["company", "fedramp"] as const;
 export type AvailableTheme = (typeof AVAILABLE_THEMES)[number];

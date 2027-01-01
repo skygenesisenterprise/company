@@ -13,7 +13,7 @@ Choose a provider below for step-by-step configuration:
 - **[Keycloak](/docs/core/enterprise/sso/keycloak)** — Open-source identity and access management
 - **[Zitadel](/docs/core/enterprise/sso/zitadel)** — Open-source identity and access management
 
-For other OIDC/SAML providers, use the same endpoints and flow; [contact us](https://notploy.com/contact) if you need help.
+For other OIDC/SAML providers, use the same endpoints and flow; [contact us](https://company.com/contact) if you need help.
 
 ## Adding a provider
 
@@ -28,8 +28,8 @@ Below the fields, the dialog shows the **Callback URL** to register in your iden
 
 | Protocol | Callback URL |
 |---|---|
-| OIDC | `https://your-notploy-domain.com/api/auth/sso/callback/<Provider ID>` |
-| SAML (ACS) | `https://your-notploy-domain.com/api/auth/sso/saml2/callback/<Provider ID>` |
+| OIDC | `https://your-company-domain.com/api/auth/sso/callback/<Provider ID>` |
+| SAML (ACS) | `https://your-company-domain.com/api/auth/sso/saml2/callback/<Provider ID>` |
 
 To see a provider's settings again (issuer, domains, client ID, scopes, SSO URL and callback URL), click the **Details** button on its row.
 
@@ -37,7 +37,7 @@ To see a provider's settings again (issuer, domains, client ID, scopes, SSO URL 
 
 1. On the login page, the user clicks **SSO**.
 2. They enter their **Work email** and click **Continue with SSO**.
-3. Notploy picks the provider whose **Email domains** match the email and redirects them to it.
+3. company picks the provider whose **Email domains** match the email and redirects them to it.
 
 The first time a user signs in through SSO, they join the organization with its [default role](/docs/core/enterprise/custom-roles#default-role) (**Member** unless an owner changed it). On self-hosted instances, owners can also make SSO the only way to sign in with **Enforce SSO**; see [Self-hosted Restrictions](/docs/core/enterprise/self-hosted-restrictions).
 

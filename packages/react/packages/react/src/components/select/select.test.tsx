@@ -36,10 +36,10 @@ describe("Select", () => {
       const inputClasses = screen.getByRole("textbox").className.split(" ");
       const selectClasses = screen.getByRole("combobox").className.split(" ");
       const inputSurface = inputClasses.find((className) =>
-        className.startsWith("bg-notploy-"),
+        className.startsWith("bg-company-"),
       );
       const selectSurface = selectClasses.find((className) =>
-        className.startsWith("bg-notploy-"),
+        className.startsWith("bg-company-"),
       );
 
       expect(selectSurface).toBe(inputSurface);
@@ -53,23 +53,23 @@ describe("Select", () => {
       );
 
       const trigger = screen.getByRole("combobox");
-      expect(trigger.className).toContain("data-[state=open]:bg-notploy-control");
-      expect(trigger.className).toContain("disabled:bg-notploy-control/50");
-      expect(trigger.className).not.toContain("data-[state=open]:bg-notploy-base");
-      expect(trigger.className).not.toContain("disabled:bg-notploy-base/50");
+      expect(trigger.className).toContain("data-[state=open]:bg-company-control");
+      expect(trigger.className).toContain("disabled:bg-company-control/50");
+      expect(trigger.className).not.toContain("data-[state=open]:bg-company-base");
+      expect(trigger.className).not.toContain("disabled:bg-company-base/50");
     });
 
     it("allows className to override the default surface without important", () => {
       render(
-        <Select aria-label="Pick one" className="bg-notploy-elevated">
+        <Select aria-label="Pick one" className="bg-company-elevated">
           <Select.Option value="a">Option A</Select.Option>
         </Select>,
       );
 
       const trigger = screen.getByRole("combobox");
       const classes = trigger.className.split(" ");
-      expect(classes).toContain("bg-notploy-elevated");
-      expect(classes).not.toContain("bg-notploy-control");
+      expect(classes).toContain("bg-company-elevated");
+      expect(classes).not.toContain("bg-company-control");
     });
   });
 
@@ -561,7 +561,7 @@ describe("Select", () => {
       });
 
       expect(separatorRef.current).toBeTruthy();
-      expect(separatorRef.current?.className).toContain("bg-notploy-hairline");
+      expect(separatorRef.current?.className).toContain("bg-company-hairline");
     });
 
     it("renders multiple groups with separators", async () => {
@@ -603,7 +603,7 @@ describe("Select", () => {
       );
 
       const trigger = screen.getByRole("combobox");
-      expect(trigger.className).toContain("ring-notploy-danger");
+      expect(trigger.className).toContain("ring-company-danger");
     });
   });
 
@@ -671,8 +671,8 @@ describe("Select", () => {
       const popup = listbox.parentElement;
       expect(popup?.getAttribute("role")).toBe("presentation");
       expect(popup?.className).toContain("max-h-[var(--available-height)]");
-      expect(popup?.className).toContain("bg-notploy-base");
-      expect(popup?.className).not.toContain("bg-notploy-control");
+      expect(popup?.className).toContain("bg-company-base");
+      expect(popup?.className).not.toContain("bg-company-control");
       expect(popup?.className).not.toContain("overscroll");
     });
 

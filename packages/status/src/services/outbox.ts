@@ -119,12 +119,12 @@ const deliverWebhook = async (
 				method: "POST",
 				headers: {
 					"content-type": "application/json",
-					"x-notploy-status-delivery": row.id,
-					"x-notploy-status-event": String(
+					"x-company-status-delivery": row.id,
+					"x-company-status-event": String(
 						(JSON.parse(payload) as { event?: string }).event ?? "",
 					),
-					"x-notploy-status-timestamp": timestamp,
-					"x-notploy-status-signature": `sha256=${signature}`,
+					"x-company-status-timestamp": timestamp,
+					"x-company-status-signature": `sha256=${signature}`,
 				},
 				body: payload,
 				signal: AbortSignal.timeout(10_000),

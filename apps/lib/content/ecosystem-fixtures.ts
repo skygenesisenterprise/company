@@ -4,7 +4,7 @@ import type {
 } from "@/lib/types/ecosystem";
 
 /**
- * Development-only fixtures used to preview the Powered by Notploy and
+ * Development-only fixtures used to preview the Powered by company and
  * Trusted by sections. They are never imported in production.
  */
 export const showcaseFixtures: ShowcaseProject[] = [

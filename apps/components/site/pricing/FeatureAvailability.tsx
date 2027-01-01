@@ -23,8 +23,8 @@ export const AVAILABILITY_META: Record<
 		label: "Managed by you",
 		description: "The customer provides and manages this element.",
 	},
-	"managed-by-notploy": {
-		label: "Managed by Notploy",
+	"managed-by-company": {
+		label: "Managed by company",
 		description: "Sky Genesis Enterprise operates this element.",
 	},
 	optional: {
@@ -50,7 +50,7 @@ const ICONS: Record<Availability, ComponentType<{ className?: string }>> = {
 	included: Check,
 	"not-included": Minus,
 	"managed-by-you": User,
-	"managed-by-notploy": ShieldCheck,
+	"managed-by-company": ShieldCheck,
 	optional: CircleDashed,
 	"by-agreement": FileText,
 	limited: CircleDashed,

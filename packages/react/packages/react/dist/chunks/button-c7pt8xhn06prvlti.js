@@ -51,27 +51,27 @@ const KUMO_BUTTON_VARIANTS = {
 	},
 	variant: {
 		primary: {
-			classes: "relative overflow-hidden bg-(--notploy-button-emphasis-bg) !text-white ring ring-(--notploy-button-emphasis-ring) focus:ring-(--notploy-button-emphasis-ring) focus-visible:ring-(--notploy-button-emphasis-ring) active:ring-(--notploy-button-emphasis-ring) disabled:opacity-50",
+			classes: "relative overflow-hidden bg-(--company-button-emphasis-bg) !text-white ring ring-(--company-button-emphasis-ring) focus:ring-(--company-button-emphasis-ring) focus-visible:ring-(--company-button-emphasis-ring) active:ring-(--company-button-emphasis-ring) disabled:opacity-50",
 			description: "High-emphasis button for primary actions"
 		},
 		secondary: {
-			classes: "bg-notploy-base !text-notploy-default ring not-disabled:hover:bg-notploy-tint disabled:bg-notploy-base/50 disabled:!text-notploy-default/70 ring-notploy-line data-[state=open]:bg-notploy-base",
+			classes: "bg-company-base !text-company-default ring not-disabled:hover:bg-company-tint disabled:bg-company-base/50 disabled:!text-company-default/70 ring-company-line data-[state=open]:bg-company-base",
 			description: "Default button style for most actions"
 		},
 		ghost: {
-			classes: "text-notploy-default hover:bg-notploy-tint shadow-none bg-inherit",
+			classes: "text-company-default hover:bg-company-tint shadow-none bg-inherit",
 			description: "Minimal button with no background"
 		},
 		destructive: {
-			classes: "relative overflow-hidden bg-(--notploy-button-emphasis-bg) !text-white ring ring-(--notploy-button-emphasis-ring) focus:ring-(--notploy-button-emphasis-ring) focus-visible:ring-(--notploy-button-emphasis-ring) active:ring-(--notploy-button-emphasis-ring) disabled:opacity-50",
+			classes: "relative overflow-hidden bg-(--company-button-emphasis-bg) !text-white ring ring-(--company-button-emphasis-ring) focus:ring-(--company-button-emphasis-ring) focus-visible:ring-(--company-button-emphasis-ring) active:ring-(--company-button-emphasis-ring) disabled:opacity-50",
 			description: "Danger button for destructive actions like delete"
 		},
 		"secondary-destructive": {
-			classes: "bg-notploy-base !text-notploy-danger ring not-disabled:hover:!text-notploy-danger not-disabled:hover:ring-notploy-danger/30 disabled:bg-notploy-base/50 disabled:!text-notploy-danger/70 ring-notploy-line data-[state=open]:bg-notploy-base",
+			classes: "bg-company-base !text-company-danger ring not-disabled:hover:!text-company-danger not-disabled:hover:ring-company-danger/30 disabled:bg-company-base/50 disabled:!text-company-danger/70 ring-company-line data-[state=open]:bg-company-base",
 			description: "Secondary button with destructive text for less prominent dangerous actions"
 		},
 		outline: {
-			classes: "bg-transparent text-notploy-default ring ring-notploy-line transition-colors not-disabled:hover:text-notploy-strong not-disabled:hover:ring-notploy-focus/25",
+			classes: "bg-transparent text-company-default ring ring-company-line transition-colors not-disabled:hover:text-company-strong not-disabled:hover:ring-company-focus/25",
 			description: "Bordered button with transparent background"
 		}
 	}
@@ -83,13 +83,13 @@ const KUMO_BUTTON_DEFAULT_VARIANTS = {
 };
 function buttonVariants({ variant = KUMO_BUTTON_DEFAULT_VARIANTS.variant, size = KUMO_BUTTON_DEFAULT_VARIANTS.size, shape = KUMO_BUTTON_DEFAULT_VARIANTS.shape } = {}) {
 	const isCompactShape = shape === "square" || shape === "circle";
-	return cn("group flex w-max shrink-0 items-center font-medium select-none", "border-0 shadow-xs", "focus:ring-notploy-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand", "cursor-pointer", "disabled:cursor-not-allowed disabled:text-notploy-subtle", resolveVariant(KUMO_BUTTON_VARIANTS.size, size, KUMO_BUTTON_DEFAULT_VARIANTS.size).classes, resolveVariant(KUMO_BUTTON_VARIANTS.shape, shape, KUMO_BUTTON_DEFAULT_VARIANTS.shape).classes, isCompactShape && resolveVariant(KUMO_BUTTON_VARIANTS.compactSize, size, KUMO_BUTTON_DEFAULT_VARIANTS.size).classes, resolveVariant(KUMO_BUTTON_VARIANTS.variant, variant, KUMO_BUTTON_DEFAULT_VARIANTS.variant).classes);
+	return cn("group flex w-max shrink-0 items-center font-medium select-none", "border-0 shadow-xs", "focus:ring-company-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand", "cursor-pointer", "disabled:cursor-not-allowed disabled:text-company-subtle", resolveVariant(KUMO_BUTTON_VARIANTS.size, size, KUMO_BUTTON_DEFAULT_VARIANTS.size).classes, resolveVariant(KUMO_BUTTON_VARIANTS.shape, shape, KUMO_BUTTON_DEFAULT_VARIANTS.shape).classes, isCompactShape && resolveVariant(KUMO_BUTTON_VARIANTS.compactSize, size, KUMO_BUTTON_DEFAULT_VARIANTS.size).classes, resolveVariant(KUMO_BUTTON_VARIANTS.variant, variant, KUMO_BUTTON_DEFAULT_VARIANTS.variant).classes);
 }
 const TEXT_LIFT_CLASSES = {
-	xs: "pb-px [--notploy-button-text-lift:0.5px]",
-	sm: "pb-px [--notploy-button-text-lift:0.5px]",
-	base: "pb-0.5 [--notploy-button-text-lift:1px]",
-	lg: "pb-0.5 [--notploy-button-text-lift:1px]"
+	xs: "pb-px [--company-button-text-lift:0.5px]",
+	sm: "pb-px [--company-button-text-lift:0.5px]",
+	base: "pb-0.5 [--company-button-text-lift:1px]",
+	lg: "pb-0.5 [--company-button-text-lift:1px]"
 };
 const ICON_LEADING_PADDING = {
 	xs: "pl-1",
@@ -97,7 +97,7 @@ const ICON_LEADING_PADDING = {
 	base: "pl-2.5",
 	lg: "pl-3.5"
 };
-const ICON_CENTER_CLASSES = "[&>svg:first-child]:translate-y-(--notploy-button-text-lift) [&>span.relative>svg:first-child]:translate-y-(--notploy-button-text-lift)";
+const ICON_CENTER_CLASSES = "[&>svg:first-child]:translate-y-(--company-button-text-lift) [&>span.relative>svg:first-child]:translate-y-(--company-button-text-lift)";
 const getTextClasses = (shape, size, iconNode, children) => {
 	const hasText = React.Children.toArray(children).some((child) => child !== "");
 	if (shape !== "base" || !hasText) return void 0;
@@ -110,17 +110,17 @@ const renderIconNode = (iconProp) => {
 	return /* @__PURE__ */ jsx(IconComponent, {});
 };
 const getEmphasisToken = (variant) => {
-	if (variant === "primary") return "var(--color-notploy-brand)";
-	if (variant === "destructive") return "var(--color-notploy-danger)";
+	if (variant === "primary") return "var(--color-company-brand)";
+	if (variant === "destructive") return "var(--color-company-danger)";
 };
 const getEmphasisStyle = (variant) => {
 	const token = getEmphasisToken(variant);
 	if (!token) return void 0;
 	return {
-		"--notploy-button-emphasis-ring": `color-mix(in oklch, ${token}, black 10%)`,
-		"--notploy-button-emphasis-bg": `color-mix(in oklch, ${token}, white 30%)`,
-		"--notploy-button-emphasis-gradient-start": `color-mix(in oklch, ${token}, white 15%)`,
-		"--notploy-button-emphasis-gradient-end": token
+		"--company-button-emphasis-ring": `color-mix(in oklch, ${token}, black 10%)`,
+		"--company-button-emphasis-bg": `color-mix(in oklch, ${token}, white 30%)`,
+		"--company-button-emphasis-gradient-start": `color-mix(in oklch, ${token}, white 15%)`,
+		"--company-button-emphasis-gradient-end": token
 	};
 };
 const ANCHOR_ONLY_PROPS = /* @__PURE__ */ new Set([
@@ -147,7 +147,7 @@ const renderButtonContent = (variant, iconNode, children) => {
 	if (!getEmphasisToken(variant)) return /* @__PURE__ */ jsxs(Fragment$1, { children: [iconNode, childNode] });
 	return /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx("span", {
 		"aria-hidden": "true",
-		className: "absolute inset-0 rounded-[inherit] bg-linear-to-b from-(--notploy-button-emphasis-gradient-start) to-(--notploy-button-emphasis-gradient-end) shadow-[inset_0_1px_0_0_var(--notploy-button-emphasis-bg)] group-hover:from-(--notploy-button-emphasis-bg)"
+		className: "absolute inset-0 rounded-[inherit] bg-linear-to-b from-(--company-button-emphasis-gradient-start) to-(--company-button-emphasis-gradient-end) shadow-[inset_0_1px_0_0_var(--company-button-emphasis-bg)] group-hover:from-(--company-button-emphasis-bg)"
 	}), /* @__PURE__ */ jsxs("span", {
 		className: "relative flex items-center gap-1.5",
 		children: [iconNode, childNode]
@@ -177,7 +177,7 @@ const Button = React.forwardRef(({ children, className, disabled, loading, shape
 	const iconNode = loading ? /* @__PURE__ */ jsx(Loader, { size: size === "lg" ? 16 : 14 }) : renderIconNode(IconComponent);
 	const button = /* @__PURE__ */ jsx("button", {
 		ref,
-		"data-notploy-component": "Button",
+		"data-company-component": "Button",
 		className: cn(buttonVariants({
 			variant,
 			size,
@@ -217,7 +217,7 @@ const RefreshButton = ({ "aria-label": ariaLabel = "Refresh", loading, ...props 
 	"aria-label": ariaLabel,
 	...props,
 	children: /* @__PURE__ */ jsx(ArrowsClockwise, { className: cn({
-		"notploy-animate-refresh": loading,
+		"company-animate-refresh": loading,
 		"size-4.5": props.size === "base" || !props.size,
 		"size-4": props.size === "sm",
 		"size-5": props.size === "lg"
@@ -241,7 +241,7 @@ const LinkButton = React.forwardRef(({ children, className, disabled = false, ex
 	if (disabled) return /* @__PURE__ */ jsx(Button, {
 		...toDisabledButtonProps(props),
 		className: cn("select-text", className),
-		"data-notploy-component": "LinkButton",
+		"data-company-component": "LinkButton",
 		disabled: true,
 		icon: IconComponent,
 		shape,
@@ -254,7 +254,7 @@ const LinkButton = React.forwardRef(({ children, className, disabled = false, ex
 	const iconNode = renderIconNode(IconComponent);
 	const link = /* @__PURE__ */ jsx(LinkComponent, {
 		ref,
-		"data-notploy-component": "LinkButton",
+		"data-company-component": "LinkButton",
 		className: cn(buttonVariants({
 			variant,
 			size,

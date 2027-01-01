@@ -5,9 +5,9 @@ description: "Inspect and manage containers, Swarm nodes, images, volumes, event
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-The **Docker** tab of a server gives you a direct view of what is running on it, including containers that were not created by Notploy. Use it to inspect, debug and clean up.
+The **Docker** tab of a server gives you a direct view of what is running on it, including containers that were not created by company. Use it to inspect, debug and clean up.
 
-Go to **Infrastructure**, pick the server in the server list (the Notploy server or a remote server) and open the **Docker** tab. Its sub-tabs show the data of that server. Docker networks have their own **Networks** tab: see [Networks](/docs/core/networks).
+Go to **Infrastructure**, pick the server in the server list (the company server or a remote server) and open the **Docker** tab. Its sub-tabs show the data of that server. Docker networks have their own **Networks** tab: see [Networks](/docs/core/networks).
 
 <Callout type="info">
   The Docker tab requires the `docker` permission. Owners and admins have it; for members it is enabled with the **Docker** permission.
@@ -32,7 +32,7 @@ The nodes of the server's Docker Swarm, with counters for nodes, ready nodes and
 
 ## Images
 
-Lists the images on the server with repository, ID, creation time and size. You can view an image's config (`docker image inspect`) or delete it. If an image is still in use, Notploy asks before forcing the deletion.
+Lists the images on the server with repository, ID, creation time and size. You can view an image's config (`docker image inspect`) or delete it. If an image is still in use, company asks before forcing the deletion.
 
 ## Volumes
 
@@ -48,7 +48,7 @@ Shows how much disk Docker uses for **Images**, **Containers**, **Volumes** and 
 
 **Prune build cache** removes every build cache entry that is not currently in use. This cannot be undone, and the next builds will be slower while the cache is rebuilt.
 
-For scheduled cleanups, see the daily Docker cleanup in [Web Server Settings](/docs/core/web-server#space-menu) (Notploy server) or the **Docker cleanup** option of a remote server.
+For scheduled cleanups, see the daily Docker cleanup in [Web Server Settings](/docs/core/web-server#space-menu) (company server) or the **Docker cleanup** option of a remote server.
 
 ## Health
 

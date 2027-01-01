@@ -1,15 +1,15 @@
 ---
 title: Introduction
-description: Notploy is an open-source platform for deploying and operating applications, databases and Docker Compose stacks on servers you control.
+description: company is an open-source platform for deploying and operating applications, databases and Docker Compose stacks on servers you control.
 ---
 
-Notploy is an open-source application deployment and infrastructure management platform. It turns Docker servers into a self-service deployment target: you connect a source, Notploy builds and runs it, and then manages domains, HTTPS, logs, backups and updates for you.
+company is an open-source application deployment and infrastructure management platform. It turns Docker servers into a self-service deployment target: you connect a source, company builds and runs it, and then manages domains, HTTPS, logs, backups and updates for you.
 
-Notploy is built on [Docker](https://www.docker.com/) and [Traefik](https://traefik.io/). It runs on a single Linux server with Docker Swarm, and it can manage additional remote servers over SSH.
+company is built on [Docker](https://www.docker.com/) and [Traefik](https://traefik.io/). It runs on a single Linux server with Docker Swarm, and it can manage additional remote servers over SSH.
 
-## What Notploy solves
+## What company solves
 
-Deploying an application on your own server usually means maintaining a Docker build pipeline, a reverse proxy, TLS certificates, deployment scripts, log collection and backups. Notploy gives you one control plane for these tasks:
+Deploying an application on your own server usually means maintaining a Docker build pipeline, a reverse proxy, TLS certificates, deployment scripts, log collection and backups. company gives you one control plane for these tasks:
 
 - Build and deploy applications from Git, Docker images or uploaded files.
 - Run PostgreSQL, MySQL, MariaDB, MongoDB, Redis and libSQL databases with scheduled backups.
@@ -18,7 +18,7 @@ Deploying an application on your own server usually means maintaining a Docker b
 - Manage remote servers, Docker Swarm nodes, build servers and backups from one dashboard.
 - Automate the same operations through the API, CLI, SDK, MCP server, Terraform and Pulumi.
 
-## Who uses Notploy
+## Who uses company
 
 - Developers who want push-to-deploy on a VPS without a managed platform.
 - Operators who manage several servers and need visibility, backups and access control.
@@ -30,27 +30,27 @@ Deploying an application on your own server usually means maintaining a Docker b
 1. You create a project and an environment, such as `production`, inside the project.
 2. You add a service: an application, a Docker Compose stack or a database.
 3. You configure a source, such as a Git repository, a Docker image or an inline Compose file.
-4. Notploy builds an image when the source requires a build, then creates or updates the Docker Swarm service.
+4. company builds an image when the source requires a build, then creates or updates the Docker Swarm service.
 5. Traefik routes the configured domains to the running container.
-6. Notploy records the deployment status, logs and history.
+6. company records the deployment status, logs and history.
 
 Deployments can start manually, from a Git webhook, from a schedule, or through the API, CLI and SDK. The deployment queue limits how many builds run at the same time. See [Architecture](/docs/core/architecture) and [Applications](/docs/core/applications).
 
 ## How infrastructure is managed
 
-Notploy itself runs as a Docker Swarm stack with three core components: the Notploy service, PostgreSQL and Traefik. You can add remote servers over SSH, run builds on dedicated build servers, add Swarm worker nodes, and store backups in S3-compatible destinations. See [Remote servers](/docs/core/remote-servers) and [Cluster](/docs/core/cluster).
+company itself runs as a Docker Swarm stack with three core components: the company service, PostgreSQL and Traefik. You can add remote servers over SSH, run builds on dedicated build servers, add Swarm worker nodes, and store backups in S3-compatible destinations. See [Remote servers](/docs/core/remote-servers) and [Cluster](/docs/core/cluster).
 
 ## Editions
 
 | Edition | Control plane | Where your workloads run |
 | --- | --- | --- |
-| Notploy Self | You install and operate it | Your servers |
-| Notploy Cloud | Managed by Notploy | Managed servers or your own servers |
-| Notploy Console | You operate the instance | Your servers |
+| company Self | You install and operate it | Your servers |
+| company Cloud | Managed by company | Managed servers or your own servers |
+| company Console | You operate the instance | Your servers |
 
 See [Cloud](/docs/core/cloud) and [Edition differences](/docs/core/differences) for verified differences.
 
-## Choose how you interact with Notploy
+## Choose how you interact with company
 
 | Interface | Use it for | Documentation |
 | --- | --- | --- |
@@ -63,12 +63,12 @@ See [Cloud](/docs/core/cloud) and [Edition differences](/docs/core/differences) 
 
 | Goal | Guide |
 | --- | --- |
-| Install Notploy on a server | [Installation](/docs/core/installation) |
+| Install company on a server | [Installation](/docs/core/installation) |
 | Install with custom settings | [Manual installation](/docs/core/manual-installation) |
 | Deploy an application | [Applications](/docs/core/applications) |
 | Deploy a Docker Compose stack | [Docker Compose](/docs/core/docker-compose) |
 | Deploy a database | [Databases](/docs/core/databases) |
 | Configure a domain and HTTPS | [Domains](/docs/core/domains) |
 | Connect a remote server | [Remote servers](/docs/core/remote-servers) |
-| Update an existing installation | [Installation](/docs/core/installation#updating-notploy) |
+| Update an existing installation | [Installation](/docs/core/installation#updating-company) |
 | Automate operations | [API](/docs/api), [CLI](/docs/cli), [SDK](/docs/sdk) |

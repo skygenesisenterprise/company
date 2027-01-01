@@ -37,7 +37,7 @@ export async function TrustedBySection({
 					</h2>
 					<p className="text-sm leading-relaxed text-muted-foreground">
 						From independent developers to growing organizations, discover the
-						teams using Notploy.
+						teams using company.
 					</p>
 				</div>
 
@@ -50,7 +50,7 @@ export async function TrustedBySection({
 					showControls
 					fadeEdges
 					alwaysAnimate
-					ariaLabel="Organizations using Notploy"
+					ariaLabel="Organizations using company"
 					controlsLabel="organization logos"
 				>
 					{visible.map((organization) => (

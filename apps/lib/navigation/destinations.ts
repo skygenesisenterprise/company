@@ -111,12 +111,12 @@ export const destinationList: NavigationDestination[] = [
 	product("deployment-history", "Deployment History", "Review previous deployments and their status.", "/products/deployment-history", "/#deploy"),
 
 	// Editions and overviews
-	product("self-hosted", "Self-Hosted", "Run Notploy on your own infrastructure.", "/self-hosted", "/get-started#self-hosted"),
-	product("cloud", "Notploy Cloud", "Discover the hosted Notploy experience.", "/cloud", "/get-started#cloud"),
-	route("products-overview", "product", "Explore all products", "Discover every available Notploy capability.", "/products"),
+	product("self-hosted", "Self-Hosted", "Run company on your own infrastructure.", "/self-hosted", "/get-started#self-hosted"),
+	product("cloud", "company Cloud", "Discover the hosted company experience.", "/cloud", "/get-started#cloud"),
+	route("products-overview", "product", "Explore all products", "Discover every available company capability.", "/products"),
 	route("pricing", "product", "Pricing", "Understand Self-Hosted and Cloud edition availability.", "/pricing"),
 	route("contact-sales", "company", "Contact sales", "Ask about commercial options and support.", "/contact-sales"),
-	route("solutions-overview", "solution", "Explore all solutions", "Find the Notploy approach for your use case and organisation.", "/solutions"),
+	route("solutions-overview", "solution", "Explore all solutions", "Find the company approach for your use case and organisation.", "/solutions"),
 	route("resources-overview", "resource", "Explore resources", "Guides, community, support and company information.", "/resources"),
 	route("developer-hub", "developer", "Developer Hub", "Documentation, tools and integrations for developers.", "/developers"),
 
@@ -139,27 +139,27 @@ export const destinationList: NavigationDestination[] = [
 
 	// Deployment models
 	product("private-infrastructure", "Private Infrastructure", "Run on servers you operate.", "/solutions/private-infrastructure", "/#infrastructure"),
-	product("self-hosting", "Self-Hosting", "Install and operate Notploy on your server.", "/solutions/self-hosting", "/#install"),
+	product("self-hosting", "Self-Hosting", "Install and operate company on your server.", "/solutions/self-hosting", "/#install"),
 
 	// Featured resources
-	route("getting-started", "resource", "Getting started", "Choose Self-Hosted or Notploy Cloud and begin.", "/get-started"),
+	route("getting-started", "resource", "Getting started", "Choose Self-Hosted or company Cloud and begin.", "/get-started"),
 	route("installation-guide", "developer", "Installation guide", "Requirements and installation steps.", "/developers/installation"),
 	route("explore-templates", "resource", "Explore templates", "Browse ready-to-deploy application blueprints.", "/templates"),
-	product("deployment-options", "Deployment options", "Compare Self-Hosted and Notploy Cloud.", "/deployment-options", "/#deployments"),
+	product("deployment-options", "Deployment options", "Compare Self-Hosted and company Cloud.", "/deployment-options", "/#deployments"),
 	product("compare-editions", "Compare editions", "See how Self-Hosted and Cloud differ.", "/compare-editions", "/#deployments"),
 
 	// Developer documentation
-	route("docs-getting-started", "developer", "Getting started", "Start using Notploy.", "/developers/getting-started"),
-	route("docs-installation", "developer", "Installation", "Prepare a server and install Notploy.", "/developers/installation"),
+	route("docs-getting-started", "developer", "Getting started", "Start using company.", "/developers/getting-started"),
+	route("docs-installation", "developer", "Installation", "Prepare a server and install company.", "/developers/installation"),
 	route("docs-configuration", "developer", "Configuration", "Configure servers, environments and deployments.", "/developers/configuration"),
 	route("docs-deployment-guides", "developer", "Deployment guides", "Applications, Compose and build methods.", "/developers/deployment-guides"),
 	route("docs-troubleshooting", "developer", "Troubleshooting", "Diagnose common issues.", "/developers/troubleshooting"),
-	route("docs-upgrade-guides", "developer", "Upgrade guides", "Update an existing Notploy installation.", "/developers/upgrade-guides"),
-	route("docs-home", "developer", "Documentation", "Read the official Notploy documentation.", "/resources/documentation"),
+	route("docs-upgrade-guides", "developer", "Upgrade guides", "Update an existing company installation.", "/developers/upgrade-guides"),
+	route("docs-home", "developer", "Documentation", "Read the official company documentation.", "/resources/documentation"),
 
 	// Developer tools
 	route("developer-api", "developer", "API Reference", "HTTP endpoints, authentication and schemas.", "/resources/api"),
-	route("developer-cli", "developer", "CLI", "Manage Notploy from the terminal.", "/developers/cli"),
+	route("developer-cli", "developer", "CLI", "Manage company from the terminal.", "/developers/cli"),
 	route("developer-github-actions", "developer", "GitHub Actions", "Automate deployment steps from a workflow.", "/developers/github-actions"),
 	route("developer-github-app", "developer", "GitHub App", "Connect GitHub repositories.", "/developers/github-app"),
 	route("developer-vscode", "developer", "VS Code Extension", "Manage projects from the editor.", "/developers/vscode"),
@@ -184,8 +184,8 @@ export const destinationList: NavigationDestination[] = [
 	route("examples", "developer", "Examples", "Example projects and compose files.", "/resources/examples"),
 
 	// Community
-	route("community", "resource", "Community", "Join the Notploy community.", "/resources/community"),
-	route("discord", "resource", "Discord", "Chat with Notploy users and maintainers.", "/resources/discord"),
+	route("community", "resource", "Community", "Join the company community.", "/resources/community"),
+	route("discord", "resource", "Discord", "Chat with company users and maintainers.", "/resources/discord"),
 	route("roadmap", "resource", "Roadmap", "Follow planned work on GitHub.", "/resources/roadmap"),
 
 	// Support
@@ -194,14 +194,14 @@ export const destinationList: NavigationDestination[] = [
 	route("report-issue", "resource", "Report an Issue", "Open a GitHub issue.", "/resources/issues"),
 	route("security", "resource", "Security", "Read the security policy.", "/resources/security"),
 	route("report-vulnerability", "resource", "Report a Vulnerability", "Contact the security team privately.", "/resources/security-report"),
-	route("report-abuse", "resource", "Report Abuse", "Report abuse to the Notploy team.", "/resources/report-abuse"),
+	route("report-abuse", "resource", "Report Abuse", "Report abuse to the company team.", "/resources/report-abuse"),
 
 	// Company
-	route("about", "company", "About Notploy", "What Notploy is and who builds it.", "/company/about"),
-	route("sky-genesis", "company", "Sky Genesis Enterprise", "The organisation behind Notploy.", "/resources/sky-genesis"),
+	route("about", "company", "About company", "What company is and who builds it.", "/company/about"),
+	route("sky-genesis", "company", "Sky Genesis Enterprise", "The organisation behind company.", "/resources/sky-genesis"),
 	route("contact", "company", "Contact", "Sales, support, partnership and security routes.", "/company/contact"),
 	route("partners", "company", "Partners", "Infrastructure and service partners.", "/company/partners"),
-	route("brand-assets", "company", "Brand Assets", "Notploy name, logo and usage guidelines.", "/resources/brand"),
+	route("brand-assets", "company", "Brand Assets", "company name, logo and usage guidelines.", "/resources/brand"),
 	route("legal", "company", "Legal", "Terms and policies.", "/legal/terms"),
 
 	// Planned future entry — hidden until a verified page exists.

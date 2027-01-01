@@ -60,7 +60,7 @@ declare const Loader: ({ className, size, "aria-label": ariaLabel }: LoaderProps
 declare const KUMO_SKELETON_LINE_VARIANTS: {
   readonly variant: {
     readonly default: {
-      readonly classes: "notploy-skeleton-line";
+      readonly classes: "company-skeleton-line";
       readonly description: "Flat grey bar with a sliding shimmer";
     };
     readonly sketch: {

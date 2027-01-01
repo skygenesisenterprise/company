@@ -40,9 +40,9 @@ export type FamilyContent = {
 
 export const familyContent: Record<ProductFamily, FamilyContent> = {
 	"network-edge": {
-		metaTitle: "Network & Edge — notploy",
+		metaTitle: "Network & Edge — company",
 		metaDescription:
-			"DNS, private networking, traffic routing and entry-point protection for notploy services, with availability stated per service.",
+			"DNS, private networking, traffic routing and entry-point protection for company services, with availability stated per service.",
 		heroDescription:
 			"Connect resources, publish services and protect the traffic that reaches them.",
 		overview: [
@@ -50,9 +50,9 @@ export const familyContent: Record<ProductFamily, FamilyContent> = {
 			"Each service is catalogued individually. DNS and private networking have public detail pages; content delivery, load balancing, edge processing and certificates are listed with their current status rather than presented as live capacity.",
 		],
 		audience: [
-			"Teams publishing web applications and APIs on notploy",
+			"Teams publishing web applications and APIs on company",
 			"Organisations connecting cloud resources to an existing network",
-			"Operators who want DNS and entry-point protection in one notploy",
+			"Operators who want DNS and entry-point protection in one company",
 		],
 		useCases: [
 			{
@@ -100,7 +100,7 @@ export const familyContent: Record<ProductFamily, FamilyContent> = {
 		],
 	},
 	"compute-infrastructure": {
-		metaTitle: "Compute & Infrastructure — notploy",
+		metaTitle: "Compute & Infrastructure — company",
 		metaDescription:
 			"Virtual machines, VPS, bare metal, GPU capacity, containers, Kubernetes and private cloud, with each operating model stated.",
 		heroDescription:
@@ -160,7 +160,7 @@ export const familyContent: Record<ProductFamily, FamilyContent> = {
 		],
 	},
 	"storage-databases": {
-		metaTitle: "Storage & Databases — notploy",
+		metaTitle: "Storage & Databases — company",
 		metaDescription:
 			"Object and block storage, backups, retention and managed database engines, with lifecycle and availability stated per service.",
 		heroDescription:
@@ -220,14 +220,14 @@ export const familyContent: Record<ProductFamily, FamilyContent> = {
 		],
 	},
 	"developer-platform": {
-		metaTitle: "Developer Platform — notploy",
+		metaTitle: "Developer Platform — company",
 		metaDescription:
-			"Deployment, registries, pipelines, functions, jobs, secrets and observability for teams building on notploy, with planned status stated.",
+			"Deployment, registries, pipelines, functions, jobs, secrets and observability for teams building on company, with planned status stated.",
 		heroDescription:
-			"Build, deploy and operate applications on notploy without running the tooling yourself.",
+			"Build, deploy and operate applications on company without running the tooling yourself.",
 		overview: [
 			"Developer Platform covers the services that help teams build, ship and operate applications: deployment, registries, pipelines, functions, jobs, secrets and observability.",
-			"Most of this family is planned. The catalogue marks each service accordingly; nothing here is presented as generally available, and the relationship between ZenthPaaS and Notploy is not asserted on this website.",
+			"Most of this family is planned. The catalogue marks each service accordingly; nothing here is presented as generally available, and the relationship between ZenthPaaS and company is not asserted on this website.",
 		],
 		audience: [
 			"Engineering teams that deploy from a repository",
@@ -280,9 +280,9 @@ export const familyContent: Record<ProductFamily, FamilyContent> = {
 		],
 	},
 	"security-identity": {
-		metaTitle: "Security & Identity — notploy",
+		metaTitle: "Security & Identity — company",
 		metaDescription:
-			"Identity, access, firewalling, audit trails and secret management for notploy, with related network protection cross-linked.",
+			"Identity, access, firewalling, audit trails and secret management for company, with related network protection cross-linked.",
 		heroDescription:
 			"Protect resources, applications, identities and every path into your estate.",
 		overview: [
@@ -340,9 +340,9 @@ export const familyContent: Record<ProductFamily, FamilyContent> = {
 		],
 	},
 	"cloud-management": {
-		metaTitle: "Cloud Management — notploy",
+		metaTitle: "Cloud Management — company",
 		metaDescription:
-			"Projects, resources, orchestration, billing and support for operating a notploy estate, with platform capabilities clearly separated.",
+			"Projects, resources, orchestration, billing and support for operating a company estate, with platform capabilities clearly separated.",
 		heroDescription:
 			"Organise, control, provision and monitor your cloud environment from one place.",
 		overview: [
@@ -402,7 +402,7 @@ export const familyContent: Record<ProductFamily, FamilyContent> = {
 			{
 				title: "Organizations",
 				description:
-					"Membership and ownership for a company or institution using notploy.",
+					"Membership and ownership for a company or institution using company.",
 			},
 			{
 				title: "Workspaces",

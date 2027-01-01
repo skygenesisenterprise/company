@@ -1,4 +1,4 @@
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import type { FooterColumn as FooterColumnData } from "@/lib/content/footer";
 
 function FooterNavLink({

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Checkbox } from "@notploy/kumo";
+import { Checkbox } from "@company/kumo";
 
 export function CheckboxBasicDemo() {
   const [checked, setChecked] = useState(false);

@@ -15,5 +15,5 @@ export const legacyDocRedirects = [
 		destination: "/docs/core/docker",
 		type: "permanent",
 	},
-	{ source: "/docs/templates", destination: "https://notploy.com/templates", type: "permanent" },
+	{ source: "/docs/templates", destination: "https://company.com/templates", type: "permanent" },
 ];

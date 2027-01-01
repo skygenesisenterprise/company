@@ -78,7 +78,7 @@ function normalizeLanguage(lang) {
 *
 * @example
 * ```tsx
-* import { ShikiProvider, CodeHighlighted } from "@notploy/kumo/code";
+* import { ShikiProvider, CodeHighlighted } from "@company/kumo/code";
 *
 * function App() {
 *   return (
@@ -185,7 +185,7 @@ ShikiProvider.displayName = "ShikiProvider";
 *
 * @example
 * ```tsx
-* import { useShikiHighlighter } from "@notploy/kumo/code";
+* import { useShikiHighlighter } from "@company/kumo/code";
 *
 * function CustomCodeBlock({ code, lang }) {
 *   const { highlight, isLoading, isReady, error } = useShikiHighlighter();
@@ -211,7 +211,7 @@ ShikiProvider.displayName = "ShikiProvider";
 */
 function useShikiHighlighter() {
 	const context = useContext(ShikiContext);
-	if (!context) throw new Error("useShikiHighlighter must be used within a ShikiProvider. Wrap your app with <ShikiProvider> from '@notploy/kumo/code'.");
+	if (!context) throw new Error("useShikiHighlighter must be used within a ShikiProvider. Wrap your app with <ShikiProvider> from '@company/kumo/code'.");
 	const { highlighter, isLoading, error, languages, labels } = context;
 	return {
 		highlight: useCallback((code, lang) => {
@@ -252,7 +252,7 @@ function useShikiHighlighter() {
 *
 * @example
 * ```tsx
-* import { ShikiProvider, CodeHighlighted } from "@notploy/kumo/code";
+* import { ShikiProvider, CodeHighlighted } from "@company/kumo/code";
 *
 * <ShikiProvider
 *   engine="javascript"
@@ -284,9 +284,9 @@ function CodeHighlighted({ code, lang, variant = "default", showLineNumbers = fa
 	]);
 	const lineCount = useMemo(() => code.split("\n").length, [code]);
 	const isSingleLine = lineCount === 1;
-	const containerClasses = cn("group relative m-0 w-full min-w-0 p-0", variant === "plain" ? "rounded-none border-0 bg-transparent" : "rounded-md border border-notploy-fill bg-notploy-base", showCopyButton && isSingleLine && "flex items-center", className);
-	const fallbackCodeClasses = cn("!m-0 min-w-0 flex-1 overflow-x-auto !rounded-none !border-0 !bg-transparent", "font-mono text-sm leading-relaxed text-notploy-subtle", variant === "plain" ? "!p-0" : "!p-4");
-	const highlightedCodeClasses = cn("notploy-shiki", "[&_code]:!m-0 [&_code]:!border-0 [&_code]:!bg-transparent [&_code]:!p-0", "[&>pre]:!m-0 [&>pre]:!rounded-none [&>pre]:!border-0 [&>pre]:!bg-transparent", "[&>pre]:font-mono [&>pre]:text-sm [&>pre]:leading-relaxed", variant === "plain" ? "[&>pre]:!p-0" : "[&>pre]:!p-4", variant === "plain" && "[&_.line-highlighted]:!m-0 [&_.line-highlighted]:!w-full [&_.line-highlighted]:!px-0");
+	const containerClasses = cn("group relative m-0 w-full min-w-0 p-0", variant === "plain" ? "rounded-none border-0 bg-transparent" : "rounded-md border border-company-fill bg-company-base", showCopyButton && isSingleLine && "flex items-center", className);
+	const fallbackCodeClasses = cn("!m-0 min-w-0 flex-1 overflow-x-auto !rounded-none !border-0 !bg-transparent", "font-mono text-sm leading-relaxed text-company-subtle", variant === "plain" ? "!p-0" : "!p-4");
+	const highlightedCodeClasses = cn("company-shiki", "[&_code]:!m-0 [&_code]:!border-0 [&_code]:!bg-transparent [&_code]:!p-0", "[&>pre]:!m-0 [&>pre]:!rounded-none [&>pre]:!border-0 [&>pre]:!bg-transparent", "[&>pre]:font-mono [&>pre]:text-sm [&>pre]:leading-relaxed", variant === "plain" ? "[&>pre]:!p-0" : "[&>pre]:!p-4", variant === "plain" && "[&_.line-highlighted]:!m-0 [&_.line-highlighted]:!w-full [&_.line-highlighted]:!px-0");
 	const copyButton = showCopyButton ? /* @__PURE__ */ jsx("div", {
 		className: cn(isSingleLine ? "shrink-0 px-2" : variant === "plain" ? "absolute top-0 right-0" : "absolute top-2 right-2", !copied && "opacity-0 transition-opacity group-hover:opacity-100"),
 		children: /* @__PURE__ */ jsx(Button, {
@@ -298,7 +298,7 @@ function CodeHighlighted({ code, lang, variant = "default", showLineNumbers = fa
 		})
 	}) : null;
 	const lineNumbers = showLineNumbers && !isSingleLine ? /* @__PURE__ */ jsx("div", {
-		className: cn("notploy-line-numbers shrink-0 pr-4 text-right font-mono text-sm opacity-40 select-none", variant === "plain" ? "py-0" : "py-4"),
+		className: cn("company-line-numbers shrink-0 pr-4 text-right font-mono text-sm opacity-40 select-none", variant === "plain" ? "py-0" : "py-4"),
 		"aria-hidden": "true",
 		children: Array.from({ length: lineCount }, (_, i) => /* @__PURE__ */ jsx("div", {
 			className: "leading-relaxed",

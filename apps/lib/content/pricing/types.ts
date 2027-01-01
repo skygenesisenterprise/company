@@ -14,7 +14,7 @@ export type FeatureAvailability =
 	| "included"
 	| "not-included"
 	| "managed-by-you"
-	| "managed-by-notploy"
+	| "managed-by-company"
 	| "optional"
 	| "by-agreement"
 	| "limited"

@@ -1,4 +1,4 @@
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { ArrowRight } from "lucide-react";
 import { LandingHeading, LandingSection } from "@/components/site/home/landing/primitives";
 import type { SpecialProgram } from "@/lib/content/pricing/types";

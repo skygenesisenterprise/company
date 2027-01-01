@@ -7,7 +7,7 @@ import {
   Text,
   type KumoLayerDialogSize,
   type KumoLayerDialogVerticalAlign,
-} from "@notploy/kumo";
+} from "@company/kumo";
 
 function LongContent() {
   return (

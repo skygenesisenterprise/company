@@ -7,11 +7,11 @@ type CheckboxChangeEventDetails = Parameters<NonNullable<Checkbox.Root.Props["on
 declare const KUMO_CHECKBOX_VARIANTS: {
   readonly variant: {
     readonly default: {
-      readonly classes: "[&:focus-within>span]:ring-notploy-focus [&:hover>span]:ring-notploy-hairline";
+      readonly classes: "[&:focus-within>span]:ring-company-focus [&:hover>span]:ring-company-hairline";
       readonly description: "Default checkbox appearance";
     };
     readonly error: {
-      readonly classes: "[&>span]:ring-notploy-danger";
+      readonly classes: "[&>span]:ring-company-danger";
       readonly description: "Error state for validation failures";
     };
   };
@@ -21,7 +21,7 @@ declare const KUMO_CHECKBOX_VARIANTS: {
       readonly description: "Standard inline checkbox item";
     };
     readonly card: {
-      readonly classes: "rounded-lg border border-notploy-hairline bg-notploy-base p-3 hover:not-has-[[data-checked]]:bg-notploy-elevated has-[[data-checked]]:border-notploy-interact has-[[data-checked]]:bg-notploy-tint";
+      readonly classes: "rounded-lg border border-company-hairline bg-company-base p-3 hover:not-has-[[data-checked]]:bg-company-elevated has-[[data-checked]]:border-company-interact has-[[data-checked]]:bg-company-tint";
       readonly description: "Choice card appearance with border, padding, and highlighted selection state";
     };
   };

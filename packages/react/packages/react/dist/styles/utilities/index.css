@@ -1,21 +1,21 @@
 /**
- * Notploy — internal utilities
+ * company — internal utilities
  *
- * Class names are `notploy-` prefixed so they cannot collide with host
+ * Class names are `company-` prefixed so they cannot collide with host
  * application utilities.
  */
 @layer utilities {
-  .notploy-no-scrollbar::-webkit-scrollbar {
+  .company-no-scrollbar::-webkit-scrollbar {
     display: none;
   }
 
-  .notploy-no-scrollbar {
+  .company-no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
 
   /* "spinner" = up/down arrows on number inputs */
-  .notploy-no-input-spinner {
+  .company-no-input-spinner {
     appearance: textfield;
 
     &::-webkit-outer-spin-button,
@@ -25,25 +25,25 @@
     }
   }
 
-  .notploy-link-current {
+  .company-link-current {
     text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
   }
 
-  [data-notploy-mode="dark"] .notploy-link-current,
-  [data-mode="dark"] .notploy-link-current {
+  [data-company-mode="dark"] .company-link-current,
+  [data-mode="dark"] .company-link-current {
     text-decoration-color: color-mix(in oklch, currentColor 65%, transparent);
   }
 
-  .notploy-link-current:hover {
+  .company-link-current:hover {
     text-decoration-color: currentColor;
   }
 
-  .notploy-link-external-icon {
+  .company-link-external-icon {
     stroke-width: 1.75;
   }
 
-  [data-notploy-mode="dark"] .notploy-link-external-icon,
-  [data-mode="dark"] .notploy-link-external-icon {
+  [data-company-mode="dark"] .company-link-external-icon,
+  [data-mode="dark"] .company-link-external-icon {
     stroke-width: 2;
   }
 }

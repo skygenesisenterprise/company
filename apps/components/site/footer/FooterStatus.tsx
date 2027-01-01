@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
 import {
@@ -62,8 +62,8 @@ export function FooterStatus({ className }: { className?: string } = {}) {
 			variant="plain"
 			target="_blank"
 			rel="noopener noreferrer"
-			title={`Notploy status: ${meta.label}`}
-			aria-label={`Notploy status: ${meta.label}`}
+			title={`company status: ${meta.label}`}
+			aria-label={`company status: ${meta.label}`}
 			className={clsx(
 				"inline-flex size-4 shrink-0 items-center justify-center rounded-full text-muted-foreground no-underline! transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
 				className,

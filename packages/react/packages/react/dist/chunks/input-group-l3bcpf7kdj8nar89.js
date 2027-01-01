@@ -159,11 +159,11 @@ const Input = forwardRef((props, ref) => {
 		...props,
 		id: inputId,
 		className: cn("flex h-full min-w-0 grow items-center rounded-none border-0 bg-transparent font-sans", tokens.inputOuter, "text-ellipsis", isIndividual ? [
-			"relative ring-0 focus:ring-0 border border-notploy-line",
+			"relative ring-0 focus:ring-0 border border-company-line",
 			"first:rounded-l-[inherit] last:rounded-r-[inherit]",
 			"not-first:-ml-px",
-			"hover:z-1 hover:border-notploy-line",
-			"focus:z-2 focus:border-notploy-focus/50"
+			"hover:z-1 hover:border-company-line",
+			"focus:z-2 focus:border-company-focus/50"
 		].join(" ") : "relative z-1 shadow-none ring-0! outline-none focus:ring-0! focus:outline-none", props.className)
 	});
 });
@@ -211,14 +211,14 @@ const Button = forwardRef(({ children, className, variant, size, disabled, toolt
 		icon: sizedIcon,
 		variant: variant ?? "ghost",
 		size: size ?? (isIndividual ? context?.size ?? "sm" : COMPACT_BUTTON_SIZE[context?.size ?? "base"] ?? "sm"),
-		className: cn("pointer-events-auto", "shadow-none", "focus:ring-0", !isIndividual && "focus-visible:ring-[1.5px] focus-visible:ring-notploy-focus/50", isIndividual && [
-			"relative h-full! rounded-none border border-notploy-line ring-0 focus-visible:ring-0",
+		className: cn("pointer-events-auto", "shadow-none", "focus:ring-0", !isIndividual && "focus-visible:ring-[1.5px] focus-visible:ring-company-focus/50", isIndividual && [
+			"relative h-full! rounded-none border border-company-line ring-0 focus-visible:ring-0",
 			"first:rounded-l-[inherit] last:rounded-r-[inherit]",
 			"not-first:-ml-px",
 			"hover:z-1",
 			"focus:z-2",
-			"focus-visible:border-notploy-focus/50",
-			"disabled:bg-notploy-overlay disabled:text-notploy-inactive!"
+			"focus-visible:border-company-focus/50",
+			"disabled:bg-company-overlay disabled:text-company-inactive!"
 		], className),
 		children
 	});
@@ -253,7 +253,7 @@ const Addon = forwardRef(({ align = "start", className, children }, ref) => {
 	return /* @__PURE__ */ jsx("div", {
 		ref,
 		"data-slot": align === "start" ? "input-group-addon-start" : "input-group-addon-end",
-		className: cn("pointer-events-none relative z-[1] flex shrink-0 items-center gap-1.5", "text-notploy-subtle", tokens.fontSize, "*:pointer-events-auto", align === "start" ? cn("-order-1", containsButton ? tokens.addonButtonOuterStart : tokens.addonOuterStart, "pr-0") : cn("order-1", "pl-0", containsButton ? tokens.addonButtonOuterEnd : tokens.addonOuterEnd), className),
+		className: cn("pointer-events-none relative z-[1] flex shrink-0 items-center gap-1.5", "text-company-subtle", tokens.fontSize, "*:pointer-events-auto", align === "start" ? cn("-order-1", containsButton ? tokens.addonButtonOuterStart : tokens.addonOuterStart, "pr-0") : cn("order-1", "pl-0", containsButton ? tokens.addonButtonOuterEnd : tokens.addonOuterEnd), className),
 		children: /* @__PURE__ */ jsx(InputGroupAddonContext.Provider, {
 			value: true,
 			children: sizedChildren
@@ -273,7 +273,7 @@ const Suffix = forwardRef(({ className, children }, ref) => {
 	return /* @__PURE__ */ jsx("div", {
 		ref,
 		"data-slot": "input-group-suffix",
-		className: cn("pointer-events-none flex min-w-0 grow items-center text-notploy-subtle select-none", tokens.fontSize, tokens.suffixPad, className),
+		className: cn("pointer-events-none flex min-w-0 grow items-center text-company-subtle select-none", tokens.fontSize, tokens.suffixPad, className),
 		children: /* @__PURE__ */ jsx("span", {
 			className: "truncate",
 			children
@@ -348,7 +348,7 @@ const Root = forwardRef(({ size = "base", children, className, disabled = false,
 		error,
 		inputId
 	]);
-	const containerClassName = cn("relative w-full cursor-text", inputVariants({ size }), "data-[disabled]:pointer-events-none data-[disabled]:opacity-50", focusMode === "container" ? ["overflow-hidden", "focus-within:ring-[1.5px] focus-within:ring-notploy-focus/50 has-focus-visible:outline-hidden"] : "isolate overflow-visible shadow-none ring-0", "has-[input[aria-invalid=true]]:ring-notploy-danger", "px-0", "flex items-center gap-0", "has-[[data-slot=input-group-suffix]]:[&_input]:[field-sizing:content]", "has-[[data-slot=input-group-suffix]]:[&_input]:max-w-full", "has-[[data-slot=input-group-suffix]]:[&_input]:grow-0", "has-[[data-slot=input-group-suffix]]:[&_input]:pr-0", INPUT_GROUP_HAS_CLASSES[size], "!mb-0", className);
+	const containerClassName = cn("relative w-full cursor-text", inputVariants({ size }), "data-[disabled]:pointer-events-none data-[disabled]:opacity-50", focusMode === "container" ? ["overflow-hidden", "focus-within:ring-[1.5px] focus-within:ring-company-focus/50 has-focus-visible:outline-hidden"] : "isolate overflow-visible shadow-none ring-0", "has-[input[aria-invalid=true]]:ring-company-danger", "px-0", "flex items-center gap-0", "has-[[data-slot=input-group-suffix]]:[&_input]:[field-sizing:content]", "has-[[data-slot=input-group-suffix]]:[&_input]:max-w-full", "has-[[data-slot=input-group-suffix]]:[&_input]:grow-0", "has-[[data-slot=input-group-suffix]]:[&_input]:pr-0", INPUT_GROUP_HAS_CLASSES[size], "!mb-0", className);
 	const dataProps = {
 		"data-slot": "input-group",
 		"data-focus-mode": focusMode,
@@ -364,7 +364,7 @@ const Root = forwardRef(({ size = "base", children, className, disabled = false,
 			value: containerZoneContext,
 			children: /* @__PURE__ */ jsxs("div", {
 				"data-slot": "input-group-container-zone",
-				className: cn(inputVariants({ size }), "overflow-hidden", "has-[input[aria-invalid=true]]:ring-notploy-danger", "px-0", "flex min-w-0 flex-1 items-center gap-0", "shadow-none ring-0", "border border-notploy-line", "focus-within:border-notploy-focus/50 has-focus-visible:outline-hidden", "focus-within:z-2", "not-first:-ml-px", "rounded-none first:rounded-l-[inherit] last:rounded-r-[inherit]", INPUT_GROUP_HAS_CLASSES[size], "has-data-[slot=input-group-suffix]:[&_input]:field-sizing-content", "has-data-[slot=input-group-suffix]:[&_input]:max-w-full", "has-data-[slot=input-group-suffix]:[&_input]:grow-0", "has-data-[slot=input-group-suffix]:[&_input]:pr-0"),
+				className: cn(inputVariants({ size }), "overflow-hidden", "has-[input[aria-invalid=true]]:ring-company-danger", "px-0", "flex min-w-0 flex-1 items-center gap-0", "shadow-none ring-0", "border border-company-line", "focus-within:border-company-focus/50 has-focus-visible:outline-hidden", "focus-within:z-2", "not-first:-ml-px", "rounded-none first:rounded-l-[inherit] last:rounded-r-[inherit]", INPUT_GROUP_HAS_CLASSES[size], "has-data-[slot=input-group-suffix]:[&_input]:field-sizing-content", "has-data-[slot=input-group-suffix]:[&_input]:max-w-full", "has-data-[slot=input-group-suffix]:[&_input]:grow-0", "has-data-[slot=input-group-suffix]:[&_input]:pr-0"),
 				children: [label && /* @__PURE__ */ jsx("label", {
 					htmlFor: inputId,
 					className: "absolute inset-0 z-0 mb-0! cursor-text",

@@ -34,7 +34,7 @@ export function TechnologySection() {
 					showControls
 					fadeEdges
 					alwaysAnimate
-					ariaLabel="Technologies supported by Notploy"
+					ariaLabel="Technologies supported by company"
 					controlsLabel="technology logos"
 					className="[--gap:46px] sm:[--gap:70px]"
 				>

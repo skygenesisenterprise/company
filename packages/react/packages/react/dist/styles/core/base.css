@@ -1,43 +1,43 @@
 /**
- * Notploy — base layer
+ * company — base layer
  *
- * Only library-owned custom properties and the opt-in `.notploy-root` surface
+ * Only library-owned custom properties and the opt-in `.company-root` surface
  * are styled here. No global element selectors are used.
  *
  * Theme contract:
- * - `data-notploy-mode="light" | "dark"` selects the color scheme.
+ * - `data-company-mode="light" | "dark"` selects the color scheme.
  * - `data-mode="light" | "dark"` is kept for backward compatibility.
- * - `data-notploy-theme="<name>"` selects an optional token override theme.
+ * - `data-company-theme="<name>"` selects an optional token override theme.
  */
 @layer base {
   :root {
     color-scheme: light;
   }
 
-  [data-notploy-mode="dark"],
+  [data-company-mode="dark"],
   [data-mode="dark"] {
     color-scheme: dark;
   }
 
-  [data-notploy-mode="light"],
+  [data-company-mode="light"],
   [data-mode="light"] {
     color-scheme: light;
   }
 
   /* Opt-in application surface. Without this class the library only
      provides tokens and component styles, never a page-level reset. */
-  :where(.notploy-root, [data-notploy-root]) {
-    background-color: var(--color-notploy-base);
-    color: var(--text-color-notploy-default);
-    font-family: var(--font-notploy-sans);
-    font-size: var(--text-notploy-base, 14px);
-    line-height: var(--text-notploy-base--line-height, 20px);
-    letter-spacing: var(--tracking-notploy-normal, 0);
+  :where(.company-root, [data-company-root]) {
+    background-color: var(--color-company-base);
+    color: var(--text-color-company-default);
+    font-family: var(--font-company-sans);
+    font-size: var(--text-company-base, 14px);
+    line-height: var(--text-company-base--line-height, 20px);
+    letter-spacing: var(--tracking-company-normal, 0);
     -webkit-tap-highlight-color: transparent;
   }
 
-  :where(.notploy-root, [data-notploy-root]) :where(pre, code, kbd, samp) {
-    font-family: var(--font-notploy-mono);
+  :where(.company-root, [data-company-root]) :where(pre, code, kbd, samp) {
+    font-family: var(--font-company-mono);
     letter-spacing: normal;
   }
 }

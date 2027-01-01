@@ -11,7 +11,7 @@ Every service belongs to exactly one environment. When you open a project, the *
 
 ## The default environment
 
-When you create a project, Notploy creates a `production` environment for it and marks it as the default. In **Project settings**, it shows a **DEFAULT** label.
+When you create a project, company creates a `production` environment for it and marks it as the default. In **Project settings**, it shows a **DEFAULT** label.
 
 The default environment:
 
@@ -37,10 +37,10 @@ The selected environment is kept in the URL (`?environmentId=…`), so you can b
 3. Enter a **Name** (e.g. `staging`) and an optional **Description**.
 4. Click **Create environment**.
 
-Notploy opens the new environment. It's empty: add services with **Create**, or move existing ones into it (see [Moving services between environments](#moving-services-between-environments)).
+company opens the new environment. It's empty: add services with **Create**, or move existing ones into it (see [Moving services between environments](#moving-services-between-environments)).
 
 <Callout type="info">
-On Notploy Cloud, the number of environments per project depends on your plan.
+On company Cloud, the number of environments per project depends on your plan.
 </Callout>
 
 ## Managing environments
@@ -55,7 +55,7 @@ The **Environments** section of the project's **Settings** view lists every envi
 
 You can only delete an environment that has no services. If it still has services, the **Delete** button in the confirmation dialog is disabled and shows "This environment still has services. Delete them first." Delete the services or move them to another environment first.
 
-Deleting an environment is a protected action: if [Verify identity for sensitive actions](/docs/core/account-security#verify-identity-for-sensitive-actions) is on, Notploy asks you to confirm your identity first.
+Deleting an environment is a protected action: if [Verify identity for sensitive actions](/docs/core/account-security#verify-identity-for-sensitive-actions) is on, company asks you to confirm your identity first.
 
 To delete a whole project, every service in all of its environments must be deleted first. Deleting the project then removes all its environments.
 
@@ -70,7 +70,7 @@ See [Environment-Level Variables](/docs/core/variables#environment-level-variabl
 From a service's **More actions** menu:
 
 - **Move to…**: pick a **Target environment** (in this project or another one) and click **Move service**. The service keeps its settings, containers and data. Only the environment it belongs to changes.
-- **Duplicate…**: pick a **Target environment** and click **Duplicate service**. Notploy creates a copy with the same settings, domains and mounts. The copy isn't deployed until you deploy it.
+- **Duplicate…**: pick a **Target environment** and click **Duplicate service**. company creates a copy with the same settings, domains and mounts. The copy isn't deployed until you deploy it.
 
 ## Permissions
 

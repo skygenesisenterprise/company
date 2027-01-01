@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { useEffect, useState } from "react";
 
 const SECTIONS = [

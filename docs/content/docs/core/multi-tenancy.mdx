@@ -1,15 +1,15 @@
 ---
 title: Multi-Tenancy
-description: "Understand how Notploy organizes resources using Organizations, Projects, Environments, and Services for team collaboration and resource isolation."
+description: "Understand how company organizes resources using Organizations, Projects, Environments, and Services for team collaboration and resource isolation."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Notploy provides a hierarchical multi-tenancy model that lets you organize your infrastructure cleanly — whether you're a solo developer or managing multiple teams. This guide explains how Organizations, Projects, Environments, and Services work together.
+company provides a hierarchical multi-tenancy model that lets you organize your infrastructure cleanly — whether you're a solo developer or managing multiple teams. This guide explains how Organizations, Projects, Environments, and Services work together.
 
 ## Resource Hierarchy
 
-Notploy organizes all resources in a four-level hierarchy:
+company organizes all resources in a four-level hierarchy:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -60,21 +60,21 @@ Organization ──► Project ──► Environment ──► Service
 
 ## Organization
 
-The **Organization** is the top-level container in Notploy. Everything — users, projects, servers, settings — belongs to an organization.
+The **Organization** is the top-level container in company. Everything — users, projects, servers, settings — belongs to an organization.
 
-- Each Notploy instance starts with **one default organization** created during setup.
-- The user who installs Notploy becomes the **Owner** of that organization.
-- When you host Notploy yourself, that user is also the **instance owner**, the only user who can create more organizations. They can [transfer ownership](/docs/core/ownership-transfer) to another user.
+- Each company instance starts with **one default organization** created during setup.
+- The user who installs company becomes the **Owner** of that organization.
+- When you host company yourself, that user is also the **instance owner**, the only user who can create more organizations. They can [transfer ownership](/docs/core/ownership-transfer) to another user.
 - All billing, SSO configuration, and global settings are scoped to the organization.
 
 ### Creating and editing organizations
 
-Switch organizations from the organization selector in the top bar. When you host Notploy yourself, only the instance owner can click **Add organization** there to create a new one; on Notploy Cloud, every user can, up to the organization limit of their plan. Organizations you own have buttons to edit and delete them.
+Switch organizations from the organization selector in the top bar. When you host company yourself, only the instance owner can click **Add organization** there to create a new one; on company Cloud, every user can, up to the organization limit of their plan. Organizations you own have buttons to edit and delete them.
 
 An organization has:
 
 - **Name**: required.
-- **Logo URL or Upload**: paste an image URL, or drag and drop (or click to upload) a JPG, PNG, WebP, or SVG file of up to 2 MB. Uploaded JPG, PNG, and WebP images are resized to at most 256×256 pixels and stored as WebP; SVG files are sanitized. Without a logo, the Notploy logo is shown.
+- **Logo URL or Upload**: paste an image URL, or drag and drop (or click to upload) a JPG, PNG, WebP, or SVG file of up to 2 MB. Uploaded JPG, PNG, and WebP images are resized to at most 256×256 pixels and stored as WebP; SVG files are sanitized. Without a logo, the company logo is shown.
 
 You can't delete the last organization you own.
 
@@ -162,7 +162,7 @@ Environment-level variables take precedence over project-level variables. Servic
 
 ## Services
 
-**Services** are the actual workloads running inside an environment. Notploy supports three types of services:
+**Services** are the actual workloads running inside an environment. company supports three types of services:
 
 ### Service types
 
@@ -181,7 +181,7 @@ Each service gets its own:
 
 ## Access Control
 
-Notploy's permission system maps directly to this hierarchy, allowing you to control who can see and do what at every level.
+company's permission system maps directly to this hierarchy, allowing you to control who can see and do what at every level.
 
 ### Role hierarchy
 

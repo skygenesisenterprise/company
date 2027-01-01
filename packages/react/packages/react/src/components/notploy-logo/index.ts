@@ -1,16 +1,16 @@
 export {
-  NotployLogo,
-  type NotployLogoProps,
-  type NotployLogoVariant,
-  type NotployLogoColor,
-  KUMO_NOTPLOY_LOGO_VARIANTS,
-  KUMO_NOTPLOY_LOGO_DEFAULT_VARIANTS,
-  // PoweredByNotploy component
-  PoweredByNotploy,
-  type PoweredByNotployProps,
+  companyLogo,
+  type companyLogoProps,
+  type companyLogoVariant,
+  type companyLogoColor,
+  KUMO_company_LOGO_VARIANTS,
+  KUMO_company_LOGO_DEFAULT_VARIANTS,
+  // PoweredBycompany component
+  PoweredBycompany,
+  type PoweredBycompanyProps,
   // SVG generation helper
-  generateNotployLogoSvg,
-  type GenerateNotployLogoSvgOptions,
-  type NotployLogoSvgVariant,
-  type NotployLogoSvgColor,
-} from "./notploy-logo";
+  generatecompanyLogoSvg,
+  type GeneratecompanyLogoSvgOptions,
+  type companyLogoSvgVariant,
+  type companyLogoSvgColor,
+} from "./company-logo";

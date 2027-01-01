@@ -7,7 +7,7 @@ import {
   ButtonGroup,
   Checkbox,
   ClipboardText,
-  NotployLogo,
+  companyLogo,
   Collapsible,
   Combobox,
   DatePicker,
@@ -42,8 +42,8 @@ import {
   Tooltip,
   TooltipProvider,
   useKumoToastManager,
-} from "@notploy/kumo";
-import { ShikiProvider, CodeHighlighted } from "@notploy/kumo/code";
+} from "@company/kumo";
+import { ShikiProvider, CodeHighlighted } from "@company/kumo/code";
 import { CommandPaletteBasicDemo } from "~/components/demos/CommandPaletteDemo";
 import { InputGroupDemo } from "~/components/demos/InputGroupDemo";
 import {
@@ -64,7 +64,7 @@ const componentRoutes: Record<string, string> = {
   "button-group": "/components/button-group",
   checkbox: "/components/checkbox",
   "clipboard-text": "/components/clipboard-text",
-  "notploy-logo": "/components/notploy-logo",
+  "company-logo": "/components/company-logo",
   "code-highlighted": "/components/code-highlighted",
   collapsible: "/components/collapsible",
   autocomplete: "/components/autocomplete",
@@ -376,7 +376,7 @@ export function HomeGrid() {
         >
           <Collapsible.DefaultTrigger>What is Kumo?</Collapsible.DefaultTrigger>
           <Collapsible.DefaultPanel>
-            <Text>Kumo is Notploy's component library.</Text>
+            <Text>Kumo is company's component library.</Text>
           </Collapsible.DefaultPanel>
         </Collapsible.Root>
       ),
@@ -515,9 +515,9 @@ export function HomeGrid() {
       ),
     },
     {
-      name: "NotployLogo",
-      id: "notploy-logo",
-      Component: <NotployLogo className="w-48 max-w-full" />,
+      name: "companyLogo",
+      id: "company-logo",
+      Component: <companyLogo className="w-48 max-w-full" />,
     },
     {
       name: "Toast",

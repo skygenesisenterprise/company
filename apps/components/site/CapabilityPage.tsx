@@ -47,13 +47,13 @@ export function CapabilityPage({
 			>
 				<div className="max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
 					<p>
-						{title} is part of the Notploy platform. Use it with the same
+						{title} is part of the company platform. Use it with the same
 						control plane, API and audit trail as the rest of your deployment
 						workflow.
 					</p>
 					<p>
 						This page introduces the capability. Follow the getting started
-						guide to install Notploy or open the hosted Cloud experience.
+						guide to install company or open the hosted Cloud experience.
 					</p>
 				</div>
 			</Section>
@@ -63,7 +63,7 @@ export function CapabilityPage({
 					<LinkList
 						links={[
 							{ label: parent.name, href: parent.path },
-							{ label: "Get started with Notploy", href: "/get-started" },
+							{ label: "Get started with company", href: "/get-started" },
 							{ label: "Contact sales", href: "/contact-sales" },
 							{ label: "Documentation", href: "/resources/documentation" },
 							{ label: "Help and support", href: "/resources/support" },
@@ -74,7 +74,7 @@ export function CapabilityPage({
 
 			<CtaBand
 				title={`Start using ${title}`}
-				description="Choose Self-Hosted or Notploy Cloud and follow the installation or onboarding path."
+				description="Choose Self-Hosted or company Cloud and follow the installation or onboarding path."
 				primary={{ href: "/get-started", label: "Get started" }}
 				secondary={{ href: parent.path, label: `All ${parent.name}` }}
 			/>

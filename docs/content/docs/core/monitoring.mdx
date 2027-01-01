@@ -1,21 +1,21 @@
 ---
 title: Monitoring
-description: "Monitor your servers and services with the Notploy monitoring agent"
+description: "Monitor your servers and services with the company monitoring agent"
 ---
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-Notploy collects server and container metrics with a lightweight **monitoring agent**. It is available on self-hosted instances and on Notploy Cloud, for the Notploy server and for every remote deploy server.
+company collects server and container metrics with a lightweight **monitoring agent**. It is available on self-hosted instances and on company Cloud, for the company server and for every remote deploy server.
 
 ## How it works
 
-The agent runs as a Docker Swarm service called `notploy-agent` (image `notploy/agent`) on each server you monitor. It reads CPU, memory, disk, network and container usage from the host and the Docker socket (all mounted read-only), and **pushes** a report to Notploy: the first one a few seconds after it starts, then every 60 seconds.
+The agent runs as a Docker Swarm service called `company-agent` (image `company/agent`) on each server you monitor. It reads CPU, memory, disk, network and container usage from the host and the Docker socket (all mounted read-only), and **pushes** a report to company: the first one a few seconds after it starts, then every 60 seconds.
 
-How the report reaches Notploy depends on where the agent runs:
+How the report reaches company depends on where the agent runs:
 
-- **Notploy server** (self-hosted): the agent writes to the Unix socket `/etc/notploy/agent/panel.sock`. It doesn't depend on your Notploy URL, port 3000 or a proxy in front of the panel such as Cloudflare.
-- **Remote servers** (self-hosted): Notploy keeps an SSH connection to each server and forwards the same socket back to the panel (like `ssh -R`), so the agent reports without reaching your Notploy URL. Notploy checks the connections every 15 seconds and reopens any that are missing, so reporting resumes after a panel restart, a server reboot or a network drop.
-- **Notploy Cloud**: the agent sends its reports over HTTPS to the Notploy URL.
+- **company server** (self-hosted): the agent writes to the Unix socket `/etc/company/agent/panel.sock`. It doesn't depend on your company URL, port 3000 or a proxy in front of the panel such as Cloudflare.
+- **Remote servers** (self-hosted): company keeps an SSH connection to each server and forwards the same socket back to the panel (like `ssh -R`), so the agent reports without reaching your company URL. company checks the connections every 15 seconds and reopens any that are missing, so reporting resumes after a panel restart, a server reboot or a network drop.
+- **company Cloud**: the agent sends its reports over HTTPS to the company URL.
 
 In every case the server doesn't need any extra inbound port open.
 
@@ -25,7 +25,7 @@ Inside LXC containers (for example on Proxmox or Incus), the agent reports the c
 
 <Steps>
 <Step>
-Go to **Infrastructure**, open the server (the **Notploy Server** or a remote server) and select **Monitoring**.
+Go to **Infrastructure**, open the server (the **company Server** or a remote server) and select **Monitoring**.
 </Step>
 <Step>
 If monitoring isn't set up yet, you'll see **Monitoring is not set up**. Click **Deploy agent**.
@@ -35,7 +35,7 @@ Wait a few seconds for the first metrics to arrive.
 </Step>
 </Steps>
 
-Notploy pulls the agent image, creates the `notploy-agent` service and removes the previous monitoring service (`notploy-monitoring`) if it is still there.
+company pulls the agent image, creates the `company-agent` service and removes the previous monitoring service (`company-monitoring`) if it is still there.
 
 <Callout type="info">
   The **Monitoring** section requires permission to read monitoring and Docker. It isn't available for build servers.
@@ -43,7 +43,7 @@ Notploy pulls the agent image, creates the `notploy-agent` service and removes t
 
 ## Monitoring settings
 
-Click the settings button next to the time range selector to open **Monitoring settings**. It has a single field, **Token**: the agent authenticates with it. Generating a new one invalidates the previous token after saving. Notploy chooses where the agent sends its reports, so there is no URL or headers to configure.
+Click the settings button next to the time range selector to open **Monitoring settings**. It has a single field, **Token**: the agent authenticates with it. Generating a new one invalidates the previous token after saving. company chooses where the agent sends its reports, so there is no URL or headers to configure.
 
 Click **Save and redeploy** to apply the changes.
 
@@ -54,15 +54,15 @@ The server view shows whether the server is **Up** or **Down**, its OS and CPU m
 - **System**: CPU, Memory, Disk I/O, Network and Load average.
 - **Containers**: CPU, Memory and Network of the top containers.
 
-Pick a time range of **1 hour**, **12 hours**, **24 hours**, **7 days** or **30 days**. Notploy keeps metrics for **30 days** and then deletes them; the finer-grained data behind the shorter ranges is only kept as long as its range (for example, per-minute data for 1 hour). The retention period can't be changed from the UI. Below the charts, a table lists every running container with its CPU, memory, network, health, image and status.
+Pick a time range of **1 hour**, **12 hours**, **24 hours**, **7 days** or **30 days**. company keeps metrics for **30 days** and then deletes them; the finer-grained data behind the shorter ranges is only kept as long as its range (for example, per-minute data for 1 hour). The retention period can't be changed from the UI. Below the charts, a table lists every running container with its CPU, memory, network, health, image and status.
 
 ## Service metrics
 
-Applications, Docker Compose services and databases have a **Monitoring** tab with the CPU, memory, network and disk I/O of their containers, collected by the same agent. The tab is shown for services on the Notploy server and on remote servers.
+Applications, Docker Compose services and databases have a **Monitoring** tab with the CPU, memory, network and disk I/O of their containers, collected by the same agent. The tab is shown for services on the company server and on remote servers.
 
 ## Troubleshooting
 
 - **The agent hasn't reported yet**: the server may be offline, or the agent isn't running on it. Click **Redeploy agent** once the server is reachable.
-- **Server is down**: Notploy hasn't received metrics for a while. Check that the server is online, then click **Redeploy agent**.
-- **The agent can't reach the panel**: the agent is running but its reports fail, and Notploy shows the error. For a remote server, check that Notploy can reach the server over SSH, then redeploy the agent. For the Notploy server, redeploy the agent from **Monitoring settings**.
-- On the server, check the agent with `docker service ps notploy-agent` and `docker service logs notploy-agent`.
+- **Server is down**: company hasn't received metrics for a while. Check that the server is online, then click **Redeploy agent**.
+- **The agent can't reach the panel**: the agent is running but its reports fail, and company shows the error. For a remote server, check that company can reach the server over SSH, then redeploy the agent. For the company server, redeploy the agent from **Monitoring settings**.
+- On the server, check the agent with `docker service ps company-agent` and `docker service logs company-agent`.

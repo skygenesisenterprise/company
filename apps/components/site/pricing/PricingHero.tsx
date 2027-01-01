@@ -17,7 +17,7 @@ export function PricingHero() {
 				</h1>
 				<p className="lp-fu mx-auto max-w-2xl text-balance text-base leading-relaxed text-muted-foreground sm:text-[18px]">
 					Start with our open-source platform, manage your own infrastructure
-					or let us operate Notploy for you.
+					or let us operate company for you.
 				</p>
 			</SiteFrame>
 		</section>

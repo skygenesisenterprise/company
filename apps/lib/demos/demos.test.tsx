@@ -136,7 +136,7 @@ describe("deployment simulation", () => {
 
 	it("maps simulation stages to infrastructure nodes", () => {
 		expect(activeNodeIdsForStep(0)).toContain("git");
-		expect(activeNodeIdsForStep(5)).toContain("notploy");
+		expect(activeNodeIdsForStep(5)).toContain("company");
 		expect(activeNodeIdsForStep(8)).toContain("traefik");
 	});
 });
@@ -151,7 +151,7 @@ describe("platform demonstration rendering", () => {
 		expect(html).toContain("Sky Genesis Enterprise");
 		expect(html).toContain("Interactive demo");
 		expect(html).toContain("Architecture overview");
-		expect(html).not.toContain("/images/notploy-");
+		expect(html).not.toContain("/images/company-");
 	});
 
 	it("does not render inherited homepage screenshots or the fake browser frame", () => {
@@ -163,8 +163,8 @@ describe("platform demonstration rendering", () => {
 		];
 		for (const file of files) {
 			const content = readFileSync(join(root, file), "utf8");
-			expect(content).not.toContain("/images/notploy-");
-			expect(content).not.toContain("app.notploy.com/projects/commerce");
+			expect(content).not.toContain("/images/company-");
+			expect(content).not.toContain("app.company.com/projects/commerce");
 		}
 		expect(existsSync(join(root, "components/site/home/DashboardShowcase.tsx"))).toBe(
 			false,

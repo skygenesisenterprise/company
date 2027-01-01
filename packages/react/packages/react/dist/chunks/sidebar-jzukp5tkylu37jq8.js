@@ -311,7 +311,7 @@ function SidebarProvider({ defaultOpen = true, open: openProp, onOpenChange: set
 				"--sidebar-easing": SIDEBAR_EASING,
 				...style
 			},
-			className: cn("group/sidebar-wrapper relative isolate flex w-full [--sidebar-active-bg:var(--color-notploy-tint)] [--sidebar-bg:var(--color-notploy-base)]", !contained && !isMobile && "min-h-svh", "has-data-[variant=inset]:bg-notploy-recessed", isResizing && "select-none", className),
+			className: cn("group/sidebar-wrapper relative isolate flex w-full [--sidebar-active-bg:var(--color-company-tint)] [--sidebar-bg:var(--color-company-base)]", !contained && !isMobile && "min-h-svh", "has-data-[variant=inset]:bg-company-recessed", isResizing && "select-none", className),
 			children
 		})
 	});
@@ -402,13 +402,13 @@ const SidebarRoot = forwardRef(({ className, contentClassName, children, fullScr
 			minWidth: "var(--sidebar-width)",
 			maxWidth: "var(--sidebar-width)"
 		},
-		className: cn("relative flex h-full shrink-0 grow-0 flex-col overflow-hidden bg-(--sidebar-bg) text-notploy-default", variant === "sidebar" && (side === "left" ? "border-r border-notploy-line" : "border-l border-notploy-line"), variant === "floating" && "m-2 rounded-lg border border-notploy-line shadow-lg", className),
+		className: cn("relative flex h-full shrink-0 grow-0 flex-col overflow-hidden bg-(--sidebar-bg) text-company-default", variant === "sidebar" && (side === "left" ? "border-r border-company-line" : "border-l border-company-line"), variant === "floating" && "m-2 rounded-lg border border-company-line shadow-lg", className),
 		...props,
 		children
 	});
 	if (isMobile) return /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx("div", {
 		"data-sidebar-backdrop": "",
-		className: cn(contained ? "absolute inset-0 z-40 bg-notploy-recessed" : "fixed inset-0 z-40 bg-notploy-recessed", "transition-opacity duration-(--sidebar-animation-duration) ease-(--sidebar-easing)", "motion-reduce:transition-none", openMobile && !fullScreenOnMobile ? "opacity-80" : "pointer-events-none opacity-0"),
+		className: cn(contained ? "absolute inset-0 z-40 bg-company-recessed" : "fixed inset-0 z-40 bg-company-recessed", "transition-opacity duration-(--sidebar-animation-duration) ease-(--sidebar-easing)", "motion-reduce:transition-none", openMobile && !fullScreenOnMobile ? "opacity-80" : "pointer-events-none opacity-0"),
 		onClick: () => {
 			shouldRestoreFocusRef.current = true;
 			setOpenMobile(false);
@@ -428,7 +428,7 @@ const SidebarRoot = forwardRef(({ className, contentClassName, children, fullScr
 		"data-collapsible": collapsible,
 		"data-sidebar": "sidebar",
 		"data-mobile": "true",
-		className: cn("group/sidebar inset-y-0 z-50 flex flex-col overflow-hidden", contained ? "absolute" : "fixed", fullScreenOnMobile ? "w-full" : "w-(--sidebar-width)", "bg-(--sidebar-bg) text-notploy-default", !fullScreenOnMobile && "border-r border-notploy-line", "transition-transform duration-(--sidebar-animation-duration) ease-(--sidebar-easing)", "motion-reduce:transition-none", side === "left" && "left-0", side === "right" && "right-0", side === "left" && (openMobile ? "translate-x-0" : "-translate-x-full"), side === "right" && (openMobile ? "translate-x-0" : "translate-x-full"), className),
+		className: cn("group/sidebar inset-y-0 z-50 flex flex-col overflow-hidden", contained ? "absolute" : "fixed", fullScreenOnMobile ? "w-full" : "w-(--sidebar-width)", "bg-(--sidebar-bg) text-company-default", !fullScreenOnMobile && "border-r border-company-line", "transition-transform duration-(--sidebar-animation-duration) ease-(--sidebar-easing)", "motion-reduce:transition-none", side === "left" && "left-0", side === "right" && "right-0", side === "left" && (openMobile ? "translate-x-0" : "-translate-x-full"), side === "right" && (openMobile ? "translate-x-0" : "translate-x-full"), className),
 		...props,
 		children
 	})] });
@@ -436,7 +436,7 @@ const SidebarRoot = forwardRef(({ className, contentClassName, children, fullScr
 	const expandedWidth = resizable ? `${width}px` : "var(--sidebar-width)";
 	const railWidth = open ? expandedWidth : collapsedWidth;
 	const contentWidth = open || isPeeking ? expandedWidth : collapsedWidth;
-	const borderClasses = variant === "sidebar" ? side === "left" ? "border-r border-notploy-line" : "border-l border-notploy-line" : variant === "floating" ? "border border-notploy-line" : "";
+	const borderClasses = variant === "sidebar" ? side === "left" ? "border-r border-company-line" : "border-l border-company-line" : variant === "floating" ? "border border-company-line" : "";
 	return /* @__PURE__ */ jsx("aside", {
 		ref,
 		"data-state": state,
@@ -454,7 +454,7 @@ const SidebarRoot = forwardRef(({ className, contentClassName, children, fullScr
 			return /* @__PURE__ */ jsxs("div", {
 				"data-sidebar": "content-container",
 				style: { width: contentWidth },
-				className: cn("flex h-full flex-col", "min-w-0 overflow-hidden whitespace-nowrap", "bg-(--sidebar-bg) text-notploy-default", borderClasses, "transition-[width] duration-(--sidebar-animation-duration) ease-(--sidebar-easing)", "motion-reduce:transition-none", isResizing && "transition-none!", !open && cn(contained ? "absolute" : "fixed", "inset-y-0 z-40", side === "left" && "left-0", side === "right" && "right-0"), open && "relative", contentClassName),
+				className: cn("flex h-full flex-col", "min-w-0 overflow-hidden whitespace-nowrap", "bg-(--sidebar-bg) text-company-default", borderClasses, "transition-[width] duration-(--sidebar-animation-duration) ease-(--sidebar-easing)", "motion-reduce:transition-none", isResizing && "transition-none!", !open && cn(contained ? "absolute" : "fixed", "inset-y-0 z-40", side === "left" && "left-0", side === "right" && "right-0"), open && "relative", contentClassName),
 				children: [/* @__PURE__ */ jsx("div", {
 					"data-sidebar": "peek-zone",
 					className: "flex min-h-0 flex-1 flex-col",
@@ -475,7 +475,7 @@ SidebarRoot.displayName = "Sidebar";
 * @example
 * ```tsx
 * <Sidebar.Header>
-*   <NotployLogo />
+*   <companyLogo />
 *   <span>Design Engineering</span>
 *   <Button shape="square" icon={CaretUpDownIcon} aria-label="Switch" />
 * </Sidebar.Header>
@@ -484,7 +484,7 @@ SidebarRoot.displayName = "Sidebar";
 const SidebarHeader = forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx("div", {
 	ref,
 	"data-sidebar": "header",
-	className: cn("flex h-[58px] shrink-0 items-center gap-1 border-b border-notploy-line", "overflow-hidden px-3", className),
+	className: cn("flex h-[58px] shrink-0 items-center gap-1 border-b border-company-line", "overflow-hidden px-3", className),
 	...props
 }));
 SidebarHeader.displayName = "Sidebar.Header";
@@ -507,7 +507,7 @@ const SidebarContent = forwardRef(({ className, children, ...props }, ref) => {
 		children: [/* @__PURE__ */ jsx(ScrollAreaViewport, {
 			tabIndex: -1,
 			"data-sidebar": "viewport",
-			className: cn("h-full px-[11px] py-3 group-not-data-[state=collapsed]/sidebar:px-3.5", "transition-[padding] duration-(--sidebar-animation-duration)", "overflow-x-hidden!", "notploy-no-scrollbar", "[mask-image:linear-gradient(to_bottom,transparent_0,black_min(24px,var(--scroll-area-overflow-y-start,24px)),black_calc(100%-min(24px,var(--scroll-area-overflow-y-end,24px))),transparent_100%)]"),
+			className: cn("h-full px-[11px] py-3 group-not-data-[state=collapsed]/sidebar:px-3.5", "transition-[padding] duration-(--sidebar-animation-duration)", "overflow-x-hidden!", "company-no-scrollbar", "[mask-image:linear-gradient(to_bottom,transparent_0,black_min(24px,var(--scroll-area-overflow-y-start,24px)),black_calc(100%-min(24px,var(--scroll-area-overflow-y-end,24px))),transparent_100%)]"),
 			children: /* @__PURE__ */ jsx(ScrollAreaContent, {
 				className: "flex min-w-0! flex-col",
 				children
@@ -515,7 +515,7 @@ const SidebarContent = forwardRef(({ className, children, ...props }, ref) => {
 		}), /* @__PURE__ */ jsx(ScrollAreaScrollbar, {
 			orientation: "vertical",
 			className: cn("flex w-1.5 touch-none p-px select-none", "opacity-0 transition-opacity duration-150", "data-[hovering]:opacity-100 data-[scrolling]:opacity-100", "group-data-[state=collapsed]/sidebar:hidden"),
-			children: /* @__PURE__ */ jsx(ScrollAreaThumb, { className: "flex-1 rounded-full bg-notploy-line" })
+			children: /* @__PURE__ */ jsx(ScrollAreaThumb, { className: "flex-1 rounded-full bg-company-line" })
 		})]
 	});
 });
@@ -535,7 +535,7 @@ SidebarContent.displayName = "Sidebar.Content";
 const SidebarFooter = forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx("div", {
 	ref,
 	"data-sidebar": "footer",
-	className: cn("flex h-12 shrink-0 items-center gap-4 overflow-hidden border-t border-notploy-line whitespace-nowrap", "px-[11px] group-not-data-[state=collapsed]/sidebar:px-4", "bg-(--sidebar-bg)", "w-(--sidebar-width)", "transition-[width,padding] duration-(--sidebar-animation-duration) ease-(--sidebar-easing)", "motion-reduce:transition-none", "sticky bottom-0", "bg-clip-padding group-data-[state=collapsed]/sidebar:w-(--sidebar-width-icon)", "group-data-[state=collapsed]/sidebar:border-r group-data-[state=collapsed]/sidebar:border-notploy-line", className),
+	className: cn("flex h-12 shrink-0 items-center gap-4 overflow-hidden border-t border-company-line whitespace-nowrap", "px-[11px] group-not-data-[state=collapsed]/sidebar:px-4", "bg-(--sidebar-bg)", "w-(--sidebar-width)", "transition-[width,padding] duration-(--sidebar-animation-duration) ease-(--sidebar-easing)", "motion-reduce:transition-none", "sticky bottom-0", "bg-clip-padding group-data-[state=collapsed]/sidebar:w-(--sidebar-width-icon)", "group-data-[state=collapsed]/sidebar:border-r group-data-[state=collapsed]/sidebar:border-company-line", className),
 	...props
 }));
 SidebarFooter.displayName = "Sidebar.Footer";
@@ -613,12 +613,12 @@ SidebarGroup.displayName = "Sidebar.Group";
 const SidebarGroupLabel = forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ jsx("div", {
 	ref,
 	"data-sidebar": "group-label",
-	className: cn("grid overflow-hidden", "transition-[grid-template-rows,margin,border-color] duration-(--sidebar-animation-duration) ease-(--sidebar-easing)", "group-data-[mobile=true]/sidebar:transition-none", "my-3 grid-rows-[0fr] border-b border-notploy-line", "[[data-sidebar=group]:first-child_&]:my-0 [[data-sidebar=group]:first-child_&]:border-transparent", "group-not-data-[state=collapsed]/sidebar:my-0 group-not-data-[state=collapsed]/sidebar:grid-rows-[1fr] group-not-data-[state=collapsed]/sidebar:border-transparent", "group-data-[mobile=true]/sidebar:my-0 group-data-[mobile=true]/sidebar:grid-rows-[1fr] group-data-[mobile=true]/sidebar:border-transparent", className),
+	className: cn("grid overflow-hidden", "transition-[grid-template-rows,margin,border-color] duration-(--sidebar-animation-duration) ease-(--sidebar-easing)", "group-data-[mobile=true]/sidebar:transition-none", "my-3 grid-rows-[0fr] border-b border-company-line", "[[data-sidebar=group]:first-child_&]:my-0 [[data-sidebar=group]:first-child_&]:border-transparent", "group-not-data-[state=collapsed]/sidebar:my-0 group-not-data-[state=collapsed]/sidebar:grid-rows-[1fr] group-not-data-[state=collapsed]/sidebar:border-transparent", "group-data-[mobile=true]/sidebar:my-0 group-data-[mobile=true]/sidebar:grid-rows-[1fr] group-data-[mobile=true]/sidebar:border-transparent", className),
 	...props,
 	children: /* @__PURE__ */ jsx("div", {
 		className: "min-h-0 min-w-0",
 		children: /* @__PURE__ */ jsx("div", {
-			className: cn("mt-4 mb-2 truncate px-3 text-sm font-medium text-notploy-subtle", "[[data-sidebar=group]:first-child_&]:mt-2"),
+			className: cn("mt-4 mb-2 truncate px-3 text-sm font-medium text-company-subtle", "[[data-sidebar=group]:first-child_&]:mt-2"),
 			children
 		})
 	})
@@ -749,7 +749,7 @@ const SidebarMenuButton = forwardRef(({ className, icon: IconProp, active = fals
 			}) : child)
 		})]
 	});
-	const buttonClasses = cn("group/menu-button relative flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg outline-none", "before:absolute before:inset-x-0 before:-inset-y-px", size === "base" && "min-h-8.5 px-3 py-0 text-sm font-medium group-not-data-[state=collapsed]/sidebar:px-2", size === "sm" && "min-h-7 px-2 py-0 text-sm", "text-notploy-default", "transition-[color,box-shadow,outline] duration-(--sidebar-animation-duration)", !active && "hover:bg-(--sidebar-active-bg)", active && "bg-(--sidebar-active-bg)", "has-[[data-active]]:bg-transparent has-[[data-active]]:hover:bg-(--sidebar-active-bg)", "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-notploy-strong", className);
+	const buttonClasses = cn("group/menu-button relative flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg outline-none", "before:absolute before:inset-x-0 before:-inset-y-px", size === "base" && "min-h-8.5 px-3 py-0 text-sm font-medium group-not-data-[state=collapsed]/sidebar:px-2", size === "sm" && "min-h-7 px-2 py-0 text-sm", "text-company-default", "transition-[color,box-shadow,outline] duration-(--sidebar-animation-duration)", !active && "hover:bg-(--sidebar-active-bg)", active && "bg-(--sidebar-active-bg)", "has-[[data-active]]:bg-transparent has-[[data-active]]:hover:bg-(--sidebar-active-bg)", "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-company-strong", className);
 	let button;
 	const itemIdOnButton = isInsideMenuItem ? itemId : void 0;
 	if (href) button = /* @__PURE__ */ jsx(LinkComponent, {
@@ -762,8 +762,8 @@ const SidebarMenuButton = forwardRef(({ className, icon: IconProp, active = fals
 		"data-active": active || void 0,
 		"data-sidebar": "menu-button",
 		"data-sidebar-item-id": itemIdOnButton,
-		"data-notploy-component": "Sidebar",
-		"data-notploy-part": "menu-button-link",
+		"data-company-component": "Sidebar",
+		"data-company-part": "menu-button-link",
 		"data-size": size,
 		children: content
 	});
@@ -774,8 +774,8 @@ const SidebarMenuButton = forwardRef(({ className, icon: IconProp, active = fals
 		"data-active": active || void 0,
 		"data-sidebar": "menu-button",
 		"data-sidebar-item-id": itemIdOnButton,
-		"data-notploy-component": "Sidebar",
-		"data-notploy-part": "menu-button",
+		"data-company-component": "Sidebar",
+		"data-company-part": "menu-button",
 		"data-size": size,
 		...props,
 		children: content
@@ -799,7 +799,7 @@ const SidebarMenuButton = forwardRef(({ className, icon: IconProp, active = fals
 SidebarMenuButton.displayName = "Sidebar.MenuButton";
 /**
 * Badge pill displayed inside a menu button (e.g., "Beta", "New").
-* Uses dashed border styling matching the Notploy design system.
+* Uses dashed border styling matching the company design system.
 *
 * @example
 * ```tsx
@@ -812,7 +812,7 @@ SidebarMenuButton.displayName = "Sidebar.MenuButton";
 const SidebarMenuBadge = forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx("span", {
 	ref,
 	"data-sidebar": "menu-badge",
-	className: cn("inline-flex shrink-0 items-center rounded-full border border-dashed border-notploy-line", "px-1.5 py-0.5 text-[11px]/none font-medium text-notploy-strong select-none", "group-data-[state=collapsed]/sidebar:hidden", className),
+	className: cn("inline-flex shrink-0 items-center rounded-full border border-dashed border-company-line", "px-1.5 py-0.5 text-[11px]/none font-medium text-company-strong select-none", "group-data-[state=collapsed]/sidebar:hidden", className),
 	...props
 }));
 SidebarMenuBadge.displayName = "Sidebar.MenuBadge";
@@ -837,7 +837,7 @@ const SidebarMenuSub = forwardRef(({ className, children, ...props }, ref) => /*
 	...props,
 	children: [/* @__PURE__ */ jsx("li", {
 		"aria-hidden": "true",
-		className: "pointer-events-none absolute inset-y-px left-[19px] z-10 block w-px bg-notploy-line"
+		className: "pointer-events-none absolute inset-y-px left-[19px] z-10 block w-px bg-company-line"
 	}), children]
 }));
 SidebarMenuSub.displayName = "Sidebar.MenuSub";
@@ -875,7 +875,7 @@ SidebarMenuSubItem.displayName = "Sidebar.MenuSubItem";
 const SidebarMenuSubButton = forwardRef(({ className, active = false, href, target, children, ...props }, ref) => {
 	const LinkComponent = useLinkComponent();
 	const isInsideMenuSubItem = useContext(MenuSubItemContext);
-	const buttonClasses = cn("group/menu-button relative flex min-h-8.5 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg px-3 py-0 text-sm font-medium outline-none", "before:absolute before:inset-x-0 before:-inset-y-px", "text-notploy-default transition-[color] duration-150", !active && "hover:bg-(--sidebar-active-bg)", active && "bg-(--sidebar-active-bg)", "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-notploy-strong", className);
+	const buttonClasses = cn("group/menu-button relative flex min-h-8.5 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg px-3 py-0 text-sm font-medium outline-none", "before:absolute before:inset-x-0 before:-inset-y-px", "text-company-default transition-[color] duration-150", !active && "hover:bg-(--sidebar-active-bg)", active && "bg-(--sidebar-active-bg)", "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-company-strong", className);
 	const content = /* @__PURE__ */ jsx("span", {
 		className: "flex min-w-0 flex-1 items-center gap-2 overflow-hidden text-left",
 		children: React.Children.map(children, (child) => typeof child === "string" || typeof child === "number" ? /* @__PURE__ */ jsx("span", {
@@ -893,8 +893,8 @@ const SidebarMenuSubButton = forwardRef(({ className, active = false, href, targ
 		target,
 		"data-active": active || void 0,
 		"data-sidebar": "menu-sub-button",
-		"data-notploy-component": "Sidebar",
-		"data-notploy-part": "menu-sub-button-link",
+		"data-company-component": "Sidebar",
+		"data-company-part": "menu-sub-button-link",
 		children: content
 	});
 	else button = /* @__PURE__ */ jsx("button", {
@@ -903,8 +903,8 @@ const SidebarMenuSubButton = forwardRef(({ className, active = false, href, targ
 		className: buttonClasses,
 		"data-active": active || void 0,
 		"data-sidebar": "menu-sub-button",
-		"data-notploy-component": "Sidebar",
-		"data-notploy-part": "menu-sub-button",
+		"data-company-component": "Sidebar",
+		"data-company-part": "menu-sub-button",
 		...props,
 		children: content
 	});
@@ -924,7 +924,7 @@ const SidebarSeparator = forwardRef(({ className, ...props }, ref) => /* @__PURE
 	"data-sidebar": "separator",
 	className: cn("my-3 px-2", className),
 	...props,
-	children: /* @__PURE__ */ jsx("div", { className: "border-b border-notploy-line" })
+	children: /* @__PURE__ */ jsx("div", { className: "border-b border-company-line" })
 }));
 SidebarSeparator.displayName = "Sidebar.Separator";
 /**
@@ -966,11 +966,11 @@ const SidebarTrigger = forwardRef(({ className, children, onClick, ...props }, r
 		ref,
 		type: "button",
 		"data-sidebar": "trigger",
-		"data-notploy-component": "Sidebar",
-		"data-notploy-part": "trigger",
+		"data-company-component": "Sidebar",
+		"data-company-part": "trigger",
 		"aria-expanded": open,
 		"aria-label": open ? "Collapse sidebar" : "Expand sidebar",
-		className: cn("flex size-8.5 shrink-0 cursor-pointer items-center justify-center rounded-lg", "text-notploy-subtle hover:bg-(--sidebar-active-bg) hover:text-notploy-default", "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand focus-visible:ring-inset", className),
+		className: cn("flex size-8.5 shrink-0 cursor-pointer items-center justify-center rounded-lg", "text-company-subtle hover:bg-(--sidebar-active-bg) hover:text-company-default", "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand focus-visible:ring-inset", className),
 		onClick: (e) => {
 			onClick?.(e);
 			toggleSidebar();
@@ -1004,8 +1004,8 @@ const SidebarClose = forwardRef(({ className, onClick, ...props }, ref) => {
 		shape: "square",
 		size: "sm",
 		"data-sidebar": "close",
-		"data-notploy-component": "Sidebar",
-		"data-notploy-part": "close",
+		"data-company-component": "Sidebar",
+		"data-company-part": "close",
 		"aria-label": "Close navigation",
 		className: cn("shrink-0", className),
 		onClick: (e) => {
@@ -1027,11 +1027,11 @@ const SidebarRail = forwardRef(({ className, ...props }, ref) => {
 		ref,
 		type: "button",
 		"data-sidebar": "rail",
-		"data-notploy-component": "Sidebar",
-		"data-notploy-part": "rail",
+		"data-company-component": "Sidebar",
+		"data-company-part": "rail",
 		"aria-label": "Toggle sidebar",
 		tabIndex: -1,
-		className: cn("absolute inset-y-0 z-1 hidden w-4 -translate-x-1/2 cursor-pointer transition-all", "after:absolute after:inset-y-0 after:left-1/2 after:w-0.5", "hover:after:bg-notploy-brand/20", "group-data-[side=left]/sidebar-wrapper:right-0", "group-data-[side=right]/sidebar-wrapper:left-0", "sm:flex", className),
+		className: cn("absolute inset-y-0 z-1 hidden w-4 -translate-x-1/2 cursor-pointer transition-all", "after:absolute after:inset-y-0 after:left-1/2 after:w-0.5", "hover:after:bg-company-brand/20", "group-data-[side=left]/sidebar-wrapper:right-0", "group-data-[side=right]/sidebar-wrapper:left-0", "sm:flex", className),
 		onClick: toggleSidebar,
 		...props
 	});
@@ -1117,7 +1117,7 @@ const SidebarResizeHandle = forwardRef(({ className, ...props }, ref) => {
 		"aria-label": "Resize sidebar",
 		tabIndex: 0,
 		"data-sidebar": "resize-handle",
-		className: cn("absolute inset-y-0 z-2 hidden w-3 cursor-col-resize sm:block", "after:absolute after:inset-y-0 after:w-0.5", "after:bg-transparent after:transition-colors", "hover:after:bg-notploy-hairline focus-visible:after:bg-notploy-hairline active:after:bg-notploy-hairline", "focus:outline-hidden", side === "left" && "right-0 after:right-0", side === "right" && "left-0 after:left-0", className),
+		className: cn("absolute inset-y-0 z-2 hidden w-3 cursor-col-resize sm:block", "after:absolute after:inset-y-0 after:w-0.5", "after:bg-transparent after:transition-colors", "hover:after:bg-company-hairline focus-visible:after:bg-company-hairline active:after:bg-company-hairline", "focus:outline-hidden", side === "left" && "right-0 after:right-0", side === "right" && "left-0 after:left-0", className),
 		onPointerDown: handlePointerDown,
 		onKeyDown: handleKeyDown,
 		...props

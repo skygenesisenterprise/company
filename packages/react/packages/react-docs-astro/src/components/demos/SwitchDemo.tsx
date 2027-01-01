@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Switch } from "@notploy/kumo";
+import { Switch } from "@company/kumo";
 
 export function SwitchBasicDemo() {
   const [checked, setChecked] = useState(false);

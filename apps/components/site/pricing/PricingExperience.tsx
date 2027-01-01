@@ -45,7 +45,7 @@ export function PricingExperience({
 					<LandingHeading
 						label="Plans"
 						accent="#818cf8"
-						title={<span id="plans-title">Choose how you run Notploy.</span>}
+						title={<span id="plans-title">Choose how you run company.</span>}
 						description="Start with the open-source platform, add a managed control plane or ask for a tailored Enterprise engagement."
 						center
 					/>
@@ -71,7 +71,7 @@ export function PricingExperience({
 
 				<p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
 					Self-Hosted is free and runs on infrastructure that you manage.
-					Cloud covers the managed Notploy control plane only. Application
+					Cloud covers the managed company control plane only. Application
 					servers, storage and other infrastructure resources are provided and
 					billed separately unless a written agreement states otherwise.
 				</p>

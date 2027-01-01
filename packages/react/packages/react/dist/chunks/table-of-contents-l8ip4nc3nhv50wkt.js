@@ -6,11 +6,11 @@ import { jsx, jsxs } from "react/jsx-runtime";
 /** TableOfContents item state variant definitions. */
 const KUMO_TABLE_OF_CONTENTS_VARIANTS = { state: {
 	default: {
-		classes: "text-notploy-subtle hover:border-notploy-line hover:text-notploy-default hover:font-medium",
+		classes: "text-company-subtle hover:border-company-line hover:text-company-default hover:font-medium",
 		description: "Inactive section link"
 	},
 	active: {
-		classes: "border-notploy-brand font-medium text-notploy-default",
+		classes: "border-company-brand font-medium text-company-default",
 		description: "Currently visible / active section"
 	}
 } };
@@ -24,12 +24,12 @@ const TableOfContentsRoot = forwardRef(({ className, "aria-label": ariaLabel = "
 }));
 const TableOfContentsTitle = forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx("p", {
 	ref,
-	className: cn("mb-3 text-xs font-semibold tracking-wide text-notploy-subtle uppercase", className),
+	className: cn("mb-3 text-xs font-semibold tracking-wide text-company-subtle uppercase", className),
 	...props
 }));
 const TableOfContentsList = forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx("ul", {
 	ref,
-	className: cn("flex flex-col gap-2 border-l-2 border-notploy-hairline", className),
+	className: cn("flex flex-col gap-2 border-l-2 border-company-hairline", className),
 	...props
 }));
 const TableOfContentsItem = forwardRef(({ active = false, className, children, render, ...props }, ref) => {
@@ -38,8 +38,8 @@ const TableOfContentsItem = forwardRef(({ active = false, className, children, r
 	const sharedProps = {
 		ref,
 		"aria-current": active ? "true" : void 0,
-		"data-notploy-component": "TableOfContents",
-		"data-notploy-part": "item",
+		"data-company-component": "TableOfContents",
+		"data-company-part": "item",
 		className: combinedClassName,
 		children: /* @__PURE__ */ jsx("span", {
 			className: "block min-w-0 leading-5",
@@ -56,7 +56,7 @@ const TableOfContentsItem = forwardRef(({ active = false, className, children, r
 		children: /* @__PURE__ */ jsx("a", { ...sharedProps })
 	});
 });
-const NESTED_UL_CLASSES = "flex flex-col gap-2 border-l-2 border-notploy-hairline [&>li>a]:pl-7 [&>li>button]:pl-7";
+const NESTED_UL_CLASSES = "flex flex-col gap-2 border-l-2 border-company-hairline [&>li>a]:pl-7 [&>li>button]:pl-7";
 const TableOfContentsGroup = forwardRef(({ label, href, active = false, className, children, onClick, ...props }, ref) => {
 	if (href) {
 		const stateClasses = active ? KUMO_TABLE_OF_CONTENTS_VARIANTS.state.active.classes : KUMO_TABLE_OF_CONTENTS_VARIANTS.state.default.classes;
@@ -68,8 +68,8 @@ const TableOfContentsGroup = forwardRef(({ label, href, active = false, classNam
 				href,
 				onClick,
 				"aria-current": active ? "true" : void 0,
-				"data-notploy-component": "TableOfContents",
-				"data-notploy-part": "group-link",
+				"data-company-component": "TableOfContents",
+				"data-company-part": "group-link",
 				className: cn(ITEM_BASE, stateClasses),
 				children: /* @__PURE__ */ jsx("span", {
 					className: "block min-w-0 leading-5",
@@ -86,7 +86,7 @@ const TableOfContentsGroup = forwardRef(({ label, href, active = false, classNam
 		className: cn("-ml-0.5 flex flex-col gap-2", className),
 		...props,
 		children: [/* @__PURE__ */ jsx("p", {
-			className: "py-0.5 pl-4 text-sm leading-5 font-medium text-notploy-subtle",
+			className: "py-0.5 pl-4 text-sm leading-5 font-medium text-company-subtle",
 			children: label
 		}), /* @__PURE__ */ jsx("ul", {
 			className: cn(NESTED_UL_CLASSES),

@@ -3,11 +3,11 @@
 declare const KUMO_TABLE_OF_CONTENTS_VARIANTS: {
   readonly state: {
     readonly default: {
-      readonly classes: "text-notploy-subtle hover:border-notploy-line hover:text-notploy-default hover:font-medium";
+      readonly classes: "text-company-subtle hover:border-company-line hover:text-company-default hover:font-medium";
       readonly description: "Inactive section link";
     };
     readonly active: {
-      readonly classes: "border-notploy-brand font-medium text-notploy-default";
+      readonly classes: "border-company-brand font-medium text-company-default";
       readonly description: "Currently visible / active section";
     };
   };

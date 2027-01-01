@@ -81,7 +81,7 @@ const TagInput = forwardRef(({ value, defaultValue = [], onValueChange, validate
 	};
 	const fieldError = normalizeFieldError(error) ?? normalizeFieldError(message);
 	const inputVariant = variant ?? (fieldError ? "error" : "default");
-	const chipClassName = cn("flex w-fit max-w-full shrink-0 items-center gap-2.5 rounded-sm bg-notploy-overlay ring-1 ring-notploy-hairline", "h-6 py-0 pr-[3px] pl-2 text-sm");
+	const chipClassName = cn("flex w-fit max-w-full shrink-0 items-center gap-2.5 rounded-sm bg-company-overlay ring-1 ring-company-hairline", "h-6 py-0 pr-[3px] pl-2 text-sm");
 	const input = (controlProps) => /* @__PURE__ */ jsx("input", {
 		...controlProps,
 		...inputProps,
@@ -116,7 +116,7 @@ const TagInput = forwardRef(({ value, defaultValue = [], onValueChange, validate
 			parentFocusIndicator: true
 		}), "flex h-auto min-h-9 flex-wrap items-center gap-x-2 gap-y-1.5 px-2 py-1.5", className),
 		children: [values.map((item) => /* @__PURE__ */ jsxs("span", {
-			className: cn(chipClassName, "text-notploy-default"),
+			className: cn(chipClassName, "text-company-default"),
 			children: [
 				/* @__PURE__ */ jsx("span", {
 					className: "truncate",

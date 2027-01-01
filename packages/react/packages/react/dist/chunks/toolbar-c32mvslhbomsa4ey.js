@@ -34,8 +34,8 @@ const TOOLBAR_CONTROL_STYLES = cn("relative min-w-0 rounded-none border-0 bg-tra
 const Root = React.forwardRef(({ children, className, size = KUMO_TOOLBAR_DEFAULT_VARIANTS.size, ...props }, ref) => {
 	return /* @__PURE__ */ jsx(ToolbarRoot, {
 		ref,
-		"data-notploy-component": "Toolbar",
-		className: cn("inline-flex w-fit items-stretch rounded-lg bg-notploy-control shadow-xs ring ring-notploy-line", "[&>*:first-child]:rounded-l-lg [&>*:not([aria-hidden='true']):not([type='hidden']):not(:has(~_:not([aria-hidden='true']):not([type='hidden'])))]:rounded-r-lg", "[&>*_[data-notploy-toolbar-input]:focus]:rounded-[inherit]", "[&>*:not([aria-hidden='true']):not(:first-child)]:border-l [&>*:not([aria-hidden='true']):not(:first-child)]:border-notploy-line", KUMO_TOOLBAR_VARIANTS.size[size].classes, className),
+		"data-company-component": "Toolbar",
+		className: cn("inline-flex w-fit items-stretch rounded-lg bg-company-control shadow-xs ring ring-company-line", "[&>*:first-child]:rounded-l-lg [&>*:not([aria-hidden='true']):not([type='hidden']):not(:has(~_:not([aria-hidden='true']):not([type='hidden'])))]:rounded-r-lg", "[&>*_[data-company-toolbar-input]:focus]:rounded-[inherit]", "[&>*:not([aria-hidden='true']):not(:first-child)]:border-l [&>*:not([aria-hidden='true']):not(:first-child)]:border-company-line", KUMO_TOOLBAR_VARIANTS.size[size].classes, className),
 		...props,
 		children: /* @__PURE__ */ jsx(ToolbarSizeContext.Provider, {
 			value: { size },
@@ -66,7 +66,7 @@ const Button = React.forwardRef(({ children, className, disabled, loading, shape
 	});
 	return /* @__PURE__ */ jsx(ToolbarButton, {
 		ref,
-		"data-notploy-component": "Toolbar.Button",
+		"data-company-component": "Toolbar.Button",
 		disabled: loading || disabled,
 		className: cn(className, TOOLBAR_CONTROL_STYLES),
 		render: button,
@@ -80,7 +80,7 @@ const Link = React.forwardRef(({ children, className, shape, icon: IconComponent
 	const resolvedShape = shape ?? (children == null && IconComponent ? "square" : "base");
 	return /* @__PURE__ */ jsx(ToolbarLink, {
 		ref,
-		"data-notploy-component": "Toolbar.Link",
+		"data-company-component": "Toolbar.Link",
 		className: cn(className, TOOLBAR_CONTROL_STYLES),
 		render: /* @__PURE__ */ jsx(LinkButton, {
 			icon: IconComponent,
@@ -98,14 +98,14 @@ const Input = React.forwardRef(({ className, style, ...props }, ref) => {
 	const inputClassName = typeof className === "function" ? (state) => cn(className(state), TOOLBAR_CONTROL_STYLES) : cn(className, TOOLBAR_CONTROL_STYLES);
 	return /* @__PURE__ */ jsx(ToolbarInput, {
 		ref,
-		"data-notploy-component": "Toolbar.Input",
+		"data-company-component": "Toolbar.Input",
 		render: /* @__PURE__ */ jsx(Input$1, {
 			className: inputClassName,
 			size: toolbar.size,
 			style
 		}),
 		...props,
-		"data-notploy-toolbar-input": ""
+		"data-company-toolbar-input": ""
 	});
 });
 Input.displayName = "Toolbar.Input";

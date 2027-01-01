@@ -711,7 +711,7 @@ export declare const MeterPropsSchema: z.ZodObject<{
   max: z.ZodOptional<z.ZodNumber>;
   min: z.ZodOptional<z.ZodNumber>;
 }, z.core.$strip>;
-export declare const NotployLogoPropsSchema: z.ZodObject<{
+export declare const companyLogoPropsSchema: z.ZodObject<{
   children: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean, z.ZodNull, z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean, z.ZodNull, z.ZodObject<{
     path: z.ZodString;
   }, z.core.$strip>]>]>>;
@@ -1489,7 +1489,7 @@ export declare const TooltipPropsSchema: z.ZodObject<{
 /**
  * All valid component type names
  */
-export type KumoComponentType = "Autocomplete" | "Badge" | "Banner" | "Breadcrumbs" | "BubbleMap" | "Button" | "ButtonGroup" | "Chart" | "Checkbox" | "ChoroplethMap" | "ClipboardText" | "Code" | "Collapsible" | "Combobox" | "CommandPalette" | "DatePicker" | "DateRangePicker" | "Dialog" | "DropdownMenu" | "Empty" | "Field" | "GlobeMap" | "Grid" | "InlineCopyText" | "Input" | "InputArea" | "InputGroup" | "Label" | "LayerCard" | "LayerDialog" | "Link" | "Loader" | "MenuBar" | "Meter" | "NotployLogo" | "Pagination" | "Popover" | "Radio" | "SankeyChart" | "Select" | "SensitiveInput" | "Sidebar" | "Slider" | "Surface" | "Switch" | "Table" | "TableOfContents" | "Tabs" | "TagInput" | "Text" | "TimeseriesChart" | "Toasty" | "Toolbar" | "Tooltip";
+export type KumoComponentType = "Autocomplete" | "Badge" | "Banner" | "Breadcrumbs" | "BubbleMap" | "Button" | "ButtonGroup" | "Chart" | "Checkbox" | "ChoroplethMap" | "ClipboardText" | "Code" | "Collapsible" | "Combobox" | "CommandPalette" | "DatePicker" | "DateRangePicker" | "Dialog" | "DropdownMenu" | "Empty" | "Field" | "GlobeMap" | "Grid" | "InlineCopyText" | "Input" | "InputArea" | "InputGroup" | "Label" | "LayerCard" | "LayerDialog" | "Link" | "Loader" | "MenuBar" | "Meter" | "companyLogo" | "Pagination" | "Popover" | "Radio" | "SankeyChart" | "Select" | "SensitiveInput" | "Sidebar" | "Slider" | "Surface" | "Switch" | "Table" | "TableOfContents" | "Tabs" | "TagInput" | "Text" | "TimeseriesChart" | "Toasty" | "Toolbar" | "Tooltip";
 export declare const KumoComponentTypeSchema: z.ZodEnum<{
   Autocomplete: "Autocomplete";
   Badge: "Badge";
@@ -1525,7 +1525,7 @@ export declare const KumoComponentTypeSchema: z.ZodEnum<{
   Loader: "Loader";
   MenuBar: "MenuBar";
   Meter: "Meter";
-  NotployLogo: "NotployLogo";
+  companyLogo: "companyLogo";
   Pagination: "Pagination";
   Popover: "Popover";
   Radio: "Radio";
@@ -2163,7 +2163,7 @@ export declare const ComponentPropsSchemas: {
     max: z.ZodOptional<z.ZodNumber>;
     min: z.ZodOptional<z.ZodNumber>;
   }, z.core.$strip>;
-  readonly NotployLogo: z.ZodObject<{
+  readonly companyLogo: z.ZodObject<{
     children: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean, z.ZodNull, z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean, z.ZodNull, z.ZodObject<{
       path: z.ZodString;
     }, z.core.$strip>]>]>>;
@@ -2979,7 +2979,7 @@ export declare const UIElementBaseSchema: z.ZodObject<{
     Loader: "Loader";
     MenuBar: "MenuBar";
     Meter: "Meter";
-    NotployLogo: "NotployLogo";
+    companyLogo: "companyLogo";
     Pagination: "Pagination";
     Popover: "Popover";
     Radio: "Radio";
@@ -3081,7 +3081,7 @@ export declare const UITreeSchema: z.ZodObject<{
       Loader: "Loader";
       MenuBar: "MenuBar";
       Meter: "Meter";
-      NotployLogo: "NotployLogo";
+      companyLogo: "companyLogo";
       Pagination: "Pagination";
       Popover: "Popover";
       Radio: "Radio";
@@ -3153,5 +3153,5 @@ export declare function validateUITree(tree: unknown): SafeParseResult<UITree>;
 /**
  * List of all component names (for catalog generation)
  */
-export declare const KUMO_COMPONENT_NAMES: readonly ["Autocomplete", "Badge", "Banner", "Breadcrumbs", "BubbleMap", "Button", "ButtonGroup", "Chart", "Checkbox", "ChoroplethMap", "ClipboardText", "Code", "Collapsible", "Combobox", "CommandPalette", "DatePicker", "DateRangePicker", "Dialog", "DropdownMenu", "Empty", "Field", "GlobeMap", "Grid", "InlineCopyText", "Input", "InputArea", "InputGroup", "Label", "LayerCard", "LayerDialog", "Link", "Loader", "MenuBar", "Meter", "NotployLogo", "Pagination", "Popover", "Radio", "SankeyChart", "Select", "SensitiveInput", "Sidebar", "Slider", "Surface", "Switch", "Table", "TableOfContents", "Tabs", "TagInput", "Text", "TimeseriesChart", "Toasty", "Toolbar", "Tooltip"];
+export declare const KUMO_COMPONENT_NAMES: readonly ["Autocomplete", "Badge", "Banner", "Breadcrumbs", "BubbleMap", "Button", "ButtonGroup", "Chart", "Checkbox", "ChoroplethMap", "ClipboardText", "Code", "Collapsible", "Combobox", "CommandPalette", "DatePicker", "DateRangePicker", "Dialog", "DropdownMenu", "Empty", "Field", "GlobeMap", "Grid", "InlineCopyText", "Input", "InputArea", "InputGroup", "Label", "LayerCard", "LayerDialog", "Link", "Loader", "MenuBar", "Meter", "companyLogo", "Pagination", "Popover", "Radio", "SankeyChart", "Select", "SensitiveInput", "Sidebar", "Slider", "Surface", "Switch", "Table", "TableOfContents", "Tabs", "TagInput", "Text", "TimeseriesChart", "Toasty", "Toolbar", "Tooltip"];
 //#endregion

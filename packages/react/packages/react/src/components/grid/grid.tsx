@@ -162,7 +162,7 @@ export function gridItemVariants({
   return cn(
     mobileDivider &&
       variant === "4up" &&
-      "border-b border-notploy-hairline pb-8 md:border-b-0 md:pb-0",
+      "border-b border-company-hairline pb-8 md:border-b-0 md:pb-0",
   );
 }
 

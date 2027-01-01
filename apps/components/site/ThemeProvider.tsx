@@ -8,8 +8,8 @@ import {
 	type ThemePreference,
 } from "@/lib/theme";
 
-const STORAGE_KEY = "notploy-theme";
-const PREFERENCE_KEY = "notploy-theme-preference";
+const STORAGE_KEY = "company-theme";
+const PREFERENCE_KEY = "company-theme-preference";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 type ThemeContextValue = {

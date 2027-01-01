@@ -51,27 +51,27 @@ declare const KUMO_BUTTON_VARIANTS: {
   };
   readonly variant: {
     readonly primary: {
-      readonly classes: "relative overflow-hidden bg-(--notploy-button-emphasis-bg) !text-white ring ring-(--notploy-button-emphasis-ring) focus:ring-(--notploy-button-emphasis-ring) focus-visible:ring-(--notploy-button-emphasis-ring) active:ring-(--notploy-button-emphasis-ring) disabled:opacity-50";
+      readonly classes: "relative overflow-hidden bg-(--company-button-emphasis-bg) !text-white ring ring-(--company-button-emphasis-ring) focus:ring-(--company-button-emphasis-ring) focus-visible:ring-(--company-button-emphasis-ring) active:ring-(--company-button-emphasis-ring) disabled:opacity-50";
       readonly description: "High-emphasis button for primary actions";
     };
     readonly secondary: {
-      readonly classes: "bg-notploy-base !text-notploy-default ring not-disabled:hover:bg-notploy-tint disabled:bg-notploy-base/50 disabled:!text-notploy-default/70 ring-notploy-line data-[state=open]:bg-notploy-base";
+      readonly classes: "bg-company-base !text-company-default ring not-disabled:hover:bg-company-tint disabled:bg-company-base/50 disabled:!text-company-default/70 ring-company-line data-[state=open]:bg-company-base";
       readonly description: "Default button style for most actions";
     };
     readonly ghost: {
-      readonly classes: "text-notploy-default hover:bg-notploy-tint shadow-none bg-inherit";
+      readonly classes: "text-company-default hover:bg-company-tint shadow-none bg-inherit";
       readonly description: "Minimal button with no background";
     };
     readonly destructive: {
-      readonly classes: "relative overflow-hidden bg-(--notploy-button-emphasis-bg) !text-white ring ring-(--notploy-button-emphasis-ring) focus:ring-(--notploy-button-emphasis-ring) focus-visible:ring-(--notploy-button-emphasis-ring) active:ring-(--notploy-button-emphasis-ring) disabled:opacity-50";
+      readonly classes: "relative overflow-hidden bg-(--company-button-emphasis-bg) !text-white ring ring-(--company-button-emphasis-ring) focus:ring-(--company-button-emphasis-ring) focus-visible:ring-(--company-button-emphasis-ring) active:ring-(--company-button-emphasis-ring) disabled:opacity-50";
       readonly description: "Danger button for destructive actions like delete";
     };
     readonly "secondary-destructive": {
-      readonly classes: "bg-notploy-base !text-notploy-danger ring not-disabled:hover:!text-notploy-danger not-disabled:hover:ring-notploy-danger/30 disabled:bg-notploy-base/50 disabled:!text-notploy-danger/70 ring-notploy-line data-[state=open]:bg-notploy-base";
+      readonly classes: "bg-company-base !text-company-danger ring not-disabled:hover:!text-company-danger not-disabled:hover:ring-company-danger/30 disabled:bg-company-base/50 disabled:!text-company-danger/70 ring-company-line data-[state=open]:bg-company-base";
       readonly description: "Secondary button with destructive text for less prominent dangerous actions";
     };
     readonly outline: {
-      readonly classes: "bg-transparent text-notploy-default ring ring-notploy-line transition-colors not-disabled:hover:text-notploy-strong not-disabled:hover:ring-notploy-focus/25";
+      readonly classes: "bg-transparent text-company-default ring ring-company-line transition-colors not-disabled:hover:text-company-strong not-disabled:hover:ring-company-focus/25";
       readonly description: "Bordered button with transparent background";
     };
   };

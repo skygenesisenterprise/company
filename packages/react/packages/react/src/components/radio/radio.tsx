@@ -28,11 +28,11 @@ export type RadioGroupChangeEventDetails =
 export const KUMO_RADIO_VARIANTS = {
   variant: {
     default: {
-      classes: "ring-notploy-hairline",
+      classes: "ring-company-hairline",
       description: "Default radio appearance",
     },
     error: {
-      classes: "ring-notploy-danger",
+      classes: "ring-company-danger",
       description: "Error state for validation failures",
     },
   },
@@ -43,13 +43,13 @@ export const KUMO_RADIO_VARIANTS = {
     },
     card: {
       classes:
-        "rounded-lg border border-notploy-hairline bg-notploy-base p-3 hover:not-has-data-checked:bg-notploy-elevated has-data-checked:border-notploy-interact has-data-checked:bg-notploy-tint",
+        "rounded-lg border border-company-hairline bg-company-base p-3 hover:not-has-data-checked:bg-company-elevated has-data-checked:border-company-interact has-data-checked:bg-company-tint",
       description:
         "Choice card appearance with border, padding, and highlighted selection state",
     },
     segmented: {
       classes:
-        "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-notploy-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-notploy-default select-none has-data-checked:text-notploy-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-notploy-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-notploy-contrast/7 has-data-checked:before:bg-notploy-contrast",
+        "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-company-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-company-default select-none has-data-checked:text-company-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-company-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-company-contrast/7 has-data-checked:before:bg-company-contrast",
       description:
         "Compact grouped-button appearance for short, mutually exclusive options",
     },
@@ -348,22 +348,22 @@ function _RadioItem<T = string>(
   if (appearance === "segmented") {
     return (
       <label
-        data-notploy-component="Radio"
-        data-notploy-part="item-label"
+        data-company-component="Radio"
+        data-company-part="item-label"
         className={cn(
-          "group relative z-0 my-0 mr-0 -ml-px inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r border-notploy-line/60 bg-transparent first:ml-0 last:border-r-0",
-          "px-3 text-sm font-medium whitespace-nowrap text-notploy-default select-none first:rounded-l-lg first:pl-2.75 last:rounded-r-lg last:pr-2.75 has-data-checked:text-notploy-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
-          "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-notploy-brand",
-          "before:absolute before:-inset-y-px before:-right-px before:left-0 before:-z-10 first:before:-left-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-notploy-contrast/7 has-data-checked:before:bg-notploy-contrast",
+          "group relative z-0 my-0 mr-0 -ml-px inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r border-company-line/60 bg-transparent first:ml-0 last:border-r-0",
+          "px-3 text-sm font-medium whitespace-nowrap text-company-default select-none first:rounded-l-lg first:pl-2.75 last:rounded-r-lg last:pr-2.75 has-data-checked:text-company-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
+          "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-company-brand",
+          "before:absolute before:-inset-y-px before:-right-px before:left-0 before:-z-10 first:before:-left-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-company-contrast/7 has-data-checked:before:bg-company-contrast",
           variant === "error" &&
-            "ring ring-notploy-danger hover:not-has-data-disabled:ring-notploy-danger has-data-checked:ring-notploy-danger",
+            "ring ring-company-danger hover:not-has-data-disabled:ring-company-danger has-data-checked:ring-company-danger",
           className,
         )}
       >
         <BaseRadio.Root
           ref={ref}
-          data-notploy-component="Radio"
-          data-notploy-part="item"
+          data-company-component="Radio"
+          data-company-part="item"
           value={value}
           disabled={disabled}
           className="sr-only"
@@ -377,28 +377,28 @@ function _RadioItem<T = string>(
     const controlAtStart = effectiveControlPosition === "start";
     return (
       <label
-        data-notploy-component="Radio"
-        data-notploy-part="item-label"
+        data-company-component="Radio"
+        data-company-part="item-label"
         className={cn(
-          "group relative m-0 flex items-start gap-3 bg-notploy-base p-3 has-data-checked:bg-notploy-tint",
+          "group relative m-0 flex items-start gap-3 bg-company-base p-3 has-data-checked:bg-company-tint",
           isJoined
             ? cn(
                 // bg-clip-padding keeps the checked tint from darkening the
                 // translucent dividers.
-                "border-b border-notploy-line bg-clip-padding last:border-b-0",
+                "border-b border-company-line bg-clip-padding last:border-b-0",
                 // Two-column grid: the left column draws the column divider
                 // (unless it's a lone last item), and the last row drops its
                 // bottom divider.
                 orientation === "horizontal" &&
                   "odd:border-r [&:last-child:nth-child(odd)]:border-r-0 [&:nth-last-child(2):nth-child(odd)]:border-b-0",
               )
-            : "rounded-lg border border-notploy-hairline has-data-checked:border-notploy-interact",
+            : "rounded-lg border border-company-hairline has-data-checked:border-company-interact",
           controlAtStart && "flex-row-reverse",
           variant === "error" &&
             cn(
-              "has-data-checked:bg-notploy-base",
+              "has-data-checked:bg-company-base",
               !isJoined &&
-                "border-notploy-danger has-data-checked:border-notploy-danger",
+                "border-company-danger has-data-checked:border-company-danger",
             ),
           disabled
             ? "cursor-not-allowed opacity-50"
@@ -406,44 +406,44 @@ function _RadioItem<T = string>(
                 "cursor-pointer has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
                 // The checked row keeps its tint while hovered.
                 variant !== "error" &&
-                  "hover:not-has-data-disabled:not-has-data-checked:bg-notploy-elevated",
+                  "hover:not-has-data-disabled:not-has-data-checked:bg-company-elevated",
               ),
           className,
         )}
       >
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-base font-medium text-notploy-default">
+          <span className="text-base font-medium text-company-default">
             {label}
           </span>
           {description && (
-            <span className="text-sm leading-snug text-pretty text-notploy-subtle">
+            <span className="text-sm leading-snug text-pretty text-company-subtle">
               {description}
             </span>
           )}
         </div>
         <BaseRadio.Root
           ref={ref}
-          data-notploy-component="Radio"
-          data-notploy-part="item"
+          data-company-component="Radio"
+          data-company-part="item"
           value={value}
           disabled={disabled}
           className={cn(
-            "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-notploy-base ring focus:ring-notploy-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand",
-            variant === "error" ? "ring-notploy-danger" : "ring-notploy-line",
+            "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-company-base ring focus:ring-company-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand",
+            variant === "error" ? "ring-company-danger" : "ring-company-line",
             !disabled &&
               variant !== "error" &&
-              "group-hover:ring-notploy-hairline focus-visible:outline-offset-3",
+              "group-hover:ring-company-hairline focus-visible:outline-offset-3",
             !disabled &&
               variant === "error" &&
               "focus-visible:outline-offset-3",
-            "data-checked:bg-notploy-contrast",
+            "data-checked:bg-company-contrast",
           )}
         >
           <BaseRadio.Indicator
             keepMounted
             className="flex items-center justify-center"
           >
-            <span className="h-2 w-2 rounded-full bg-notploy-base" />
+            <span className="h-2 w-2 rounded-full bg-company-base" />
           </BaseRadio.Indicator>
         </BaseRadio.Root>
       </label>
@@ -452,8 +452,8 @@ function _RadioItem<T = string>(
 
   return (
     <label
-      data-notploy-component="Radio"
-      data-notploy-part="item-label"
+      data-company-component="Radio"
+      data-company-part="item-label"
       className={cn(
         "group relative m-0 inline-flex items-start gap-2",
         // "start" (default): radio before label
@@ -465,30 +465,30 @@ function _RadioItem<T = string>(
     >
       <BaseRadio.Root
         ref={ref}
-        data-notploy-component="Radio"
-        data-notploy-part="item"
+        data-company-component="Radio"
+        data-company-part="item"
         value={value}
         disabled={disabled}
         className={cn(
-          "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-notploy-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden",
-          variant === "error" ? "ring-notploy-danger" : "ring-notploy-line",
+          "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-company-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden",
+          variant === "error" ? "ring-company-danger" : "ring-company-line",
           !disabled &&
             variant !== "error" &&
-            "group-hover:ring-notploy-hairline focus:ring-2 focus:ring-notploy-focus focus-visible:ring-2 focus-visible:ring-notploy-brand focus-visible:outline-offset-3",
+            "group-hover:ring-company-hairline focus:ring-2 focus:ring-company-focus focus-visible:ring-2 focus-visible:ring-company-brand focus-visible:outline-offset-3",
           !disabled &&
             variant === "error" &&
-            "focus:ring-2 focus:ring-notploy-focus focus-visible:ring-2 focus-visible:ring-notploy-brand focus-visible:outline-offset-3",
-          "data-checked:bg-notploy-contrast",
+            "focus:ring-2 focus:ring-company-focus focus-visible:ring-2 focus-visible:ring-company-brand focus-visible:outline-offset-3",
+          "data-checked:bg-company-contrast",
         )}
       >
         <BaseRadio.Indicator
           keepMounted
           className="flex items-center justify-center"
         >
-          <span className="h-2 w-2 rounded-full bg-notploy-base" />
+          <span className="h-2 w-2 rounded-full bg-company-base" />
         </BaseRadio.Indicator>
       </BaseRadio.Root>
-      <span className="text-base text-notploy-default">{label}</span>
+      <span className="text-base text-company-default">{label}</span>
     </label>
   );
 }
@@ -506,7 +506,7 @@ const RadioItem = forwardRef(_RadioItem) as <T = string>(
 function RadioLegend({ children, className }: RadioLegendProps) {
   return (
     <Fieldset.Legend
-      className={cn("text-base font-medium text-notploy-default", className)}
+      className={cn("text-base font-medium text-company-default", className)}
     >
       {children}
     </Fieldset.Legend>
@@ -567,31 +567,31 @@ function RadioGroup<Value = string>({
           )}
         >
           {legend && (
-            <Fieldset.Legend className="text-base font-medium text-notploy-default">
+            <Fieldset.Legend className="text-base font-medium text-company-default">
               {legend}
             </Fieldset.Legend>
           )}
           {composableLegends}
           <div
-            data-notploy-component="Radio"
-            data-notploy-part="items"
+            data-company-component="Radio"
+            data-company-part="items"
             className={cn(
               appearance === "segmented"
-                ? "inline-flex w-max flex-row flex-nowrap items-center self-start rounded-lg bg-notploy-control shadow-xs ring ring-notploy-line"
+                ? "inline-flex w-max flex-row flex-nowrap items-center self-start rounded-lg bg-company-control shadow-xs ring ring-company-line"
                 : orientation === "vertical"
                   ? appearance === "card"
-                    ? "flex flex-col overflow-hidden rounded-lg ring ring-notploy-line"
+                    ? "flex flex-col overflow-hidden rounded-lg ring ring-company-line"
                     : "flex flex-col gap-2"
                   : appearance === "card"
-                    ? "grid grid-cols-2 overflow-hidden rounded-lg bg-notploy-base ring ring-notploy-line"
+                    ? "grid grid-cols-2 overflow-hidden rounded-lg bg-company-base ring ring-company-line"
                     : "flex flex-row flex-wrap gap-2",
             )}
           >
             {itemChildren}
           </div>
-          {error && <p className="text-sm text-notploy-danger">{error}</p>}
+          {error && <p className="text-sm text-company-danger">{error}</p>}
           {description && (
-            <p className="text-sm leading-snug text-pretty text-notploy-subtle">
+            <p className="text-sm leading-snug text-pretty text-company-subtle">
               {description}
             </p>
           )}

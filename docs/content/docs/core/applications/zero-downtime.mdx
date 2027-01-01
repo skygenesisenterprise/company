@@ -1,11 +1,11 @@
 ---
 title: Zero Downtime
-description: Learn how to configure zero downtime deployments in Notploy.
+description: Learn how to configure zero downtime deployments in company.
 ---
 
-Notploy allows you to configure zero downtime deployments, which means that you can deploy your application without any downtime.
+company allows you to configure zero downtime deployments, which means that you can deploy your application without any downtime.
 
-By default Notploy updates applications with the `start-first` order (the new container starts before the old one stops). But without a health check, Docker Swarm considers the new container ready as soon as it starts, so traffic can reach it while your application is still initializing, and that leads to a Bad Gateway. Adding a health check lets Docker Swarm wait until the new container is healthy before switching traffic.
+By default company updates applications with the `start-first` order (the new container starts before the old one stops). But without a health check, Docker Swarm considers the new container ready as soon as it starts, so traffic can reach it while your application is still initializing, and that leads to a Bad Gateway. Adding a health check lets Docker Swarm wait until the new container is healthy before switching traffic.
 
 ## Steps to configure Zero Downtime Deployments
 
@@ -24,16 +24,16 @@ Let's suppose we have a NodeJS application that has a health check route `/healt
 | **Start period** | `30` (seconds) |
 | **Retries** | `3` |
 
-Durations are entered in seconds. Notploy converts them to the nanoseconds Docker expects.
+Durations are entered in seconds. company converts them to the nanoseconds Docker expects.
 
 ## Example
 
-1. We will use this example [Github Repo](https://github.com/skygenesisenterprise/notploy/swarm-test)
-2. It Have a endpoint called `health` [endpoint](https://github.com/skygenesisenterprise/notploy/swarm-test/blob/main/index.js#L20) which is the one that will tell us if our application is healthy.
+1. We will use this example [Github Repo](https://github.com/skygenesisenterprise/company/swarm-test)
+2. It Have a endpoint called `health` [endpoint](https://github.com/skygenesisenterprise/company/swarm-test/blob/main/index.js#L20) which is the one that will tell us if our application is healthy.
 3. For testing purpose I've added a sleep to simulate the delay between the deployments and you can see the bad gateway error.
 
 1. **Use Git Provider in Your Application**:
-   - Repository: `https://github.com/skygenesisenterprise/notploy/swarm-test`
+   - Repository: `https://github.com/skygenesisenterprise/company/swarm-test`
    - Branch: `main`
    - Build path: `/`
 

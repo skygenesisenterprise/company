@@ -25,7 +25,7 @@ export default function CustomSearchDialog(props: SharedProps) {
 	return (
 		<SearchDialog {...search} {...props}>
 			<SearchDialogOverlay className="bg-[var(--color-fd-overlay)] backdrop-blur-[2px]" />
-			<SearchDialogContent className="rounded-[var(--radius-notploy-xl)] border-fd-border bg-fd-popover shadow-[var(--shadow-notploy-overlay)]">
+			<SearchDialogContent className="rounded-[var(--radius-company-xl)] border-fd-border bg-fd-popover shadow-[var(--shadow-company-overlay)]">
 				<SearchDialogHeader>
 					<SearchDialogIcon />
 					<SearchDialogInput className="text-base" />
@@ -40,7 +40,7 @@ export default function CustomSearchDialog(props: SharedProps) {
 						<TagsListItem value="api">API</TagsListItem>
 						<TagsListItem value="templates">Templates</TagsListItem>
 					</TagsList>
-					<span className="docs-eyebrow max-sm:hidden">Notploy Docs</span>
+					<span className="docs-eyebrow max-sm:hidden">company Docs</span>
 				</SearchDialogFooter>
 			</SearchDialogContent>
 		</SearchDialog>

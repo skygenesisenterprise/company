@@ -115,7 +115,7 @@ const InputArea = React$1.forwardRef((props, ref) => {
 		size,
 		variant,
 		focusIndicator: true
-	}), "h-auto py-2", autoResize && "field-sizing-content w-full resize-none scroll-pb-2 [scrollbar-width:thin] [scrollbar-color:var(--color-notploy-line)_transparent] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:bg-transparent [&::-webkit-scrollbar-corner]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-notploy-line [&::-webkit-scrollbar-track]:my-2", className);
+	}), "h-auto py-2", autoResize && "field-sizing-content w-full resize-none scroll-pb-2 [scrollbar-width:thin] [scrollbar-color:var(--color-company-line)_transparent] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:bg-transparent [&::-webkit-scrollbar-corner]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-company-line [&::-webkit-scrollbar-track]:my-2", className);
 	if (label || error || description) return /* @__PURE__ */ jsx(Field, {
 		label,
 		required,

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { DemoChoice, DemoField, DemoShell } from "./shared";
 
 const SERVERS = [
-	{ id: "production-01", role: "Notploy server", cpu: "38%", memory: "6.2 / 16 GB", storage: "94 / 240 GB", workloads: "aether-web, aether-api, postgres, valkey" },
+	{ id: "production-01", role: "company server", cpu: "38%", memory: "6.2 / 16 GB", storage: "94 / 240 GB", workloads: "aether-web, aether-api, postgres, valkey" },
 	{ id: "production-02", role: "Remote server", cpu: "52%", memory: "9.8 / 16 GB", storage: "71 / 240 GB", workloads: "aether-worker, batch jobs" },
 	{ id: "staging-01", role: "Remote server", cpu: "14%", memory: "2.1 / 8 GB", storage: "32 / 120 GB", workloads: "staging web, staging api" },
 	{ id: "development-01", role: "Remote server", cpu: "9%", memory: "1.4 / 8 GB", storage: "18 / 120 GB", workloads: "dev web, dev api" },

@@ -1,4 +1,4 @@
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { Logo } from "./Logo";
 
 /** Header and footer share this exact wordmark. */
@@ -7,12 +7,12 @@ export function BrandMark() {
 		<Link
 			href="/"
 			variant="plain"
-			aria-label="Notploy home"
+			aria-label="company home"
 			className="flex shrink-0 items-center gap-2 text-foreground no-underline!"
 		>
 			<Logo className="size-7 text-foreground" />
 			<span className="font-sans text-[15px] font-semibold tracking-[-0.02em] text-foreground">
-				Notploy
+				company
 			</span>
 		</Link>
 	);

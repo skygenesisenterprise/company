@@ -52,10 +52,10 @@ const useMenuNavigation = ({ menuRef, direction = "horizontal" }) => {
 //#region src/components/menubar/menubar.tsx
 const MenuOption = ({ icon, id, isActive, onClick, tooltip }) => {
 	const button = /* @__PURE__ */ jsx("button", {
-		"data-notploy-component": "MenuBar",
-		"data-notploy-part": "option",
+		"data-company-component": "MenuBar",
+		"data-company-part": "option",
 		"aria-label": tooltip,
-		className: cn("relative -ml-px flex h-full w-11 cursor-pointer items-center justify-center rounded-md border-none bg-notploy-recessed transition-colors first:rounded-l-lg last:rounded-r-lg focus:z-3 focus:ring-notploy-focus/50 focus:outline-hidden focus-visible:z-3 focus-visible:ring-2 focus-visible:ring-notploy-brand", { "z-2 bg-notploy-base shadow-xs transition-colors": isActive === id }),
+		className: cn("relative -ml-px flex h-full w-11 cursor-pointer items-center justify-center rounded-md border-none bg-company-recessed transition-colors first:rounded-l-lg last:rounded-r-lg focus:z-3 focus:ring-company-focus/50 focus:outline-hidden focus-visible:z-3 focus-visible:ring-2 focus-visible:ring-company-brand", { "z-2 bg-company-base shadow-xs transition-colors": isActive === id }),
 		onClick,
 		children: /* @__PURE__ */ jsx(IconContext.Provider, {
 			value: { size: 18 },
@@ -93,7 +93,7 @@ const MenuBar = ({ className, isActive, options, optionIds = false }) => {
 		direction: "horizontal"
 	});
 	return /* @__PURE__ */ jsx("nav", {
-		className: cn("isolate flex rounded-lg bg-notploy-recessed pl-px shadow-xs ring ring-notploy-line transition-colors", className),
+		className: cn("isolate flex rounded-lg bg-company-recessed pl-px shadow-xs ring ring-company-line transition-colors", className),
 		ref: menuRef,
 		children: options.map((option, index) => /* @__PURE__ */ jsx(MenuOption, {
 			...option,

@@ -40,7 +40,7 @@ function NotFoundContent({ className }: { className?: string }) {
 					Back to docs
 				</Link>
 				<a
-					href="https://notploy.com"
+					href="https://company.com"
 					className="inline-flex h-10 items-center rounded-md border border-fd-border bg-fd-card px-5 text-sm font-medium transition-colors hover:bg-fd-accent"
 				>
 					Go to website

@@ -1,20 +1,20 @@
 ---
 title: Creating a client
-description: Configure the singleton client or create one client per Notploy instance.
+description: Configure the singleton client or create one client per company instance.
 ---
 
-`@notploy/sdk` exports two client patterns: a process-wide singleton named `client`, and a factory named `createClient()`.
+`@company/sdk` exports two client patterns: a process-wide singleton named `client`, and a factory named `createClient()`.
 
 ## The singleton client
 
 Most scripts use the singleton. Set its configuration before the first request:
 
 ```ts
-import { client } from "@notploy/sdk";
+import { client } from "@company/sdk";
 
 client.setConfig({
-  baseUrl: "https://notploy.example.com/api",
-  headers: { "x-api-key": process.env.NOTPLOY_API_KEY ?? "" },
+  baseUrl: "https://company.example.com/api",
+  headers: { "x-api-key": process.env.company_API_KEY ?? "" },
 });
 ```
 
@@ -22,18 +22,18 @@ All generated operations use the singleton when no `client` option is passed.
 
 ## One client per instance
 
-Use `createClient()` when a process talks to more than one Notploy instance. Each client keeps its own base URL, headers and options. Pass it to an operation with the `client` option:
+Use `createClient()` when a process talks to more than one company instance. Each client keeps its own base URL, headers and options. Pass it to an operation with the `client` option:
 
 ```ts
-import { createClient, projectAll } from "@notploy/sdk";
+import { createClient, projectAll } from "@company/sdk";
 
 const production = createClient({
-  baseUrl: "https://notploy.example.com/api",
+  baseUrl: "https://company.example.com/api",
   headers: { "x-api-key": process.env.PROD_API_KEY ?? "" },
 });
 
 const staging = createClient({
-  baseUrl: "https://staging.notploy.example.com/api",
+  baseUrl: "https://staging.company.example.com/api",
   headers: { "x-api-key": process.env.STAGING_API_KEY ?? "" },
 });
 
@@ -51,7 +51,7 @@ The client accepts the standard `fetch` request options plus the SDK options bel
 
 | Option | Type | Default | Purpose |
 | --- | --- | --- | --- |
-| `baseUrl` | `string` | `https://your-notploy-instance.com/api` | Base URL for every request. Set it to your instance URL plus `/api`. |
+| `baseUrl` | `string` | `https://your-company-instance.com/api` | Base URL for every request. Set it to your instance URL plus `/api`. |
 | `headers` | `HeadersInit` | none | Request headers, including `x-api-key`. |
 | `fetch` | `typeof fetch` | `globalThis.fetch` | Custom fetch implementation. |
 | `responseStyle` | `"fields" \| "data"` | `"fields"` | Return `{ data, error, request, response }` or only the data. |

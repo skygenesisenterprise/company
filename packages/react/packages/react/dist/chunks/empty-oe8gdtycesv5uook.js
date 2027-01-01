@@ -25,7 +25,7 @@ const KUMO_EMPTY_VARIANTS = { size: {
 } };
 const KUMO_EMPTY_DEFAULT_VARIANTS = { size: "base" };
 function emptyVariants({ size = KUMO_EMPTY_DEFAULT_VARIANTS.size } = {}) {
-	return cn("flex w-full flex-col items-center rounded-xl border border-notploy-fill bg-notploy-control text-notploy-default", resolveVariant(KUMO_EMPTY_VARIANTS.size, size, KUMO_EMPTY_DEFAULT_VARIANTS.size).classes);
+	return cn("flex w-full flex-col items-center rounded-xl border border-company-fill bg-company-control text-company-default", resolveVariant(KUMO_EMPTY_VARIANTS.size, size, KUMO_EMPTY_DEFAULT_VARIANTS.size).classes);
 }
 /**
 * Placeholder shown when a list, table, or page has no content to display.
@@ -65,18 +65,18 @@ function Empty({ icon, title, description, commandLine, contents, size = "base",
 				})]
 			}),
 			commandLine && /* @__PURE__ */ jsxs("div", {
-				className: cn("relative inline-flex h-10 max-w-8/10 transform-gpu items-center gap-2 rounded-lg border border-white bg-notploy-overlay pr-2 pl-3 font-mono shadow-xs ring ring-notploy-line"),
+				className: cn("relative inline-flex h-10 max-w-8/10 transform-gpu items-center gap-2 rounded-lg border border-white bg-company-overlay pr-2 pl-3 font-mono shadow-xs ring ring-company-line"),
 				children: [/* @__PURE__ */ jsxs("span", {
 					className: "inline-flex min-w-0 items-baseline gap-2",
 					children: [/* @__PURE__ */ jsx("span", {
-						className: "text-notploy-subtle select-none",
+						className: "text-company-subtle select-none",
 						children: "$"
 					}), /* @__PURE__ */ jsx("span", {
-						className: "notploy-no-scrollbar overflow-scroll text-base whitespace-nowrap",
+						className: "company-no-scrollbar overflow-scroll text-base whitespace-nowrap",
 						children: commandLine
 					})]
 				}), /* @__PURE__ */ jsx(Button, {
-					className: "text-notploy-subtle",
+					className: "text-company-subtle",
 					size: "sm",
 					variant: "ghost",
 					shape: "square",
@@ -84,7 +84,7 @@ function Empty({ icon, title, description, commandLine, contents, size = "base",
 					onClick: handleCopy,
 					children: emptyStateCopied ? /* @__PURE__ */ jsx(CheckIcon, {
 						size: 16,
-						className: "notploy-animate-bounce-in text-notploy-success"
+						className: "company-animate-bounce-in text-company-success"
 					}) : /* @__PURE__ */ jsx(CopyIcon, { size: 16 })
 				})]
 			}),

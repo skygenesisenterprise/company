@@ -1,4 +1,4 @@
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { ArrowRight, Layers } from "lucide-react";
 import { LandingHeading, LandingSection, SectionBg } from "@/components/site/home/landing/primitives";
 import type { AdditionalService } from "@/lib/content/pricing/types";
@@ -60,7 +60,7 @@ export function AdditionalServices({
 				</ul>
 				<p className="mx-auto max-w-2xl text-center text-xs leading-relaxed text-muted-foreground">
 					Optional services are scoped separately. Infrastructure resources are
-					never included in the Notploy subscription unless a written agreement
+					never included in the company subscription unless a written agreement
 					states otherwise.
 				</p>
 			</div>

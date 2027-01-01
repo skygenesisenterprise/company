@@ -5,7 +5,7 @@ description: "Configure and set up your remote server deployment"
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-Before deploying to a remote server, Notploy runs a setup script on it. If you connected the server with **Run a command** and left **Run setup on connect** on, this already happened. Otherwise, open the server in **Infrastructure**, open the ⋯ menu in the header, click **Setup server** and stay on the **1. Setup** tab.
+Before deploying to a remote server, company runs a setup script on it. If you connected the server with **Run a command** and left **Run setup on connect** on, this already happened. Otherwise, open the server in **Infrastructure**, open the ⋯ menu in the header, click **Setup server** and stay on the **1. Setup** tab.
 
 ## Server Setup
 
@@ -16,10 +16,10 @@ The server setup process prepares the necessary environment for securely and eff
 </Callout>
 
 <Callout type="warning">
-  If your remote server is configured with a different shell (other than bash), you must configure bash as the default shell, as Notploy has been developed and tested with bash.
+  If your remote server is configured with a different shell (other than bash), you must configure bash as the default shell, as company has been developed and tested with bash.
 </Callout>
 
-Under **Install Notploy on the server** there are two buttons:
+Under **Install company on the server** there are two buttons:
 
 - **Edit script**: opens the **Modify Script** dialog, where you can view and customize the installation script that will be executed on your server. **Reset** restores the default script.
 - **Setup server**: runs the script on the remote server. It installs Docker, joins Swarm and starts Traefik, and opens a window with real-time logs of the script execution.

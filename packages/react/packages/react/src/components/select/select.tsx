@@ -31,7 +31,7 @@ export const KUMO_SELECT_STYLING = {
     height: 36, // h-9
     paddingX: 12, // px-3
     borderRadius: 8, // rounded-lg
-    background: "bg-notploy-control",
+    background: "bg-company-control",
     text: "text-color-surface",
     ring: "color-border",
     fontSize: 16, // text-base
@@ -46,8 +46,8 @@ export const KUMO_SELECT_STYLING = {
     check: { name: "ph-check", size: 20 },
   },
   popup: {
-    background: "bg-notploy-base",
-    ring: "border-notploy-line",
+    background: "bg-company-base",
+    ring: "border-company-line",
     borderRadius: 8, // rounded-lg
     padding: 6, // p-1.5
   },
@@ -98,9 +98,9 @@ export function selectVariants({
 }: KumoSelectVariantsProps = {}) {
   return cn(
     buttonVariants({ size }),
-    "bg-notploy-control disabled:bg-notploy-control/50 data-[state=open]:bg-notploy-control",
+    "bg-company-control disabled:bg-company-control/50 data-[state=open]:bg-company-control",
     "justify-between font-normal",
-    "focus:opacity-100 focus:ring-notploy-focus/50 focus-visible:ring-inset *:in-focus:opacity-100",
+    "focus:opacity-100 focus:ring-company-focus/50 focus-visible:ring-inset *:in-focus:opacity-100",
   );
 }
 
@@ -108,10 +108,10 @@ const triggerIconStyles: Record<
   KumoInputSize,
   { iconSize: number; className: string }
 > = {
-  xs: { iconSize: 12, className: "text-notploy-subtle" },
-  sm: { iconSize: 14, className: "text-notploy-subtle" },
-  base: { iconSize: 16, className: "text-notploy-subtle" },
-  lg: { iconSize: 18, className: "text-notploy-subtle" },
+  xs: { iconSize: 12, className: "text-company-subtle" },
+  sm: { iconSize: 14, className: "text-company-subtle" },
+  base: { iconSize: 16, className: "text-company-subtle" },
+  lg: { iconSize: 18, className: "text-company-subtle" },
 };
 
 /**
@@ -443,7 +443,7 @@ export function Select<T, Multiple extends boolean | undefined = false>({
     ? (value: unknown) => {
         const placeholderNode =
           placeholder != null ? (
-            <span className="text-notploy-placeholder">{placeholder}</span>
+            <span className="text-company-placeholder">{placeholder}</span>
           ) : null;
 
         if (value == null || value === "") {
@@ -469,7 +469,7 @@ export function Select<T, Multiple extends boolean | undefined = false>({
   // hover/focus coupling that a native <label> (from Field) would cause.
   const showOptional = required === false;
   const selectLabelNode = label ? (
-    <SelectBase.Label className="m-0 text-base font-medium text-notploy-default select-none">
+    <SelectBase.Label className="m-0 text-base font-medium text-company-default select-none">
       <Label
         showOptional={showOptional}
         tooltip={hideLabel ? undefined : labelTooltip}
@@ -482,14 +482,14 @@ export function Select<T, Multiple extends boolean | undefined = false>({
 
   const selectTrigger = (
     <SelectBase.Trigger
-      data-notploy-component="Select"
-      data-notploy-part="trigger"
+      data-company-component="Select"
+      data-company-part="trigger"
       render={render}
       className={cn(
         selectVariants({ size }),
         props.disabled && "cursor-not-allowed opacity-50",
         error &&
-          "!ring-notploy-danger focus:ring-[1.5px] focus:ring-notploy-danger/50",
+          "!ring-company-danger focus:ring-[1.5px] focus:ring-company-danger/50",
         className,
       )}
       aria-label={triggerAriaLabel}
@@ -500,7 +500,7 @@ export function Select<T, Multiple extends boolean | undefined = false>({
       ) : (
         <SelectBase.Value
           placeholder={placeholder}
-          className="min-w-0 truncate data-[placeholder]:text-notploy-placeholder"
+          className="min-w-0 truncate data-[placeholder]:text-company-placeholder"
         >
           {valueChildrenFn}
         </SelectBase.Value>
@@ -555,8 +555,8 @@ export function Select<T, Multiple extends boolean | undefined = false>({
           <SelectBase.Popup
             className={cn(
               "flex flex-col",
-              "max-h-[var(--available-height)] bg-notploy-base text-notploy-default",
-              "rounded-lg shadow-lg ring ring-notploy-line",
+              "max-h-[var(--available-height)] bg-company-base text-company-default",
+              "rounded-lg shadow-lg ring ring-company-line",
               "max-w-(--available-width) min-w-(--anchor-width) py-1.5",
             )}
           >
@@ -612,12 +612,12 @@ export function Select<T, Multiple extends boolean | undefined = false>({
       )}
       {selectControl}
       {normalizedError ? (
-        <span className="text-sm text-notploy-danger">
+        <span className="text-sm text-company-danger">
           {normalizedError.message}
         </span>
       ) : (
         description && (
-          <span className="text-sm leading-snug text-notploy-subtle">
+          <span className="text-sm leading-snug text-company-subtle">
             {description}
           </span>
         )
@@ -638,14 +638,14 @@ type OptionProps<T> = {
 function Option<T>({ children, value, disabled, className }: OptionProps<T>) {
   return (
     <SelectBase.Item
-      data-notploy-component="Select"
-      data-notploy-part="option"
+      data-company-component="Select"
+      data-company-part="option"
       value={value}
       disabled={disabled}
       className={cn(
         "group mx-1.5 flex cursor-pointer items-center justify-between gap-2 rounded px-2 py-1.5 text-base outline-none focus-visible:outline-hidden",
-        "focus-visible:z-50 focus-visible:ring-2 focus-visible:ring-notploy-brand focus-visible:ring-inset",
-        "data-highlighted:bg-notploy-tint",
+        "focus-visible:z-50 focus-visible:ring-2 focus-visible:ring-company-brand focus-visible:ring-inset",
+        "data-highlighted:bg-company-tint",
         "data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
         className,
       )}
@@ -712,7 +712,7 @@ const GroupLabel = forwardRef<HTMLDivElement, GroupLabelProps>(
     <SelectBase.GroupLabel
       ref={ref}
       className={cn(
-        "px-3.5 py-1.5 text-sm font-semibold text-notploy-subtle",
+        "px-3.5 py-1.5 text-sm font-semibold text-company-subtle",
         className,
       )}
     >
@@ -743,7 +743,7 @@ const Separator = forwardRef<HTMLDivElement, SeparatorProps>(
   ({ className }, ref) => (
     <SelectBase.Separator
       ref={ref}
-      className={cn("my-1 h-px bg-notploy-hairline", className)}
+      className={cn("my-1 h-px bg-company-hairline", className)}
     />
   ),
 );

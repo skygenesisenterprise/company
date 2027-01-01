@@ -1,8 +1,8 @@
 {
-  "name": "@notploy/react-screenshot-worker",
+  "name": "@company/react-screenshot-worker",
   "version": "0.1.0",
   "private": true,
-  "description": "Notploy Worker for capturing screenshots of React docs pages (visual regression testing)",
+  "description": "company Worker for capturing screenshots of React docs pages (visual regression testing)",
   "license": "MIT",
   "type": "module",
   "scripts": {

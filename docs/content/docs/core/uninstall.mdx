@@ -1,15 +1,15 @@
 ---
 title: Uninstall
-description: "Learn how to uninstall Notploy on your server"
+description: "Learn how to uninstall company on your server"
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-Follow these steps to completely remove Notploy and its components from your server.
+Follow these steps to completely remove company and its components from your server.
 
 <Callout type="info">
-Redis is no longer part of self-hosted Notploy since v0.29.9. If you installed an older version and never updated, also remove the leftover service and volume with `docker service remove notploy-redis` and `docker volume remove -f notploy-redis`.
+Redis is no longer part of self-hosted company since v0.29.9. If you installed an older version and never updated, also remove the leftover service and volume with `docker service remove company-redis` and `docker volume remove -f company-redis`.
 </Callout>
 
 <Steps>
@@ -17,19 +17,19 @@ Redis is no longer part of self-hosted Notploy since v0.29.9. If you installed a
 Stop the systemd timer that restarts Traefik every minute, and remove its units:
 
    ```bash
-   sudo systemctl disable --now notploy-traefik.timer notploy-traefik.service
-   sudo rm -f /etc/systemd/system/notploy-traefik.service /etc/systemd/system/notploy-traefik.timer
+   sudo systemctl disable --now company-traefik.timer company-traefik.service
+   sudo rm -f /etc/systemd/system/company-traefik.service /etc/systemd/system/company-traefik.timer
    sudo systemctl daemon-reload
    ```
 
 </Step>
 
 <Step>
-Remove the Docker Swarm services and the Traefik container created by Notploy (Traefik runs as a plain container, not a service):
+Remove the Docker Swarm services and the Traefik container created by company (Traefik runs as a plain container, not a service):
 
    ```bash
-   docker service remove notploy notploy-postgres
-   docker container remove -f notploy-traefik
+   docker service remove company company-postgres
+   docker container remove -f company-traefik
    ```
  
 </Step>
@@ -38,27 +38,27 @@ Remove the Docker Swarm services and the Traefik container created by Notploy (T
 Remove the Docker secrets created by the installer:
 
    ```bash
-   docker secret remove notploy_postgres_password notploy_auth_secret
+   docker secret remove company_postgres_password company_auth_secret
    ```
 
 </Step>
  
 <Step>
  
-Remove the docker volumes created by Notploy:
+Remove the docker volumes created by company:
 
    ```bash
-   docker volume remove -f notploy notploy-postgres
+   docker volume remove -f company company-postgres
    ```
  
 </Step>
 
 <Step>
  
-Remove the docker network created by Notploy:
+Remove the docker network created by company:
 
    ```bash
-   docker network remove -f notploy-network
+   docker network remove -f company-network
    docker network remove -f ingress
    ```
  
@@ -77,7 +77,7 @@ If you were running a Cluster, then for each worker node, remove all it's servic
 
 <Step>
 
-Make the manager node (where Notploy is installed) leave the swarm (run it on all manager nodes if you had more than one):
+Make the manager node (where company is installed) leave the swarm (run it on all manager nodes if you had more than one):
 
    ```bash
    docker swarm leave --force
@@ -100,10 +100,10 @@ Docker cleanup to remove leftovers:
  
 <Step>
 
-Remove the notploy files and directories from your server:
+Remove the company files and directories from your server:
 
    ```bash
-   sudo rm -rf /etc/notploy
+   sudo rm -rf /etc/company
    ```
  
 </Step>
@@ -111,16 +111,16 @@ Remove the notploy files and directories from your server:
 
 ## Remote Servers
 
-Servers set up by Notploy keep their own Traefik, Swarm and files. Deleting a server in Notploy (**Infrastructure → &lt;server&gt; → ⋯ → Delete server**) doesn't clean it up. To remove them, run this on each remote server:
+Servers set up by company keep their own Traefik, Swarm and files. Deleting a server in company (**Infrastructure → &lt;server&gt; → ⋯ → Delete server**) doesn't clean it up. To remove them, run this on each remote server:
 
 ```bash
-sudo systemctl disable --now notploy-traefik.timer notploy-traefik.service
-sudo rm -f /etc/systemd/system/notploy-traefik.service /etc/systemd/system/notploy-traefik.timer
+sudo systemctl disable --now company-traefik.timer company-traefik.service
+sudo rm -f /etc/systemd/system/company-traefik.service /etc/systemd/system/company-traefik.timer
 sudo systemctl daemon-reload
-docker container remove -f notploy-traefik
-docker network remove notploy-network
+docker container remove -f company-traefik
+docker network remove company-network
 docker swarm leave --force
-sudo rm -rf /etc/notploy
+sudo rm -rf /etc/company
 ```
 
 Then run the Docker cleanup step above to remove the remaining containers, images and volumes.

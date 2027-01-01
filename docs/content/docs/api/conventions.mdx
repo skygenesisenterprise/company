@@ -1,7 +1,7 @@
 ---
 full: true
 title: Requests and responses
-description: Request paths, input placement, body limits, rate limiting and versioning behavior of the Notploy API.
+description: Request paths, input placement, body limits, rate limiting and versioning behavior of the company API.
 ---
 
 ## Paths and methods
@@ -20,7 +20,7 @@ Example:
 
 ```bash
 curl -X POST \
-  'https://notploy.example.com/api/project.create' \
+  'https://company.example.com/api/project.create' \
   -H 'content-type: application/json' \
   -H 'x-api-key: YOUR_API_KEY' \
   -d '{"name":"Example Store","description":"Storefront project"}'
@@ -58,7 +58,7 @@ The OpenAPI specification does not define a generic pagination envelope. List pr
 
 ## Versioning
 
-The API has no URL version segment. The OpenAPI document reports `info.version` (`1.0.0`). Compatibility depends on the Notploy release: a procedure that does not exist on an older instance returns `404`. Use the SDK or CLI version that matches your instance and update the instance to gain newer procedures.
+The API has no URL version segment. The OpenAPI document reports `info.version` (`1.0.0`). Compatibility depends on the company release: a procedure that does not exist on an older instance returns `404`. Use the SDK or CLI version that matches your instance and update the instance to gain newer procedures.
 
 ## Related documentation
 

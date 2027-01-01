@@ -1,4 +1,4 @@
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site/SiteFrame";
@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/domain/queries";
 export const metadata: Metadata = pageMetadata({
 	title: "Products",
 	description:
-		"Explore the Notploy product catalogue: application deployment, Docker Compose, databases, servers, networking, security and operations.",
+		"Explore the company product catalogue: application deployment, Docker Compose, databases, servers, networking, security and operations.",
 	path: "/products",
 });
 
@@ -41,7 +41,7 @@ export default function ProductsPage() {
 			<section className="relative overflow-hidden border-b border-border">
 				<div aria-hidden="true" className="lp-scan pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
 				<SiteFrame className="relative flex flex-col items-center gap-5 py-12 text-center sm:py-16 lg:py-20">
-					<Eyebrow label="Notploy products" accent="#818cf8" />
+					<Eyebrow label="company products" accent="#818cf8" />
 					<h1 className="lp-fu mx-auto max-w-4xl text-balance font-sans text-[40px] font-medium leading-[1.07] tracking-[-0.04em] text-foreground sm:text-[54px] lg:text-[62px]">
 						Everything you need to deploy
 						<br />

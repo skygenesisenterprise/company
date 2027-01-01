@@ -14,7 +14,7 @@ function renderMenu(children: React.ReactNode) {
 }
 
 function part(name: string) {
-  const el = document.querySelector(`[data-notploy-part="${name}"]`);
+  const el = document.querySelector(`[data-company-part="${name}"]`);
   expect(el).toBeTruthy();
   return el as HTMLElement;
 }
@@ -44,13 +44,13 @@ describe("DropdownMenu", () => {
         "submenu-trigger",
       ]) {
         const classes = part(name).className.split(" ");
-        expect(classes, name).toContain("data-highlighted:bg-notploy-tint");
+        expect(classes, name).toContain("data-highlighted:bg-company-tint");
         expect(classes, name).toContain("rounded-md");
         expect(classes, name).toContain("gap-2");
         expect(
           classes.filter((c) => /^(focus:)?bg-|^data-highlighted:bg-/.test(c)),
           name,
-        ).toEqual(["data-highlighted:bg-notploy-tint"]);
+        ).toEqual(["data-highlighted:bg-company-tint"]);
       }
     });
 
@@ -59,8 +59,8 @@ describe("DropdownMenu", () => {
         <DropdownMenu.Item variant="danger">Delete</DropdownMenu.Item>,
       );
       const classes = part("item").className.split(" ");
-      expect(classes).toContain("data-highlighted:bg-notploy-danger/5");
-      expect(classes).not.toContain("data-highlighted:bg-notploy-tint");
+      expect(classes).toContain("data-highlighted:bg-company-danger/5");
+      expect(classes).not.toContain("data-highlighted:bg-company-tint");
     });
   });
 
@@ -82,7 +82,7 @@ describe("DropdownMenu", () => {
 
       const trigger = part("submenu-trigger");
       expect(trigger.hasAttribute("data-popup-open")).toBe(true);
-      expect(trigger.className).toContain("data-popup-open:bg-notploy-tint");
+      expect(trigger.className).toContain("data-popup-open:bg-company-tint");
       expect(trigger.className).not.toContain("data-[state=open]");
       expect(screen.getByText("Nested")).toBeTruthy();
     });
@@ -139,7 +139,7 @@ describe("DropdownMenu", () => {
           <DropdownMenu.LinkItem
             href="/x"
             icon={
-              <span data-testid="element-icon" className="text-notploy-danger" />
+              <span data-testid="element-icon" className="text-company-danger" />
             }
           >
             Element
@@ -161,7 +161,7 @@ describe("DropdownMenu", () => {
         expect(slot?.className).not.toContain("mr-2");
       }
       // Custom classes on element icons are preserved.
-      expect(elementIcon.className).toContain("text-notploy-danger");
+      expect(elementIcon.className).toContain("text-company-danger");
     });
   });
 
@@ -181,7 +181,7 @@ describe("DropdownMenu", () => {
       );
 
       const autoInset =
-        "group-has-[[data-notploy-part=icon]]/menu:not-has-[[data-notploy-part=icon]]:pl-8";
+        "group-has-[[data-company-part=icon]]/menu:not-has-[[data-company-part=icon]]:pl-8";
       expect(screen.getByRole("menu").className).toContain("group/menu");
       expect(screen.getByText("Actions").className).toContain(autoInset);
       for (const name of ["item", "submenu-trigger"]) {
@@ -189,12 +189,12 @@ describe("DropdownMenu", () => {
       }
 
       const copy = screen.getByRole("menuitem", { name: "Copy" });
-      const slot = copy.querySelector('[data-notploy-part="icon"]');
+      const slot = copy.querySelector('[data-company-part="icon"]');
       expect(slot?.querySelector("svg")).toBeTruthy();
       expect(
         screen
           .getByRole("menuitem", { name: "Move" })
-          .querySelector('[data-notploy-part="icon"]'),
+          .querySelector('[data-company-part="icon"]'),
       ).toBeNull();
     });
   });
@@ -234,7 +234,7 @@ describe("DropdownMenu", () => {
       const popup = screen.getByRole("menu");
       expect(popup.dataset.kumoPart).toBe("popup");
       expect(popup.className).toContain("custom-popup");
-      expect(popup.className).toContain("bg-notploy-control");
+      expect(popup.className).toContain("bg-company-control");
       expect(screen.getByRole("menuitem", { name: "Item" })).toBeTruthy();
     });
   });

@@ -20,10 +20,10 @@ describe("Link", () => {
 
   it("should apply inline variant classes", () => {
     expect(KUMO_LINK_VARIANTS.variant.inline.classes).toContain(
-      "text-notploy-link",
+      "text-company-link",
     );
     expect(KUMO_LINK_VARIANTS.variant.inline.classes).toContain("underline");
-    expect(KUMO_LINK_VARIANTS.variant.inline.classes).toContain("notploy-link-current");
+    expect(KUMO_LINK_VARIANTS.variant.inline.classes).toContain("company-link-current");
   });
 
   it("should apply current variant classes", () => {
@@ -32,13 +32,13 @@ describe("Link", () => {
     );
     expect(KUMO_LINK_VARIANTS.variant.current.classes).toContain("underline");
     expect(KUMO_LINK_VARIANTS.variant.current.classes).toContain(
-      "notploy-link-current",
+      "company-link-current",
     );
   });
 
   it("should apply plain variant classes", () => {
     expect(KUMO_LINK_VARIANTS.variant.plain.classes).toContain(
-      "text-notploy-link",
+      "text-company-link",
     );
     expect(KUMO_LINK_VARIANTS.variant.plain.classes).not.toContain("underline");
   });
@@ -87,18 +87,18 @@ describe("Link", () => {
     );
 
     expect(screen.getByRole("link").classList).toContain(
-      "has-[>[data-notploy-component=Badge]]:rounded-full",
+      "has-[>[data-company-component=Badge]]:rounded-full",
     );
   });
 
   it("should generate variant classes via linkVariants helper", () => {
-    expect(linkVariants({ variant: "inline" })).toContain("text-notploy-link");
+    expect(linkVariants({ variant: "inline" })).toContain("text-company-link");
     expect(linkVariants({ variant: "current" })).toContain("text-current");
-    expect(linkVariants({ variant: "plain" })).toContain("text-notploy-link");
+    expect(linkVariants({ variant: "plain" })).toContain("text-company-link");
   });
 
   it("should default to inline variant", () => {
-    expect(linkVariants()).toContain("text-notploy-link");
+    expect(linkVariants()).toContain("text-company-link");
     expect(linkVariants()).toContain("underline");
   });
 
@@ -108,11 +108,11 @@ describe("Link", () => {
 
   it("should render with ExternalIcon as child", () => {
     const props = {
-      href: "https://github.com/skygenesisenterprise/notploy",
+      href: "https://github.com/skygenesisenterprise/company",
       target: "_blank",
       rel: "noopener noreferrer",
       children: [
-        "Visit Notploy ",
+        "Visit company ",
         createElement(Link.ExternalIcon, { key: "icon" }),
       ],
     };

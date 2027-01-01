@@ -1,19 +1,19 @@
 ---
 title: Examples
-description: Verified TypeScript examples for common Notploy SDK operations.
+description: Verified TypeScript examples for common company SDK operations.
 ---
 
-All examples use the documentation values: instance `https://notploy.example.com`, project **Example Store**, environment `production` and application **storefront**. Replace the identifier placeholders with values returned by your instance.
+All examples use the documentation values: instance `https://company.example.com`, project **Example Store**, environment `production` and application **storefront**. Replace the identifier placeholders with values returned by your instance.
 
-## Connect to a Notploy instance
+## Connect to a company instance
 
 ```ts
-import { client } from "@notploy/sdk";
+import { client } from "@company/sdk";
 
 client.setConfig({
-  baseUrl: "https://notploy.example.com/api",
+  baseUrl: "https://company.example.com/api",
   headers: {
-    "x-api-key": process.env.NOTPLOY_API_KEY ?? "",
+    "x-api-key": process.env.company_API_KEY ?? "",
   },
 });
 ```
@@ -21,7 +21,7 @@ client.setConfig({
 ## List accessible projects
 
 ```ts
-import { projectAll } from "@notploy/sdk";
+import { projectAll } from "@company/sdk";
 
 const { data: projects, error } = await projectAll();
 
@@ -37,7 +37,7 @@ for (const project of projects ?? []) {
 ## Create a project
 
 ```ts
-import { projectCreate } from "@notploy/sdk";
+import { projectCreate } from "@company/sdk";
 
 const { data: project, error } = await projectCreate({
   body: {
@@ -56,7 +56,7 @@ if (error) {
 ## Read an application
 
 ```ts
-import { applicationOne } from "@notploy/sdk";
+import { applicationOne } from "@company/sdk";
 
 const { data: application, error } = await applicationOne({
   query: { applicationId: "app_example123" },
@@ -70,7 +70,7 @@ if (!error) {
 ## Start a deployment
 
 ```ts
-import { applicationDeploy } from "@notploy/sdk";
+import { applicationDeploy } from "@company/sdk";
 
 const { data, error } = await applicationDeploy({
   body: { applicationId: "app_example123" },
@@ -88,7 +88,7 @@ if (error) {
 ## Read application logs
 
 ```ts
-import { applicationReadLogs } from "@notploy/sdk";
+import { applicationReadLogs } from "@company/sdk";
 
 const { data: logs, error } = await applicationReadLogs({
   query: { applicationId: "app_example123", tail: 100 },
@@ -102,15 +102,15 @@ if (!error) {
 ## Use several instances in one process
 
 ```ts
-import { createClient, projectAll } from "@notploy/sdk";
+import { createClient, projectAll } from "@company/sdk";
 
 const production = createClient({
-  baseUrl: "https://notploy.example.com/api",
+  baseUrl: "https://company.example.com/api",
   headers: { "x-api-key": process.env.PROD_API_KEY ?? "" },
 });
 
 const staging = createClient({
-  baseUrl: "https://staging.notploy.example.com/api",
+  baseUrl: "https://staging.company.example.com/api",
   headers: { "x-api-key": process.env.STAGING_API_KEY ?? "" },
 });
 

@@ -27,10 +27,10 @@ function breadcrumbsVariants({ size = KUMO_BREADCRUMBS_DEFAULT_VARIANTS.size } =
 const Link = ({ href, icon, children }) => {
 	const LinkComponent = useLinkComponent();
 	return /* @__PURE__ */ jsxs(LinkComponent, {
-		"data-notploy-component": "Breadcrumbs",
-		"data-notploy-part": "link",
+		"data-company-component": "Breadcrumbs",
+		"data-company-part": "link",
 		to: href,
-		className: "flex shrink-0 items-center gap-1 whitespace-nowrap text-notploy-subtle no-underline",
+		className: "flex shrink-0 items-center gap-1 whitespace-nowrap text-company-subtle no-underline",
 		children: [!!icon && /* @__PURE__ */ jsx("span", {
 			className: "flex shrink-0 items-center",
 			children: icon
@@ -59,7 +59,7 @@ function Current({ children, icon, loading }) {
 }
 function Separator() {
 	return /* @__PURE__ */ jsx("span", {
-		className: "flex shrink-0 items-center text-notploy-inactive",
+		className: "flex shrink-0 items-center text-company-inactive",
 		"aria-hidden": "true",
 		children: /* @__PURE__ */ jsx("svg", {
 			width: "24",
@@ -78,7 +78,7 @@ function Separator() {
 }
 function MobileEllipsis() {
 	return /* @__PURE__ */ jsx("span", {
-		className: "flex shrink-0 items-center text-notploy-subtle",
+		className: "flex shrink-0 items-center text-company-subtle",
 		"aria-hidden": true,
 		children: "..."
 	});
@@ -99,7 +99,7 @@ function Clipboard({ text }) {
 		"aria-label": "Copy",
 		children: isCopied ? /* @__PURE__ */ jsx(CheckIcon, {
 			weight: "bold",
-			className: "text-notploy-success"
+			className: "text-company-success"
 		}) : /* @__PURE__ */ jsx(CopyIcon, { weight: "regular" })
 	});
 }
@@ -139,11 +139,11 @@ function getMobileBreadcrumbChildren(children) {
 	if (breadcrumbItems.length <= 2) return children;
 	const [parentItem, currentItem] = breadcrumbItems.slice(-2);
 	const trailingItems = [
-		/* @__PURE__ */ jsx(MobileEllipsis, {}, "notploy-breadcrumb-mobile-ellipsis"),
-		/* @__PURE__ */ jsx(Separator, {}, "notploy-breadcrumb-mobile-separator-leading"),
-		cloneElement(parentItem, { key: "notploy-breadcrumb-mobile-parent" }),
-		/* @__PURE__ */ jsx(Separator, {}, "notploy-breadcrumb-mobile-separator-trailing"),
-		cloneElement(currentItem, { key: "notploy-breadcrumb-mobile-current" })
+		/* @__PURE__ */ jsx(MobileEllipsis, {}, "company-breadcrumb-mobile-ellipsis"),
+		/* @__PURE__ */ jsx(Separator, {}, "company-breadcrumb-mobile-separator-leading"),
+		cloneElement(parentItem, { key: "company-breadcrumb-mobile-parent" }),
+		/* @__PURE__ */ jsx(Separator, {}, "company-breadcrumb-mobile-separator-trailing"),
+		cloneElement(currentItem, { key: "company-breadcrumb-mobile-current" })
 	];
 	const extras = children.filter((child) => !isComponentElement(child, Link) && !isComponentElement(child, Current) && !isComponentElement(child, Separator));
 	return [...trailingItems, ...extras];

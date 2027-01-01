@@ -12,7 +12,7 @@ export function DemoSection() {
 			<SiteFrame className="flex flex-col gap-10">
 				<LandingHeading
 					center
-					label="The Notploy Platform"
+					label="The company Platform"
 					accent="#a78bfa"
 					title="One platform. Complete control."
 					description="Deploy applications, manage infrastructure and operate your services from a unified platform."

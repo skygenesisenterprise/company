@@ -18,8 +18,8 @@ import type {
  * so the data source can move behind a public API without touching templates.
  */
 
-export const SITE_URL = "https://notploy.com";
-export const SITE_NAME = "notploy";
+export const SITE_URL = "https://company.com";
+export const SITE_NAME = "company";
 
 export const FAMILIES: Record<
 	ProductFamily,
@@ -52,7 +52,7 @@ export const FAMILIES: Record<
 	"developer-platform": {
 		name: "Developer Platform",
 		valueProposition:
-			"Build, deploy and operate applications on notploy without running the tooling yourself.",
+			"Build, deploy and operate applications on company without running the tooling yourself.",
 		description:
 			"Deployment, registries, pipelines, functions, jobs, secrets and observability for engineering teams.",
 		route: "/products/developer-platform",
@@ -162,8 +162,8 @@ export const AVAILABILITY_ORDER: ProductAvailability[] = [
 ];
 
 export const DELIVERY_MODEL_META: Record<ProductDeliveryModel, string> = {
-	notploy_owned: "notploy-owned infrastructure",
-	notploy_operated: "Operated by notploy",
+	company_owned: "company-owned infrastructure",
+	company_operated: "Operated by company",
 	partner_provided: "Partner-provided infrastructure",
 	managed_service: "Managed service",
 	software_service: "Software service",

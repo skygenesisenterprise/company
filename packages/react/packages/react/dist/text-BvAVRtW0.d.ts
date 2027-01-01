@@ -23,19 +23,19 @@ declare const KUMO_TEXT_VARIANTS: {
       readonly description: "Deprecated small heading for subsections; use heading instead";
     };
     readonly body: {
-      readonly classes: "text-notploy-default";
+      readonly classes: "text-company-default";
       readonly description: "Default body text";
     };
     readonly secondary: {
-      readonly classes: "text-notploy-subtle";
+      readonly classes: "text-company-subtle";
       readonly description: "Muted text for secondary information";
     };
     readonly success: {
-      readonly classes: "text-notploy-link";
+      readonly classes: "text-company-link";
       readonly description: "Success state text";
     };
     readonly error: {
-      readonly classes: "text-notploy-danger";
+      readonly classes: "text-company-danger";
       readonly description: "Error state text";
     };
     readonly mono: {
@@ -43,7 +43,7 @@ declare const KUMO_TEXT_VARIANTS: {
       readonly description: "Monospace text for code";
     };
     readonly "mono-secondary": {
-      readonly classes: "font-mono text-notploy-subtle";
+      readonly classes: "font-mono text-company-subtle";
       readonly description: "Muted monospace text";
     };
   };

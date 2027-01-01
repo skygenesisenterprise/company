@@ -16,7 +16,7 @@ const KUMO_SLIDER_VARIANTS = { size: {
 } };
 const KUMO_SLIDER_DEFAULT_VARIANTS = { size: "base" };
 function sliderVariants({ size = KUMO_SLIDER_DEFAULT_VARIANTS.size } = {}) {
-	return cn("bg-notploy-recessed p-[3px] ring ring-notploy-line", KUMO_SLIDER_VARIANTS.size[size].classes);
+	return cn("bg-company-recessed p-[3px] ring ring-company-line", KUMO_SLIDER_VARIANTS.size[size].classes);
 }
 function countThumbs(value) {
 	return Array.isArray(value) ? value.length : 1;
@@ -49,7 +49,7 @@ function Slider({ label, size = KUMO_SLIDER_DEFAULT_VARIANTS.size, getAriaLabel,
 		className: cn("flex w-full flex-col gap-2 data-disabled:opacity-50", className),
 		children: [
 			label ? /* @__PURE__ */ jsx(SliderLabel, {
-				className: cn("font-medium text-notploy-default", textSize),
+				className: cn("font-medium text-company-default", textSize),
 				children: label
 			}) : null,
 			/* @__PURE__ */ jsx("div", {
@@ -58,16 +58,16 @@ function Slider({ label, size = KUMO_SLIDER_DEFAULT_VARIANTS.size, getAriaLabel,
 					className: "h-full",
 					children: /* @__PURE__ */ jsxs(SliderTrack, {
 						className: "relative h-full",
-						children: [/* @__PURE__ */ jsx(SliderIndicator, { className: cn("box-content! bg-notploy-overlay pr-2 shadow-sm ring ring-notploy-line", isRange && "-ml-2 pl-2", innerRadius) }), Array.from({ length: thumbCount }, (_, index) => /* @__PURE__ */ jsxs(SliderThumb, {
+						children: [/* @__PURE__ */ jsx(SliderIndicator, { className: cn("box-content! bg-company-overlay pr-2 shadow-sm ring ring-company-line", isRange && "-ml-2 pl-2", innerRadius) }), Array.from({ length: thumbCount }, (_, index) => /* @__PURE__ */ jsxs(SliderThumb, {
 							index: isRange ? index : void 0,
 							getAriaLabel,
-							className: cn("group h-full w-4 cursor-grab outline-none has-focus-visible:ring-2 has-focus-visible:ring-notploy-focus has-focus-visible:outline-hidden data-disabled:cursor-not-allowed data-dragging:cursor-grabbing", innerRadius),
+							className: cn("group h-full w-4 cursor-grab outline-none has-focus-visible:ring-2 has-focus-visible:ring-company-focus has-focus-visible:outline-hidden data-disabled:cursor-not-allowed data-dragging:cursor-grabbing", innerRadius),
 							children: [/* @__PURE__ */ jsx("span", {
 								"aria-hidden": true,
-								className: "absolute top-1/2 left-1/2 h-1/2 w-0.5 -translate-1/2 rounded-full bg-notploy-contrast/25"
+								className: "absolute top-1/2 left-1/2 h-1/2 w-0.5 -translate-1/2 rounded-full bg-company-contrast/25"
 							}), /* @__PURE__ */ jsx("span", {
 								"aria-hidden": true,
-								className: cn("absolute top-full left-1/2 mt-[11px] -translate-x-1/2 rounded bg-notploy-contrast px-1.5 font-medium whitespace-nowrap text-notploy-inverse tabular-nums group-data-disabled:bg-notploy-fill group-data-disabled:text-notploy-default", textSize),
+								className: cn("absolute top-full left-1/2 mt-[11px] -translate-x-1/2 rounded bg-company-contrast px-1.5 font-medium whitespace-nowrap text-company-inverse tabular-nums group-data-disabled:bg-company-fill group-data-disabled:text-company-default", textSize),
 								children: /* @__PURE__ */ jsx(SliderValue, { children: (formattedValues) => formattedValues[index] })
 							})]
 						}, index))]
@@ -76,7 +76,7 @@ function Slider({ label, size = KUMO_SLIDER_DEFAULT_VARIANTS.size, getAriaLabel,
 			}),
 			/* @__PURE__ */ jsxs("div", {
 				"aria-hidden": true,
-				className: cn("flex justify-between text-notploy-subtle tabular-nums", textSize),
+				className: cn("flex justify-between text-company-subtle tabular-nums", textSize),
 				children: [/* @__PURE__ */ jsx("span", { children: formatter.format(min) }), /* @__PURE__ */ jsx("span", { children: formatter.format(max) })]
 			})
 		]

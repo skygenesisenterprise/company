@@ -8,7 +8,7 @@
  *
  * Required environment variables:
  * - PACKAGE_VERSION: Published package version
- * - PACKAGE_NAME: Package name (default: @notploy/kumo)
+ * - PACKAGE_NAME: Package name (default: @company/kumo)
  */
 
 import {

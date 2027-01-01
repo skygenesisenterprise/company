@@ -1,6 +1,6 @@
 ---
-"@notploy/server": patch
-"@notploy/app": patch
+"@company/server": patch
+"@company/app": patch
 ---
 
 Harden logical service moves: refuse cross-organization targets, require

@@ -1,26 +1,26 @@
 /**
- * Notploy — scoped reset
+ * company — scoped reset
  *
  * Deliberately NOT a global reset: it never touches html, body, button,
- * input or other native elements outside Notploy-owned subtrees. Host
+ * input or other native elements outside company-owned subtrees. Host
  * applications keep their own preflight/styles intact.
  *
- * Scope is opt-in through `.notploy-root` / `[data-notploy-root]` for layout
+ * Scope is opt-in through `.company-root` / `[data-company-root]` for layout
  * surfaces, and automatic for rendered component roots/parts.
  */
 @layer base {
-  :where(.notploy-root, [data-notploy-root]),
-  :where(.notploy-root, [data-notploy-root]) *,
-  :where(.notploy-root, [data-notploy-root]) *::before,
-  :where(.notploy-root, [data-notploy-root]) *::after,
-  :where([data-notploy-component], [data-notploy-part]),
-  :where([data-notploy-component], [data-notploy-part]) *,
-  :where([data-notploy-component], [data-notploy-part]) *::before,
-  :where([data-notploy-component], [data-notploy-part]) *::after {
+  :where(.company-root, [data-company-root]),
+  :where(.company-root, [data-company-root]) *,
+  :where(.company-root, [data-company-root]) *::before,
+  :where(.company-root, [data-company-root]) *::after,
+  :where([data-company-component], [data-company-part]),
+  :where([data-company-component], [data-company-part]) *,
+  :where([data-company-component], [data-company-part]) *::before,
+  :where([data-company-component], [data-company-part]) *::after {
     box-sizing: border-box;
   }
 
-  :where(.notploy-root, [data-notploy-root]) {
+  :where(.company-root, [data-company-root]) {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-size-adjust: 100%;

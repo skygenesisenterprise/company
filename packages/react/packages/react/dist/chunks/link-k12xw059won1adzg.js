@@ -26,7 +26,7 @@ const ExternalIcon = (props) => /* @__PURE__ */ jsxs("svg", {
 	strokeLinecap: "round",
 	strokeLinejoin: "round",
 	"aria-hidden": "true",
-	className: "notploy-link-external-icon",
+	className: "company-link-external-icon",
 	...props,
 	children: [/* @__PURE__ */ jsx("path", { d: "M9 4H8.8C7.11984 4 6.27976 4 5.63803 4.32698C5.07354 4.6146 4.6146 5.07354 4.32698 5.63803C4 6.27976 4 7.11984 4 8.8V15.2C4 16.8802 4 17.7202 4.32698 18.362C4.6146 18.9265 5.07354 19.3854 5.63803 19.673C6.27976 20 7.11984 20 8.8 20H15.2C16.8802 20 17.7202 20 18.362 19.673C18.9265 19.3854 19.3854 18.9265 19.673 18.362C20 17.7202 20 16.8802 20 15.2V15" }), /* @__PURE__ */ jsx("path", { d: "M14 4H20M20 4V10M20 4L11 13" })]
 });
@@ -34,15 +34,15 @@ ExternalIcon.displayName = "Link.ExternalIcon";
 /** Link variant definitions mapping variant names to their Tailwind classes. */
 const KUMO_LINK_VARIANTS = { variant: {
 	inline: {
-		classes: "text-notploy-link underline underline-offset-[0.15em] decoration-[0.0625em] notploy-link-current transition-colors",
+		classes: "text-company-link underline underline-offset-[0.15em] decoration-[0.0625em] company-link-current transition-colors",
 		description: "Inline text link that flows with content"
 	},
 	current: {
-		classes: "text-current underline underline-offset-[0.15em] decoration-[0.0625em] notploy-link-current transition-colors",
+		classes: "text-current underline underline-offset-[0.15em] decoration-[0.0625em] company-link-current transition-colors",
 		description: "Link that inherits color from parent text"
 	},
 	plain: {
-		classes: "text-notploy-link hover:text-notploy-link/70 transition-colors",
+		classes: "text-company-link hover:text-company-link/70 transition-colors",
 		description: "Link without underline decoration"
 	}
 } };
@@ -67,8 +67,8 @@ function linkVariants({ variant = KUMO_LINK_DEFAULT_VARIANTS.variant } = {}) {
 *
 * @example External link with icon
 * ```tsx
-* <Link href="https://github.com/skygenesisenterprise/notploy" target="_blank" rel="noopener noreferrer">
-*   Visit Notploy <Link.ExternalIcon />
+* <Link href="https://github.com/skygenesisenterprise/company" target="_blank" rel="noopener noreferrer">
+*   Visit company <Link.ExternalIcon />
 * </Link>
 * ```
 *
@@ -97,8 +97,8 @@ const LinkBase = forwardRef(function Link({ className, variant = "inline", rende
 		if ("to" in props && props.to !== void 0) console.warn("[kumo] Link: The `to` prop is deprecated. Use `href` instead.\n\nIf your app uses a client-side router, configure a LinkProvider that\nmaps `href` to your router's navigation prop. See:\nhttps://kumo.cfops.it/utilities/link-provider\n\nMigration example:\n  Before: <Link to=\"/page\">…</Link>\n  After:  <Link href=\"/page\">…</Link>");
 	}, []);
 	const defaultProps = {
-		"data-notploy-component": "Link",
-		className: cn(linkVariants({ variant }), "group/link inline-flex items-center gap-[0.1875em] has-[>[data-notploy-component=Badge]]:rounded-full")
+		"data-company-component": "Link",
+		className: cn(linkVariants({ variant }), "group/link inline-flex items-center gap-[0.1875em] has-[>[data-company-component=Badge]]:rounded-full")
 	};
 	return useRender({
 		render: render ?? /* @__PURE__ */ jsx(LinkComponent, {}),

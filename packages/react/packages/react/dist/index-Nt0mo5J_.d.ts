@@ -36,7 +36,7 @@ interface KumoClipboardTextVariantsProps {
  * @example
  * ```tsx
  * <ClipboardText text="sk_live_abc123" />
- * <ClipboardText text="npm install @notploy/kumo" size="sm" />
+ * <ClipboardText text="npm install @company/kumo" size="sm" />
  * ```
  */
 interface ClipboardTextProps extends KumoClipboardTextVariantsProps {

@@ -68,17 +68,17 @@ const SwitchBase = forwardRef(({ className, checked, disabled, size = "base", va
 					slide: "left-5"
 				}
 			}[size];
-			const trackColors = isNeutral ? state.checked ? "bg-notploy-contrast dark:bg-notploy-fill ring-notploy-line" : "bg-notploy-fill dark:bg-notploy-base ring-notploy-hairline" : state.checked ? "bg-notploy-brand ring-notploy-brand" : "bg-notploy-fill dark:bg-notploy-base ring-notploy-line";
-			const thumbColors = isNeutral ? state.checked ? "bg-[var(--color-notploy-white,#fff)]" : "bg-notploy-recessed" : state.checked ? "bg-[var(--color-notploy-white,#fff)]" : "bg-notploy-recessed";
-			const trackClassName = cn("relative inline-flex cursor-pointer items-center border-none p-0 ring", "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand", "transition-colors duration-150 ease-out motion-reduce:transition-none", "disabled:cursor-not-allowed disabled:opacity-50", s.track, squircleRadius, trackColors, className, baseClassName);
-			const thumbClassName = cn("absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-notploy-shadow-edge),0_1px_2px_var(--color-notploy-shadow-drop)]", s.thumb, squircleRadius, thumbColors, "transition-all duration-150 ease-out motion-reduce:transition-none", state.checked ? s.slide : "left-0");
+			const trackColors = isNeutral ? state.checked ? "bg-company-contrast dark:bg-company-fill ring-company-line" : "bg-company-fill dark:bg-company-base ring-company-hairline" : state.checked ? "bg-company-brand ring-company-brand" : "bg-company-fill dark:bg-company-base ring-company-line";
+			const thumbColors = isNeutral ? state.checked ? "bg-[var(--color-company-white,#fff)]" : "bg-company-recessed" : state.checked ? "bg-[var(--color-company-white,#fff)]" : "bg-company-recessed";
+			const trackClassName = cn("relative inline-flex cursor-pointer items-center border-none p-0 ring", "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand", "transition-colors duration-150 ease-out motion-reduce:transition-none", "disabled:cursor-not-allowed disabled:opacity-50", s.track, squircleRadius, trackColors, className, baseClassName);
+			const thumbClassName = cn("absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-company-shadow-edge),0_1px_2px_var(--color-company-shadow-drop)]", s.thumb, squircleRadius, thumbColors, "transition-all duration-150 ease-out motion-reduce:transition-none", state.checked ? s.slide : "left-0");
 			const role = props.role ?? baseRole ?? "switch";
 			const checkedA11yProps = role === "switch" ? { "aria-checked": state.checked } : { "aria-pressed": state.checked };
 			return /* @__PURE__ */ jsx("button", {
 				...restRootProps,
 				...props,
 				ref: rootRef,
-				"data-notploy-component": "Switch",
+				"data-company-component": "Switch",
 				type: "button",
 				role,
 				...checkedA11yProps,
@@ -102,8 +102,8 @@ SwitchBase.displayName = "Switch";
 const SwitchItem = forwardRef(({ className, checked, disabled, size = "base", variant = "default", label, onCheckedChange, transitioning }, ref) => {
 	const { controlFirst } = useContext(SwitchGroupContext);
 	return /* @__PURE__ */ jsxs("label", {
-		"data-notploy-component": "Switch",
-		"data-notploy-part": "item-label",
+		"data-company-component": "Switch",
+		"data-company-part": "item-label",
 		className: cn("relative m-0 inline-flex items-center gap-2", !controlFirst && "flex-row-reverse justify-end", disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer", className),
 		children: [/* @__PURE__ */ jsx(SwitchRoot, {
 			ref,
@@ -132,17 +132,17 @@ const SwitchItem = forwardRef(({ className, checked, disabled, size = "base", va
 						slide: "left-5"
 					}
 				}[size];
-				const trackColors = isNeutral ? state.checked ? "bg-neutral-500 dark:bg-notploy-base ring-neutral-600 dark:ring-neutral-700" : "bg-neutral-150 dark:bg-notploy-base ring-notploy-hairline" : state.checked ? "bg-blue-500 dark:bg-blue-600 ring-blue-600 dark:ring-blue-500" : "bg-neutral-200 dark:bg-neutral-700 ring-neutral-300 dark:ring-neutral-600";
-				const thumbColors = isNeutral ? state.checked ? "bg-notploy-base dark:bg-neutral-400" : "bg-notploy-base dark:bg-neutral-850" : state.checked ? "bg-notploy-base dark:bg-blue-300" : "bg-notploy-base dark:bg-neutral-850";
-				const trackClassName = cn("relative inline-flex cursor-pointer items-center border-none p-0 ring", "focus:ring-notploy-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand", "transition-colors duration-150 ease-out motion-reduce:transition-none", "disabled:cursor-not-allowed disabled:opacity-50", s.track, squircleRadius, trackColors, baseClassName);
-				const thumbClassName = cn("absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-notploy-shadow-edge),0_1px_2px_var(--color-notploy-shadow-drop)]", s.thumb, squircleRadius, thumbColors, "transition-all duration-150 ease-out motion-reduce:transition-none", state.checked ? s.slide : "left-0");
+				const trackColors = isNeutral ? state.checked ? "bg-neutral-500 dark:bg-company-base ring-neutral-600 dark:ring-neutral-700" : "bg-neutral-150 dark:bg-company-base ring-company-hairline" : state.checked ? "bg-blue-500 dark:bg-blue-600 ring-blue-600 dark:ring-blue-500" : "bg-neutral-200 dark:bg-neutral-700 ring-neutral-300 dark:ring-neutral-600";
+				const thumbColors = isNeutral ? state.checked ? "bg-company-base dark:bg-neutral-400" : "bg-company-base dark:bg-neutral-850" : state.checked ? "bg-company-base dark:bg-blue-300" : "bg-company-base dark:bg-neutral-850";
+				const trackClassName = cn("relative inline-flex cursor-pointer items-center border-none p-0 ring", "focus:ring-company-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand", "transition-colors duration-150 ease-out motion-reduce:transition-none", "disabled:cursor-not-allowed disabled:opacity-50", s.track, squircleRadius, trackColors, baseClassName);
+				const thumbClassName = cn("absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-company-shadow-edge),0_1px_2px_var(--color-company-shadow-drop)]", s.thumb, squircleRadius, thumbColors, "transition-all duration-150 ease-out motion-reduce:transition-none", state.checked ? s.slide : "left-0");
 				const role = baseRole ?? "switch";
 				const checkedA11yProps = role === "switch" ? { "aria-checked": state.checked } : { "aria-pressed": state.checked };
 				return /* @__PURE__ */ jsx("button", {
 					...restRootProps,
 					ref: rootRef,
-					"data-notploy-component": "Switch",
-					"data-notploy-part": "item",
+					"data-company-component": "Switch",
+					"data-company-part": "item",
 					type: "button",
 					role,
 					...checkedA11yProps,
@@ -152,7 +152,7 @@ const SwitchItem = forwardRef(({ className, checked, disabled, size = "base", va
 				});
 			}
 		}), /* @__PURE__ */ jsx("span", {
-			className: "text-base font-medium text-notploy-default",
+			className: "text-base font-medium text-company-default",
 			children: label
 		})]
 	});
@@ -160,7 +160,7 @@ const SwitchItem = forwardRef(({ className, checked, disabled, size = "base", va
 SwitchItem.displayName = "Switch.Item";
 function SwitchLegend({ children, className }) {
 	return /* @__PURE__ */ jsx(FieldsetLegend, {
-		className: cn("text-base font-medium text-notploy-default", className),
+		className: cn("text-base font-medium text-company-default", className),
 		children
 	});
 }
@@ -173,7 +173,7 @@ function SwitchGroup({ legend, children, error, description, disabled, controlFi
 			disabled,
 			children: [
 				legend && /* @__PURE__ */ jsx(FieldsetLegend, {
-					className: "text-base font-medium text-notploy-default",
+					className: "text-base font-medium text-company-default",
 					children: legend
 				}),
 				/* @__PURE__ */ jsx("div", {
@@ -181,11 +181,11 @@ function SwitchGroup({ legend, children, error, description, disabled, controlFi
 					children
 				}),
 				error && /* @__PURE__ */ jsx("p", {
-					className: "text-sm text-notploy-danger",
+					className: "text-sm text-company-danger",
 					children: error
 				}),
 				description && /* @__PURE__ */ jsx("p", {
-					className: "text-sm leading-snug text-pretty text-notploy-subtle",
+					className: "text-sm leading-snug text-pretty text-company-subtle",
 					children: description
 				})
 			]

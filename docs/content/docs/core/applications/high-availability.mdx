@@ -40,10 +40,10 @@ Swarm balances per connection, not per request. Traefik keeps connections to the
 
 ## Requirements
 
-Notploy checks every requirement before it lets you enable high availability. All of them must pass.
+company checks every requirement before it lets you enable high availability. All of them must pass.
 
 1. **No volumes or file mounts.** Mounts live on the disk of a single node, so a replica on another node would start with empty data. Store files in a database or object storage (S3) instead.
-2. **The image can be pulled by every node.** Applications deployed from a Docker image already meet this. Applications built by Notploy (Git, Dockerfile, Nixpacks, etc.) need a **Registry** selected in the **Swarm** card (Settings → Deploy), so the image is pushed and the other nodes can pull it. See [Cluster](/docs/core/cluster) to configure one.
+2. **The image can be pulled by every node.** Applications deployed from a Docker image already meet this. Applications built by company (Git, Dockerfile, Nixpacks, etc.) need a **Registry** selected in the **Swarm** card (Settings → Deploy), so the image is pushed and the other nodes can pull it. See [Cluster](/docs/core/cluster) to configure one.
 3. **At least 2 nodes available.** Nodes must be `Ready` and `Active`. With **Workers only** enabled, you need at least 2 worker nodes.
 4. **A health check.** Without a health check, Swarm sends traffic to a new container as soon as it starts, before the application is ready, and it can't detect a broken deploy to roll it back.
 5. **Replicated mode.** If the **Mode** Swarm setting is set to global, switch it back to replicated.
@@ -61,7 +61,7 @@ Open the application's **Settings** tab, go to the **Deploy** section and, in th
 | **Start period** | `10` |
 | **Retries** | `3` |
 
-The command runs inside the container, so the tool it uses (`curl`, `wget`, etc.) must exist in the image. Times are entered in seconds; Notploy converts them to the nanoseconds Docker expects.
+The command runs inside the container, so the tool it uses (`curl`, `wget`, etc.) must exist in the image. Times are entered in seconds; company converts them to the nanoseconds Docker expects.
 
 ## Enable high availability
 
@@ -71,7 +71,7 @@ The command runs inside the container, so the tool it uses (`curl`, `wget`, etc.
 4. Click **Enable**.
 5. Click **Deploy** to apply the changes.
 
-When you enable it, Notploy sets these Swarm settings for the application:
+When you enable it, company sets these Swarm settings for the application:
 
 - **Replicas**: at least 2.
 - **Placement**: a spread preference on `node.id`, so replicas go to different nodes. With **Workers only**, also the constraint `node.role==worker`.

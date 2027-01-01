@@ -1,45 +1,45 @@
 ---
 title: Application
-description: A guide to using the Notploy CLI to manage applications
+description: A guide to using the company CLI to manage applications
 ---
 
 The `application` group is used to create, deploy, and manage applications.
 
 ## Requirements
 
-You need to be [authenticated](/docs/cli/authentication) with the Notploy CLI.
+You need to be [authenticated](/docs/cli/authentication) with the company CLI.
 
 ## Commands
 
 | Command | Description |
 | --- | --- |
-| `notploy application create --name <name> --environmentId <id>` | Create a new application in an environment. |
-| `notploy application one --applicationId <id>` | Get the details of an application. |
-| `notploy application search` | Search applications (for example with `--name` or `--q`). |
-| `notploy application deploy --applicationId <id>` | Deploy an application. |
-| `notploy application redeploy --applicationId <id>` | Rebuild and deploy an application again. |
-| `notploy application start --applicationId <id>` | Start an application. |
-| `notploy application stop --applicationId <id>` | Stop a running application. |
-| `notploy application kill-build --applicationId <id>` | Stop a build that is in progress. |
-| `notploy application cancel-deployment --applicationId <id>` | Cancel a queued or running deployment. |
-| `notploy application read-logs --applicationId <id>` | Read the application logs (optionally with `--tail`, `--since` and `--search`). |
-| `notploy application update --applicationId <id>` | Update the settings of an application. |
-| `notploy application move --applicationId <id> --targetEnvironmentId <id>` | Move an application to another environment. |
-| `notploy application delete --applicationId <id>` | Delete an application. |
+| `company application create --name <name> --environmentId <id>` | Create a new application in an environment. |
+| `company application one --applicationId <id>` | Get the details of an application. |
+| `company application search` | Search applications (for example with `--name` or `--q`). |
+| `company application deploy --applicationId <id>` | Deploy an application. |
+| `company application redeploy --applicationId <id>` | Rebuild and deploy an application again. |
+| `company application start --applicationId <id>` | Start an application. |
+| `company application stop --applicationId <id>` | Stop a running application. |
+| `company application kill-build --applicationId <id>` | Stop a build that is in progress. |
+| `company application cancel-deployment --applicationId <id>` | Cancel a queued or running deployment. |
+| `company application read-logs --applicationId <id>` | Read the application logs (optionally with `--tail`, `--since` and `--search`). |
+| `company application update --applicationId <id>` | Update the settings of an application. |
+| `company application move --applicationId <id> --targetEnvironmentId <id>` | Move an application to another environment. |
+| `company application delete --applicationId <id>` | Delete an application. |
 
-The group also includes commands to configure the source provider (`save-github-provider`, `save-gitlab-provider`, `save-bitbucket-provider`, `save-gitea-provider`, `save-git-provider`, `save-docker-provider`), the build type (`save-build-type`) and the environment variables (`save-environment`). Run `notploy application --help` to see all of them.
+The group also includes commands to configure the source provider (`save-github-provider`, `save-gitlab-provider`, `save-bitbucket-provider`, `save-gitea-provider`, `save-git-provider`, `save-docker-provider`), the build type (`save-build-type`) and the environment variables (`save-environment`). Run `company application --help` to see all of them.
 
 ## Examples
 
 ```bash
 # Create an application
-notploy application create --name "my-app" --environmentId env123
+company application create --name "my-app" --environmentId env123
 
 # Deploy it
-notploy application deploy --applicationId app123
+company application deploy --applicationId app123
 
 # Get its details as JSON
-notploy application one --applicationId app123 --json
+company application one --applicationId app123 --json
 ```
 
 ### Environment variables
@@ -47,7 +47,7 @@ notploy application one --applicationId app123 --json
 Use `save-environment` to replace the environment variables, build arguments and build secrets of an application. All of them are required, pass an empty string for the ones you don't use:
 
 ```bash
-notploy application save-environment \
+company application save-environment \
   --applicationId app123 \
   --env "$(cat .env)" \
   --buildArgs "" \

@@ -7,7 +7,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 /** SkeletonLine variant definitions mapping variant names to their root classes and descriptions. */
 const KUMO_SKELETON_LINE_VARIANTS = { variant: {
 	default: {
-		classes: "notploy-skeleton-line",
+		classes: "company-skeleton-line",
 		description: "Flat grey bar with a sliding shimmer"
 	},
 	sketch: {
@@ -17,7 +17,7 @@ const KUMO_SKELETON_LINE_VARIANTS = { variant: {
 } };
 const KUMO_SKELETON_LINE_DEFAULT_VARIANTS = { variant: "default" };
 /** Edge strokes drawn under the sketch variant's outline. */
-const SKETCH_STROKE = "absolute bg-notploy-fill";
+const SKETCH_STROKE = "absolute bg-company-fill";
 const getRandomWidth = (min, max) => Math.floor(Math.random() * (max - min + 1) + min);
 const getRandomFloat = (min, max) => (Math.random() * (max - min) + min).toFixed(2);
 const SkeletonLine = ({ variant = KUMO_SKELETON_LINE_DEFAULT_VARIANTS.variant, minWidth = 30, maxWidth = 100, minDuration = 1.3, maxDuration = 1.7, minDelay = 0, maxDelay = .5, blockHeight, className }) => {
@@ -47,14 +47,14 @@ const SkeletonLine = ({ variant = KUMO_SKELETON_LINE_DEFAULT_VARIANTS.variant, m
 		"data-variant": "sketch",
 		children: [
 			/* @__PURE__ */ jsx("div", {
-				className: "absolute inset-0 overflow-hidden rounded-lg bg-notploy-recessed",
-				children: /* @__PURE__ */ jsx("div", { className: "absolute inset-0 animate-[shimmer_var(--shimmer-duration,1.5s)_var(--shimmer-delay,0s)_infinite_ease-in-out] bg-linear-to-r from-transparent via-notploy-contrast/8 to-transparent motion-reduce:animate-none" })
+				className: "absolute inset-0 overflow-hidden rounded-lg bg-company-recessed",
+				children: /* @__PURE__ */ jsx("div", { className: "absolute inset-0 animate-[shimmer_var(--shimmer-duration,1.5s)_var(--shimmer-delay,0s)_infinite_ease-in-out] bg-linear-to-r from-transparent via-company-contrast/8 to-transparent motion-reduce:animate-none" })
 			}),
 			/* @__PURE__ */ jsx("div", { className: cn(SKETCH_STROKE, "-inset-x-1 top-0 h-px") }),
 			/* @__PURE__ */ jsx("div", { className: cn(SKETCH_STROKE, "-inset-x-1 bottom-0 h-px") }),
 			/* @__PURE__ */ jsx("div", { className: cn(SKETCH_STROKE, "-inset-y-1 left-0 w-px") }),
 			/* @__PURE__ */ jsx("div", { className: cn(SKETCH_STROKE, "-inset-y-1 right-0 w-px") }),
-			/* @__PURE__ */ jsx("div", { className: "absolute inset-0 rounded-lg border border-notploy-interact" })
+			/* @__PURE__ */ jsx("div", { className: "absolute inset-0 rounded-lg border border-company-interact" })
 		]
 	}) : /* @__PURE__ */ jsx("div", {
 		className: cn(rootClasses, className),

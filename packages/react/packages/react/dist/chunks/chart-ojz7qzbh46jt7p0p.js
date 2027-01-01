@@ -374,7 +374,7 @@ const TooltipContent = memo(function TooltipContent({ state, formatValue, format
 		formatValue,
 		formatTimestamp
 	}) : /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx("div", {
-		className: "mb-1 text-xs font-semibold text-notploy-default",
+		className: "mb-1 text-xs font-semibold text-company-default",
 		children: formatTimestamp(state.ts)
 	}), /* @__PURE__ */ jsx(SeriesTooltipRows, {
 		rows: state.rows,
@@ -392,13 +392,13 @@ const TooltipContent = memo(function TooltipContent({ state, formatValue, format
 function MarkerTooltipContent({ state, formatValue, formatTimestamp }) {
 	return /* @__PURE__ */ jsxs(Fragment$1, { children: [
 		state.markers.length === 1 && /* @__PURE__ */ jsx("div", {
-			className: "mb-1 text-xs font-semibold text-notploy-default",
+			className: "mb-1 text-xs font-semibold text-company-default",
 			children: formatTimestamp(state.markers[0].timestamp)
 		}),
 		/* @__PURE__ */ jsx("div", {
 			className: "space-y-1",
 			children: state.markers.map((marker, index) => /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
-				className: "flex items-center gap-2 text-xs text-notploy-default",
+				className: "flex items-center gap-2 text-xs text-company-default",
 				children: [
 					/* @__PURE__ */ jsx("span", {
 						className: "h-3 w-3 shrink-0 rounded-full",
@@ -409,17 +409,17 @@ function MarkerTooltipContent({ state, formatValue, formatTimestamp }) {
 						children: marker.label ?? "Reference marker"
 					}),
 					state.markers.length > 1 && /* @__PURE__ */ jsx("span", {
-						className: "text-notploy-subtle",
+						className: "text-company-subtle",
 						children: formatTimestamp(marker.timestamp)
 					})
 				]
 			}), marker.description && /* @__PURE__ */ jsx("div", {
-				className: "mt-0.5 ml-5 text-xs text-notploy-default",
+				className: "mt-0.5 ml-5 text-xs text-company-default",
 				children: marker.description
 			})] }, `${marker.timestamp}-${marker.label}-${index}`))
 		}),
 		state.rows.length > 0 && /* @__PURE__ */ jsx("div", {
-			className: "mt-2 border-t border-notploy-line pt-2",
+			className: "mt-2 border-t border-company-line pt-2",
 			children: /* @__PURE__ */ jsx(SeriesTooltipRows, {
 				rows: state.rows,
 				hiddenCount: state.hiddenCount,
@@ -437,16 +437,16 @@ function SeriesTooltipRows({ rows, hiddenCount, formatValue }) {
 				className: "h-3 w-3 shrink-0 rounded-full",
 				style: { backgroundColor: row.color }
 			}), /* @__PURE__ */ jsx("span", {
-				className: "truncate text-xs font-medium text-notploy-default",
+				className: "truncate text-xs font-medium text-company-default",
 				title: row.name,
 				children: row.name
 			})]
 		}), /* @__PURE__ */ jsx("span", {
-			className: "shrink-0 text-xs font-semibold text-notploy-default",
+			className: "shrink-0 text-xs font-semibold text-company-default",
 			children: formatValue ? formatValue(row.value) : formatDefaultValue(row.value)
 		})]
 	}, row.name)), hiddenCount > 0 && /* @__PURE__ */ jsxs("div", {
-		className: "mt-1 text-xs text-notploy-subtle",
+		className: "mt-1 text-xs text-company-subtle",
 		children: [
 			"+",
 			hiddenCount,
@@ -909,7 +909,7 @@ const TimeseriesChart = forwardRef(function TimeseriesChart({ echarts, type = "l
 			collisionPadding: 8,
 			children: /* @__PURE__ */ jsx(TooltipPopup, {
 				"data-mode": isDarkMode ? "dark" : "light",
-				className: "max-w-xs min-w-[150px] rounded-lg bg-notploy-base p-2 shadow-md outline-1 outline-notploy-line",
+				className: "max-w-xs min-w-[150px] rounded-lg bg-company-base p-2 shadow-md outline-1 outline-company-line",
 				children: /* @__PURE__ */ jsx(TooltipContent, {
 					state: tooltipState,
 					formatValue: tooltipValueFormat ?? yAxisTickLabelFormat,
@@ -995,7 +995,7 @@ function chartLoaderWave(theta) {
 	return .45 * Math.sin(3 * theta) + .3 * Math.sin(5 * theta + .9) + .25 * Math.sin(7 * theta + 2.1);
 }
 function ChartSkeletonLoader({ height, isDarkMode, type = "line" }) {
-	const id = `notploy-chart-loader-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+	const id = `company-chart-loader-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 	const fillId = `${id}-fill`;
 	const shineId = `${id}-shine`;
 	const clipId = `${id}-clip`;
@@ -1115,7 +1115,7 @@ function ChartSkeletonLoader({ height, isDarkMode, type = "line" }) {
 				/* @__PURE__ */ jsx("g", {
 					clipPath: `url(#${clipId})`,
 					children: /* @__PURE__ */ jsx("rect", {
-						className: "notploy-chart-shimmer",
+						className: "company-chart-shimmer",
 						x: "0",
 						y: "0",
 						width: CHART_LOADER_WIDTH,
@@ -1179,7 +1179,7 @@ function LargeItem({ color, value, name, unit, inactive, loading, onPointerEnter
 		className: cn("inline-flex min-w-42 flex-col gap-2 py-2", className),
 		children: [/* @__PURE__ */ jsxs("div", {
 			className: "flex items-center gap-2",
-			children: [/* @__PURE__ */ jsx("span", { className: "inline-block size-2 rounded-full bg-notploy-fill" }), /* @__PURE__ */ jsx(SkeletonLine, { className: "h-3 w-[8ch]" })]
+			children: [/* @__PURE__ */ jsx("span", { className: "inline-block size-2 rounded-full bg-company-fill" }), /* @__PURE__ */ jsx(SkeletonLine, { className: "h-3 w-[8ch]" })]
 		}), /* @__PURE__ */ jsx(SkeletonLine, { className: "h-5 w-[5ch]" })]
 	});
 	return /* @__PURE__ */ jsxs("div", {
@@ -1205,7 +1205,7 @@ function LargeItem({ color, value, name, unit, inactive, loading, onPointerEnter
 				className: cn("text-lg leading-none font-medium", { "opacity-50": inactive }),
 				children: value
 			}), unit && /* @__PURE__ */ jsx("span", {
-				className: cn("text-xs leading-none text-notploy-subtle", { "opacity-50": inactive }),
+				className: cn("text-xs leading-none text-company-subtle", { "opacity-50": inactive }),
 				children: unit
 			})]
 		})]
@@ -1220,7 +1220,7 @@ function SmallItem({ color, value, name, inactive, loading, onPointerEnter, onPo
 		"aria-hidden": "true",
 		className: cn("inline-flex h-4 items-center gap-2", className),
 		children: [
-			/* @__PURE__ */ jsx("span", { className: "inline-block size-2 rounded-full bg-notploy-fill" }),
+			/* @__PURE__ */ jsx("span", { className: "inline-block size-2 rounded-full bg-company-fill" }),
 			/* @__PURE__ */ jsx(SkeletonLine, { className: "h-3 w-[5ch]" }),
 			/* @__PURE__ */ jsx(SkeletonLine, { className: "h-3 w-[3ch]" })
 		]
@@ -3246,7 +3246,7 @@ function getMapName(geoJson, mapName) {
 	if (mapName) return sanitizeMapName(mapName);
 	const existing = geoJsonMapNames.get(geoJson);
 	if (existing) return existing;
-	const generated = `notploy-map-${hashString(JSON.stringify(geoJson))}`;
+	const generated = `company-map-${hashString(JSON.stringify(geoJson))}`;
 	geoJsonMapNames.set(geoJson, generated);
 	return generated;
 }
@@ -3372,21 +3372,21 @@ function BubbleMapRoot({ echarts: ec, geoJson, mapName: mapNameProp, data, lng, 
 			tooltip: showTooltip ? {
 				trigger: "item",
 				triggerOn: "mousemove",
-				backgroundColor: "var(--color-notploy-base)",
-				borderColor: "var(--color-notploy-line)",
+				backgroundColor: "var(--color-company-base)",
+				borderColor: "var(--color-company-line)",
 				borderWidth: 1,
 				padding: 8,
 				textStyle: {
-					color: "var(--text-color-notploy-default)",
+					color: "var(--text-color-company-default)",
 					fontSize: 13
 				},
-				extraCssText: "border-radius: var(--radius-notploy-lg, 8px);",
+				extraCssText: "border-radius: var(--radius-company-lg, 8px);",
 				dangerousHtmlFormatter: (params) => {
 					const p = params;
 					const row = p.data?.datum;
 					if (tooltipFormatter && row !== void 0) return tooltipFormatter(row);
 					const v = p.value?.[2];
-					return `<div style="display:flex;flex-direction:column;gap:2px;">${p.name ? `<strong>${escapeHtml(p.name)}</strong>` : ""}${v !== void 0 ? `<span style="color:var(--text-color-notploy-subtle)">${escapeHtml(valueFormat(v))}</span>` : ""}</div>`;
+					return `<div style="display:flex;flex-direction:column;gap:2px;">${p.name ? `<strong>${escapeHtml(p.name)}</strong>` : ""}${v !== void 0 ? `<span style="color:var(--text-color-company-subtle)">${escapeHtml(valueFormat(v))}</span>` : ""}</div>`;
 				}
 			} : void 0,
 			series: [{
@@ -3560,22 +3560,22 @@ function ChoroplethMapRoot({ echarts: ec, geoJson, mapName: mapNameProp, data, n
 			tooltip: showTooltip ? {
 				trigger: "item",
 				triggerOn: "mousemove",
-				backgroundColor: "var(--color-notploy-base)",
-				borderColor: "var(--color-notploy-line)",
+				backgroundColor: "var(--color-company-base)",
+				borderColor: "var(--color-company-line)",
 				borderWidth: 1,
 				padding: 8,
 				textStyle: {
-					color: "var(--text-color-notploy-default)",
+					color: "var(--text-color-company-default)",
 					fontSize: 13
 				},
-				extraCssText: "border-radius: var(--radius-notploy-lg, 8px);",
+				extraCssText: "border-radius: var(--radius-company-lg, 8px);",
 				dangerousHtmlFormatter: (params) => {
 					const p = params;
 					const row = p.data?.datum;
 					if (row === void 0) return "";
 					if (tooltipFormatter) return tooltipFormatter(row);
 					const v = typeof p.value === "number" && !Number.isNaN(p.value) ? p.value : void 0;
-					return `<div style="display:flex;flex-direction:column;gap:2px;">${p.name ? `<strong>${escapeHtml(p.name)}</strong>` : ""}${v !== void 0 ? `<span style="color:var(--text-color-notploy-subtle)">${escapeHtml(valueFormat(v))}</span>` : ""}</div>`;
+					return `<div style="display:flex;flex-direction:column;gap:2px;">${p.name ? `<strong>${escapeHtml(p.name)}</strong>` : ""}${v !== void 0 ? `<span style="color:var(--text-color-company-subtle)">${escapeHtml(valueFormat(v))}</span>` : ""}</div>`;
 				}
 			} : void 0,
 			series: [{
@@ -3728,7 +3728,7 @@ function createLandHatchPath(projection, spacing) {
 * GlobeMap — an SVG orthographic globe with hatched land and geographic
 * markers. Rendering is SVG-only and does not use WebGL.
 */
-const GlobeMap = forwardRef(function GlobeMap({ landColor, landHatchSpacing = 10, oceanColor = "var(--color-notploy-base)", markers = [], markerColor, markerRadius = 7, onMarkerClick, defaultRotation = [
+const GlobeMap = forwardRef(function GlobeMap({ landColor, landHatchSpacing = 10, oceanColor = "var(--color-company-base)", markers = [], markerColor, markerRadius = 7, onMarkerClick, defaultRotation = [
 	-10,
 	-20,
 	0
@@ -3940,13 +3940,13 @@ const GlobeMap = forwardRef(function GlobeMap({ landColor, landHatchSpacing = 10
 					/* @__PURE__ */ jsx("path", {
 						d: spherePath,
 						fill: oceanColor,
-						className: "stroke-notploy-line",
+						className: "stroke-company-line",
 						strokeWidth: 1.5
 					}),
 					showGraticule ? /* @__PURE__ */ jsx("path", {
 						d: graticulePath,
 						fill: "none",
-						className: "stroke-notploy-line",
+						className: "stroke-company-line",
 						strokeWidth: .75
 					}) : null,
 					/* @__PURE__ */ jsx("path", {
@@ -3964,7 +3964,7 @@ const GlobeMap = forwardRef(function GlobeMap({ landColor, landHatchSpacing = 10
 						"data-globe-outline": "",
 						d: spherePath,
 						fill: "none",
-						className: "pointer-events-none stroke-notploy-line",
+						className: "pointer-events-none stroke-company-line",
 						strokeWidth: 2
 					}),
 					markers.map((marker, index) => {
@@ -3984,7 +3984,7 @@ const GlobeMap = forwardRef(function GlobeMap({ landColor, landHatchSpacing = 10
 							r: Math.max(0, finiteNumber(marker.radius ?? safeMarkerRadius, safeMarkerRadius)),
 							fill: marker.color ?? resolvedMarkerColor,
 							opacity: edgeOpacity,
-							className: "stroke-notploy-base transition-opacity outline-none",
+							className: "stroke-company-base transition-opacity outline-none",
 							strokeWidth: 2,
 							"data-globe-marker": "",
 							"data-globe-marker-interactive": isInteractive,
@@ -4032,13 +4032,13 @@ const GlobeMap = forwardRef(function GlobeMap({ landColor, landHatchSpacing = 10
 			}) : null,
 			tooltip ? /* @__PURE__ */ jsxs("div", {
 				role: "tooltip",
-				className: "pointer-events-none absolute z-10 flex -translate-x-1/2 -translate-y-full flex-col gap-0.5 rounded-lg border border-notploy-line bg-notploy-base px-2 py-1.5 text-xs text-notploy-default shadow-lg",
+				className: "pointer-events-none absolute z-10 flex -translate-x-1/2 -translate-y-full flex-col gap-0.5 rounded-lg border border-company-line bg-company-base px-2 py-1.5 text-xs text-company-default shadow-lg",
 				style: {
 					left: tooltip.x,
 					top: tooltip.y - 8
 				},
 				children: [/* @__PURE__ */ jsx("strong", { children: tooltip.name }), /* @__PURE__ */ jsx("span", {
-					className: "text-notploy-subtle",
+					className: "text-company-subtle",
 					children: tooltip.detail
 				})]
 			}) : null

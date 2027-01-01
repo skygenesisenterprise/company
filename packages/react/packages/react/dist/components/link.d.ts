@@ -6,15 +6,15 @@ import { useRender } from "@base-ui/react/use-render";
 export declare const KUMO_LINK_VARIANTS: {
   readonly variant: {
     readonly inline: {
-      readonly classes: "text-notploy-link underline underline-offset-[0.15em] decoration-[0.0625em] notploy-link-current transition-colors";
+      readonly classes: "text-company-link underline underline-offset-[0.15em] decoration-[0.0625em] company-link-current transition-colors";
       readonly description: "Inline text link that flows with content";
     };
     readonly current: {
-      readonly classes: "text-current underline underline-offset-[0.15em] decoration-[0.0625em] notploy-link-current transition-colors";
+      readonly classes: "text-current underline underline-offset-[0.15em] decoration-[0.0625em] company-link-current transition-colors";
       readonly description: "Link that inherits color from parent text";
     };
     readonly plain: {
-      readonly classes: "text-notploy-link hover:text-notploy-link/70 transition-colors";
+      readonly classes: "text-company-link hover:text-company-link/70 transition-colors";
       readonly description: "Link without underline decoration";
     };
   };
@@ -47,8 +47,8 @@ export declare function linkVariants({ variant }?: KumoLinkVariantsProps): strin
  *
  * @example External link
  * ```tsx
- * <Link href="https://github.com/skygenesisenterprise/notploy" target="_blank" rel="noopener noreferrer">
- *   Visit Notploy <Link.ExternalIcon />
+ * <Link href="https://github.com/skygenesisenterprise/company" target="_blank" rel="noopener noreferrer">
+ *   Visit company <Link.ExternalIcon />
  * </Link>
  * ```
  *

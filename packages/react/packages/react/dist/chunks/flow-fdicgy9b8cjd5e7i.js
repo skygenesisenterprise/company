@@ -9627,7 +9627,7 @@ const Connectors = forwardRef(function Connectors({ connectors, children, ...pat
 		height: "100%",
 		overflow: "visible",
 		"aria-hidden": "true",
-		className: "overflow-visible text-notploy-placeholder",
+		className: "overflow-visible text-company-placeholder",
 		ref: svgRef,
 		children: [
 			/* @__PURE__ */ jsx("defs", { children: /* @__PURE__ */ jsx("marker", {
@@ -10218,9 +10218,9 @@ function FlowDiagram({ orientation = "horizontal", canvas = true, align = "start
 					})]
 				}),
 				canScrollY && /* @__PURE__ */ jsx("div", {
-					className: "absolute top-1 right-1 bottom-1 w-1.5 rounded-full bg-notploy-hairline/50 opacity-0 group-hover:opacity-100",
+					className: "absolute top-1 right-1 bottom-1 w-1.5 rounded-full bg-company-hairline/50 opacity-0 group-hover:opacity-100",
 					children: /* @__PURE__ */ jsx(motion.div, {
-						className: "absolute w-full rounded-full bg-notploy-fill",
+						className: "absolute w-full rounded-full bg-company-fill",
 						style: {
 							height: `${scrollThumbHeight}%`,
 							top: scrollTop
@@ -10228,9 +10228,9 @@ function FlowDiagram({ orientation = "horizontal", canvas = true, align = "start
 					})
 				}),
 				canScrollX && /* @__PURE__ */ jsx("div", {
-					className: "absolute right-1 bottom-1 left-1 h-1.5 rounded-full bg-notploy-hairline/50 opacity-0 group-hover:opacity-100",
+					className: "absolute right-1 bottom-1 left-1 h-1.5 rounded-full bg-company-hairline/50 opacity-0 group-hover:opacity-100",
 					children: /* @__PURE__ */ jsx(motion.div, {
-						className: "absolute h-full rounded-full bg-notploy-fill",
+						className: "absolute h-full rounded-full bg-company-fill",
 						style: {
 							width: `${scrollThumbWidth}%`,
 							left: scrollLeft
@@ -10434,7 +10434,7 @@ const FlowNode = forwardRef(function FlowNode({ id: idProp, render, children, di
 		});
 	} else element = /* @__PURE__ */ jsx("li", {
 		ref: mergedRef,
-		className: "absolute cursor-default rounded-md bg-notploy-base px-3 py-2 shadow ring ring-notploy-line",
+		className: "absolute cursor-default rounded-md bg-company-base px-3 py-2 shadow ring ring-company-line",
 		style: positionStyle,
 		"data-node-index": index,
 		"data-node-id": id,

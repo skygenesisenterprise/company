@@ -1,4 +1,4 @@
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import clsx from "clsx";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
@@ -106,7 +106,7 @@ function ProductHero({ product }: { product: ProductDefinition }) {
 								<ProductIcon name={product.icon} className="size-4" />
 							</span>
 							<div>
-								<p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">Notploy workflow</p>
+								<p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">company workflow</p>
 								<p className="text-sm font-medium text-foreground">{product.name}</p>
 							</div>
 						</div>
@@ -184,7 +184,7 @@ function ProductWorkflow({ product }: { product: ProductDefinition }) {
 					label="How it works"
 					accent="#60a5fa"
 					title={<span id="workflow-title">From configuration to running service.</span>}
-					description={`A clear workflow for ${product.name.toLowerCase()} in Notploy.`}
+					description={`A clear workflow for ${product.name.toLowerCase()} in company.`}
 				/>
 				<ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					{product.workflow.map((step, index) => (
@@ -238,7 +238,7 @@ function ProductUseCases({ product }: { product: ProductDefinition }) {
 					label="Use cases"
 					accent="#34d399"
 					title={<span id="use-cases-title">Use it in real deployments.</span>}
-					description={`Common ways teams use ${product.name} with Notploy.`}
+					description={`Common ways teams use ${product.name} with company.`}
 				/>
 				<ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
 					{product.useCases.map((useCase) => (
@@ -282,7 +282,7 @@ function ProductAvailability({ product }: { product: ProductDefinition }) {
 					{(["selfHosted", "cloud"] as const).map((key) => (
 						<div key={key} className="bg-background p-5 sm:p-6">
 							<p className="text-sm font-semibold text-foreground">
-								{key === "selfHosted" ? "Self-Hosted" : "Notploy Cloud"}
+								{key === "selfHosted" ? "Self-Hosted" : "company Cloud"}
 							</p>
 							<p className="mt-2 text-sm text-muted-foreground">{product.availability[key]}</p>
 						</div>
@@ -358,7 +358,7 @@ function ProductFAQSection({ product }: { product: ProductDefinition }) {
 					label="FAQ"
 					accent="#818cf8"
 					title={<span id="product-faq-title">{product.name} questions, answered plainly.</span>}
-					description="Practical details about how this capability works in Notploy."
+					description="Practical details about how this capability works in company."
 				/>
 				<Accordion type="single" collapsible className="w-full border-t border-border">
 					{product.faq.map((item, index) => (

@@ -163,7 +163,7 @@ function PaginationInfo({ children, className }: PaginationInfoProps) {
   return (
     <div
       data-slot="pagination-info"
-      className={cn("text-sm text-notploy-subtle", className)}
+      className={cn("text-sm text-company-subtle", className)}
     >
       {content}
     </div>
@@ -206,7 +206,7 @@ function PaginationPageSize({
       data-slot="pagination-page-size"
       className={cn("flex items-center gap-2", className)}
     >
-      {label && <span className="text-sm text-notploy-subtle">{label}</span>}
+      {label && <span className="text-sm text-company-subtle">{label}</span>}
       <Select
         aria-label={labels.pageSize}
         value={value}
@@ -310,7 +310,7 @@ function PaginationControls({
             (pageSelector === "dropdown" ? (
               <Select
                 aria-label={labels.pageNumber}
-                className="rounded-none ring-notploy-hairline"
+                className="rounded-none ring-company-hairline"
                 value={page}
                 onValueChange={(value) => {
                   const num = value as number;
@@ -394,7 +394,7 @@ function PaginationSeparator({ className }: PaginationSeparatorProps) {
   return (
     <div
       data-slot="pagination-separator"
-      className={cn("mx-2 h-6 border-l border-notploy-hairline", className)}
+      className={cn("mx-2 h-6 border-l border-company-hairline", className)}
     />
   );
 }
@@ -635,7 +635,7 @@ function PaginationRoot(props: PaginationProps) {
           aria-live="polite"
           aria-atomic="true"
           data-slot="pagination-info"
-          className="grow text-sm text-notploy-subtle"
+          className="grow text-sm text-company-subtle"
         >
           {getPaginationText()}
         </div>

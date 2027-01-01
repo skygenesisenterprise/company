@@ -5,11 +5,11 @@ description: "Step-by-step guide to connect a remote server and deploy applicati
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-Remote servers let you deploy your apps to other machines, without building and running them where the Notploy UI is installed.
+Remote servers let you deploy your apps to other machines, without building and running them where the company UI is installed.
 
 ## Requirements
 
-1. Notploy installed and running. Follow the [installation guide](/docs/core/installation).
+1. company installed and running. Follow the [installation guide](/docs/core/installation).
 2. A server you can log in to as `root`, or as a user with passwordless `sudo`, running one of the supported Linux distributions below.
 
 ### Supported Operating Systems
@@ -37,12 +37,12 @@ On any other distribution the setup stops with a message that it only supports D
 </Callout>
 
 <Callout type="warning">
-  If your remote server is configured with a different shell (other than bash), you must configure bash as the default shell, as Notploy has been developed and tested with bash.
+  If your remote server is configured with a different shell (other than bash), you must configure bash as the default shell, as company has been developed and tested with bash.
 </Callout>
 
 If you don't have a server yet, these providers work well:
 
-- [Hostinger](https://www.hostinger.com/vps-hosting?ref=notploy) Get 20% off with this [referral link](https://www.hostinger.com/vps-hosting?REFERRALCODE=1SIUMAURICI97).
+- [Hostinger](https://www.hostinger.com/vps-hosting?ref=company) Get 20% off with this [referral link](https://www.hostinger.com/vps-hosting?REFERRALCODE=1SIUMAURICI97).
 - [DigitalOcean](https://www.digitalocean.com/pricing/droplets#basic-droplets) Get $200 credits for free with this [referral link](https://m.do.co/c/7613f9ec4e85).
 - [Hetzner](https://www.hetzner.com/cloud/) Get €20 credits with this [referral link](https://hetzner.cloud/?ref=vou4fhxJ1W2D).
 - [Vultr](https://www.vultr.com/pricing/#cloud-compute) Referral Link: [Referral Link](https://www.vultr.com/?ref=9679828)
@@ -59,15 +59,15 @@ Go to **Infrastructure** and click **+** (Add server) in the server list. The **
 
 1. On the **Run a command** tab, enter a **Name**, an optional **Description**, the **Type** (**Deploy** or **Build**, see [Build Server](/docs/core/remote-servers/build-server)) and whether to enable **Docker cleanup**.
 2. Leave **Run setup on connect** on to install Docker, Traefik and the rest of the requirements automatically once the server connects.
-3. Click **Generate command**. Notploy creates an ed25519 SSH key for the server and shows a `curl … | sudo bash` command.
-4. Log in to the server and run the command as root. It adds Notploy's SSH key and registers the server. The command works once and expires in 1 hour. If it expires, click **Start over** to generate a new one.
+3. Click **Generate command**. company creates an ed25519 SSH key for the server and shows a `curl … | sudo bash` command.
+4. Log in to the server and run the command as root. It adds company's SSH key and registers the server. The command works once and expires in 1 hour. If it expires, click **Start over** to generate a new one.
 
-The dialog updates by itself when the server connects. The server is registered with the IP address Notploy sees the request coming from, port `22` and user `root`. If the IP address is wrong, fix it with **Edit server** before running the setup.
+The dialog updates by itself when the server connects. The server is registered with the IP address company sees the request coming from, port `22` and user `root`. If the IP address is wrong, fix it with **Edit server** before running the setup.
 
 If **Run setup on connect** was off, click **Complete setup** to open [Setup server](#set-up-the-server).
 
 <Callout>
-  The server must be able to reach your Notploy panel URL, since the command downloads its script from it.
+  The server must be able to reach your company panel URL, since the command downloads its script from it.
 </Callout>
 
 ### Option B: Manual (SSH)
@@ -88,14 +88,14 @@ The new server appears in the **Infrastructure** server list. Open it and click 
 
 If the setup didn't run on connect, open the ⋯ menu in the server header and click **Setup server**. The dialog has two tabs:
 
-1. **1. Setup**: if the key is not on the server yet, paste it in your provider (**Paste this key in your provider**) or add it over SSH (**Or run this on the server**). Then, under **Install Notploy on the server**, click **Setup server**. It installs Docker, joins Swarm and starts Traefik, and takes a few minutes. **Edit script** lets you review or change the script first. See [Deployments](/docs/core/remote-servers/deployments).
+1. **1. Setup**: if the key is not on the server yet, paste it in your provider (**Paste this key in your provider**) or add it over SSH (**Or run this on the server**). Then, under **Install company on the server**, click **Setup server**. It installs Docker, joins Swarm and starts Traefik, and takes a few minutes. **Edit script** lets you review or change the script first. See [Deployments](/docs/core/remote-servers/deployments).
 
    If everything is correct, you should see output similar to this:
 
 2. **2. Check**: verifies that everything is installed. See [Validate](/docs/core/remote-servers/validate).
 
 <Callout>
-  You only need to run this setup once. If Notploy updates later, check the
+  You only need to run this setup once. If company updates later, check the
   release notes to see if rerunning the setup is required.
 </Callout>
 
@@ -103,10 +103,10 @@ The ⋯ menu also has **GPU setup** (see [GPU Support](/docs/core/gpu-support)),
 
 ## Deploy an App
 
-1. Create an application and pick the remote server in its **Server** field. If you leave it on **Notploy**, the app runs on the Notploy server.
+1. Create an application and pick the remote server in its **Server** field. If you leave it on **company**, the app runs on the company server.
 
 2. Set the source. For this example, use a test repo:
-   - Repo: `https://github.com/skygenesisenterprise/notploy/examples.git`
+   - Repo: `https://github.com/skygenesisenterprise/company/examples.git`
    - Branch: `main`
    - Build Path: `/astro`
 

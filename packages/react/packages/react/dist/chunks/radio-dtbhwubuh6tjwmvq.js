@@ -11,11 +11,11 @@ import { jsx, jsxs } from "react/jsx-runtime";
 const KUMO_RADIO_VARIANTS = {
 	variant: {
 		default: {
-			classes: "ring-notploy-hairline",
+			classes: "ring-company-hairline",
 			description: "Default radio appearance"
 		},
 		error: {
-			classes: "ring-notploy-danger",
+			classes: "ring-company-danger",
 			description: "Error state for validation failures"
 		}
 	},
@@ -25,11 +25,11 @@ const KUMO_RADIO_VARIANTS = {
 			description: "Standard inline radio item"
 		},
 		card: {
-			classes: "rounded-lg border border-notploy-hairline bg-notploy-base p-3 hover:not-has-data-checked:bg-notploy-elevated has-data-checked:border-notploy-interact has-data-checked:bg-notploy-tint",
+			classes: "rounded-lg border border-company-hairline bg-company-base p-3 hover:not-has-data-checked:bg-company-elevated has-data-checked:border-company-interact has-data-checked:bg-company-tint",
 			description: "Choice card appearance with border, padding, and highlighted selection state"
 		},
 		segmented: {
-			classes: "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-notploy-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-notploy-default select-none has-data-checked:text-notploy-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-notploy-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-notploy-contrast/7 has-data-checked:before:bg-notploy-contrast",
+			classes: "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-company-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-company-default select-none has-data-checked:text-company-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-company-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-company-contrast/7 has-data-checked:before:bg-company-contrast",
 			description: "Compact grouped-button appearance for short, mutually exclusive options"
 		}
 	}
@@ -53,13 +53,13 @@ function _RadioItem({ className, disabled, variant = "default", appearance: appe
 	const isJoined = isCard && groupAppearance === "card" && orientation !== null;
 	const effectiveControlPosition = controlPosition ?? (isCard ? "end" : "start");
 	if (appearance === "segmented") return /* @__PURE__ */ jsxs("label", {
-		"data-notploy-component": "Radio",
-		"data-notploy-part": "item-label",
-		className: cn("group relative z-0 my-0 mr-0 -ml-px inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r border-notploy-line/60 bg-transparent first:ml-0 last:border-r-0", "px-3 text-sm font-medium whitespace-nowrap text-notploy-default select-none first:rounded-l-lg first:pl-2.75 last:rounded-r-lg last:pr-2.75 has-data-checked:text-notploy-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50", "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-notploy-brand", "before:absolute before:-inset-y-px before:-right-px before:left-0 before:-z-10 first:before:-left-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-notploy-contrast/7 has-data-checked:before:bg-notploy-contrast", variant === "error" && "ring ring-notploy-danger hover:not-has-data-disabled:ring-notploy-danger has-data-checked:ring-notploy-danger", className),
+		"data-company-component": "Radio",
+		"data-company-part": "item-label",
+		className: cn("group relative z-0 my-0 mr-0 -ml-px inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r border-company-line/60 bg-transparent first:ml-0 last:border-r-0", "px-3 text-sm font-medium whitespace-nowrap text-company-default select-none first:rounded-l-lg first:pl-2.75 last:rounded-r-lg last:pr-2.75 has-data-checked:text-company-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50", "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-company-brand", "before:absolute before:-inset-y-px before:-right-px before:left-0 before:-z-10 first:before:-left-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-company-contrast/7 has-data-checked:before:bg-company-contrast", variant === "error" && "ring ring-company-danger hover:not-has-data-disabled:ring-company-danger has-data-checked:ring-company-danger", className),
 		children: [/* @__PURE__ */ jsx(RadioRoot, {
 			ref,
-			"data-notploy-component": "Radio",
-			"data-notploy-part": "item",
+			"data-company-component": "Radio",
+			"data-company-part": "item",
 			value,
 			disabled,
 			className: "sr-only"
@@ -68,51 +68,51 @@ function _RadioItem({ className, disabled, variant = "default", appearance: appe
 	if (isCard) {
 		const controlAtStart = effectiveControlPosition === "start";
 		return /* @__PURE__ */ jsxs("label", {
-			"data-notploy-component": "Radio",
-			"data-notploy-part": "item-label",
-			className: cn("group relative m-0 flex items-start gap-3 bg-notploy-base p-3 has-data-checked:bg-notploy-tint", isJoined ? cn("border-b border-notploy-line bg-clip-padding last:border-b-0", orientation === "horizontal" && "odd:border-r [&:last-child:nth-child(odd)]:border-r-0 [&:nth-last-child(2):nth-child(odd)]:border-b-0") : "rounded-lg border border-notploy-hairline has-data-checked:border-notploy-interact", controlAtStart && "flex-row-reverse", variant === "error" && cn("has-data-checked:bg-notploy-base", !isJoined && "border-notploy-danger has-data-checked:border-notploy-danger"), disabled ? "cursor-not-allowed opacity-50" : cn("cursor-pointer has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50", variant !== "error" && "hover:not-has-data-disabled:not-has-data-checked:bg-notploy-elevated"), className),
+			"data-company-component": "Radio",
+			"data-company-part": "item-label",
+			className: cn("group relative m-0 flex items-start gap-3 bg-company-base p-3 has-data-checked:bg-company-tint", isJoined ? cn("border-b border-company-line bg-clip-padding last:border-b-0", orientation === "horizontal" && "odd:border-r [&:last-child:nth-child(odd)]:border-r-0 [&:nth-last-child(2):nth-child(odd)]:border-b-0") : "rounded-lg border border-company-hairline has-data-checked:border-company-interact", controlAtStart && "flex-row-reverse", variant === "error" && cn("has-data-checked:bg-company-base", !isJoined && "border-company-danger has-data-checked:border-company-danger"), disabled ? "cursor-not-allowed opacity-50" : cn("cursor-pointer has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50", variant !== "error" && "hover:not-has-data-disabled:not-has-data-checked:bg-company-elevated"), className),
 			children: [/* @__PURE__ */ jsxs("div", {
 				className: "flex min-w-0 flex-1 flex-col gap-0.5",
 				children: [/* @__PURE__ */ jsx("span", {
-					className: "text-base font-medium text-notploy-default",
+					className: "text-base font-medium text-company-default",
 					children: label
 				}), description && /* @__PURE__ */ jsx("span", {
-					className: "text-sm leading-snug text-pretty text-notploy-subtle",
+					className: "text-sm leading-snug text-pretty text-company-subtle",
 					children: description
 				})]
 			}), /* @__PURE__ */ jsx(RadioRoot, {
 				ref,
-				"data-notploy-component": "Radio",
-				"data-notploy-part": "item",
+				"data-company-component": "Radio",
+				"data-company-part": "item",
 				value,
 				disabled,
-				className: cn("relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-notploy-base ring focus:ring-notploy-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-notploy-brand", variant === "error" ? "ring-notploy-danger" : "ring-notploy-line", !disabled && variant !== "error" && "group-hover:ring-notploy-hairline focus-visible:outline-offset-3", !disabled && variant === "error" && "focus-visible:outline-offset-3", "data-checked:bg-notploy-contrast"),
+				className: cn("relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-company-base ring focus:ring-company-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-company-brand", variant === "error" ? "ring-company-danger" : "ring-company-line", !disabled && variant !== "error" && "group-hover:ring-company-hairline focus-visible:outline-offset-3", !disabled && variant === "error" && "focus-visible:outline-offset-3", "data-checked:bg-company-contrast"),
 				children: /* @__PURE__ */ jsx(RadioIndicator, {
 					keepMounted: true,
 					className: "flex items-center justify-center",
-					children: /* @__PURE__ */ jsx("span", { className: "h-2 w-2 rounded-full bg-notploy-base" })
+					children: /* @__PURE__ */ jsx("span", { className: "h-2 w-2 rounded-full bg-company-base" })
 				})
 			})]
 		});
 	}
 	return /* @__PURE__ */ jsxs("label", {
-		"data-notploy-component": "Radio",
-		"data-notploy-part": "item-label",
+		"data-company-component": "Radio",
+		"data-company-part": "item-label",
 		className: cn("group relative m-0 inline-flex items-start gap-2", effectiveControlPosition === "end" && "flex-row-reverse justify-end", disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer", className),
 		children: [/* @__PURE__ */ jsx(RadioRoot, {
 			ref,
-			"data-notploy-component": "Radio",
-			"data-notploy-part": "item",
+			"data-company-component": "Radio",
+			"data-company-part": "item",
 			value,
 			disabled,
-			className: cn("relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-notploy-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden", variant === "error" ? "ring-notploy-danger" : "ring-notploy-line", !disabled && variant !== "error" && "group-hover:ring-notploy-hairline focus:ring-2 focus:ring-notploy-focus focus-visible:ring-2 focus-visible:ring-notploy-brand focus-visible:outline-offset-3", !disabled && variant === "error" && "focus:ring-2 focus:ring-notploy-focus focus-visible:ring-2 focus-visible:ring-notploy-brand focus-visible:outline-offset-3", "data-checked:bg-notploy-contrast"),
+			className: cn("relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-company-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden", variant === "error" ? "ring-company-danger" : "ring-company-line", !disabled && variant !== "error" && "group-hover:ring-company-hairline focus:ring-2 focus:ring-company-focus focus-visible:ring-2 focus-visible:ring-company-brand focus-visible:outline-offset-3", !disabled && variant === "error" && "focus:ring-2 focus:ring-company-focus focus-visible:ring-2 focus-visible:ring-company-brand focus-visible:outline-offset-3", "data-checked:bg-company-contrast"),
 			children: /* @__PURE__ */ jsx(RadioIndicator, {
 				keepMounted: true,
 				className: "flex items-center justify-center",
-				children: /* @__PURE__ */ jsx("span", { className: "h-2 w-2 rounded-full bg-notploy-base" })
+				children: /* @__PURE__ */ jsx("span", { className: "h-2 w-2 rounded-full bg-company-base" })
 			})
 		}), /* @__PURE__ */ jsx("span", {
-			className: "text-base text-notploy-default",
+			className: "text-base text-company-default",
 			children: label
 		})]
 	});
@@ -121,7 +121,7 @@ const RadioItem = forwardRef(_RadioItem);
 RadioItem.displayName = "Radio.Item";
 function RadioLegend({ children, className }) {
 	return /* @__PURE__ */ jsx(FieldsetLegend, {
-		className: cn("text-base font-medium text-notploy-default", className),
+		className: cn("text-base font-medium text-company-default", className),
 		children
 	});
 }
@@ -147,22 +147,22 @@ function RadioGroup({ legend, children, orientation = "vertical", appearance = "
 				className: cn("flex flex-col p-0", appearance === "card" || appearance === "segmented" ? "gap-2" : "gap-4", className),
 				children: [
 					legend && /* @__PURE__ */ jsx(FieldsetLegend, {
-						className: "text-base font-medium text-notploy-default",
+						className: "text-base font-medium text-company-default",
 						children: legend
 					}),
 					composableLegends,
 					/* @__PURE__ */ jsx("div", {
-						"data-notploy-component": "Radio",
-						"data-notploy-part": "items",
-						className: cn(appearance === "segmented" ? "inline-flex w-max flex-row flex-nowrap items-center self-start rounded-lg bg-notploy-control shadow-xs ring ring-notploy-line" : orientation === "vertical" ? appearance === "card" ? "flex flex-col overflow-hidden rounded-lg ring ring-notploy-line" : "flex flex-col gap-2" : appearance === "card" ? "grid grid-cols-2 overflow-hidden rounded-lg bg-notploy-base ring ring-notploy-line" : "flex flex-row flex-wrap gap-2"),
+						"data-company-component": "Radio",
+						"data-company-part": "items",
+						className: cn(appearance === "segmented" ? "inline-flex w-max flex-row flex-nowrap items-center self-start rounded-lg bg-company-control shadow-xs ring ring-company-line" : orientation === "vertical" ? appearance === "card" ? "flex flex-col overflow-hidden rounded-lg ring ring-company-line" : "flex flex-col gap-2" : appearance === "card" ? "grid grid-cols-2 overflow-hidden rounded-lg bg-company-base ring ring-company-line" : "flex flex-row flex-wrap gap-2"),
 						children: itemChildren
 					}),
 					error && /* @__PURE__ */ jsx("p", {
-						className: "text-sm text-notploy-danger",
+						className: "text-sm text-company-danger",
 						children: error
 					}),
 					description && /* @__PURE__ */ jsx("p", {
-						className: "text-sm leading-snug text-pretty text-notploy-subtle",
+						className: "text-sm leading-snug text-pretty text-company-subtle",
 						children: description
 					})
 				]

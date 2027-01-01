@@ -141,9 +141,9 @@ export function SiteSearch({
 					className="fixed left-1/2 top-[12vh] z-[61] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover shadow-2xl focus:outline-none"
 					aria-describedby="site-search-description"
 				>
-					<Dialog.Title className="sr-only">Search Notploy</Dialog.Title>
+					<Dialog.Title className="sr-only">Search company</Dialog.Title>
 					<Dialog.Description id="site-search-description" className="sr-only">
-						Search Notploy products, solutions, developer tools, documentation and resources.
+						Search company products, solutions, developer tools, documentation and resources.
 					</Dialog.Description>
 					<div className="flex items-center gap-2 border-b border-border px-3">
 						<MagnifyingGlass

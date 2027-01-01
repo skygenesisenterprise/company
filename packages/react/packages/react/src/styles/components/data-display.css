@@ -1,68 +1,68 @@
 /**
- * Notploy — data display styles
+ * company — data display styles
  *
  * Shiki dual-theme support and code block layout. The <pre> background is
  * transparent so the surrounding surface token and radius show through.
  */
 @layer components {
-  .notploy-shiki pre {
+  .company-shiki pre {
     background-color: transparent !important;
   }
 
-  .notploy-shiki code {
+  .company-shiki code {
     display: block;
     width: fit-content;
     min-width: 100%;
     padding-right: 1rem;
   }
 
-  .notploy-shiki {
-    --notploy-code-highlight-bg: color-mix(
+  .company-shiki {
+    --company-code-highlight-bg: color-mix(
       in oklch,
-      var(--text-color-notploy-default) 5%,
+      var(--text-color-company-default) 5%,
       transparent
     );
   }
 
-  .notploy-shiki .line.line-highlighted {
+  .company-shiki .line.line-highlighted {
     display: inline-block;
     width: calc(100% + 2rem);
     margin: 0 -1rem;
     padding: 0 1rem;
-    background-color: var(--notploy-code-highlight-bg);
+    background-color: var(--company-code-highlight-bg);
   }
 
-  .notploy-line-numbers {
+  .company-line-numbers {
     padding-left: 0.75rem;
     line-height: 1.625; /* matches leading-relaxed */
   }
 
-  [data-notploy-mode="dark"] .notploy-shiki {
-    --notploy-code-highlight-bg: color-mix(
+  [data-company-mode="dark"] .company-shiki {
+    --company-code-highlight-bg: color-mix(
       in oklch,
-      var(--text-color-notploy-default) 8%,
+      var(--text-color-company-default) 8%,
       transparent
     );
   }
 
-  [data-mode="dark"] .notploy-shiki {
-    --notploy-code-highlight-bg: color-mix(
+  [data-mode="dark"] .company-shiki {
+    --company-code-highlight-bg: color-mix(
       in oklch,
-      var(--text-color-notploy-default) 8%,
+      var(--text-color-company-default) 8%,
       transparent
     );
   }
 
   /* Dark-mode token colors. `!important` is required to override the inline
      styles Shiki writes for the light theme. */
-  [data-notploy-mode="dark"] .notploy-shiki span:not(.line-highlighted),
-  [data-mode="dark"] .notploy-shiki span:not(.line-highlighted) {
+  [data-company-mode="dark"] .company-shiki span:not(.line-highlighted),
+  [data-mode="dark"] .company-shiki span:not(.line-highlighted) {
     color: var(--shiki-dark) !important;
     background-color: transparent !important;
   }
 
-  [data-notploy-mode="dark"] .notploy-shiki .line-highlighted,
-  [data-mode="dark"] .notploy-shiki .line-highlighted {
+  [data-company-mode="dark"] .company-shiki .line-highlighted,
+  [data-mode="dark"] .company-shiki .line-highlighted {
     color: var(--shiki-dark) !important;
   }
 }

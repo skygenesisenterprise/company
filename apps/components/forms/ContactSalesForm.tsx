@@ -74,7 +74,7 @@ export function ContactSalesForm() {
 					status: "unavailable",
 					message:
 						payload.message ??
-						"The form backend is not configured for this deployment. Email sales@notploy.com instead.",
+						"The form backend is not configured for this deployment. Email sales@company.com instead.",
 				}));
 				return;
 			}
@@ -84,14 +84,14 @@ export function ContactSalesForm() {
 				errors: payload.errors ?? {},
 				message:
 					payload.message ??
-					"The request could not be sent. Please try again or contact sales@notploy.com.",
+					"The request could not be sent. Please try again or contact sales@company.com.",
 			}));
 		} catch {
 			setState((current) => ({
 				...current,
 				status: "error",
 				message:
-					"The request could not be sent. Check your connection or email sales@notploy.com.",
+					"The request could not be sent. Check your connection or email sales@company.com.",
 			}));
 		}
 	}
@@ -271,7 +271,7 @@ export function ContactSalesForm() {
 						className="mt-0.5 h-4 w-4 rounded border-input accent-[var(--primary)]"
 					/>
 					<span>
-						I agree that notploy may use these details to answer this
+						I agree that company may use these details to answer this
 						request, as described in the{" "}
 						<a href="/legal/privacy" className="text-foreground underline underline-offset-4">
 							privacy policy
@@ -289,7 +289,7 @@ export function ContactSalesForm() {
 			<div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
 				<p className="text-xs leading-relaxed text-muted-foreground">
 					Required fields are validated on the server. A submission does not
-					create an notploy or reserve capacity.
+					create an company or reserve capacity.
 				</p>
 				<Button
 					type="submit"

@@ -1,6 +1,6 @@
 ---
 title: Automation
-description: Use the Notploy CLI in scripts and CI/CD pipelines with JSON output, stable exit codes and project manifests.
+description: Use the company CLI in scripts and CI/CD pipelines with JSON output, stable exit codes and project manifests.
 ---
 
 The CLI is designed for automation: machine-readable JSON on stdout, diagnostics on stderr, stable exit codes and no interactive prompts in non-interactive contexts.
@@ -15,7 +15,7 @@ The CLI is designed for automation: machine-readable JSON on stdout, diagnostics
 - a JSON error document on stdout when a command fails, plus the exit code.
 
 ```bash
-notploy project all --json | jq -r '.[].name'
+company project all --json | jq -r '.[].name'
 ```
 
 An error document has this shape:
@@ -26,7 +26,7 @@ An error document has this shape:
     "code": 3,
     "type": "auth",
     "message": "UNAUTHORIZED (HTTP 401)",
-    "hint": "Check your API key with 'notploy auth status' or NOTPLOY_API_KEY."
+    "hint": "Check your API key with 'company auth status' or company_API_KEY."
   }
 }
 ```
@@ -53,7 +53,7 @@ The CLI does not prompt when:
 
 - stdin or stdout is not a TTY;
 - `CI=true`;
-- `NOTPLOY_NO_INPUT=1`;
+- `company_NO_INPUT=1`;
 - `--no-input` is passed to `auth` or `profile add`.
 
 A missing required value fails with exit code `2` and an actionable message.
@@ -63,15 +63,15 @@ A missing required value fails with exit code `2` and an actionable message.
 The default timeout is `30000 ms`. The accepted range is `1000` to `600000 ms`.
 
 ```bash
-notploy project all --timeout 60000
-NOTPLOY_TIMEOUT=60000 notploy project all
+company project all --timeout 60000
+company_TIMEOUT=60000 company project all
 ```
 
 Timeouts return exit code `5`.
 
 ## Project manifest
 
-An optional `notploy.yaml` or `notploy.yml` in the working directory supplies non-secret identifiers. It is never required.
+An optional `company.yaml` or `company.yml` in the working directory supplies non-secret identifiers. It is never required.
 
 ```yaml
 version: 1
@@ -99,14 +99,14 @@ Rules:
 - Secret-looking keys such as `token`, `apiKey`, `secret`, `password`, `authorization` and `credential` are rejected at any depth.
 - `environments` may only contain `environmentId`, `applicationId` and `serverId`.
 - `environment` must reference a defined environment.
-- Identifiers resolve per field: command flag → `NOTPLOY_*_ID` → manifest value.
+- Identifiers resolve per field: command flag → `company_*_ID` → manifest value.
 
-Use a profile, `NOTPLOY_API_KEY` or a CI secret store for credentials, not the manifest.
+Use a profile, `company_API_KEY` or a CI secret store for credentials, not the manifest.
 
 ## GitHub Actions example
 
 ```yaml
-name: Deploy with Notploy
+name: Deploy with company
 
 on:
   push:
@@ -116,19 +116,19 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      NOTPLOY_URL: ${{ secrets.NOTPLOY_URL }}
-      NOTPLOY_API_KEY: ${{ secrets.NOTPLOY_API_KEY }}
-      NOTPLOY_APPLICATION_ID: ${{ vars.NOTPLOY_APPLICATION_ID }}
-      NOTPLOY_NO_INPUT: "1"
+      company_URL: ${{ secrets.company_URL }}
+      company_API_KEY: ${{ secrets.company_API_KEY }}
+      company_APPLICATION_ID: ${{ vars.company_APPLICATION_ID }}
+      company_NO_INPUT: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install -g @notploy/cli@latest
-      - run: notploy doctor --json
-      - run: notploy application deploy --json > deployment.json
-      - run: notploy deployment all --applicationId "$NOTPLOY_APPLICATION_ID" --json > deployments.json
+      - run: npm install -g @company/cli@latest
+      - run: company doctor --json
+      - run: company application deploy --json > deployment.json
+      - run: company deployment all --applicationId "$company_APPLICATION_ID" --json > deployments.json
 ```
 
 ## Related documentation

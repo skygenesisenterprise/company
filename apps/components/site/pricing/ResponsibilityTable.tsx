@@ -10,7 +10,7 @@ const rows: readonly ResponsibilityRow[] = [
 		label: "Control plane hosting",
 		values: {
 			"self-hosted": "Managed by you",
-			cloud: "Managed by Notploy",
+			cloud: "Managed by company",
 			enterprise: "By agreement",
 		},
 	},
@@ -18,7 +18,7 @@ const rows: readonly ResponsibilityRow[] = [
 		label: "Platform installation",
 		values: {
 			"self-hosted": "Managed by you",
-			cloud: "Managed by Notploy",
+			cloud: "Managed by company",
 			enterprise: "By agreement",
 		},
 	},
@@ -26,7 +26,7 @@ const rows: readonly ResponsibilityRow[] = [
 		label: "Platform updates",
 		values: {
 			"self-hosted": "Managed by you",
-			cloud: "Managed by Notploy",
+			cloud: "Managed by company",
 			enterprise: "By agreement",
 		},
 	},
@@ -34,7 +34,7 @@ const rows: readonly ResponsibilityRow[] = [
 		label: "Platform maintenance",
 		values: {
 			"self-hosted": "Managed by you",
-			cloud: "Managed by Notploy",
+			cloud: "Managed by company",
 			enterprise: "By agreement",
 		},
 	},

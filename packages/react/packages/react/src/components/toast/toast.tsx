@@ -27,48 +27,48 @@ import {
 export const KUMO_TOAST_VARIANTS = {
   root: {
     classes:
-      "rounded-lg border border-notploy-fill bg-notploy-control p-4 shadow-lg text-notploy-default",
+      "rounded-lg border border-company-fill bg-company-control p-4 shadow-lg text-company-default",
     description: "Toast container with background, border, and shadow",
   },
   title: {
-    classes: "text-[0.975rem] leading-5 font-medium text-notploy-default",
+    classes: "text-[0.975rem] leading-5 font-medium text-company-default",
     description: "Toast title with primary text color",
   },
   description: {
-    classes: "text-[0.925rem] leading-5 text-notploy-subtle",
+    classes: "text-[0.925rem] leading-5 text-company-subtle",
     description: "Toast description with muted text color",
   },
   close: {
     classes:
-      "absolute top-2 right-2 size-5 rounded text-notploy-subtle hover:bg-current/15",
+      "absolute top-2 right-2 size-5 rounded text-company-subtle hover:bg-current/15",
     description: "Button-based close control with variant-aware hover tint",
   },
   variant: {
     default: {
-      classes: "border-notploy-fill bg-notploy-base",
+      classes: "border-company-fill bg-company-base",
       description: "Default toast style",
     },
     success: {
       classes:
-        "ring-[0.3px] ring-notploy-success bg-notploy-base [&_[data-toast-icon]]:text-notploy-success [&_[data-toast-title]]:text-notploy-success",
+        "ring-[0.3px] ring-company-success bg-company-base [&_[data-toast-icon]]:text-company-success [&_[data-toast-title]]:text-company-success",
       description: "Success toast for confirmations and positive outcomes",
       icon: CheckCircleIcon,
     },
     error: {
       classes:
-        "ring-[0.3px] ring-notploy-danger bg-notploy-base [&_[data-toast-icon]]:text-notploy-danger [&_[data-toast-title]]:text-notploy-danger",
+        "ring-[0.3px] ring-company-danger bg-company-base [&_[data-toast-icon]]:text-company-danger [&_[data-toast-title]]:text-company-danger",
       description: "Error toast for critical issues",
       icon: WarningOctagonIcon,
     },
     warning: {
       classes:
-        "ring-[0.3px] ring-notploy-warning bg-notploy-base [&_[data-toast-icon]]:text-notploy-warning [&_[data-toast-title]]:text-notploy-warning",
+        "ring-[0.3px] ring-company-warning bg-company-base [&_[data-toast-icon]]:text-company-warning [&_[data-toast-title]]:text-company-warning",
       description: "Warning toast for cautionary messages",
       icon: WarningIcon,
     },
     info: {
       classes:
-        "ring-[0.3px] ring-notploy-info bg-notploy-control [&_[data-toast-icon]]:text-notploy-info [&_[data-toast-title]]:text-notploy-info",
+        "ring-[0.3px] ring-company-info bg-company-control [&_[data-toast-icon]]:text-company-info [&_[data-toast-title]]:text-company-info",
       description: "Info toast for neutral informational messages",
       icon: InfoIcon,
     },
@@ -88,8 +88,8 @@ export const KUMO_TOAST_STYLING = {
     width: 300,
     padding: 16,
     borderRadius: 8,
-    background: "bg-notploy-base",
-    border: "ring-[0.3px] ring-notploy-hairline",
+    background: "bg-company-base",
+    border: "ring-[0.3px] ring-company-hairline",
     shadow: "shadow-lg",
     gap: 4,
   },
@@ -126,7 +126,7 @@ export function toastVariants({
 }: KumoToastVariantsProps = {}) {
   return cn(
     // Base styles for the toast surface
-    "rounded-xl ring ring-notploy-line bg-clip-padding p-4 shadow-lg",
+    "rounded-xl ring ring-company-line bg-clip-padding p-4 shadow-lg",
     // Apply variant styles from KUMO_TOAST_VARIANTS
     resolveVariant(
       KUMO_TOAST_VARIANTS.variant,
@@ -157,7 +157,7 @@ export function toastVariants({
  * @example Dispatching toasts from non-React-component code
  * ```tsx
  * // 1. Create a manager at module scope
- * import { createKumoToastManager } from "@notploy/kumo";
+ * import { createKumoToastManager } from "@company/kumo";
  * export const appToastManager = createKumoToastManager();
  *
  * // 2. Pass it to <Toasty>
@@ -202,7 +202,7 @@ type KumoToastOptionsBase = {
 // Set by every `add()` and cleared by `update()` and promise results.
 // `ToastList` only bumps when this is set and `updateKey > 0`, because Base UI
 // increments `updateKey` for duplicate adds and explicit updates alike.
-const KUMO_TOAST_AUTO_BUMP = Symbol("notploy-toast-auto-bump");
+const KUMO_TOAST_AUTO_BUMP = Symbol("company-toast-auto-bump");
 
 type KumoToastInternalOptions = {
   [KUMO_TOAST_AUTO_BUMP]?: boolean;
@@ -380,7 +380,7 @@ function getBumpAnimation(toast: KumoToastOptions<any>) {
   // drop focus from a focused action or close button inside the toast.
   return (
     shouldBump &&
-    (updateKey % 2 === 0 ? "notploy-animate-toast-bump-alternate" : "notploy-animate-toast-bump")
+    (updateKey % 2 === 0 ? "company-animate-toast-bump-alternate" : "company-animate-toast-bump")
   );
 }
 
@@ -406,7 +406,7 @@ function ToastList() {
       )}
     >
       <div
-        data-notploy-part="surface"
+        data-company-part="surface"
         className={cn(
           "relative h-full w-full",
           toastVariants({ variant: toast.variant }),
@@ -422,9 +422,9 @@ function ToastList() {
                 <div className="flex flex-col gap-1 overflow-hidden">
                   <Toast.Title
                     data-toast-title
-                    className="text-[0.975rem] leading-5 font-medium text-notploy-default"
+                    className="text-[0.975rem] leading-5 font-medium text-company-default"
                   />
-                  <Toast.Description className="text-[0.925rem] leading-5 text-notploy-default/70" />
+                  <Toast.Description className="text-[0.925rem] leading-5 text-company-default/70" />
 
                   {!!toast.actions && (
                     <div className="mt-2 flex min-w-0 flex-nowrap gap-2 overflow-x-auto p-px">
@@ -438,7 +438,7 @@ function ToastList() {
             </>
           )}
           <Toast.Close
-            data-notploy-part="close"
+            data-company-part="close"
             aria-label="Close"
             render={
               <Button
@@ -447,7 +447,7 @@ function ToastList() {
                 shape="square"
                 aria-label="Close"
                 className={cn(
-                  "absolute top-2 right-2 size-5 rounded text-notploy-subtle hover:bg-current/15",
+                  "absolute top-2 right-2 size-5 rounded text-company-subtle hover:bg-current/15",
                   toast.variant && TOAST_CLOSE_CLASSES[toast.variant],
                 )}
                 icon={<XIcon className="h-3 w-3" />}
@@ -461,17 +461,17 @@ function ToastList() {
 }
 
 const TOAST_CLOSE_CLASSES: Record<string, string> = {
-  success: "text-notploy-success",
-  error: "text-notploy-danger",
-  warning: "text-notploy-warning",
-  info: "text-notploy-info",
+  success: "text-company-success",
+  error: "text-company-danger",
+  warning: "text-company-warning",
+  info: "text-company-info",
 };
 
 const TOAST_BACKGROUND_CLASSES: Record<string, string> = {
-  success: "bg-notploy-success-tint/20",
-  error: "bg-notploy-danger-tint/50",
-  warning: "bg-notploy-warning-tint/50",
-  info: "bg-notploy-info-tint/50",
+  success: "bg-company-success-tint/20",
+  error: "bg-company-danger-tint/50",
+  warning: "bg-company-warning-tint/50",
+  info: "bg-company-info-tint/50",
 };
 
 function ToastBackground({ variant }: { variant?: KumoToastVariant }) {
@@ -479,7 +479,7 @@ function ToastBackground({ variant }: { variant?: KumoToastVariant }) {
   return (
     <div
       className={cn(
-        "absolute inset-0 rounded-xl bg-notploy-base/90",
+        "absolute inset-0 rounded-xl bg-company-base/90",
         background,
       )}
     />

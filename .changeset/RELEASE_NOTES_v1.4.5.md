@@ -1,4 +1,4 @@
-# Notploy v1.4.5 (hotfix)
+# company v1.4.5 (hotfix)
 
 ## Scope
 Targeted stability hotfix for v1.4.4 (no new features, no destructive migrations).
@@ -28,14 +28,14 @@ Targeted stability hotfix for v1.4.4 (no new features, no destructive migrations
 
 ## Upgrade from v1.4.3 or v1.4.4
 
-1. Back up PostgreSQL, the instance identity and encryption keys, the Notploy configuration directory, Traefik configuration and ACME storage. Record both running image digests. Keep the backups private.
-2. After publication, use the verified installer asset on the Swarm manager: `sudo bash install.sh update --version v1.4.5`. Avoid `--reinstall`, which deletes resources. `latest` follows the registry; `NOTPLOY_IMAGE=repository@sha256:…` pins a manifest.
-3. Check `docker service ps notploy-api --no-trunc`, `docker service ps notploy --no-trunc`, `/api/health`, the dashboard and existing HTTPS routes. Update failures distinguish task failure (2), paused/rollback (3), image mismatch (4) and timeout or other failures (1).
+1. Back up PostgreSQL, the instance identity and encryption keys, the company configuration directory, Traefik configuration and ACME storage. Record both running image digests. Keep the backups private.
+2. After publication, use the verified installer asset on the Swarm manager: `sudo bash install.sh update --version v1.4.5`. Avoid `--reinstall`, which deletes resources. `latest` follows the registry; `company_IMAGE=repository@sha256:…` pins a manifest.
+3. Check `docker service ps company-api --no-trunc`, `docker service ps company --no-trunc`, `/api/health`, the dashboard and existing HTTPS routes. Update failures distinguish task failure (2), paused/rollback (3), image mismatch (4) and timeout or other failures (1).
 4. Open **Web Server** or the remote server's **Traefik → ACME contact email**. Review the displayed contact and use **Reconcile ACME email** before saving a different contact. A static configuration change restarts Traefik. Do not remove `acme.json`. A matching file digest verifies the container mount; certificate issuance and CA account contacts must be checked separately.
 
 There is no new SQL migration relative to v1.4.4. Upgrades from v1.4.3 apply migration `0227_native_acme` (nullable TLS plans and the native ACME store). Keep the existing instance key for the DNS provider encryption backfill. If rollback is needed, use the recorded previous image references for both roles and verify database compatibility. Service rollback alone cannot restore the database.
 
-The standalone `apps/status` and `apps/voyager` sources were removed before this hotfix review. The shared `@notploy/status` engine remains. Keep any separately hosted status instance and its data when upgrading.
+The standalone `apps/status` and `apps/voyager` sources were removed before this hotfix review. The shared `@company/status` engine remains. Keep any separately hosted status instance and its data when upgrading.
 
 ## Reproducible checks
 
@@ -43,14 +43,14 @@ Run on an isolated single-node Swarm manager with the source and candidate image
 
 ```bash
 bash scripts/check-installers-sync.sh
-bash apps/notploy/__test__/installer/install-convergence.regression.sh
-pnpm --filter @notploy/server build
-pnpm --filter @notploy/app exec vitest run --config __test__/vitest.config.ts __test__/v145
-NOTPLOY_DOCKER_TEST=1 pnpm --filter @notploy/app exec vitest run --config __test__/vitest.config.ts __test__/traefik/dashboard.integration.test.ts
-docker build --target platform -t local/notploy:v145 .
-bash .github/scripts/docker-smoke.sh notploy local/notploy:v145 linux/amd64
+bash apps/company/__test__/installer/install-convergence.regression.sh
+pnpm --filter @company/server build
+pnpm --filter @company/app exec vitest run --config __test__/vitest.config.ts __test__/v145
+company_DOCKER_TEST=1 pnpm --filter @company/app exec vitest run --config __test__/vitest.config.ts __test__/traefik/dashboard.integration.test.ts
+docker build --target platform -t local/company:v145 .
+bash .github/scripts/docker-smoke.sh company local/company:v145 linux/amd64
 for v in v1.4.3 v1.4.4; do
-  bash scripts/test-swarm-upgrade.sh "ghcr.io/skygenesisenterprise/notploy:$v" local/notploy:v145
+  bash scripts/test-swarm-upgrade.sh "ghcr.io/skygenesisenterprise/company:$v" local/company:v145
 done
 ```
 

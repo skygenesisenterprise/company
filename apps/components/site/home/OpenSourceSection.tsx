@@ -24,11 +24,11 @@ const ITEMS: OpenSourceItem[] = [
 			title: "Install · production-01",
 			badge: "Your server",
 			lines: [
-				{ mark: "$", text: "Installing Notploy on production-01" },
+				{ mark: "$", text: "Installing company on production-01" },
 				{ mark: "·", text: "Installing Docker" },
 				{ mark: "·", text: "Starting Traefik and PostgreSQL" },
-				{ mark: "·", text: "Starting Notploy" },
-				{ mark: "✓", text: "Notploy is running", meta: "http://server:3000" },
+				{ mark: "·", text: "Starting company" },
+				{ mark: "✓", text: "company is running", meta: "http://server:3000" },
 				{ mark: "→", text: "Apps, databases and backups", meta: "stay on production-01" },
 				{ mark: "→", text: "Reverse proxy", meta: "Traefik" },
 			],
@@ -39,10 +39,10 @@ const ITEMS: OpenSourceItem[] = [
 		title: "Open source",
 		text: "Every line of code is public and licensed under Apache-2.0.",
 		panel: {
-			title: "github.com/skygenesisenterprise/notploy",
+			title: "github.com/skygenesisenterprise/company",
 			badge: "Apache-2.0",
 			lines: [
-				{ mark: "$", text: "git clone https://github.com/skygenesisenterprise/notploy" },
+				{ mark: "$", text: "git clone https://github.com/skygenesisenterprise/company" },
 				{ mark: "·", text: "License: Apache-2.0" },
 				{ mark: "→", text: "Releases", meta: "versions, notes and assets" },
 				{ mark: "→", text: "Issues", meta: "bugs and feature requests" },
@@ -71,7 +71,7 @@ const ITEMS: OpenSourceItem[] = [
 		title: "Documentation",
 		text: "Guides for installation, applications, Compose, databases and the API.",
 		panel: {
-			title: "docs.notploy.com",
+			title: "docs.company.com",
 			badge: "Docs",
 			lines: [
 				{ mark: "→", text: "Installation", meta: "/docs/core/installation" },

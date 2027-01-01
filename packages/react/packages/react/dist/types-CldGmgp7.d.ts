@@ -71,7 +71,7 @@ interface BlockSchema extends ComponentSchema {
   type: "block";
   /** Files that make up this block (relative to src/blocks/) */
   files: string[];
-  /** Component dependencies that must be installed from @notploy/kumo */
+  /** Component dependencies that must be installed from @company/kumo */
   dependencies: string[];
 }
 /**

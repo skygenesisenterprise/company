@@ -13,24 +13,24 @@ import { CaretUpDownIcon, CheckIcon } from "@phosphor-icons/react";
 KUMO_INPUT_VARIANTS.size;
 const KUMO_SELECT_DEFAULT_VARIANTS = { size: "base" };
 function selectVariants({ size = KUMO_SELECT_DEFAULT_VARIANTS.size } = {}) {
-	return cn(buttonVariants({ size }), "bg-notploy-control disabled:bg-notploy-control/50 data-[state=open]:bg-notploy-control", "justify-between font-normal", "focus:opacity-100 focus:ring-notploy-focus/50 focus-visible:ring-inset *:in-focus:opacity-100");
+	return cn(buttonVariants({ size }), "bg-company-control disabled:bg-company-control/50 data-[state=open]:bg-company-control", "justify-between font-normal", "focus:opacity-100 focus:ring-company-focus/50 focus-visible:ring-inset *:in-focus:opacity-100");
 }
 const triggerIconStyles = {
 	xs: {
 		iconSize: 12,
-		className: "text-notploy-subtle"
+		className: "text-company-subtle"
 	},
 	sm: {
 		iconSize: 14,
-		className: "text-notploy-subtle"
+		className: "text-company-subtle"
 	},
 	base: {
 		iconSize: 16,
-		className: "text-notploy-subtle"
+		className: "text-company-subtle"
 	},
 	lg: {
 		iconSize: 18,
-		className: "text-notploy-subtle"
+		className: "text-company-subtle"
 	}
 };
 function isItemDescriptor(value) {
@@ -102,7 +102,7 @@ function Select({ children, className, render, renderValue, label, hideLabel, pl
 	const renderedChildren = children ? children : props.items ? renderOptionsFromItems(props.items) : null;
 	const valueChildrenFn = renderValue ? (value) => {
 		const placeholderNode = placeholder != null ? /* @__PURE__ */ jsx("span", {
-			className: "text-notploy-placeholder",
+			className: "text-company-placeholder",
 			children: placeholder
 		}) : null;
 		if (value == null || value === "") return placeholderNode;
@@ -112,7 +112,7 @@ function Select({ children, className, render, renderValue, label, hideLabel, pl
 	} : void 0;
 	const { items: _items, ...baseProps } = props;
 	const selectLabelNode = label ? /* @__PURE__ */ jsx(SelectLabel, {
-		className: "m-0 text-base font-medium text-notploy-default select-none",
+		className: "m-0 text-base font-medium text-company-default select-none",
 		children: /* @__PURE__ */ jsx(Label, {
 			showOptional: required === false,
 			tooltip: hideLabel ? void 0 : labelTooltip,
@@ -121,15 +121,15 @@ function Select({ children, className, render, renderValue, label, hideLabel, pl
 		})
 	}) : null;
 	const selectTrigger = /* @__PURE__ */ jsxs(SelectTrigger, {
-		"data-notploy-component": "Select",
-		"data-notploy-part": "trigger",
+		"data-company-component": "Select",
+		"data-company-part": "trigger",
 		render,
-		className: cn(selectVariants({ size }), props.disabled && "cursor-not-allowed opacity-50", error && "!ring-notploy-danger focus:ring-[1.5px] focus:ring-notploy-danger/50", className),
+		className: cn(selectVariants({ size }), props.disabled && "cursor-not-allowed opacity-50", error && "!ring-company-danger focus:ring-[1.5px] focus:ring-company-danger/50", className),
 		"aria-label": triggerAriaLabel,
 		"aria-labelledby": triggerLabelledBy,
 		children: [loading ? /* @__PURE__ */ jsx(SkeletonLine, { className: "w-32" }) : /* @__PURE__ */ jsx(SelectValue, {
 			placeholder,
-			className: "min-w-0 truncate data-[placeholder]:text-notploy-placeholder",
+			className: "min-w-0 truncate data-[placeholder]:text-company-placeholder",
 			children: valueChildrenFn
 		}), /* @__PURE__ */ jsx(SelectIcon, {
 			className: cn("flex shrink-0 items-center", triggerIconStyles[size].className),
@@ -164,7 +164,7 @@ function Select({ children, className, render, renderValue, label, hideLabel, pl
 					sticky,
 					disableAnchorTracking,
 					children: /* @__PURE__ */ jsx(SelectPopup, {
-						className: cn("flex flex-col", "max-h-[var(--available-height)] bg-notploy-base text-notploy-default", "rounded-lg shadow-lg ring ring-notploy-line", "max-w-(--available-width) min-w-(--anchor-width) py-1.5"),
+						className: cn("flex flex-col", "max-h-[var(--available-height)] bg-company-base text-company-default", "rounded-lg shadow-lg ring ring-company-line", "max-w-(--available-width) min-w-(--anchor-width) py-1.5"),
 						children: /* @__PURE__ */ jsx(SelectList, {
 							className: cn("min-h-0 flex-1 scroll-pt-2 scroll-pb-2 overflow-y-auto overscroll-none"),
 							children: renderedChildren
@@ -200,10 +200,10 @@ function Select({ children, className, render, renderValue, label, hideLabel, pl
 			}),
 			selectControl,
 			normalizedError ? /* @__PURE__ */ jsx("span", {
-				className: "text-sm text-notploy-danger",
+				className: "text-sm text-company-danger",
 				children: normalizedError.message
 			}) : description && /* @__PURE__ */ jsx("span", {
-				className: "text-sm leading-snug text-notploy-subtle",
+				className: "text-sm leading-snug text-company-subtle",
 				children: description
 			})
 		]
@@ -211,11 +211,11 @@ function Select({ children, className, render, renderValue, label, hideLabel, pl
 }
 function Option({ children, value, disabled, className }) {
 	return /* @__PURE__ */ jsxs(SelectItem, {
-		"data-notploy-component": "Select",
-		"data-notploy-part": "option",
+		"data-company-component": "Select",
+		"data-company-part": "option",
 		value,
 		disabled,
-		className: cn("group mx-1.5 flex cursor-pointer items-center justify-between gap-2 rounded px-2 py-1.5 text-base outline-none focus-visible:outline-hidden", "focus-visible:z-50 focus-visible:ring-2 focus-visible:ring-notploy-brand focus-visible:ring-inset", "data-highlighted:bg-notploy-tint", "data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50", className),
+		className: cn("group mx-1.5 flex cursor-pointer items-center justify-between gap-2 rounded px-2 py-1.5 text-base outline-none focus-visible:outline-hidden", "focus-visible:z-50 focus-visible:ring-2 focus-visible:ring-company-brand focus-visible:ring-inset", "data-highlighted:bg-company-tint", "data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50", className),
 		children: [/* @__PURE__ */ jsx(SelectItemText, { children }), /* @__PURE__ */ jsx(SelectItemIndicator, { children: /* @__PURE__ */ jsx(CheckIcon, {}) })]
 	});
 }
@@ -251,7 +251,7 @@ Group.displayName = "Select.Group";
 */
 const GroupLabel = forwardRef(({ children, className }, ref) => /* @__PURE__ */ jsx(SelectGroupLabel, {
 	ref,
-	className: cn("px-3.5 py-1.5 text-sm font-semibold text-notploy-subtle", className),
+	className: cn("px-3.5 py-1.5 text-sm font-semibold text-company-subtle", className),
 	children
 }));
 GroupLabel.displayName = "Select.GroupLabel";
@@ -267,7 +267,7 @@ GroupLabel.displayName = "Select.GroupLabel";
 */
 const Separator = forwardRef(({ className }, ref) => /* @__PURE__ */ jsx(SelectSeparator, {
 	ref,
-	className: cn("my-1 h-px bg-notploy-hairline", className)
+	className: cn("my-1 h-px bg-company-hairline", className)
 }));
 Separator.displayName = "Select.Separator";
 Select.Option = Option;

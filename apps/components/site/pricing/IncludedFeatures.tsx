@@ -1,4 +1,4 @@
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { ArrowRight, Box, Database, Eye, GitBranch, Globe, Terminal } from "lucide-react";
 import { LandingHeading, LandingSection, SectionBg } from "@/components/site/home/landing/primitives";
 import { destinationHref } from "@/lib/navigation/resolve";
@@ -43,7 +43,7 @@ const capabilities = [
 	},
 	{
 		title: "Developer tools",
-		description: "Integrate Notploy with existing development workflows.",
+		description: "Integrate company with existing development workflows.",
 		href: destinationHref("developer-api"),
 		icon: Terminal,
 		accent: "#a78bfa",
@@ -63,7 +63,7 @@ export function IncludedFeatures() {
 					label="Platform capabilities"
 					accent="var(--foreground)"
 					title={<span id="included-title">The platform you need to deploy.</span>}
-					description="Self-Hosted and Cloud are built on the same Notploy platform. These capabilities are part of the open-source product."
+					description="Self-Hosted and Cloud are built on the same company platform. These capabilities are part of the open-source product."
 					center
 				/>
 

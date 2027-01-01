@@ -51,7 +51,7 @@ function useDialogRole() {
 	return useContext(DialogRoleContext);
 }
 function dialogVariants({ size = KUMO_DIALOG_DEFAULT_VARIANTS.size } = {}) {
-	return cn("shadow-m ring ring-notploy-line fixed top-8 left-1/2 sm:top-16 w-full max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-6rem)] -translate-x-1/2 overflow-x-hidden overflow-y-auto overscroll-contain *:shrink-0 rounded-xl bg-notploy-base text-notploy-default duration-150 data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0", resolveVariant(KUMO_DIALOG_VARIANTS.size, size, KUMO_DIALOG_DEFAULT_VARIANTS.size).classes);
+	return cn("shadow-m ring ring-company-line fixed top-8 left-1/2 sm:top-16 w-full max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-6rem)] -translate-x-1/2 overflow-x-hidden overflow-y-auto overscroll-contain *:shrink-0 rounded-xl bg-company-base text-company-default duration-150 data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0", resolveVariant(KUMO_DIALOG_VARIANTS.size, size, KUMO_DIALOG_DEFAULT_VARIANTS.size).classes);
 }
 /**
 * Modal dialog overlay with backdrop. Compound component with `Dialog.Root`,
@@ -87,13 +87,13 @@ function DialogContent({ className, children, style, size = KUMO_DIALOG_DEFAULT_
 	const contextContainer = usePortalContainer();
 	return /* @__PURE__ */ jsxs(role === "alertdialog" ? DialogPortal : DialogPortal, {
 		container: containerProp ?? contextContainer ?? void 0,
-		children: [/* @__PURE__ */ jsx(role === "alertdialog" ? DialogBackdrop : DialogBackdrop, { className: "fixed inset-0 bg-notploy-recessed opacity-80 transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" }), /* @__PURE__ */ jsx(LayerCard, {
+		children: [/* @__PURE__ */ jsx(role === "alertdialog" ? DialogBackdrop : DialogBackdrop, { className: "fixed inset-0 bg-company-recessed opacity-80 transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" }), /* @__PURE__ */ jsx(LayerCard, {
 			render: /* @__PURE__ */ jsx(role === "alertdialog" ? DialogPopup : DialogPopup, {}),
 			className: cn(dialogVariants({ size }), className),
 			style: {
 				transitionProperty: "scale, opacity",
 				transitionTimingFunction: "var(--default-transition-timing-function)",
-				"--tw-shadow": "var(--shadow-notploy-overlay)",
+				"--tw-shadow": "var(--shadow-company-overlay)",
 				...style
 			},
 			children
@@ -123,14 +123,14 @@ function DialogRoot(props) {
 DialogRoot.displayName = "Dialog.Root";
 function DialogTrigger({ children, ...props }) {
 	if (useDialogRole() === "alertdialog") return /* @__PURE__ */ jsx(AlertDialogTrigger, {
-		"data-notploy-component": "Dialog",
-		"data-notploy-part": "trigger",
+		"data-company-component": "Dialog",
+		"data-company-part": "trigger",
 		...props,
 		children
 	});
 	return /* @__PURE__ */ jsx(DialogTrigger$1, {
-		"data-notploy-component": "Dialog",
-		"data-notploy-part": "trigger",
+		"data-company-component": "Dialog",
+		"data-company-part": "trigger",
 		...props,
 		children
 	});
@@ -155,8 +155,8 @@ DialogDescription.displayName = "Dialog.Description";
 function DialogClose({ children, ...props }) {
 	const BaseClose = useDialogRole() === "alertdialog" ? DialogClose$1 : DialogClose$1;
 	return /* @__PURE__ */ jsx(BaseClose, {
-		"data-notploy-component": "Dialog",
-		"data-notploy-part": "close",
+		"data-company-component": "Dialog",
+		"data-company-part": "close",
 		...props,
 		children
 	});

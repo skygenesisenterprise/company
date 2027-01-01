@@ -12,7 +12,7 @@ const DIGEST = process.env.IMAGE_DIGEST;
 const SHA = process.env.COMMIT_SHA ?? null;
 const REPO =
 	process.env.IMAGE_REPOSITORY ??
-	`ghcr.io/${process.env.GITHUB_REPOSITORY_OWNER ?? "skygenesisenterprise"}/notploy`;
+	`ghcr.io/${process.env.GITHUB_REPOSITORY_OWNER ?? "skygenesisenterprise"}/company`;
 
 if (!TAG) throw new Error("RELEASE_TAG is required");
 if (!/^v\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?$/.test(TAG)) {
@@ -44,7 +44,7 @@ const architectures = (process.env.ARCHITECTURES ?? "linux/amd64,linux/arm64")
 
 const manifest = {
 	schemaVersion: 1,
-	product: "notploy",
+	product: "company",
 	edition: "self",
 	version,
 	tag: TAG,
@@ -59,7 +59,7 @@ const manifest = {
 	migrationRequirements: "unknown",
 	backupRecommendation: "recommended",
 	rollbackCompatibility: "unknown",
-	restartRequirements: ["notploy", "notploy-api"],
+	restartRequirements: ["company", "company-api"],
 };
 
 const output = process.argv[2] ?? "release-manifest.json";

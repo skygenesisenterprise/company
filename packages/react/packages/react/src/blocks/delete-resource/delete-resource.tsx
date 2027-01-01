@@ -115,7 +115,7 @@ export function DeleteResource({
   return (
     <DialogRoot open={open} onOpenChange={onOpenChange}>
       <Dialog size={size} className={cn("p-0", className)}>
-        <div className="flex items-center justify-between border-b border-notploy-line px-6 py-4">
+        <div className="flex items-center justify-between border-b border-company-line px-6 py-4">
           <DialogTitle className="text-lg font-semibold">
             Delete {resourceName}
           </DialogTitle>
@@ -142,9 +142,9 @@ export function DeleteResource({
                 {errorMessage}
               </Banner>
             )}
-            <p className="max-w-prose text-base text-pretty text-notploy-subtle">
+            <p className="max-w-prose text-base text-pretty text-company-subtle">
               This action cannot be undone. This will permanently delete the{" "}
-              <span className="font-medium text-notploy-default">
+              <span className="font-medium text-company-default">
                 {resourceName}
               </span>{" "}
               {resourceType.toLowerCase()}.
@@ -156,7 +156,7 @@ export function DeleteResource({
               <span>
                 Type{" "}
                 <button
-                  className="group inline rounded-md bg-notploy-tint px-2 py-1 font-mono text-sm font-semibold hover:cursor-pointer hover:bg-notploy-fill"
+                  className="group inline rounded-md bg-company-tint px-2 py-1 font-mono text-sm font-semibold hover:cursor-pointer hover:bg-company-fill"
                   onClick={handleCopy}
                   aria-label={`Copy ${resourceName} to clipboard`}
                 >
@@ -172,7 +172,7 @@ export function DeleteResource({
                     <CopyIcon
                       size={12}
                       weight="bold"
-                      className="ml-1.5 inline text-notploy-subtle group-hover:text-notploy-default"
+                      className="ml-1.5 inline text-company-subtle group-hover:text-company-default"
                     />
                   )}
                 </button>{" "}
@@ -194,7 +194,7 @@ export function DeleteResource({
           </div>
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-notploy-line px-6 py-4">
+        <div className="flex justify-end gap-3 border-t border-company-line px-6 py-4">
           <DialogClose
             render={(props) => (
               <Button {...props} variant="secondary" disabled={isDeleting}>

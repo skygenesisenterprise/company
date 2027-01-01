@@ -39,11 +39,11 @@ export const KUMO_DATE_RANGE_PICKER_VARIANTS = {
   },
   variant: {
     default: {
-      classes: "bg-notploy-overlay",
+      classes: "bg-company-overlay",
       description: "Default calendar appearance",
     },
     subtle: {
-      classes: "bg-notploy-base",
+      classes: "bg-company-base",
       description: "Subtle calendar with minimal background",
     },
   },
@@ -274,7 +274,7 @@ export function DateRangePicker({
           <button
             type="button"
             aria-label="Previous month"
-            className="absolute top-0 left-0 cursor-pointer rounded bg-notploy-interact/85 p-1.5 hover:bg-notploy-interact"
+            className="absolute top-0 left-0 cursor-pointer rounded bg-company-interact/85 p-1.5 hover:bg-company-interact"
             onClick={() => adjustMonth(-1)}
           >
             <CaretLeftIcon size={sizeConfig.iconSize} />
@@ -375,7 +375,7 @@ export function DateRangePicker({
           <button
             type="button"
             aria-label="Next month"
-            className="absolute top-0 right-0 cursor-pointer rounded bg-notploy-interact/85 p-1.5 hover:bg-notploy-interact"
+            className="absolute top-0 right-0 cursor-pointer rounded bg-company-interact/85 p-1.5 hover:bg-company-interact"
             onClick={() => adjustMonth(1)}
           >
             <CaretRightIcon size={sizeConfig.iconSize} />
@@ -514,13 +514,13 @@ function DateRangeDayCell({
       case DateRangeCellMode.ENABLED:
         return "bg-transparent";
       case DateRangeCellMode.SELECTED_START_NODE:
-        return "!bg-notploy-contrast rounded-tl-[5px] rounded-bl-[5px]";
+        return "!bg-company-contrast rounded-tl-[5px] rounded-bl-[5px]";
       case DateRangeCellMode.SELECTED_END_NODE:
-        return "!bg-notploy-contrast rounded-tr-[5px] rounded-br-[5px]";
+        return "!bg-company-contrast rounded-tr-[5px] rounded-br-[5px]";
       case DateRangeCellMode.SELECTED:
-        return "bg-notploy-interact";
+        return "bg-company-interact";
       case DateRangeCellMode.SELECTED_OUT_OF_RANGE:
-        return "bg-notploy-fill";
+        return "bg-company-fill";
     }
   }, [mode]);
 
@@ -528,12 +528,12 @@ function DateRangeDayCell({
     switch (mode) {
       case DateRangeCellMode.OUT_OF_RANGE:
       case DateRangeCellMode.SELECTED_OUT_OF_RANGE:
-        return "!text-notploy-subtle";
+        return "!text-company-subtle";
       case DateRangeCellMode.SELECTED_START_NODE:
       case DateRangeCellMode.SELECTED_END_NODE:
-        return "!text-notploy-inverse";
+        return "!text-company-inverse";
       default:
-        return "text-notploy-default";
+        return "text-company-default";
     }
   }, [mode]);
 
@@ -565,11 +565,11 @@ function DateRangeDayCell({
         sizeConfig.cellHeight,
         sizeConfig.cellWidth,
         sizeConfig.textSize,
-        "cursor-pointer text-center text-notploy-default transition-all duration-[50]",
+        "cursor-pointer text-center text-company-default transition-all duration-[50]",
         `leading-[${sizeConfig.cellHeight.replace("h-[", "").replace("]", "")}]`,
         mode !== DateRangeCellMode.OUT_OF_RANGE &&
           mode !== DateRangeCellMode.SELECTED_OUT_OF_RANGE
-          ? "hover:bg-notploy-interact"
+          ? "hover:bg-company-interact"
           : "",
         getBackgroundColor(),
         getTextColor(),
@@ -604,7 +604,7 @@ function DateRangeMonthHeader({
           aria-label="Edit month and year"
           defaultValue={`${month} ${year}`}
           className={cn(
-            "w-full rounded-md border-none bg-transparent py-1.5 text-center font-semibold text-notploy-default transition-all duration-200 focus:ring-[1.5px] focus:ring-notploy-focus/50 focus:outline-hidden",
+            "w-full rounded-md border-none bg-transparent py-1.5 text-center font-semibold text-company-default transition-all duration-200 focus:ring-[1.5px] focus:ring-company-focus/50 focus:outline-hidden",
             sizeConfig.textSize,
           )}
           onBlur={(e) => {
@@ -619,7 +619,7 @@ function DateRangeMonthHeader({
           <div
             key={day}
             className={cn(
-              "h-[22px] text-center text-notploy-subtle",
+              "h-[22px] text-center text-company-subtle",
               sizeConfig.cellWidth,
               sizeConfig.textSize,
             )}
@@ -646,7 +646,7 @@ function DateRangeFooter({
   return (
     <div
       className={cn(
-        "flex items-center gap-2 text-notploy-subtle",
+        "flex items-center gap-2 text-company-subtle",
         sizeConfig.textSize,
       )}
     >
@@ -655,7 +655,7 @@ function DateRangeFooter({
       <button
         type="button"
         onClick={reset}
-        className="cursor-pointer font-semibold text-notploy-default underline underline-offset-2"
+        className="cursor-pointer font-semibold text-company-default underline underline-offset-2"
       >
         Reset Dates
       </button>

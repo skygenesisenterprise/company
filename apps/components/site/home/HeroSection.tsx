@@ -1,4 +1,4 @@
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { SiteFrame } from "@/components/site/SiteFrame";
 import { homeHero, installSection } from "@/lib/content/home";
 import { CopyButton } from "./CopyButton";

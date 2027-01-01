@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "@notploy/react";
+import { Link } from "@company/react";
 import { ArrowRight, Globe, Lock, Server, Check } from "lucide-react";
 import { LandingHeading, LandingSection, SectionBg } from "@/components/site/home/landing/primitives";
 import type { FreeSubdomainConfig } from "@/lib/content/pricing/types";
@@ -47,7 +47,7 @@ export function FreeSubdomainSection({
 			<div className="grid items-center gap-12 lg:grid-cols-2">
 				<div className="flex flex-col gap-5">
 					<LandingHeading
-						label="Notploy Domains"
+						label="company Domains"
 						accent="#34d399"
 						title={
 							<span id="free-subdomains-title">{config.title}</span>

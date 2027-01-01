@@ -34,7 +34,7 @@ export async function PoweredBySection({
 			<SectionBg />
 			<SiteFrame className="relative z-[1] flex flex-col gap-10">
 				<div className="flex flex-col gap-4">
-					<Eyebrow label="Powered by Notploy" accent="#60a5fa" />
+					<Eyebrow label="Powered by company" accent="#60a5fa" />
 					<h2
 						id="powered-by-title"
 						className="max-w-2xl text-balance font-sans text-3xl font-medium leading-[1.08] tracking-[-0.04em] text-foreground sm:text-4xl"
@@ -43,7 +43,7 @@ export async function PoweredBySection({
 					</h2>
 					<p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
 						Discover applications, services and open-source projects running on
-						infrastructure managed with Notploy.
+						infrastructure managed with company.
 					</p>
 				</div>
 
@@ -56,7 +56,7 @@ export async function PoweredBySection({
 					showControls
 					fadeEdges
 					alwaysAnimate
-					ariaLabel="Projects powered by Notploy"
+					ariaLabel="Projects powered by company"
 					controlsLabel="project showcase"
 				>
 					{visible.map((project) => (

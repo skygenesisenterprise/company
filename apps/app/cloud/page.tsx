@@ -3,8 +3,8 @@ import { pageMetadata } from "@/lib/domain/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = pageMetadata({
-	title: "Notploy Cloud",
-	description: "Discover the hosted Notploy experience for your applications.",
+	title: "company Cloud",
+	description: "Discover the hosted company experience for your applications.",
 	path: "/cloud",
 });
 

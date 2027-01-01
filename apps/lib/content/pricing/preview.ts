@@ -46,8 +46,8 @@ export const previewPricingConfig: PricingConfig = {
 		availability: "preview",
 		title: "Your first address is on us.",
 		description:
-			"Give your application a free .notploy.app subdomain and share your project without purchasing a domain name.",
-		exampleSubdomain: "my-project.notploy.app",
+			"Give your application a free .company.app subdomain and share your project without purchasing a domain name.",
+		exampleSubdomain: "my-project.company.app",
 		benefits: [
 			"Free public subdomain",
 			"Managed DNS configuration",

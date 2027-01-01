@@ -8,7 +8,7 @@ Generated operations return errors in the result object by default. They do not 
 ## Result pattern
 
 ```ts
-import { projectAll } from "@notploy/sdk";
+import { projectAll } from "@company/sdk";
 
 const { data, error } = await projectAll();
 
@@ -24,7 +24,7 @@ if (error) {
 Set `throwOnError: true` on a request or on the client:
 
 ```ts
-import { client, projectAll } from "@notploy/sdk";
+import { client, projectAll } from "@company/sdk";
 
 try {
   const { data } = await projectAll({ throwOnError: true });

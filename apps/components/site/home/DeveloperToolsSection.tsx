@@ -62,7 +62,7 @@ export function DeveloperToolsSection() {
 							id="developers-title"
 							className="text-balance font-sans text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[52px]"
 						>
-							Notploy as code.
+							company as code.
 							<br />
 							In the tools you use.
 						</h2>

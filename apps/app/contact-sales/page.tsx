@@ -9,7 +9,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMetadata({
 	title: "Contact sales",
 	description:
-		"Discuss capacity, private infrastructure, enterprise terms or partner-delivered services with the notploy sales team.",
+		"Discuss capacity, private infrastructure, enterprise terms or partner-delivered services with the company sales team.",
 	path: "/contact-sales",
 });
 
@@ -40,7 +40,7 @@ export default function ContactSalesPage() {
 						<div className="border border-border p-5">
 							<h2 className="text-sm font-semibold">What it does not do</h2>
 							<ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-								<li>Create an notploy or reserve capacity.</li>
+								<li>Create an company or reserve capacity.</li>
 								<li>Constitute a commercial offer.</li>
 								<li>Subscribe you to marketing.</li>
 							</ul>
@@ -50,10 +50,10 @@ export default function ContactSalesPage() {
 							<p className="mt-2 text-muted-foreground">
 								If the form is unavailable in this deployment, write to{" "}
 								<a
-									href="mailto:sales@notploy.com"
+									href="mailto:sales@company.com"
 									className="text-foreground underline underline-offset-4"
 								>
-									sales@notploy.com
+									sales@company.com
 								</a>
 								.
 							</p>

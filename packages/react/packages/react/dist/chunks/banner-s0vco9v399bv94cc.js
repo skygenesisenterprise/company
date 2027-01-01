@@ -24,32 +24,32 @@ const BannerActionContext = createContext({
 /** Per-banner-variant colors passed to the underlying `Button`. */
 const BANNER_ACTION_ACCENTS = {
 	default: {
-		accent: "var(--color-notploy-info)",
-		secondary: "text-inherit ring-notploy-info/50 fill-notploy-info hover:!text-inherit hover:!ring-notploy-info/50 hover:bg-notploy-info/10",
-		ghost: "text-inherit fill-notploy-info hover:bg-notploy-info/10"
+		accent: "var(--color-company-info)",
+		secondary: "text-inherit ring-company-info/50 fill-company-info hover:!text-inherit hover:!ring-company-info/50 hover:bg-company-info/10",
+		ghost: "text-inherit fill-company-info hover:bg-company-info/10"
 	},
 	alert: {
-		accent: "var(--color-notploy-warning)",
-		secondary: "text-inherit ring-notploy-warning/50 fill-notploy-warning hover:!text-inherit hover:!ring-notploy-warning/50 hover:bg-notploy-warning/10",
-		ghost: "text-inherit fill-notploy-warning hover:bg-notploy-warning/10"
+		accent: "var(--color-company-warning)",
+		secondary: "text-inherit ring-company-warning/50 fill-company-warning hover:!text-inherit hover:!ring-company-warning/50 hover:bg-company-warning/10",
+		ghost: "text-inherit fill-company-warning hover:bg-company-warning/10"
 	},
 	error: {
-		accent: "var(--color-notploy-danger)",
-		secondary: "text-inherit ring-notploy-danger/50 fill-notploy-danger hover:!text-inherit hover:!ring-notploy-danger/50 hover:bg-notploy-danger/10",
-		ghost: "text-inherit fill-notploy-danger hover:bg-notploy-danger/10"
+		accent: "var(--color-company-danger)",
+		secondary: "text-inherit ring-company-danger/50 fill-company-danger hover:!text-inherit hover:!ring-company-danger/50 hover:bg-company-danger/10",
+		ghost: "text-inherit fill-company-danger hover:bg-company-danger/10"
 	},
 	secondary: {
-		accent: "var(--color-notploy-grey-26, #424242)",
-		secondary: "text-inherit ring-notploy-focus/20 fill-notploy-subtle hover:!text-inherit hover:!ring-notploy-focus/20 hover:bg-notploy-contrast/10",
-		ghost: "text-inherit fill-notploy-subtle hover:bg-notploy-contrast/10"
+		accent: "var(--color-company-grey-26, #424242)",
+		secondary: "text-inherit ring-company-focus/20 fill-company-subtle hover:!text-inherit hover:!ring-company-focus/20 hover:bg-company-contrast/10",
+		ghost: "text-inherit fill-company-subtle hover:bg-company-contrast/10"
 	}
 };
 function bannerActionAccentVars(accent) {
 	return {
-		"--notploy-button-emphasis-ring": `color-mix(in oklch, ${accent}, black 10%)`,
-		"--notploy-button-emphasis-bg": `color-mix(in oklch, ${accent}, white 30%)`,
-		"--notploy-button-emphasis-gradient-start": `color-mix(in oklch, ${accent}, white 15%)`,
-		"--notploy-button-emphasis-gradient-end": accent
+		"--company-button-emphasis-ring": `color-mix(in oklch, ${accent}, black 10%)`,
+		"--company-button-emphasis-bg": `color-mix(in oklch, ${accent}, white 30%)`,
+		"--company-button-emphasis-gradient-start": `color-mix(in oklch, ${accent}, white 15%)`,
+		"--company-button-emphasis-gradient-end": accent
 	};
 }
 /**
@@ -97,23 +97,23 @@ const KUMO_BANNER_BASE_STYLES = "flex w-full";
 const KUMO_BANNER_VARIANTS = {
 	variant: {
 		default: {
-			classes: "bg-notploy-info-tint text-notploy-info",
-			iconClasses: "fill-notploy-info",
+			classes: "bg-company-info-tint text-company-info",
+			iconClasses: "fill-company-info",
 			description: "Informational banner for general messages"
 		},
 		alert: {
-			classes: "bg-notploy-warning-tint text-notploy-warning",
-			iconClasses: "fill-notploy-warning",
+			classes: "bg-company-warning-tint text-company-warning",
+			iconClasses: "fill-company-warning",
 			description: "Warning banner for cautionary messages"
 		},
 		error: {
-			classes: "bg-notploy-danger-tint text-notploy-danger",
-			iconClasses: "fill-notploy-danger",
+			classes: "bg-company-danger-tint text-company-danger",
+			iconClasses: "fill-company-danger",
 			description: "Error banner for critical issues"
 		},
 		secondary: {
-			classes: "bg-notploy-contrast/5 text-notploy-default/70",
-			iconClasses: "fill-notploy-interact",
+			classes: "bg-company-contrast/5 text-company-default/70",
+			iconClasses: "fill-company-interact",
 			description: "Neutral banner for secondary messages"
 		}
 	},
@@ -210,13 +210,13 @@ const BannerRoot = forwardRef(function BannerRoot({ icon, title, description, ac
 					children: [title && /* @__PURE__ */ jsxs("span", {
 						className: "leading-snug font-medium",
 						children: [title, !description && hasInlineLinkAction && /* @__PURE__ */ jsx("span", {
-							className: "ml-1.5 [&_[data-notploy-component=Link]]:inline",
+							className: "ml-1.5 [&_[data-company-component=Link]]:inline",
 							children: action
 						})]
 					}), description && /* @__PURE__ */ jsxs("span", {
 						className: cn(sizeParts.description, "leading-snug"),
 						children: [description, hasInlineLinkAction && /* @__PURE__ */ jsx("span", {
-							className: "ml-1.5 [&_[data-notploy-component=Link]]:inline",
+							className: "ml-1.5 [&_[data-company-component=Link]]:inline",
 							children: action
 						})]
 					})]

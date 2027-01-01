@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Fieldset } from '@notploy/kumo/primitives/fieldset';
+ * import { Fieldset } from '@company/kumo/primitives/fieldset';
  * ```
  */
 

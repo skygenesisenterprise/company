@@ -10,7 +10,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMetadata({
 	title: "Get started",
 	description:
-		"Choose how you want to deploy and manage your applications with Notploy: Self-Hosted or Notploy Cloud.",
+		"Choose how you want to deploy and manage your applications with company: Self-Hosted or company Cloud.",
 	path: "/get-started",
 });
 
@@ -19,7 +19,7 @@ export default function GetStartedPage() {
 		<>
 			<PageHeader
 				eyebrow="Get started"
-				title="Get started with Notploy."
+				title="Get started with company."
 				description="Choose how you want to deploy and manage your applications."
 				breadcrumbs={[{ name: "Get started", path: "/get-started" }]}
 			/>
@@ -28,11 +28,11 @@ export default function GetStartedPage() {
 				id="self-hosted"
 				eyebrow="Option 1"
 				title="Self-Hosted"
-				description="Run Notploy on your own infrastructure with full control over your servers and deployments."
+				description="Run company on your own infrastructure with full control over your servers and deployments."
 				actions={
 					<>
 						<Button asChild>
-							<Link href="/#install">Install Notploy</Link>
+							<Link href="/#install">Install company</Link>
 						</Button>
 						<Button variant="outline" asChild>
 							<a href={links.docs.installation} target="_blank" rel="noopener noreferrer">
@@ -45,7 +45,7 @@ export default function GetStartedPage() {
 				<div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
 					<div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
 						<p>
-							Notploy Self-Hosted is open-source software under Apache-2.0. It
+							company Self-Hosted is open-source software under Apache-2.0. It
 							runs on a Linux server you control and manages Docker servers,
 							applications, Compose stacks and databases.
 						</p>
@@ -66,7 +66,7 @@ export default function GetStartedPage() {
 					<div>
 						<h2 className="text-sm font-semibold">Supported deployment</h2>
 						<ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-							<li>Local Notploy server for the control plane and applications</li>
+							<li>Local company server for the control plane and applications</li>
 							<li>Remote Docker servers managed over SSH</li>
 							<li>Docker Swarm clusters for replication across nodes</li>
 						</ul>
@@ -85,18 +85,18 @@ export default function GetStartedPage() {
 			<Section
 				id="cloud"
 				eyebrow="Option 2"
-				title="Notploy Cloud"
-				description="Discover the hosted Notploy experience without maintaining the control plane yourself."
+				title="company Cloud"
+				description="Discover the hosted company experience without maintaining the control plane yourself."
 				actions={
 					<>
 						<Button asChild>
 							<a href={links.app} target="_blank" rel="noopener noreferrer">
-								Open Notploy Cloud ↗
+								Open company Cloud ↗
 							</a>
 						</Button>
 						<Button variant="outline" asChild>
 							<a href={links.docs.cloud} target="_blank" rel="noopener noreferrer">
-								About Notploy Cloud ↗
+								About company Cloud ↗
 							</a>
 						</Button>
 					</>
@@ -105,11 +105,11 @@ export default function GetStartedPage() {
 				<div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
 					<p>
 						The control plane (dashboard and management layer) is hosted by
-						Notploy. Your applications run on servers you bring or on managed
+						company. Your applications run on servers you bring or on managed
 						servers, with the same platform and API as Self-Hosted.
 					</p>
 					<p>
-						Open Notploy Cloud to continue with the hosted onboarding flow. No
+						Open company Cloud to continue with the hosted onboarding flow. No
 						separate registration form is hosted on this website.
 					</p>
 				</div>
