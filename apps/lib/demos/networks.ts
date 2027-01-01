@@ -31,7 +31,7 @@ export const COMPOSE_EXAMPLES: ComposeExample[] = [
 		services: [{ name: "web", image: "build: ./web", kind: "app", status: "running", port: "3000" }],
 		volumes: [],
 		networks: ["default"],
-		domains: ["app.example.com"],
+		domains: ["skygenesisenterprise.com"],
 	},
 	{
 		id: "api-postgres",
@@ -64,7 +64,7 @@ volumes:
 		],
 		volumes: ["postgres-data"],
 		networks: ["default"],
-		domains: ["api.example.com"],
+		domains: ["api.skygenesisenterprise.com"],
 	},
 	{
 		id: "app-cache",
@@ -93,7 +93,7 @@ volumes:
 		],
 		volumes: ["valkey-data"],
 		networks: ["default"],
-		domains: ["app.example.com"],
+		domains: ["skygenesisenterprise.com"],
 	},
 	{
 		id: "fullstack",
@@ -154,7 +154,7 @@ volumes:
 		],
 		volumes: ["postgres-data", "valkey-data"],
 		networks: ["default"],
-		domains: ["app.example.com", "api.example.com"],
+		domains: ["skygenesisenterprise.com", "api.skygenesisenterprise.com"],
 	},
 ];
 
@@ -171,31 +171,31 @@ export type NetworkRoute = {
 
 export const NETWORK_ROUTES: NetworkRoute[] = [
 	{
-		domain: "app.example.com",
-		application: "aether-web",
-		service: "aether-web",
+		domain: "skygenesisenterprise.com",
+		application: "company-web",
+		service: "company-web",
 		port: 3000,
-		routing: "Traefik → aether-web:3000",
+		routing: "Traefik → company-web:3000",
 		certificate: "Issued",
 		https: true,
 		container: "production-01",
 	},
 	{
-		domain: "api.example.com",
-		application: "aether-api",
-		service: "aether-api",
+		domain: "api.skygenesisenterprise.com",
+		application: "company-api",
+		service: "company-api",
 		port: 8080,
-		routing: "Traefik → aether-api:8080",
+		routing: "Traefik → company-api:8080",
 		certificate: "Issued",
 		https: true,
 		container: "production-02",
 	},
 	{
-		domain: "staging.example.com",
-		application: "aether-web",
-		service: "aether-web",
+		domain: "staging.skygenesisenterprise.com",
+		application: "company-web",
+		service: "company-web",
 		port: 3000,
-		routing: "Traefik → staging aether-web:3000",
+		routing: "Traefik → staging company-web:3000",
 		certificate: "Renewing",
 		https: true,
 		container: "staging-01",
@@ -203,9 +203,9 @@ export const NETWORK_ROUTES: NetworkRoute[] = [
 ];
 
 export const NETWORK_FLOW = [
-	{ id: "domain", label: "Custom domain", detail: "app.example.com" },
+	{ id: "domain", label: "Custom domain", detail: "skygenesisenterprise.com" },
 	{ id: "dns", label: "DNS", detail: "A record resolves to your server" },
 	{ id: "traefik", label: "Traefik", detail: "TLS termination and HTTP routing" },
 	{ id: "network", label: "Docker network", detail: "Private bridge network" },
-	{ id: "service", label: "Application service", detail: "aether-web:3000" },
+	{ id: "service", label: "Application service", detail: "company-web:3000" },
 ];

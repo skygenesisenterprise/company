@@ -32,15 +32,15 @@ export function LogsTerminal({
 	compact?: boolean;
 }) {
 	const services = useMemo(() => getLogServices(environmentId), [environmentId]);
-	const [serviceId, setServiceId] = useState(services[0]?.id ?? "aether-web");
+	const [serviceId, setServiceId] = useState(services[0]?.id ?? "company-web");
 	const [levels, setLevels] = useState<LogLevel[]>([]);
 	const [query, setQuery] = useState("");
 	const [paused, setPaused] = useState(false);
-	const [logs, setLogs] = useState<DemoLogEntry[]>(() => createInitialLogs(services[0]?.id ?? "aether-web"));
+	const [logs, setLogs] = useState<DemoLogEntry[]>(() => createInitialLogs(services[0]?.id ?? "company-web"));
 	const counter = useRef(8);
 
 	useEffect(() => {
-		const first = services[0]?.id ?? "aether-web";
+		const first = services[0]?.id ?? "company-web";
 		setServiceId(first);
 		setLogs(createInitialLogs(first));
 		counter.current = 8;
@@ -48,7 +48,7 @@ export function LogsTerminal({
 
 	useEffect(() => {
 		if (!services.some((service) => service.id === serviceId)) {
-			const first = services[0]?.id ?? "aether-web";
+			const first = services[0]?.id ?? "company-web";
 			setServiceId(first);
 			setLogs(createInitialLogs(first));
 			counter.current = 8;

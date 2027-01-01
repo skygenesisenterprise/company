@@ -27,6 +27,7 @@ export default function ProductsPage() {
 			href: product.canonicalPath,
 			shortDescription: product.shortDescription,
 			icon: product.icon,
+			logoSrc: product.logoSrc,
 			searchAliases: product.searchAliases,
 		}));
 

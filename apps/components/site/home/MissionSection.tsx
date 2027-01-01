@@ -10,7 +10,7 @@ export function MissionSection() {
 			bg={<SectionBg reverse />}
 			className="py-20 sm:py-24"
 		>
-			<div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+			<div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-16">
 				<LandingHeading
 					label={missionSection.label}
 					accent={missionSection.accent}
@@ -22,6 +22,21 @@ export function MissionSection() {
 							{paragraph}
 						</p>
 					))}
+					<ul className="grid w-full gap-x-8 gap-y-5 border-t border-border pt-6 sm:grid-cols-2">
+						{missionSection.points.map((point, index) => (
+							<li key={point.title} className="flex gap-3">
+								<span className="mt-0.5 font-mono text-[11px] text-primary">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								<div>
+									<h3 className="text-sm font-semibold text-foreground">{point.title}</h3>
+									<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+										{point.description}
+									</p>
+								</div>
+							</li>
+						))}
+					</ul>
 					<Link
 						href={missionSection.cta.href}
 						variant="plain"

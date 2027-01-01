@@ -19,19 +19,19 @@ type GraphNode = {
 };
 
 const PIPELINE: GraphNode[] = [
-	{ id: "git", name: "GitHub Repository", technology: "main · aether-office", kind: "pipeline" },
+	{ id: "git", name: "GitHub Repository", technology: "main · skygenesisenterprise/company", kind: "pipeline" },
 	{ id: "build", name: "Build Pipeline", technology: "Nixpacks / Dockerfile", kind: "pipeline" },
 	{ id: "image", name: "Container Image", technology: "registry", kind: "pipeline" },
-	{ id: "company", name: "company Deployment", technology: "control plane", kind: "pipeline" },
+	{ id: "company", name: "Notploy Deployment", technology: "control plane", kind: "pipeline" },
 	{ id: "host", name: "Docker Host", technology: "production-01", kind: "pipeline" },
 ];
 
 const GRAPH_SERVICE_ORDER = [
-	"aether-web",
-	"aether-api",
-	"aether-worker",
-	"aether-postgres",
-	"aether-cache",
+	"company-web",
+	"company-api",
+	"company-worker",
+	"company-postgres",
+	"company-cache",
 ];
 
 function sameRowPath(x1: number, y1: number, x2: number, y2: number) {
@@ -82,7 +82,7 @@ export function InfrastructureGraph({
 			technology: "Reverse proxy",
 			kind: "runtime",
 			service: proxyService,
-			serviceKey: "aether-proxy",
+			serviceKey: "company-proxy",
 		},
 		...runtimeServices.map((service) => ({
 			id: service.name,
@@ -120,17 +120,17 @@ export function InfrastructureGraph({
 		{ from: "image", to: "company", tone: "deploy" },
 		{ from: "company", to: "host", tone: "deploy" },
 		{ from: "traffic", to: "traefik", tone: "traffic" },
-		{ from: "traefik", to: "aether-web", tone: "traffic" },
+		{ from: "traefik", to: "company-web", tone: "traffic" },
 	];
-	if (services.some((service) => service.name === "aether-api")) {
-		edges.push({ from: "traefik", to: "aether-api", tone: "traffic" });
+	if (services.some((service) => service.name === "company-api")) {
+		edges.push({ from: "traefik", to: "company-api", tone: "traffic" });
 	}
-	if (services.some((service) => service.name === "aether-web") && services.some((service) => service.name === "aether-api")) {
-		edges.push({ from: "aether-web", to: "aether-api", tone: "traffic" });
+	if (services.some((service) => service.name === "company-web") && services.some((service) => service.name === "company-api")) {
+		edges.push({ from: "company-web", to: "company-api", tone: "traffic" });
 	}
-	for (const source of ["aether-api", "aether-worker"]) {
+	for (const source of ["company-api", "company-worker"]) {
 		if (!services.some((service) => service.name === source)) continue;
-		for (const target of ["aether-postgres", "aether-cache"]) {
+		for (const target of ["company-postgres", "company-cache"]) {
 			if (services.some((service) => service.name === target)) {
 				edges.push({ from: source, to: target, tone: "traffic" });
 			}

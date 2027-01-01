@@ -19,6 +19,7 @@ export const officialProducts: readonly ProductDefinition[] = [
 		description:
 			"Notploy is the open-source platform developed by Sky Genesis Enterprise for deploying applications, managing servers and operating infrastructure. Its repository, documentation and release information are public.",
 		icon: "rocket",
+		logoSrc: "/products/notploy.svg",
 		heroTitle: "The technology behind our infrastructure.",
 		heroDescription:
 			"Notploy is our open-source platform for deploying applications, managing servers and operating infrastructure.",
@@ -180,6 +181,7 @@ export const officialProducts: readonly ProductDefinition[] = [
 				"OblivionOS is an operating system research project developed openly by Sky Genesis Enterprise.",
 		},
 		published: true,
+		featured: true,
 		navigationOrder: 4,
 	},
 	{
@@ -328,6 +330,7 @@ export const officialProducts: readonly ProductDefinition[] = [
 				"EDL is an open programming language research and development project by Sky Genesis Enterprise.",
 		},
 		published: true,
+		featured: true,
 		navigationOrder: 8,
 	},
 	{
@@ -483,6 +486,7 @@ export const officialProducts: readonly ProductDefinition[] = [
 				"Kami-Sama is a Sky Genesis Enterprise anime and manga project developed openly on GitHub.",
 		},
 		published: true,
+		featured: true,
 		navigationOrder: 13,
 	},
 	{

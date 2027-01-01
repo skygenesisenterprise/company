@@ -35,6 +35,11 @@ export function ValuesSection() {
 							<p className="text-sm leading-relaxed text-muted-foreground">
 								{value.description}
 							</p>
+							<ul className="mt-auto flex flex-wrap gap-x-3 gap-y-1 border-t border-border pt-3 text-[11px] text-muted-foreground/80">
+								{value.examples.map((example) => (
+									<li key={example}>{example}</li>
+								))}
+							</ul>
 						</li>
 					))}
 				</ol>

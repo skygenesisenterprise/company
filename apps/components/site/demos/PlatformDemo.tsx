@@ -28,7 +28,7 @@ function simulatedStatus(
 	simulationStatus: string,
 	simulationStep: number,
 ): ServiceStatus {
-	if (service.name !== "aether-web" || service.environmentId !== environmentId) {
+	if (service.name !== "company-web" || service.environmentId !== environmentId) {
 		return service.status;
 	}
 	if (simulationStatus === "idle") return service.status;
@@ -49,7 +49,7 @@ export function PlatformDemo() {
 	const { ref, active } = useDemoVisibility<HTMLDivElement>();
 	const [view, setView] = useState<DemoView>("overview");
 	const [environmentId, setEnvironmentId] = useState<EnvironmentId>("production");
-	const [selectedServiceId, setSelectedServiceId] = useState<string | null>("aether-web");
+	const [selectedServiceId, setSelectedServiceId] = useState<string | null>("company-web");
 	const simulation = useDeploymentSimulation(active, 900);
 
 	const services = useMemo(
@@ -99,15 +99,15 @@ export function PlatformDemo() {
 				: "violet";
 
 	const currentLogMessage: Record<number, string> = {
-		0: "webhook received · aether-web · main · 2f4c1a9",
-		1: "cloning repository into build workspace",
-		2: "detected Node.js · preparing isolated build environment",
-		3: "building image with Nixpacks · installing dependencies",
-		4: "pushing image to registry · ghcr.io/.../aether-web:2f4c1a9",
+		0: "webhook received · company-web · main · 2f4c1a9",
+		1: "cloning skygenesisenterprise/company into build workspace",
+		2: "detected Next.js · preparing Docker build environment",
+		3: "building image with Docker · installing dependencies",
+		4: "pushing image to registry · ghcr.io/.../company-web:2f4c1a9",
 		5: "replacing container on production-01",
-		6: "GET https://app.example.com/health · 200 OK",
+		6: "GET https://skygenesisenterprise.com/health · 200 OK",
 		7: "Traefik router updated · certificate valid",
-		8: "deployment complete · aether-web is running",
+		8: "deployment complete · company-web is running",
 	};
 
 	return (
@@ -131,7 +131,7 @@ export function PlatformDemo() {
 								<div>
 									<div className="flex flex-wrap items-center gap-2">
 										<h3 className="text-sm font-semibold text-foreground">
-											Deploy aether-web to {environmentId}
+											Deploy company-web to {environmentId}
 										</h3>
 										<DemoBadge tone="violet">Local simulation</DemoBadge>
 									</div>
@@ -220,7 +220,7 @@ export function PlatformDemo() {
 								{simulation.status === "idle"
 									? "Simulation idle."
 									: simulation.status === "complete"
-										? "Demo deployment complete. aether-web is running."
+										? "Demo deployment complete. company-web is running."
 										: `Simulation ${simulation.status}: ${DEPLOYMENT_STEPS[simulation.step]}.`}
 							</p>
 						</div>

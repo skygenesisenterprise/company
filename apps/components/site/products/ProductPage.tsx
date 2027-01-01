@@ -21,6 +21,7 @@ import type {
 } from "@/lib/content/products/types";
 import { SITE_URL } from "@/lib/domain/queries";
 import { ProductIcon } from "./ProductIcon";
+import { ProductMark } from "./ProductMark";
 import { ProductNavigation } from "./ProductNavigation";
 
 const SECTION_SCROLL = "scroll-mt-32";
@@ -152,9 +153,7 @@ function ProductHero({ product }: { product: ProductDefinition }) {
 				<div className="min-w-0 rounded-xl border border-border bg-card p-4 shadow-[0_32px_100px_-48px_rgba(0,0,0,0.9)] sm:p-5">
 					<div className="flex items-center justify-between gap-3 border-b border-border pb-3">
 						<div className="flex items-center gap-2.5">
-							<span className="grid size-8 place-items-center rounded-md border border-border bg-background text-foreground">
-								<ProductIcon name={product.icon} className="size-4" />
-							</span>
+							<ProductMark product={product} className="size-8 rounded-md border border-border bg-background" />
 							<div>
 								<p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
 									Sky Genesis Enterprise
@@ -416,9 +415,7 @@ function RelatedProducts({ product }: { product: ProductDefinition }) {
 								className="group flex h-full flex-col gap-2 rounded-xl border border-border bg-background p-5 no-underline! transition-colors hover:border-foreground/20 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 							>
 								<div className="flex items-center justify-between gap-3">
-									<span className="grid size-8 place-items-center rounded-md border border-border bg-card/40 text-foreground">
-										<ProductIcon name={entry.icon} className="size-4" />
-									</span>
+									<ProductMark product={entry} className="size-8 rounded-md border border-border bg-card/40" />
 									<ArrowRight aria-hidden="true" className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
 								</div>
 								<h3 className="mt-1 text-base font-semibold text-foreground group-hover:text-primary">

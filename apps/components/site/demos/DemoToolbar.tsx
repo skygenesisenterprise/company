@@ -57,7 +57,7 @@ export function DemoToolbar({
 							<DemoBadge tone="violet">{demoProject.label}</DemoBadge>
 						</div>
 						<div className="truncate font-mono text-[10px] text-muted-foreground">
-							{demoProject.organisation} · {environmentId}
+							{demoProject.repository} · {demoProject.framework} · {demoProject.deployment} · {demoProject.gitProvider} · {environmentId}
 						</div>
 					</div>
 				</div>

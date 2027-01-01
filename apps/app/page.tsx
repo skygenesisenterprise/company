@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/site/home/HeroSection";
 import { TechnologySection } from "@/components/site/home/TechnologySection";
-import { DeploymentSection } from "@/components/site/home/DeploymentSection";
 import { DemoSection } from "@/components/site/home/DemoSection";
+import { DeploymentSection } from "@/components/site/home/DeploymentSection";
 import { MissionSection } from "@/components/site/home/MissionSection";
 import { ValuesSection } from "@/components/site/home/ValuesSection";
 import { EuropeanIdentitySection } from "@/components/site/home/EuropeanIdentitySection";
 import { OpenSourceSection } from "@/components/site/home/OpenSourceSection";
 import { PeopleSection } from "@/components/site/home/PeopleSection";
+import { NewsSection } from "@/components/site/home/NewsSection";
+import { LifeSection } from "@/components/site/home/LifeSection";
 import { FinalCtaSection } from "@/components/site/home/FinalCtaSection";
+import { getHomepageNews, lifeEntries } from "@/lib/content/updates";
 import { links } from "@/lib/content/site";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/domain/queries";
 
@@ -45,6 +48,9 @@ const structuredData = {
 };
 
 export default function HomePage() {
+	const hasNews = getHomepageNews().length > 0;
+	const hasLife = lifeEntries.length > 0;
+
 	return (
 		<>
 			<script
@@ -60,13 +66,15 @@ export default function HomePage() {
 				<main>
 					<HeroSection />
 					<TechnologySection />
-					<DeploymentSection />
 					<DemoSection />
+					<DeploymentSection />
 					<MissionSection />
 					<ValuesSection />
 					<EuropeanIdentitySection />
 					<OpenSourceSection />
 					<PeopleSection />
+					{hasNews ? <NewsSection /> : null}
+					{hasLife ? <LifeSection /> : null}
 					<FinalCtaSection />
 				</main>
 			</div>

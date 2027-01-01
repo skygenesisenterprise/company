@@ -24,7 +24,7 @@ export function ComposePreview() {
 					<div className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
 						Docker Compose example
 					</div>
-					<div className="mt-0.5 text-sm font-medium text-foreground">aether-office/compose.yaml</div>
+					<div className="mt-0.5 text-sm font-medium text-foreground">skygenesisenterprise/company/compose.yaml</div>
 				</div>
 				<CopyButton text={example.yaml} label="Copy Compose file" />
 			</div>

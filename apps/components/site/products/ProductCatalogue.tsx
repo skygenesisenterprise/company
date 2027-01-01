@@ -6,7 +6,7 @@ import { ArrowRight, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { productCategories } from "@/lib/content/products/categories";
 import type { ProductCategory } from "@/lib/content/products/types";
-import { ProductIcon } from "./ProductIcon";
+import { ProductMark } from "./ProductMark";
 
 export interface CatalogueItem {
 	id: string;
@@ -16,6 +16,7 @@ export interface CatalogueItem {
 	href: string;
 	shortDescription: string;
 	icon: string;
+	logoSrc?: string;
 	searchAliases: readonly string[];
 }
 
@@ -211,9 +212,10 @@ export function ProductCatalogue({ items }: { items: readonly CatalogueItem[] })
 													className="group flex h-full flex-col gap-2 p-5 no-underline! transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-6"
 												>
 													<div className="flex items-center justify-between gap-3">
-														<span className="grid size-9 place-items-center rounded-lg border border-border bg-card/40 text-foreground transition-colors group-hover:border-foreground/20">
-															<ProductIcon name={item.icon} className="size-4" />
-														</span>
+														<ProductMark
+															product={{ name: item.name, logoSrc: item.logoSrc }}
+															className="size-9 rounded-lg border border-border bg-card/40"
+														/>
 														<ArrowRight
 															aria-hidden="true"
 															className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground"

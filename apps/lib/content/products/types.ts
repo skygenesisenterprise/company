@@ -58,6 +58,8 @@ export interface ProductDefinition {
 	shortDescription: string;
 	description: string;
 	icon: string;
+	/** Optional approved product mark served from this website's public directory. */
+	logoSrc?: string;
 	heroTitle: string;
 	heroDescription: string;
 	capabilities: readonly ProductCapability[];

@@ -2,7 +2,7 @@ import type { DemoLogEntry, EnvironmentId, LogLevel } from "./types";
 import { getServicesForEnvironment } from "./services";
 
 const TEMPLATES: Record<string, { level: LogLevel; message: string }[]> = {
-	"aether-web": [
+	"company-web": [
 		{ level: "INFO", message: "Application starting" },
 		{ level: "INFO", message: "Connecting to PostgreSQL" },
 		{ level: "INFO", message: "Database connection established" },
@@ -16,26 +16,26 @@ const TEMPLATES: Record<string, { level: LogLevel; message: string }[]> = {
 		{ level: "INFO", message: "Health check passed" },
 		{ level: "INFO", message: "GET /api/notifications 200 54ms" },
 	],
-	"aether-api": [
+	"company-api": [
 		{ level: "INFO", message: "API server starting" },
 		{ level: "INFO", message: "Database connection established" },
 		{ level: "DEBUG", message: "GET /health 200 OK" },
 		{ level: "INFO", message: "POST /api/notifications 202 Accepted" },
-		{ level: "DEBUG", message: "Publishing job to aether-queue" },
+		{ level: "DEBUG", message: "Publishing job to company-queue" },
 		{ level: "WARN", message: "Request queue depth is 14" },
 		{ level: "INFO", message: "GET /api/workspaces 200 31ms" },
 		{ level: "INFO", message: "Worker acknowledged message" },
 	],
-	"aether-worker": [
+	"company-worker": [
 		{ level: "INFO", message: "Worker starting" },
 		{ level: "INFO", message: "Connected to RabbitMQ" },
-		{ level: "INFO", message: "Consuming queue aether.jobs" },
+		{ level: "INFO", message: "Consuming queue company.jobs" },
 		{ level: "DEBUG", message: "Processing job notification.send" },
 		{ level: "INFO", message: "Job notification.send completed" },
 		{ level: "WARN", message: "Retrying job import.documents after timeout" },
 		{ level: "INFO", message: "Job import.documents completed" },
 	],
-	"aether-postgres": [
+	"company-postgres": [
 		{ level: "INFO", message: "PostgreSQL 17 ready to accept connections" },
 		{ level: "DEBUG", message: "checkpoint starting: time" },
 		{ level: "INFO", message: "Database backup completed" },
@@ -43,20 +43,20 @@ const TEMPLATES: Record<string, { level: LogLevel; message: string }[]> = {
 		{ level: "WARN", message: "long-running query detected (412ms)" },
 		{ level: "INFO", message: "checkpoint complete" },
 	],
-	"aether-cache": [
+	"company-cache": [
 		{ level: "INFO", message: "Valkey 8 ready to accept connections" },
 		{ level: "DEBUG", message: "cache hit ratio 94%" },
 		{ level: "INFO", message: "RDB snapshot completed" },
 		{ level: "DEBUG", message: "client connected" },
 		{ level: "WARN", message: "maxmemory threshold at 60%" },
 	],
-	"aether-proxy": [
+	"company-proxy": [
 		{ level: "INFO", message: "Traefik configuration loaded" },
-		{ level: "INFO", message: "TLS certificate available for app.example.com" },
-		{ level: "DEBUG", message: "router aether-web matched" },
-		{ level: "INFO", message: "GET https://app.example.com/ 200" },
+		{ level: "INFO", message: "TLS certificate available for skygenesisenterprise.com" },
+		{ level: "DEBUG", message: "router company-web matched" },
+		{ level: "INFO", message: "GET https://skygenesisenterprise.com/ 200" },
 		{ level: "WARN", message: "upstream response time 810ms" },
-		{ level: "INFO", message: "GET https://api.example.com/health 200" },
+		{ level: "INFO", message: "GET https://api.skygenesisenterprise.com/health 200" },
 	],
 };
 

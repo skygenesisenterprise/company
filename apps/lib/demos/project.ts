@@ -8,10 +8,16 @@ export const DEMO_ENVIRONMENTS: DemoEnvironment[] = [
 
 export const demoProject = {
 	organisation: "Sky Genesis Enterprise",
-	project: "Aether Office",
-	slug: "aether-office",
+	project: "Company Website",
+	slug: "company",
+	repository: "skygenesisenterprise/company",
+	domain: "skygenesisenterprise.com",
+	environment: "Production",
+	framework: "Next.js",
+	deployment: "Docker",
+	gitProvider: "GitHub",
 	label: "Interactive demo",
-	note: "Illustrative data for a fictional project. No real infrastructure or request is used.",
+	note: "Illustrative data for the Sky Genesis Enterprise corporate website scenario. All services and metrics are simulated; no real infrastructure, credentials or production logs are used.",
 } as const;
 
 export function getEnvironment(id: EnvironmentId): DemoEnvironment {

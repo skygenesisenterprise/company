@@ -112,11 +112,11 @@ export function activeNodeIdsForStep(step: number): string[] {
 		case 5:
 			return ["company", "host"];
 		case 6:
-			return ["web", "api"];
+			return ["company-web", "company-api"];
 		case 7:
-			return ["traefik", "web", "api"];
+			return ["traefik", "company-web", "company-api"];
 		case 8:
-			return ["company", "host", "traefik", "web", "api", "worker", "postgres", "cache"];
+			return ["company", "host", "traefik", "company-web", "company-api", "company-worker", "company-postgres", "company-cache"];
 		default:
 			return [];
 	}

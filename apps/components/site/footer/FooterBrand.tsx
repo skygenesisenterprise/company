@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { footerBrand } from "@/lib/content/footer";
 import { BrandMark } from "../../shared/BrandMark";
 import { FooterSocials } from "./FooterSocials";
@@ -22,10 +23,16 @@ export function FooterBrand() {
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="Powered by Notploy"
-					className="mt-5 inline-flex w-[220px] items-center justify-between gap-3 rounded-md border border-border bg-card/40 px-3 py-2 text-xs text-muted-foreground no-underline transition-colors hover:border-foreground/25 hover:text-foreground"
+					className="mt-5 inline-flex w-[220px] max-w-full rounded-md opacity-85 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 				>
-					<span>Powered by</span>
-					<span className="font-semibold tracking-[-0.01em] text-foreground">Notploy</span>
+					<Image
+						src="/notploy-powered-by.svg"
+						alt="Powered by Notploy"
+						width={220}
+						height={72}
+						unoptimized
+						className="h-auto w-[220px] max-w-full"
+					/>
 				</a>
 			) : null}
 		</div>

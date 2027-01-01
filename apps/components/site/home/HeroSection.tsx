@@ -1,12 +1,24 @@
 import { Link } from "@company/react";
+import { ProductMark } from "@/components/site/products/ProductMark";
 import { SiteFrame } from "@/components/site/SiteFrame";
 import { homeHero } from "@/lib/content/home";
+import { getProductBySlug } from "@/lib/content/products";
 
 export function HeroSection() {
+	const featuredProduct = getProductBySlug(homeHero.featured.productId);
+
 	return (
-		<section className="relative overflow-hidden border-b border-border">
+		<section className="relative overflow-hidden border-b border-border lg:min-h-[700px]">
 			<div aria-hidden="true" className="lp-scan pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
-			<SiteFrame className="relative flex flex-col items-center gap-5 pb-16 pt-16 text-center sm:pb-20 sm:pt-20 lg:pb-[96px] lg:pt-[108px]">
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_55%_50%_at_50%_18%,rgba(99,102,241,0.13),transparent_72%)]"
+			/>
+			<div
+				aria-hidden="true"
+				className="lp-grid pointer-events-none absolute inset-x-0 top-0 h-[620px] opacity-40"
+			/>
+			<SiteFrame className="relative flex min-h-[560px] flex-col items-center justify-center gap-5 pb-16 pt-16 text-center sm:pb-20 sm:pt-20 lg:min-h-[700px] lg:pb-16 lg:pt-20">
 				<a
 					href={homeHero.eyebrowLink.href}
 					className="lp-fu group inline-flex h-8 items-center gap-2 rounded-full border border-border bg-card/40 py-1 pl-1 pr-3 text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -58,6 +70,34 @@ export function HeroSection() {
 						{homeHero.secondaryCta.label}
 					</Link>
 				</div>
+
+				{featuredProduct ? (
+					<Link
+						href={homeHero.featured.href}
+						variant="plain"
+						className="lp-fu group mt-2 flex w-full max-w-[520px] items-center gap-3 rounded-xl border border-border bg-card/50 p-3 text-left no-underline! transition-colors hover:border-foreground/25 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+						style={{ animationDelay: "320ms" }}
+					>
+						<ProductMark
+							product={featuredProduct}
+							className="size-10 rounded-lg border border-border bg-background/70 p-1.5"
+						/>
+						<span className="min-w-0 flex-1">
+							<span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+								{homeHero.featured.label}
+							</span>
+							<span className="mt-1 block text-sm font-medium leading-snug text-foreground">
+								{homeHero.featured.text}
+							</span>
+						</span>
+						<span
+							aria-hidden="true"
+							className="flex-none pr-1 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
+						>
+							→
+						</span>
+					</Link>
+				) : null}
 			</SiteFrame>
 		</section>
 	);

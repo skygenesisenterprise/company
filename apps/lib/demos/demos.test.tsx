@@ -37,7 +37,13 @@ describe("demo data consistency", () => {
 	it("uses reserved example domains and no real host addresses", () => {
 		for (const environmentId of DEMO_ENVIRONMENTS.map((item) => item.id)) {
 			for (const service of getServicesForEnvironment(environmentId)) {
-				if (service.domain) expect(service.domain.endsWith(".example.com")).toBe(true);
+				if (service.domain) {
+					expect(
+						service.domain === "skygenesisenterprise.com" ||
+							service.domain.endsWith(".skygenesisenterprise.com") ||
+							service.domain.endsWith(".example.com"),
+					).toBe(true);
+				}
 			}
 			for (const server of getServersForEnvironment(environmentId)) {
 				expect(server.host).not.toMatch(/\d+\.\d+\.\d+\.\d+/);
@@ -59,7 +65,11 @@ describe("demo data consistency", () => {
 	it("defines coherent network routes", () => {
 		expect(NETWORK_ROUTES.length).toBeGreaterThan(0);
 		for (const route of NETWORK_ROUTES) {
-			expect(route.domain.endsWith(".example.com")).toBe(true);
+			expect(
+				route.domain === "skygenesisenterprise.com" ||
+					route.domain.endsWith(".skygenesisenterprise.com") ||
+					route.domain.endsWith(".example.com"),
+			).toBe(true);
 			expect(route.https).toBe(true);
 			expect(route.port).toBeGreaterThan(0);
 		}
@@ -86,7 +96,7 @@ describe("monitoring datasets", () => {
 
 describe("log filtering and formatting", () => {
 	it("filters by level and search query", () => {
-		const logs = createInitialLogs("aether-web");
+		const logs = createInitialLogs("company-web");
 		const info = filterLogs(logs, { levels: ["INFO"], query: "" });
 		expect(info.every((entry) => entry.level === "INFO")).toBe(true);
 		const health = filterLogs(logs, { levels: [], query: "health" });
@@ -95,8 +105,8 @@ describe("log filtering and formatting", () => {
 	});
 
 	it("keeps stream entries deterministic and formats copy output", () => {
-		expect(nextLogEntry("aether-web", 8)).toEqual(nextLogEntry("aether-web", 8));
-		const formatted = formatLogs(createInitialLogs("aether-web"));
+		expect(nextLogEntry("company-web", 8)).toEqual(nextLogEntry("company-web", 8));
+		const formatted = formatLogs(createInitialLogs("company-web"));
 		expect(formatted).toContain("[INFO] Application starting");
 		expect(formatted.split("\n").length).toBe(8);
 	});
@@ -147,7 +157,7 @@ describe("platform demonstration rendering", () => {
 		for (const label of ["Overview", "Deployments", "Infrastructure", "Monitoring", "Logs"]) {
 			expect(html).toContain(label);
 		}
-		expect(html).toContain("Aether Office");
+		expect(html).toContain("Company Website");
 		expect(html).toContain("Sky Genesis Enterprise");
 		expect(html).toContain("Interactive demo");
 		expect(html).toContain("Architecture overview");
