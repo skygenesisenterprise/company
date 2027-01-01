@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
-import { SITE_URL } from "@/lib/domain/queries";
+import { SITE_NAME, SITE_URL } from "@/lib/domain/queries";
 import { getMegaMenus } from "@/lib/content/navigation";
 import { getDestinationByPath } from "@/lib/navigation/destinations";
 import { isAvailableInternalPath, isExternalUrl } from "@/lib/navigation/resolve";
-import { templateCategories, templateItems } from "@/lib/content/templates";
 import {
 	categoryLabel,
 	getProductByPath,
@@ -12,36 +11,50 @@ import {
 	getProductCategories,
 	getRelatedProducts,
 	productDefinitions,
+	validateProductRegistry,
 } from "./index";
 
 const REQUIRED_SLUGS = [
-	"applications",
-	"docker-compose",
-	"databases",
-	"deployments",
-	"environments",
-	"servers",
-	"docker-swarm",
-	"containers",
-	"registries",
-	"storage",
-	"domains",
-	"ssl",
-	"reverse-proxy",
-	"networks",
-	"access-control",
-	"secrets",
-	"monitoring",
-	"logs",
-	"backups",
-	"notifications",
-	"schedules",
-	"deployment-history",
+	"notploy",
+	"zenthcloud",
+	"nocker",
+	"oblivionos",
+	"aether-office",
+	"giteria",
+	"guilderia",
+	"edl",
+	"vaelix-bank",
+	"arkana-telecom",
+	"mitsogishi",
+	"ulis",
+	"kami-sama",
+	"romgames",
+	"etheria-times",
+	"astron-collection",
 ];
 
+const REQUIRED_REPOSITORIES: Record<string, string> = {
+	notploy: "notploy",
+	zenthcloud: "zenthcloud",
+	nocker: "nocker",
+	oblivionos: "oblivionos",
+	"aether-office": "aether-office",
+	giteria: "giteria",
+	guilderia: "guilderia",
+	edl: "edl-lang",
+	"vaelix-bank": "vaelixbank",
+	"arkana-telecom": "arkana-telecom",
+	mitsogishi: "mitsogishi",
+	ulis: "ulis",
+	"kami-sama": "kami-sama",
+	romgames: "romgames",
+	"etheria-times": "etheriatimes",
+	"astron-collection": "astron-collection",
+};
+
 describe("product registry", () => {
-	it("contains all 22 canonical product routes", () => {
-		expect(productDefinitions).toHaveLength(22);
+	it("contains all 16 official product routes", () => {
+		expect(productDefinitions).toHaveLength(16);
 		for (const slug of REQUIRED_SLUGS) {
 			const product = getProductBySlug(slug);
 			expect(product, slug).toBeDefined();
@@ -52,87 +65,99 @@ describe("product registry", () => {
 	});
 
 	it("uses unique ids, slugs, paths and SEO metadata", () => {
+		expect(validateProductRegistry()).toEqual([]);
 		const ids = new Set(productDefinitions.map((product) => product.id));
 		const paths = new Set(productDefinitions.map((product) => product.canonicalPath));
 		const titles = new Set(productDefinitions.map((product) => product.seo.title));
-		expect(ids.size).toBe(22);
-		expect(paths.size).toBe(22);
-		expect(titles.size).toBe(22);
+		expect(ids.size).toBe(16);
+		expect(paths.size).toBe(16);
+		expect(titles.size).toBe(16);
 		for (const product of productDefinitions) {
 			expect(product.seo.description.length).toBeGreaterThan(20);
 			expect(product.seo.title).not.toMatch(/\|\s*company$/i);
+			expect(product.availabilityNote.length).toBeGreaterThan(10);
+			expect(product.published).toBe(true);
 		}
 	});
 
-	it("keeps valid categories and meaningful content on every product", () => {
+	it("keeps the four official corporate categories", () => {
+		expect(getProductCategories().map((entry) => entry.name)).toEqual([
+			"Cloud & Infrastructure",
+			"Software & Development",
+			"Business & Services",
+			"Media & Entertainment",
+		]);
 		const categories = new Set(getProductCategories().map((entry) => entry.id));
 		for (const product of productDefinitions) {
 			expect(categories.has(product.category)).toBe(true);
 			expect(categoryLabel(product.category).length).toBeGreaterThan(0);
-			expect(product.capabilities.length).toBeGreaterThanOrEqual(3);
-			expect(product.workflow.length).toBeGreaterThanOrEqual(3);
-			expect(product.useCases.length).toBeGreaterThanOrEqual(3);
-			expect(product.faq.length).toBeGreaterThanOrEqual(3);
-			expect(product.demoId.length).toBeGreaterThan(0);
-			expect(isExternalUrl(product.documentationUrl)).toBe(true);
+		}
+	});
+
+	it("maps each product to its approved official repository", () => {
+		for (const product of productDefinitions) {
+			const primary = product.repositories?.find((repository) => repository.primary);
+			expect(primary, product.slug).toBeDefined();
+			expect(primary?.owner).toBe("skygenesisenterprise");
+			expect(primary?.name).toBe(REQUIRED_REPOSITORIES[product.slug]);
 		}
 	});
 
 	it("resolves related products without self-reference or unknown ids", () => {
 		for (const product of productDefinitions) {
 			const related = getRelatedProducts(product);
-			expect(related.length).toBeGreaterThanOrEqual(3);
+			expect(related.length).toBeGreaterThanOrEqual(2);
 			expect(related.some((entry) => entry.id === product.id)).toBe(false);
 			expect(new Set(related.map((entry) => entry.id)).size).toBe(related.length);
 		}
 	});
 
-	it("does not expose legacy IaaS claims in product definitions", () => {
-		const serialized = JSON.stringify(productDefinitions);
-		expect(serialized).not.toMatch(/public cloud regions|managed Kubernetes|guaranteed zero downtime/i);
+	it("exposes verified external URLs only", () => {
+		expect(getProductBySlug("notploy")?.websiteUrl).toBe("https://notploy.com");
+		expect(getProductBySlug("notploy")?.documentationUrl).toBe("https://docs.notploy.com");
+		for (const product of productDefinitions) {
+			for (const url of [product.websiteUrl, product.documentationUrl].filter(Boolean)) {
+				expect(isExternalUrl(url!)).toBe(true);
+			}
+		}
 	});
 });
 
 describe("navigation and route integration", () => {
-	it("connects all product mega-menu entries to registry pages or /templates", () => {
+	it("connects the 4x4 product mega-menu to registry pages", () => {
 		const productsMenu = getMegaMenus().find((menu) => menu.id === "products");
 		expect(productsMenu).toBeDefined();
+		expect(productsMenu?.columns).toHaveLength(4);
+		for (const column of productsMenu?.columns ?? []) {
+			expect(column.items).toHaveLength(4);
+		}
 		const items = productsMenu?.columns.flatMap((column) => column.items) ?? [];
-		const productPaths = items
-			.map((item) => item.href)
-			.filter((href) => href !== "/templates");
-		expect(productPaths).toHaveLength(22);
-		for (const href of productPaths) {
-			expect(getProductByPath(href), href).toBeDefined();
-			expect(getDestinationByPath(href), href).toBeDefined();
-			expect(isAvailableInternalPath(href), href).toBe(true);
+		expect(items).toHaveLength(16);
+		for (const item of items) {
+			expect(getProductByPath(item.href), item.href).toBeDefined();
+			expect(getDestinationByPath(item.href), item.href).toBeDefined();
+			expect(isAvailableInternalPath(item.href), item.href).toBe(true);
 		}
-		expect(items.some((item) => item.href === "/templates")).toBe(true);
+		expect(items.map((item) => item.label)).toEqual([
+			"Notploy", "ZenthCloud", "Nocker", "OblivionOS",
+			"Aether Office", "Giteria", "Guilderia", "EDL",
+			"Vaelix Bank", "Arkana Telecom", "Mitsogishi", "Ulis",
+			"Kami-Sama", "RomGames", "Etheria Times", "Astron Collection",
+		]);
 	});
 
-	it("keeps templates as a top-level destination", () => {
-		expect(templateItems.length).toBeGreaterThan(0);
-		expect(templateCategories[0]).toBe("All");
-		for (const template of templateItems) {
-			expect(templateCategories).toContain(template.category);
-			expect(template.technologies.length).toBeGreaterThan(0);
-		}
-	});
-
-	it("provides availability and documentation on every product", () => {
-		for (const product of productDefinitions) {
-			expect(product.availability.selfHosted.length).toBeGreaterThan(0);
-			expect(product.availability.cloud.length).toBeGreaterThan(0);
-			expect(product.availability.note.length).toBeGreaterThan(0);
-			expect(product.documentationUrl.startsWith("https://")).toBe(true);
-		}
-	});
-
-	it("publishes every product route and templates in the sitemap", () => {
+	it("publishes every product route in the sitemap", () => {
 		const paths = new Set(sitemap().map((entry) => entry.url));
 		for (const product of productDefinitions) {
 			expect(paths.has(`${SITE_URL}${product.canonicalPath}`), product.slug).toBe(true);
 		}
-		expect(paths.has(`${SITE_URL}/templates`)).toBe(true);
+		expect(paths.has(`${SITE_URL}/open-source`)).toBe(true);
+		expect(paths.has(`${SITE_URL}/solutions`)).toBe(true);
+		expect(paths.has(`${SITE_URL}/company/about`)).toBe(true);
+		expect(paths.has(`${SITE_URL}/contact-sales`)).toBe(true);
+		expect(paths.has(`${SITE_URL}/pricing`)).toBe(false);
+		expect(paths.has(`${SITE_URL}/templates`)).toBe(false);
+		expect(SITE_URL).toBe("https://skygenesisenterprise.com");
+		expect(SITE_NAME).toBe("Sky Genesis Enterprise");
 	});
 });

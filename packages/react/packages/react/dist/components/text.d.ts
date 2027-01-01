@@ -1,2 +1,2 @@
-import { r as Text } from "../text-BvAVRtW0.js";
+import { r as Text } from "../text-zUIJDUq3.js";
 export { Text };

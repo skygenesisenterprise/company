@@ -8,7 +8,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMetadata({
 	title: "Resources",
 	description:
-		"company documentation, API reference, tutorials, blog, support routes and service status.",
+		"Sky Genesis Enterprise resources: blog, guides, tutorials, release notes, support, community, trust and security information.",
 	path: "/resources",
 });
 
@@ -17,12 +17,12 @@ export default function ResourcesPage() {
 		<>
 			<PageHeader
 				eyebrow="Resources"
-				title="The technical entry points, kept in one place"
-				description="Documentation and the API reference are hosted independently so they can be versioned with the platform. This hub links to them without duplicating their content."
+				title="Learn, get support and follow our work."
+				description="Guides, updates and the channels where you can reach Sky Genesis Enterprise."
 				breadcrumbs={[{ name: "Resources", path: "/resources" }]}
 			/>
 
-			<Section title="Build and operate">
+			<Section title="Explore resources">
 				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{resourcePages.map((page) => (
 						<Link
@@ -40,37 +40,11 @@ export default function ResourcesPage() {
 				</div>
 			</Section>
 
-			<Section title="Support boundaries">
-				<div className="grid gap-px border border-border bg-border sm:grid-cols-3">
-					{[
-						{
-							title: "Documentation",
-							body: "Answers product and API questions without an company. It is the first support route.",
-						},
-						{
-							title: "Status page",
-							body: "The authoritative operational state. The marketing site does not cache or restate it.",
-						},
-						{
-							title: "Contracted support",
-							body: "Response times apply only where an agreement states them. Nothing on this site implies one.",
-						},
-					].map((item) => (
-						<div key={item.title} className="bg-background p-5">
-							<h3 className="text-sm font-semibold">{item.title}</h3>
-							<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-								{item.body}
-							</p>
-						</div>
-					))}
-				</div>
-			</Section>
-
 			<CtaBand
 				title="Cannot find an answer?"
-				description="Send the product, region and a short description of the problem. company-specific requests are handled through the support channel in your agreement."
+				description="Send your question and we will route it to the right team."
 				primary={{ href: "/company/contact", label: "Contact us" }}
-				secondary={{ href: "/resources/support", label: "Support routes" }}
+				secondary={{ href: "/resources/help", label: "Help Center" }}
 			/>
 		</>
 	);

@@ -1,3 +1,3 @@
 "use client";
-import { t as ClipboardText } from "../chunks/clipboard-text-kmw12s1qn7hn7mad.js";
+import { t as ClipboardText } from "../chunks/clipboard-text-c1xgbppoa3cfazlt.js";
 export { ClipboardText };

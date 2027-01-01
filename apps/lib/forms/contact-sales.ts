@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { productDefinitions } from "@/lib/content/products";
 
 /**
  * Shared between the browser form and the server route. The server always
@@ -6,18 +7,12 @@ import { z } from "zod";
  */
 
 export const CONTACT_INTERESTS = [
-	"Public Cloud",
-	"Private Cloud",
-	"Bare Metal",
-	"GPU Instances",
-	"Managed Databases",
-	"Managed Kubernetes",
-	"Networking",
-	"Security",
-	"Web & hosting",
-	"Managed services",
+	"General inquiry",
+	"Sales",
+	"Technical inquiry",
 	"Partnership",
-	"Other",
+	"Open source",
+	"Press",
 ] as const;
 
 export const contactSalesSchema = z.object({
@@ -38,11 +33,20 @@ export const contactSalesSchema = z.object({
 		.min(2, "Enter your organisation")
 		.max(160, "Organisation name is too long"),
 	interest: z.enum(CONTACT_INTERESTS),
-	region: z.enum(["eu-core", "global-partner", "not-sure"]),
+	product: z
+		.string()
+		.trim()
+		.max(80)
+		.refine(
+			(value) =>
+				value === "" ||
+				productDefinitions.some((product) => product.slug === value),
+			"Select a product from the catalogue",
+		),
 	message: z
 		.string()
 		.trim()
-		.min(20, "Describe your requirement in at least 20 characters")
+		.min(20, "Describe your request in at least 20 characters")
 		.max(4000, "Message is too long"),
 	consent: z.literal(true, {
 		error: "Confirm that we may use your details to answer this request",
@@ -63,8 +67,8 @@ export const EMPTY_CONTACT_FORM: ContactSalesFormValues = {
 	fullName: "",
 	email: "",
 	company: "",
-	interest: "Public Cloud",
-	region: "not-sure",
+	interest: "General inquiry",
+	product: "",
 	message: "",
 	consent: false,
 	website: "",

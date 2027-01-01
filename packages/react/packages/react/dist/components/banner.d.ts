@@ -1,2 +1,2 @@
-import { n as BannerVariant, t as Banner } from "../index-Dm5zqSN1.js";
+import { n as BannerVariant, t as Banner } from "../index-DEhH9Rxw.js";
 export { Banner, BannerVariant };

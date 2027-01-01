@@ -11,16 +11,16 @@ const BUNDLED_LANGS = {
 	tsx: () => import("../chunks/tsx-pem8x69upvmibv6l.js"),
 	json: () => import("../chunks/json-h2g0z143t3cs13d7.js"),
 	jsonc: () => import("../chunks/jsonc-jxlzvingck161eej.js"),
-	html: () => import("../chunks/html-bpqd9z3w3qz64pyj.js"),
-	css: () => import("../chunks/css-h8n1zxgwa6cd0dr0.js"),
+	html: () => import("../chunks/html-devq97b11kdimfjk.js"),
+	css: () => import("../chunks/css-cak6h967xpy68sfs.js"),
 	python: () => import("../chunks/python-nrpnmxq4r6yp6fcd.js"),
 	yaml: () => import("../chunks/yaml-kzk5ddyekbyha04v.js"),
 	markdown: () => import("../chunks/markdown-eybeqjr58vfygtz1.js"),
-	graphql: () => import("../chunks/graphql-ca5zl2rzidoh7kdv.js"),
+	graphql: () => import("../chunks/graphql-fyva02ycg3o5opqz.js"),
 	sql: () => import("../chunks/sql-ozedp47hbw22eovb.js"),
 	bash: () => import("../chunks/bash-jpzh6zbf5237424t.js"),
 	shell: () => import("../chunks/shellscript-i4m7lo8wi0f5bl8b.js"),
-	diff: () => import("../chunks/diff-g2re0kj6fh27rgg5.js"),
+	diff: () => import("../chunks/diff-fr6p07napz7k7wzx.js"),
 	hcl: () => import("../chunks/hcl-ohpfnrffs96hzyj5.js"),
 	toml: () => import("../chunks/toml-oyqrgosuct25x413.js")
 };
@@ -40,7 +40,7 @@ const BUNDLED_LANGS = {
 async function highlightCode(code, lang, options = {}) {
 	const { createHighlighterCore } = await import("shiki/core");
 	const engineInstance = (options.engine ?? "javascript") === "wasm" ? await import("shiki/engine/oniguruma").then((m) => m.createOnigurumaEngine(import("shiki/wasm"))) : await import("shiki/engine/javascript").then((m) => m.createJavaScriptRegexEngine());
-	const [githubLight, vesper] = await Promise.all([import("../chunks/github-light-l51uhwi7qkqvh7ug.js"), import("../chunks/vesper-nszlu86c2mduywvi.js")]);
+	const [githubLight, vesper] = await Promise.all([import("../chunks/github-light-kyavo8f0jw6ledy4.js"), import("../chunks/vesper-edv8ixowwrmj4geq.js")]);
 	const langModule = await BUNDLED_LANGS[lang]();
 	const highlighter = await createHighlighterCore({
 		themes: [githubLight.default, vesper.default],
@@ -80,7 +80,7 @@ async function highlightCode(code, lang, options = {}) {
 async function createServerHighlighter(options) {
 	const { createHighlighterCore } = await import("shiki/core");
 	const engineInstance = (options.engine ?? "javascript") === "wasm" ? await import("shiki/engine/oniguruma").then((m) => m.createOnigurumaEngine(import("shiki/wasm"))) : await import("shiki/engine/javascript").then((m) => m.createJavaScriptRegexEngine());
-	const [githubLight, vesper] = await Promise.all([import("../chunks/github-light-l51uhwi7qkqvh7ug.js"), import("../chunks/vesper-nszlu86c2mduywvi.js")]);
+	const [githubLight, vesper] = await Promise.all([import("../chunks/github-light-kyavo8f0jw6ledy4.js"), import("../chunks/vesper-edv8ixowwrmj4geq.js")]);
 	const validLanguages = options.languages.filter((lang) => lang in BUNDLED_LANGS);
 	const langModules = await Promise.all(validLanguages.map((lang) => BUNDLED_LANGS[lang]()));
 	const highlighter = await createHighlighterCore({

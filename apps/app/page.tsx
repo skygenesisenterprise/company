@@ -1,29 +1,20 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/site/home/HeroSection";
-import { DemoSection } from "@/components/site/home/DemoSection";
 import { TechnologySection } from "@/components/site/home/TechnologySection";
 import { DeploymentSection } from "@/components/site/home/DeploymentSection";
-import { ComposeSection } from "@/components/site/home/ComposeSection";
-import { InfrastructureSection } from "@/components/site/home/InfrastructureSection";
-import { PoweredBySection } from "@/components/site/home/PoweredBySection";
-import { TrustedBySection } from "@/components/site/home/TrustedBySection";
-import { NetworkingSection } from "@/components/site/home/NetworkingSection";
-import { DatabaseSection } from "@/components/site/home/DatabaseSection";
-import { DeveloperToolsSection } from "@/components/site/home/DeveloperToolsSection";
-import { TemplatesSection } from "@/components/site/home/TemplatesSection";
+import { DemoSection } from "@/components/site/home/DemoSection";
+import { MissionSection } from "@/components/site/home/MissionSection";
+import { ValuesSection } from "@/components/site/home/ValuesSection";
+import { EuropeanIdentitySection } from "@/components/site/home/EuropeanIdentitySection";
 import { OpenSourceSection } from "@/components/site/home/OpenSourceSection";
-import { ObservabilitySection } from "@/components/site/home/ObservabilitySection";
-import { PlatformOverview } from "@/components/site/home/PlatformOverview";
-import { StatsSection } from "@/components/site/home/StatsSection";
-import { DeploymentOptionsSection } from "@/components/site/home/DeploymentOptionsSection";
-import { FaqSection } from "@/components/site/home/FaqSection";
+import { PeopleSection } from "@/components/site/home/PeopleSection";
 import { FinalCtaSection } from "@/components/site/home/FinalCtaSection";
 import { links } from "@/lib/content/site";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/domain/queries";
 
-const title = "company — Open-Source Application Deployment Platform";
+const title = "Sky Genesis Enterprise — Building technology. Empowering independence.";
 const description =
-	"Deploy and manage Docker applications, databases and services on your own infrastructure with company, an open-source application deployment platform.";
+	"Sky Genesis Enterprise develops open software, infrastructure and digital services for a more independent digital future.";
 
 export const metadata: Metadata = {
 	...pageMetadata({ title, description, path: "/" }),
@@ -35,12 +26,13 @@ const structuredData = {
 	"@graph": [
 		{
 			"@type": "Organization",
-			name: "company",
-			legalName: "Sky Genesis Enterprise",
+			name: SITE_NAME,
+			alternateName: "SGE",
 			url: SITE_URL,
 			logo: `${SITE_URL}/icon.svg`,
-			description: "Open-source application deployment platform developed by Sky Genesis Enterprise.",
-			sameAs: [links.github, links.skyGenesis],
+			description,
+			foundingLocation: { "@type": "Place", name: "Belgium" },
+			sameAs: [links.githubOrg],
 		},
 		{
 			"@type": "WebSite",
@@ -48,21 +40,6 @@ const structuredData = {
 			url: SITE_URL,
 			inLanguage: "en",
 			description,
-		},
-		{
-			"@type": "SoftwareApplication",
-			name: "company",
-			applicationCategory: "DeveloperApplication",
-			operatingSystem: "Linux",
-			url: SITE_URL,
-			description,
-			license: "https://www.apache.org/licenses/LICENSE-2.0",
-			codeRepository: links.github,
-			publisher: {
-				"@type": "Organization",
-				name: "Sky Genesis Enterprise",
-				url: links.skyGenesis,
-			},
 		},
 	],
 };
@@ -83,22 +60,13 @@ export default function HomePage() {
 				<main>
 					<HeroSection />
 					<TechnologySection />
-					<DemoSection />
-					<PlatformOverview />
 					<DeploymentSection />
-					<ComposeSection />
-					<DatabaseSection />
-					<InfrastructureSection />
-					<PoweredBySection />
-					<NetworkingSection />
-					<ObservabilitySection />
-					<DeveloperToolsSection />
-					<TemplatesSection />
+					<DemoSection />
+					<MissionSection />
+					<ValuesSection />
+					<EuropeanIdentitySection />
 					<OpenSourceSection />
-					<StatsSection />
-					<TrustedBySection />
-					<DeploymentOptionsSection />
-					<FaqSection />
+					<PeopleSection />
 					<FinalCtaSection />
 				</main>
 			</div>

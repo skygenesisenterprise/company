@@ -26,14 +26,12 @@ export default function NotFound() {
 				</div>
 				<p className="mt-8 text-sm text-muted-foreground">
 					Looking for documentation?{" "}
-					<a
-						href="https://docs.company.com"
-						target="_blank"
-						rel="noreferrer"
+					<Link
+						href="/developers/documentation"
 						className="text-foreground underline underline-offset-4"
 					>
-						docs.company.com
-					</a>
+						Developer documentation
+					</Link>
 				</p>
 			</div>
 		</Container>

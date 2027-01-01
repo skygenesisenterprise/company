@@ -1,3 +1,3 @@
 "use client";
-import { n as TooltipProvider, t as Tooltip } from "../chunks/tooltip-bd8v7p00jhsh674c.js";
+import { n as TooltipProvider, t as Tooltip } from "../chunks/tooltip-o6hhhnfnae8fjuue.js";
 export { Tooltip, TooltipProvider };

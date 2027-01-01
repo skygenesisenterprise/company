@@ -1,3 +1,5 @@
+import { companyPages, developerPages, resourcePages, solutions } from "@/lib/content/pages";
+import { legalDocuments } from "@/lib/content/legal";
 import { destinationList, getDestination } from "./destinations";
 import type { NavigationDestination, ResolvedDestination } from "./types";
 
@@ -7,56 +9,19 @@ import type { NavigationDestination, ResolvedDestination } from "./types";
  */
 const BASE_INTERNAL_PATHS = [
 	"/",
-	"/get-started",
-	"/pricing",
-	"/contact-sales",
-	"/developers",
-	"/developers/integrations",
 	"/products",
 	"/solutions",
+	"/developers",
 	"/resources",
-	"/infrastructure",
 	"/company",
-	"/products/network-edge",
-	"/products/compute-infrastructure",
-	"/products/storage-databases",
-	"/products/developer-platform",
-	"/products/security-identity",
-	"/products/cloud-management",
-	"/products/domain-services",
-	"/products/networking",
-	"/products/public-cloud/compute",
-	"/products/bare-metal",
-	"/products/public-cloud/gpu",
-	"/products/public-cloud/kubernetes",
-	"/products/private-cloud",
-	"/products/web-hosting",
-	"/products/public-cloud/object-storage",
-	"/products/public-cloud/block-storage",
-	"/products/public-cloud/backup",
-	"/products/public-cloud/databases",
-	"/products/managed-services",
-	"/solutions/developers",
-	"/solutions/startups",
-	"/solutions/small-business",
-	"/solutions/enterprise",
-	"/solutions/hosting-providers",
-	"/solutions/ai-research",
-	"/resources/documentation",
-	"/resources/api",
-	"/resources/tutorials",
-	"/resources/blog",
-	"/resources/support",
-	"/resources/status",
-	"/company/about",
-	"/company/careers",
-	"/company/partners",
-	"/company/contact",
-	"/company/newsroom",
+	"/open-source",
+	"/contact-sales",
 	"/legal/terms",
-	"/legal/privacy",
-	"/legal/cookies",
-	"/legal/acceptable-use",
+	...legalDocuments.map((document) => `/legal/${document.slug}`),
+	...solutions.map((solution) => solution.path),
+	...developerPages.map((page) => page.path),
+	...resourcePages.map((page) => page.path),
+	...companyPages.map((page) => page.path),
 ];
 
 /** Existing pages plus every internal canonical page generated from the registry. */
@@ -77,15 +42,10 @@ export function isAvailableInternalPath(href: string): boolean {
 	return path ? AVAILABLE_INTERNAL_PATHS.has(path) : false;
 }
 
-/**
- * Resolve in priority order: dedicated internal page, documentation/fallback
- * (anchor or official resource). Entries with no useful destination are hidden.
- */
 export function resolveDestination(
 	destination: NavigationDestination,
 ): ResolvedDestination | null {
 	if (destination.status === "unavailable") return null;
-
 	const candidates = [
 		destination.canonicalPath,
 		destination.documentationUrl ?? destination.fallbackHref,
@@ -93,14 +53,9 @@ export function resolveDestination(
 	].filter((candidate): candidate is string => Boolean(candidate));
 
 	for (const href of candidates) {
-		if (isExternalUrl(href)) {
-			return { ...destination, href, external: true };
-		}
-		if (isAvailableInternalPath(href)) {
-			return { ...destination, href, external: false };
-		}
+		if (isExternalUrl(href)) return { ...destination, href, external: true };
+		if (isAvailableInternalPath(href)) return { ...destination, href, external: false };
 	}
-
 	return null;
 }
 

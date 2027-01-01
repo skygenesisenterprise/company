@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ThemeProvider } from "@/components/site/ThemeProvider";
 import { ZenthProvider } from "@/components/site/ZenthProvider";
-import { SITE_URL } from "@/lib/domain/queries";
+import { SITE_NAME, SITE_URL } from "@/lib/domain/queries";
 
 const inter = Inter({
 	subsets: ["latin"],
@@ -24,12 +24,12 @@ const lexend = Lexend({
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: {
-		default: "company — Open-Source Application Deployment Platform",
-		template: "%s | company",
+		default: SITE_NAME,
+		template: `%s | ${SITE_NAME}`,
 	},
 	description:
-		"Deploy and manage Docker applications, databases and services on your own infrastructure with company, an open-source application deployment platform.",
-	applicationName: "company",
+		"Sky Genesis Enterprise develops open software, infrastructure and digital services for a more independent digital future.",
+	applicationName: SITE_NAME,
 	icons: {
 		icon: [
 			{ url: "/favicon.ico", sizes: "any", type: "image/x-icon" },
@@ -39,29 +39,28 @@ export const metadata: Metadata = {
 		apple: "/apple-touch-icon.png",
 	},
 	openGraph: {
-		title: "company — Open-Source Application Deployment Platform",
+		title: SITE_NAME,
 		description:
-			"Deploy Docker applications, databases and services on your own servers or in the cloud with one open-source platform.",
+			"Building technology. Empowering independence. Open software, infrastructure and digital services from Sky Genesis Enterprise.",
 		url: SITE_URL,
-		siteName: "company",
+		siteName: SITE_NAME,
 		locale: "en_GB",
 		type: "website",
 		images: "/og.png",
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "company — Open-Source Application Deployment Platform",
+		title: SITE_NAME,
 		description:
-			"Deploy Docker applications, databases and services on your own servers or in the cloud.",
+			"Building technology. Empowering independence. Open software, infrastructure and digital services from Sky Genesis Enterprise.",
 		images: ["/og.png"],
 	},
 };
 
 /**
- * The public site is dark-only, like the product interface. Declaring the mode
- * here — `data-mode`, `data-zenth-mode` and `color-scheme: dark` — makes every
- * page resolve the dark values of the library's tokens, regardless of the
- * visitor's OS preference or a legacy theme cookie.
+ * Preserve the existing dark-first website experience. Declaring `data-mode`
+ * and `data-zenth-mode` keeps every page on the existing Notploy-inspired
+ * dark token values regardless of the visitor's OS preference.
  */
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (

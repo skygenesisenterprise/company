@@ -102,11 +102,18 @@ export function FinalCtaSection() {
 					<Link
 						href={finalCta.secondary.href}
 						variant="plain"
+						className="inline-flex h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground no-underline transition-colors hover:border-foreground/25 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					>
+						{finalCta.secondary.label}
+					</Link>
+					<Link
+						href={finalCta.tertiary.href}
+						variant="plain"
 						target="_blank"
 						rel="noreferrer"
 						className="inline-flex h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground no-underline transition-colors hover:border-foreground/25 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 					>
-						{finalCta.secondary.label}
+						{finalCta.tertiary.label} ↗
 					</Link>
 				</div>
 			</div>
@@ -140,7 +147,7 @@ export function FinalCtaSection() {
 							userSelect: "none",
 						}}
 					>
-						company
+						SGE
 					</div>
 					<svg
 						className="lp-wv lp-wv-a"
@@ -250,7 +257,7 @@ export function FinalCtaSection() {
 										letterSpacing="3"
 										fill="var(--background)"
 									>
-										company
+										SGE
 									</text>
 								</svg>
 							</div>

@@ -93,10 +93,6 @@
       "types": "./dist/components/clipboard-text.d.ts",
       "import": "./dist/components/clipboard-text.js"
     },
-    "./components/company-logo": {
-      "types": "./dist/components/company-logo.d.ts",
-      "import": "./dist/components/company-logo.js"
-    },
     "./components/code": {
       "types": "./dist/components/code.d.ts",
       "import": "./dist/components/code.js"
@@ -112,6 +108,10 @@
     "./components/command-palette": {
       "types": "./dist/components/command-palette.d.ts",
       "import": "./dist/components/command-palette.js"
+    },
+    "./components/company-logo": {
+      "types": "./dist/components/company-logo.d.ts",
+      "import": "./dist/components/company-logo.js"
     },
     "./components/date-picker": {
       "types": "./dist/components/date-picker.d.ts",

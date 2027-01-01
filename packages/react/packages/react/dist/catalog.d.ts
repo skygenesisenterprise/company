@@ -1,4 +1,4 @@
-import { a as PropSchema, n as ComponentSchema, o as SubComponentSchema, t as ComponentRegistry } from "./types-CldGmgp7.js";
+import { a as PropSchema, n as ComponentSchema, o as SubComponentSchema, t as ComponentRegistry } from "./types-Bjcs_bra.js";
 //#region src/catalog/types.d.ts
 /**
  * A value that can either be a literal or a reference to the data model.

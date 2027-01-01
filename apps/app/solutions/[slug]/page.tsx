@@ -1,42 +1,21 @@
-import { ProductGrid } from "@/components/catalogue/CatalogueViews";
-import { CapabilityPage } from "@/components/site/CapabilityPage";
-import { destinationList, getDestinationByPath } from "@/lib/navigation/destinations";
+import { Link } from "@company/react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { CtaBand, LinkList, Section } from "@/components/site/Sections";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
 import { solutionBySlug, solutions } from "@/lib/content/pages";
-import { getProductById, pageMetadata } from "@/lib/domain/queries";
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import { getProductBySlug } from "@/lib/content/products";
+import { pageMetadata } from "@/lib/domain/queries";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-const destinationSlugs = destinationList
-	.filter(
-		(destination) =>
-			destination.canonicalPath?.startsWith("/solutions/") &&
-			destination.canonicalPath.split("/").length === 3 &&
-			destination.status !== "unavailable",
-	)
-	.map((destination) => destination.canonicalPath!.split("/").pop()!);
-
 export function generateStaticParams() {
-	return [...new Set([...solutions.map((solution) => solution.slug), ...destinationSlugs])].map(
-		(slug) => ({ slug }),
-	);
+	return solutions.map((solution) => ({ slug: solution.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
 	const { slug } = await params;
-	const destination = getDestinationByPath(`/solutions/${slug}`);
-	if (destination) {
-		return pageMetadata({
-			title: destination.label,
-			description: destination.description ?? "",
-			path: destination.canonicalPath!,
-		});
-	}
 	const solution = solutionBySlug.get(slug);
 	if (!solution) return { title: "Solution not found", robots: { index: false } };
 	return pageMetadata({
@@ -48,21 +27,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function SolutionPage({ params }: PageProps) {
 	const { slug } = await params;
-	const destination = getDestinationByPath(`/solutions/${slug}`);
-	if (destination) {
-		return (
-			<CapabilityPage
-				destinationId={destination.id}
-				eyebrow="Solutions"
-				parent={{ name: "Solutions", path: "/solutions" }}
-			/>
-		);
-	}
 	const solution = solutionBySlug.get(slug);
 	if (!solution) notFound();
 
 	const products = solution.productIds
-		.map((id) => getProductById(id))
+		.map((id) => getProductBySlug(id))
 		.filter((product): product is NonNullable<typeof product> => Boolean(product));
 
 	return (
@@ -144,16 +113,35 @@ export default async function SolutionPage({ params }: PageProps) {
 				</div>
 			</Section>
 
-			<Section
-				title="Products in this path"
-				description="Availability, provider and pricing state are published on each product page."
-			>
-				<ProductGrid products={products} />
-			</Section>
+			{products.length > 0 && (
+				<Section
+					title="Products in this path"
+					description="Each product page states the project's verified status and links to its repository."
+				>
+					<ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+						{products.map((product) => (
+							<li key={product.id} className="bg-background">
+								<a
+									href={product.canonicalPath}
+									className="group flex h-full flex-col p-5 no-underline transition-colors hover:bg-muted/40"
+								>
+									<h3 className="text-base font-semibold text-foreground group-hover:text-primary">
+										{product.name}
+									</h3>
+									<p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+										{product.shortDescription}
+									</p>
+									<span className="mt-4 text-sm font-medium text-primary">View product →</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</Section>
+			)}
 
 			<CtaBand
-				title="Map this path to your workload"
-				description="Share expected capacity, region and any isolation requirements. A reply is not a commercial offer."
+				title="Discuss your requirements"
+				description="Share your context and we can point you to the relevant open projects. A reply is not a commercial offer."
 				primary={{ href: "/contact-sales", label: "Contact sales" }}
 				secondary={{ href: "/solutions", label: "Other solutions" }}
 			/>

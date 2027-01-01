@@ -1,5 +1,6 @@
+import { getNavigationProducts, productDefinitions } from "./products";
+import type { ProductDefinition } from "./products/types";
 import { links } from "./site";
-import { destinationLink } from "@/lib/navigation/resolve";
 
 export type NavigationIcon =
 	| "book"
@@ -67,210 +68,265 @@ export function isExternalHref(href: string): boolean {
 	return /^(https?:\/\/|mailto:)/.test(href);
 }
 
-function dest(id: string, icon?: NavigationIcon): NavigationItem {
-	const resolved = destinationLink(id);
+function item(
+	label: string,
+	href: string,
+	description?: string,
+	extra?: { external?: boolean; icon?: NavigationIcon },
+): NavigationItem {
 	return {
-		label: resolved.label,
-		description: resolved.description,
-		href: resolved.href,
-		external: resolved.external,
-		...(icon ? { icon } : {}),
+		label,
+		href,
+		...(description ? { description } : {}),
+		...(extra?.external ? { external: true } : {}),
+		...(extra?.icon ? { icon: extra.icon } : {}),
 	};
 }
 
-function column(heading: string, ids: [string, NavigationIcon?][]): NavigationColumn {
-	return {
-		heading,
-		items: ids.map(([id, icon]) => dest(id, icon)),
-	};
-}
+const productColumns: NavigationColumn[] = [
+	{
+		heading: "Cloud & Infrastructure",
+		items: [],
+	},
+	{
+		heading: "Software & Development",
+		items: [],
+	},
+	{
+		heading: "Business & Services",
+		items: [],
+	},
+	{
+		heading: "Media & Entertainment",
+		items: [],
+	},
+];
 
-function footerItem(id: string): NavigationFeaturedItem {
-	const resolved = destinationLink(id);
-	return {
-		title: resolved.label,
-		description: resolved.description ?? "",
-		href: resolved.href,
-		external: resolved.external,
-		status: "available",
-	};
+const productsByCategory: Record<ProductDefinition["category"], ProductDefinition[]> = {
+	"cloud-infrastructure": [],
+	"software-development": [],
+	"business-services": [],
+	"media-entertainment": [],
+};
+for (const product of getNavigationProducts()) {
+	productsByCategory[product.category].push(product);
 }
+const columnCategory = [
+	"cloud-infrastructure",
+	"software-development",
+	"business-services",
+	"media-entertainment",
+] as const;
+columnCategory.forEach((category, index) => {
+	productColumns[index].items = productsByCategory[category].map((product) =>
+		item(product.name, product.canonicalPath, product.shortDescription),
+	);
+});
 
 const productsMenu: NavigationMenu = {
 	kind: "menu",
 	id: "products",
 	label: "Products",
 	routes: ["/products"],
-	columns: [
-		column("Application Platform", [
-			["applications", "rocket"],
-			["docker-compose", "cube"],
-			["databases", "database"],
-			["deployments"],
-			["environments"],
-			["templates"],
-		]),
-		column("Infrastructure", [
-			["servers", "server"],
-			["docker-swarm"],
-			["containers"],
-			["registries"],
-			["storage-volumes"],
-		]),
-		column("Networking & Security", [
-			["domains", "globe"],
-			["ssl-certificates"],
-			["reverse-proxy"],
-			["networking"],
-			["access-control", "lock"],
-			["secrets"],
-		]),
-		column("Operations", [
-			["monitoring"],
-			["logs"],
-			["backups"],
-			["notifications"],
-			["scheduled-tasks"],
-			["deployment-history"],
-		]),
+	columns: productColumns,
+	primary: item("View all products", "/products"),
+	footer: [
+		{
+			title: "Open source",
+			description: "Explore the public Sky Genesis Enterprise repositories.",
+			href: "/open-source",
+			status: "available",
+		},
+		{
+			title: "Product updates",
+			description: "Read product and project release notes.",
+			href: "/resources/release-notes",
+			status: "available",
+		},
 	],
-	primary: dest("products-overview"),
-	footer: [footerItem("self-hosted"), footerItem("cloud")],
 };
 
 const solutionsMenu: NavigationMenu = {
 	kind: "menu",
 	id: "solutions",
 	label: "Solutions",
-	routes: ["/solutions", "/self-hosted", "/cloud"],
+	routes: ["/solutions"],
 	columns: [
-		column("By use case", [
-			["application-hosting"],
-			["docker-management"],
-			["ci-cd"],
-			["database-hosting"],
-			["internal-developer-platform"],
-			["multi-server"],
-		]),
-		column("By organisation", [
-			["solution-developers", "code"],
-			["solution-startups"],
-			["solution-agencies"],
-			["solution-enterprise"],
-			["solution-students"],
-			["solution-hosting-providers"],
-			["solution-open-source"],
-		]),
-		column("Deployment models", [
-			["self-hosted"],
-			["cloud"],
-			["private-infrastructure"],
-			["self-hosting"],
-		]),
+		{
+			heading: "By Organization",
+			items: [
+				item("Startups", "/solutions/startups", "Build on an open foundation from the start."),
+				item("Small Business", "/solutions/small-business", "Practical technology without lock-in."),
+				item("Enterprise", "/solutions/enterprise", "Interoperable systems and infrastructure control."),
+				item("Public Sector", "/solutions/public-sector", "Digital independence for public institutions."),
+			],
+		},
+		{
+			heading: "By Industry",
+			items: [
+				item("Education", "/solutions/education", "Open tools for learning and research."),
+				item("Government", "/solutions/government", "Sovereign infrastructure and open standards."),
+				item("Financial Services", "/solutions/financial-services", "Control over data and infrastructure."),
+				item("Technology", "/solutions/technology", "Open platforms for technology teams."),
+			],
+		},
+		{
+			heading: "By Use Case",
+			items: [
+				item("Cloud Infrastructure", "/solutions/cloud-infrastructure", "Deploy and operate cloud infrastructure."),
+				item("Digital Workplace", "/solutions/digital-workplace", "Collaboration with open technologies."),
+				item("Application Deployment", "/solutions/application-deployment", "Deploy applications and Compose stacks."),
+				item("Identity & Security", "/solutions/identity-security", "Privacy, security and digital sovereignty."),
+			],
+		},
+		{
+			heading: "By Deployment",
+			items: [
+				item("Self-hosted", "/solutions/self-hosted", "Run software on infrastructure you control."),
+				item("Managed Cloud", "/solutions/managed-cloud", "Cloud infrastructure operated with you."),
+				item("Private Cloud", "/solutions/private-cloud", "Dedicated, isolated cloud environments."),
+				item("Hybrid Cloud", "/solutions/hybrid-cloud", "Connect self-hosted and cloud systems."),
+			],
+		},
 	],
-	aside: column("Featured resources", [
-		["getting-started", "rocket"],
-		["installation-guide", "book"],
-		["explore-templates", "compass"],
-		["deployment-options"],
-		["compare-editions"],
-	]),
-	primary: dest("solutions-overview"),
+	primary: item("Explore all solutions", "/solutions"),
 };
 
 const developersMenu: NavigationMenu = {
 	kind: "menu",
 	id: "developers",
 	label: "Developers",
-	routes: ["/developers"],
+	routes: ["/developers", "/open-source"],
 	columns: [
-		column("Documentation", [
-			["docs-getting-started", "book"],
-			["docs-installation"],
-			["docs-configuration"],
-			["docs-deployment-guides"],
-			["docs-troubleshooting", "lifebuoy"],
-			["docs-upgrade-guides"],
-		]),
-		column("Developer tools", [
-			["developer-api"],
-			["developer-cli", "terminal"],
-			["developer-github-actions"],
-			["developer-github-app"],
-			["developer-vscode"],
-			["developer-webhooks"],
-		]),
-		column("Integrations", [
-			["integration-git-providers"],
-			["integration-container-registries"],
-			["integration-notification-providers"],
-		]),
-		column("Open Source", [
-			["github-repo"],
-			["github-releases"],
-			["github-contributing"],
-			["github-issues"],
-			["github-discussions"],
-			["github-security-advisories"],
-		]),
-	],
-	primary: dest("developer-hub"),
-	footer: [
 		{
-			title: "Read documentation",
-			description: "Guides and API reference for company.",
-			href: "/resources/documentation",
-			status: "available",
+			heading: "Get Started",
+			items: [
+				item("Documentation", "/developers/documentation", "Guides for Sky Genesis Enterprise projects.", { icon: "book" }),
+				item("Quickstart Guides", "/developers/quickstart", "Start with a project in a few steps."),
+				item("Tutorials", "/developers/tutorials", "Step-by-step technical walkthroughs."),
+				item("Examples", "/developers/examples", "Examples and starter projects."),
+			],
+		},
+		{
+			heading: "Development",
+			items: [
+				item("API Reference", "/developers/api-reference", "Public API documentation and conventions."),
+				item("SDKs", "/developers/sdks", "Client libraries and development packages."),
+				item("CLI Tools", "/developers/cli-tools", "Command-line tools from our projects.", { icon: "terminal" }),
+				item("Integrations", "/developers/integrations", "Git, containers, automation and more."),
+			],
+		},
+		{
+			heading: "Open Source",
+			items: [
+				item("GitHub", links.githubOrg, "The Sky Genesis Enterprise organisation.", { external: true }),
+				item("Contributing", "/developers/contributing", "How to contribute to our projects.", { icon: "code" }),
+				item("Open Source Projects", "/open-source", "Explore public repositories and projects."),
+				item("Developer Community", "/developers/community", "Meet other developers and contributors.", { icon: "users" }),
+			],
+		},
+		{
+			heading: "Technologies",
+			items: [
+				item("EDL", "/products/edl", "Programming language project."),
+				item("GINPA", "/developers/ginpa", "Open technology project from SGE."),
+				item("Nocker", "/products/nocker", "Container technology."),
+				item("Giteria", "/products/giteria", "Software development platform."),
+			],
 		},
 	],
+	primary: item("Developer resources", "/developers"),
 };
 
 const resourcesMenu: NavigationMenu = {
 	kind: "menu",
 	id: "resources",
 	label: "Resources",
-	routes: [
-		"/resources",
-		"/blog",
-		"/tutorials",
-		"/community",
-		"/support",
-		"/security",
-		"/brand",
-	],
+	routes: ["/resources", "/open-source"],
 	columns: [
-		column("Learn", [
-			["blog", "book"],
-			["tutorials"],
-			["templates"],
-			["changelog"],
-			["examples"],
-		]),
-		column("Community", [
-			["community", "users"],
-			["github-repo"],
-			["discord"],
-			["github-discussions"],
-			["roadmap"],
-		]),
-		column("Support", [
-			["support", "lifebuoy"],
-			["system-status"],
-			["report-issue"],
-			["security", "lock"],
-			["report-vulnerability"],
-			["report-abuse"],
-		]),
-		column("Company", [
-			["about"],
-			["sky-genesis"],
-			["contact"],
-			["partners"],
-			["brand-assets"],
-			["legal"],
-		]),
+		{
+			heading: "Learn",
+			items: [
+				item("Blog", "/resources/blog", "Engineering and company notes.", { icon: "book" }),
+				item("Guides", "/resources/guides", "Practical technical guides."),
+				item("Tutorials", "/resources/tutorials", "Walkthroughs for our projects."),
+				item("Release Notes", "/resources/release-notes", "Project updates and changes."),
+			],
+		},
+		{
+			heading: "Support",
+			items: [
+				item("Help Center", "/resources/help", "Find answers and support routes.", { icon: "lifebuoy" }),
+				item("Contact Support", "/company/contact", "Reach the right team."),
+				item("System Status", "/resources/status", "Check the status page destination."),
+				item("Release Notes", "/resources/release-notes", "Recent updates."),
+			],
+		},
+		{
+			heading: "Community",
+			items: [
+				item("Community Forum", "/resources/community", "Community channels and discussions.", { icon: "users" }),
+				item("Discord", links.discord, "Chat with the community.", { external: true }),
+				item("Product Roadmap", "/resources/roadmap", "Follow planned work in the open."),
+			],
+		},
+		{
+			heading: "Trust",
+			items: [
+				item("Trust Center", "/resources/trust-center", "Security, privacy and transparency.", { icon: "lock" }),
+				item("Security", "/resources/security", "Security policy and reporting."),
+				item("Privacy", "/legal/privacy", "How we handle personal data."),
+				item("Compliance", "/resources/compliance", "Standards and compliance status."),
+			],
+		},
 	],
-	primary: dest("resources-overview"),
+	primary: item("Explore all resources", "/resources"),
+};
+
+const companyMenu: NavigationMenu = {
+	kind: "menu",
+	id: "company",
+	label: "Company",
+	routes: ["/company", "/open-source"],
+	columns: [
+		{
+			heading: "About",
+			items: [
+				item("About SGE", "/company/about", "Who we are and what we build."),
+				item("Our Mission", "/company/mission", "Technology should give you control."),
+				item("Our Values", "/company/values", "The convictions behind our work."),
+				item("Digital Sovereignty", "/company/sovereignty", "European roots and digital independence."),
+			],
+		},
+		{
+			heading: "Organization",
+			items: [
+				item("Leadership", "/company/leadership", "How Sky Genesis Enterprise is organised."),
+				item("Careers", "/company/careers", "People and open opportunities."),
+				item("Research & Innovation", "/company/innovation", "Long-term engineering and research."),
+				item("Sustainability", "/company/sustainability", "Responsible, long-term technology."),
+			],
+		},
+		{
+			heading: "Connect",
+			items: [
+				item("Contact Us", "/company/contact", "General, technical and partnership inquiries."),
+				item("Partners", "/company/partners", "Collaboration and partnership routes."),
+				item("Newsroom", "/company/newsroom", "Company announcements."),
+				item("Brand Assets", "/company/brand-assets", "Name, wordmark and usage guidance."),
+			],
+		},
+		{
+			heading: "Legal",
+			items: [
+				item("Legal Notice", "/legal/legal-notice", "Publisher and legal information."),
+				item("Terms of Service", "/legal/terms", "Website and service terms."),
+				item("Privacy Policy", "/legal/privacy", "Personal data and privacy."),
+				item("Cookie Policy", "/legal/cookies", "Cookie and storage information."),
+			],
+		},
+	],
+	primary: item("About Sky Genesis Enterprise", "/company/about"),
 };
 
 export const mainNavigation: NavigationEntry[] = [
@@ -278,35 +334,23 @@ export const mainNavigation: NavigationEntry[] = [
 	solutionsMenu,
 	developersMenu,
 	resourcesMenu,
-	{ kind: "link", label: "Pricing", href: "/pricing" },
+	companyMenu,
 ];
 
 export const headerActions = {
-	github: { href: links.github, label: "GitHub", external: true },
-	discord: { href: links.discord, label: "Discord", external: true },
-	signIn: { href: links.app, label: "Sign in", external: true },
+	github: { href: links.githubOrg, label: "GitHub", external: true },
 	contactSales: { href: "/contact-sales", label: "Contact sales", external: false },
-	signUp: { href: "/get-started", label: "Get started", external: false },
 } as const;
 
 export const mobileUtilityActions: NavigationItem[] = [
-	dest("github-repo"),
-	dest("discord"),
-	dest("docs-home"),
-	dest("contact"),
+	item("GitHub", links.githubOrg, "Sky Genesis Enterprise on GitHub", { external: true }),
+	item("Open Source", "/open-source", "Explore our public repositories."),
+	item("Contact", "/company/contact", "Contact Sky Genesis Enterprise."),
 ];
 
-/** Explicit metadata for routes that do not follow a menu prefix. */
 const ROUTE_SECTION: Record<string, string> = {
-	"/self-hosted": "solutions",
-	"/cloud": "solutions",
-	"/blog": "resources",
-	"/tutorials": "resources",
-	"/community": "resources",
-	"/support": "resources",
-	"/security": "resources",
-	"/brand": "resources",
-	"/get-started": "solutions",
+	"/open-source": "developers",
+	"/contact-sales": "company",
 };
 
 export function getActiveMenuId(pathname: string): string | null {
@@ -326,7 +370,6 @@ export function isNavigationLinkActive(href: string, pathname: string): boolean 
 /** Every destination exposed by the navigation, for validation in tests. */
 export function collectNavigationLinks(): { label: string; href: string; external?: boolean }[] {
 	const found: { label: string; href: string; external?: boolean }[] = [];
-
 	for (const entry of mainNavigation) {
 		if (entry.kind === "link") {
 			found.push({
@@ -336,52 +379,42 @@ export function collectNavigationLinks(): { label: string; href: string; externa
 			});
 			continue;
 		}
-
 		for (const col of entry.columns) found.push(...col.items);
 		if (entry.aside) found.push(...entry.aside.items);
 		found.push(entry.primary);
-		if (entry.footer) {
-			for (const featured of entry.footer) {
-				found.push({
-					label: featured.title,
-					href: featured.href,
-					external: featured.external ?? isExternalHref(featured.href),
-				});
-			}
-		}
-	}
-
-	found.push(
-		{ label: headerActions.github.label, href: headerActions.github.href, external: true },
-		{ label: headerActions.discord.label, href: headerActions.discord.href, external: true },
-		{ label: headerActions.signIn.label, href: headerActions.signIn.href, external: true },
-		{ label: headerActions.contactSales.label, href: headerActions.contactSales.href },
-		{ label: headerActions.signUp.label, href: headerActions.signUp.href },
-		...mobileUtilityActions,
-	);
-
-	return found;
-}
-
-/** Menus exposed on desktop and in the mobile drawer. */
-export function getMegaMenus(): NavigationMenu[] {
-	return mainNavigation.filter((entry): entry is NavigationMenu => entry.kind === "menu");
-}
-
-/** Destinations listed in a menu, including aside and footer links. */
-export function getMenuDestinations(menu: NavigationMenu): NavigationItem[] {
-	const items: NavigationItem[] = [];
-	for (const col of menu.columns) items.push(...col.items);
-	if (menu.aside) items.push(...menu.aside.items);
-	if (menu.footer) {
-		for (const featured of menu.footer) {
-			items.push({
+		for (const featured of entry.footer ?? []) {
+			found.push({
 				label: featured.title,
-				description: featured.description,
 				href: featured.href,
 				external: featured.external ?? isExternalHref(featured.href),
 			});
 		}
 	}
+	found.push(
+		{ label: headerActions.github.label, href: headerActions.github.href, external: true },
+		{ label: headerActions.contactSales.label, href: headerActions.contactSales.href },
+		...mobileUtilityActions,
+	);
+	return found;
+}
+
+export function getMegaMenus(): NavigationMenu[] {
+	return mainNavigation.filter((entry): entry is NavigationMenu => entry.kind === "menu");
+}
+
+export function getMenuDestinations(menu: NavigationMenu): NavigationItem[] {
+	const items: NavigationItem[] = [];
+	for (const col of menu.columns) items.push(...col.items);
+	if (menu.aside) items.push(...menu.aside.items);
+	for (const featured of menu.footer ?? []) {
+		items.push({
+			label: featured.title,
+			description: featured.description,
+			href: featured.href,
+			external: featured.external ?? isExternalHref(featured.href),
+		});
+	}
 	return items;
 }
+
+export const navigationProductCount = productDefinitions.length;

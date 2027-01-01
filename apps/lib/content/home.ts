@@ -4,805 +4,158 @@ export type FaqEntry = { question: string; answer: string };
 
 export type HomePoint = { title: string; description: string };
 
-/* -------------------------------------------------------------------------- */
-/* Hero and installation                                                      */
-/* -------------------------------------------------------------------------- */
-
-export const homeSectionOrder = [
-	"hero",
-	"works-with",
-	"demo",
-	"platform",
-	"deployment",
-	"compose",
-	"databases",
-	"infrastructure",
-	"powered-by",
-	"networking",
-	"observability",
-	"developers",
-	"templates",
-	"open-source",
-	"stats",
-	"trusted-by",
-	"deployment-options",
-	"faq",
-	"final-cta",
-] as const;
-
 export const homeHero = {
-	announcement: {
-		label: "Open source",
-		text: "Explore company on GitHub",
-		href: links.github,
-		external: true,
-	},
-	title: "Deploy applications.",
-	highlight: "Control your infrastructure.",
+	eyebrow: "European technology company",
+	eyebrowLink: { label: "Discover our mission", href: "/company/mission" },
+	title: "Building technology.",
+	highlight: "Empowering independence.",
 	description:
-		"Build, deploy and manage Docker applications, databases and services across your own servers or in the cloud. All from one open-source platform.",
-	primaryCta: { href: "/get-started", label: "Get started" },
-	secondaryCta: { href: "/#platform", label: "Explore platform" },
-	docsCta: { href: links.docs.home, label: "Read the documentation", external: true },
+		"We develop open technologies, software and infrastructure to give people and organizations greater control over their digital future.",
+	primaryCta: { label: "Explore products", href: "/products" },
+	secondaryCta: { label: "Discover our company", href: "/company/about" },
 } as const;
 
-export const installSection = {
-	command: "curl -sSL https://company.com/install.sh | sh",
-	label: "Install company on a Linux server",
-	note: "Run as root on a supported Linux distribution. Docker is installed automatically if it is missing.",
-	prerequisites: { href: links.docs.installation, label: "Installation requirements", external: true },
-	docs: { href: links.docs.installation, label: "Installation guide", external: true },
+export const ecosystemSection = {
+	heading: "Explore the Sky Genesis Enterprise ecosystem.",
+	supporting:
+		"Explore the Sky Genesis Enterprise ecosystem.",
 } as const;
 
-/* -------------------------------------------------------------------------- */
-/* Technology ecosystem                                                       */
-/* -------------------------------------------------------------------------- */
-
-export const technologySection = {
-	label: "Technologies used by company",
-	logos: [
-		{ name: "Docker", src: "/logos/docker.svg" },
-		{ name: "Docker Compose", src: "/logos/docker.svg" },
-		{ name: "GitHub", src: "/logos/github.svg" },
-		{ name: "GitLab", src: "/logos/gitlab.svg" },
-		{ name: "Gitea", src: "/logos/gitea.svg" },
-		{ name: "Bitbucket", src: "/logos/bitbucket.svg" },
-		{ name: "Traefik", src: "/logos/traefikproxy.svg" },
-		{ name: "PostgreSQL", src: "/logos/postgresql.svg" },
-		{ name: "MySQL", src: "/logos/mysql.svg" },
-		{ name: "MariaDB", src: "/logos/mariadb.svg" },
-		{ name: "MongoDB", src: "/logos/mongodb.svg" },
-		{ name: "Redis", src: "/logos/redis.svg" },
-		{ name: "RabbitMQ", src: "/logos/rabbitmq.svg" },
-	],
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Platform overview                                                          */
-/* -------------------------------------------------------------------------- */
-
-export const platformSection = {
-	eyebrow: "The company platform",
-	title: "Everything you need to run your applications.",
-	description:
-		"From your first deployment to a multi-server infrastructure, manage your applications and services from a unified platform.",
-	families: [
-		{
-			category: "Deploy",
-			title: "Applications",
-			description: "Deploy applications directly from Git repositories and container images.",
-			href: "/#deploy",
-			linkLabel: "Application deployment",
-		},
-		{
-			category: "Run",
-			title: "Containers",
-			description: "Manage Docker containers, Compose stacks and supported orchestration workflows.",
-			href: "/#compose",
-			linkLabel: "Docker Compose",
-		},
-		{
-			category: "Data",
-			title: "Databases",
-			description: "Deploy and manage database services alongside your applications.",
-			href: "/#databases",
-			linkLabel: "Databases",
-		},
-		{
-			category: "Infra",
-			title: "Infrastructure",
-			description: "Connect and manage servers across your infrastructure.",
-			href: "/#infrastructure",
-			linkLabel: "Infrastructure management",
-		},
-		{
-			category: "Network",
-			title: "Networking",
-			description: "Configure domains, routing and TLS certificates.",
-			href: "/#networking",
-			linkLabel: "Networking and security",
-		},
-		{
-			category: "Operate",
-			title: "Observability",
-			description: "Monitor services, inspect logs and follow deployments.",
-			href: "/#observability",
-			linkLabel: "Observability",
-		},
-	],
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Application deployment                                                     */
-/* -------------------------------------------------------------------------- */
-
-export const deploymentWorkflow = {
-	eyebrow: "Build and deploy",
-	title: "Push code.\nGet a running app.",
-	description:
-		"Connect a repository, choose how to build it, and let company create, deploy and track the application on your server.",
-	points: [
-		{ title: "Any Git source", description: "GitHub, GitLab, Bitbucket, Gitea or a Docker image." },
-		{ title: "Any build method", description: "Dockerfile, Nixpacks, Railpack or Buildpacks." },
-		{ title: "Every branch", description: "Deploy on push or trigger a release by tag." },
-		{ title: "Deploy and verify", description: "Build logs, history, status and rollback." },
-	] satisfies HomePoint[],
-	steps: [
-		{ title: "Connect a repository", description: "Use GitHub, GitLab, Bitbucket, Gitea or a Docker image." },
-		{ title: "Select a branch", description: "Deploy a branch on push or trigger a release by tag." },
-		{ title: "Configure the application", description: "Set build settings, environment variables and domains." },
-		{ title: "Build the application", description: "Build with Dockerfile, Nixpacks, Railpack or Buildpacks." },
-		{ title: "Deploy the application", description: "Create and start the container on the target server." },
-		{ title: "Inspect deployment status", description: "Follow build logs, history and roll back when needed." },
-	],
-	buildMethods: ["Dockerfile", "Docker images", "Nixpacks", "Railpack", "Buildpacks"],
-	docs: { href: links.docs.applications, label: "Application deployment guides", external: true },
-	buildTypeDocs: { href: links.docs.buildType, label: "Build types", external: true },
-} as const;
-
-export const deploymentMethods = [
+export const activityAreas = [
 	{
-		id: "nixpacks",
-		label: "Nixpacks",
-		status: "Done",
-		lines: [
-			"$ git push origin main",
-			"→ webhook received for aether-web",
-			"→ clone repository (main)",
-			"→ detected Node.js · building with Nixpacks",
-			"→ installing dependencies",
-			"→ running build script",
-			"→ build completed in 41s",
-			"→ starting container on production-01",
-			"✓ deployment complete · https://app.example.com",
-		],
+		id: "cloud-infrastructure",
+		title: "Cloud & Infrastructure",
+		description: "Build, deploy and operate modern infrastructure.",
 	},
 	{
-		id: "dockerfile",
-		label: "Dockerfile",
-		status: "Done",
-		lines: [
-			"$ git push origin main",
-			"→ webhook received for aether-web",
-			"→ clone repository (main)",
-			"→ building image from ./Dockerfile",
-			"→ step 4/9: RUN pnpm install --frozen-lockfile",
-			"→ step 9/9: CMD [\"node\", \"server.js\"]",
-			"→ pushing image to registry",
-			"→ starting container on production-01",
-			"✓ deployment complete · https://app.example.com",
-		],
+		id: "software-development",
+		title: "Software & Development",
+		description: "Create, communicate and collaborate with open technologies.",
 	},
 	{
-		id: "buildpacks",
-		label: "Buildpacks",
-		status: "Done",
-		lines: [
-			"$ git push origin main",
-			"→ webhook received for aether-web",
-			"→ clone repository (main)",
-			"→ detecting buildpacks: nodejs",
-			"→ restoring cache layers",
-			"→ exporting image",
-			"→ build completed in 52s",
-			"→ starting container on production-01",
-			"✓ deployment complete · https://app.example.com",
-		],
+		id: "business-services",
+		title: "Business & Services",
+		description: "Explore new approaches to digital services and business tools.",
+	},
+	{
+		id: "media-entertainment",
+		title: "Media & Entertainment",
+		description: "Discover new ways to connect, create and share.",
 	},
 ] as const;
 
-export const deploymentLogExample = [
-	"$ git push origin main",
-	"→ webhook received for aether-web",
-	"→ clone repository (main)",
-	"→ build image with Nixpacks",
-	"→ deploy container on production-01",
-	"✓ deployment complete · status: running",
-] as const;
-
-/* -------------------------------------------------------------------------- */
-/* Docker Compose                                                             */
-/* -------------------------------------------------------------------------- */
-
-export const composeSection = {
-	eyebrow: "Docker Compose",
-	title: "Your Docker Compose files, ready to deploy.",
+export const featuredProductSection = {
+	label: "Flagship product",
+	accent: "#a78bfa",
+	title: "The technology behind our infrastructure.",
 	description:
-		"Deploy a multi-service application from a Compose file in your repository. Services, networks and volumes are created on the server you choose.",
-	points: [
-		{ title: "Git or Compose file", description: "Deploy from a repository or a Compose definition." },
-		{ title: "Multi-service stacks", description: "Run web apps, APIs, databases and caches together." },
-		{ title: "Domains and routing", description: "Attach domains and route traffic with Traefik." },
-		{ title: "Live status", description: "Inspect service state, logs and deployments." },
-	] satisfies HomePoint[],
-	features: [
-		"Deploy from a Git repository or a Compose file",
-		"Run web apps, APIs, databases and caches together",
-		"Attach domains and route traffic with Traefik",
-		"Inspect service status, logs and deployments",
-	],
-	yaml: `services:
-  web:
-    build: ./web
-    restart: unless-stopped
-    environment:
-      API_URL: http://api:3000
-    depends_on:
-      - api
-
-  api:
-    build: ./api
-    restart: unless-stopped
-    environment:
-      DATABASE_URL: postgres://app:\${POSTGRES_PASSWORD}@postgres:5432/app
-      VALKEY_URL: redis://valkey:6379
-    depends_on:
-      - postgres
-      - valkey
-
-  postgres:
-    image: postgres:17-alpine
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: app
-      POSTGRES_USER: app
-      POSTGRES_PASSWORD: \${POSTGRES_PASSWORD}
-    volumes:
-      - postgres-data:/var/lib/postgresql/data
-
-  valkey:
-    image: valkey/valkey:8-alpine
-    restart: unless-stopped
-    volumes:
-      - valkey-data:/data
-
-volumes:
-  postgres-data:
-  valkey-data:`,
-	services: ["aether-web", "aether-api", "postgresql", "valkey"],
-	docs: { href: links.docs.compose, label: "Docker Compose documentation", external: true },
+		"Notploy is our open-source platform for deploying applications, managing servers and operating infrastructure.",
+	productId: "notploy",
+	productHref: "/products/notploy",
+	websiteHref: links.notploy,
+	websiteLabel: "Visit notploy.com",
+	githubHref: links.notployRepo,
 } as const;
 
-/* -------------------------------------------------------------------------- */
-/* Databases                                                                  */
-/* -------------------------------------------------------------------------- */
-
-export const databaseSection = {
-	eyebrow: "Databases",
-	title: "Manage databases alongside your applications.",
-	description:
-		"Create databases on your own servers, connect them to the applications that use them, and protect them with scheduled backups.",
-	points: [
-		{ title: "Five engines", description: "PostgreSQL, MySQL, MariaDB, MongoDB and Redis." },
-		{ title: "Backups", description: "Schedule backups and restore them when needed." },
-		{ title: "Your servers", description: "Databases run on the servers you control." },
-		{ title: "Simple connections", description: "Configure credentials and persistent volumes." },
-	] satisfies HomePoint[],
-	engines: [
-		{ name: "PostgreSQL", description: "Relational database for applications and services." },
-		{ name: "MySQL", description: "Relational database for common application stacks." },
-		{ name: "MariaDB", description: "MySQL-compatible open-source database." },
-		{ name: "MongoDB", description: "Document database for flexible data models." },
-		{ name: "Redis", description: "In-memory data store for caching and queues." },
+export const missionSection = {
+	label: "Our mission",
+	accent: "#818cf8",
+	title: "Technology should give you control.",
+	paragraphs: [
+		"We believe individuals, businesses and institutions should have the freedom to choose how their technology works, where their data lives and who operates their infrastructure.",
+		"At Sky Genesis Enterprise, we are building an ecosystem of interoperable technologies designed to make digital independence more accessible.",
 	],
-	capabilities: [
-		"Create databases on the company server or a remote server",
-		"Configure connections and credentials for each database",
-		"Use persistent volumes for database storage",
-		"Schedule backups to supported storage destinations",
-		"Restore backups when you need to recover data",
-	],
-	note: "Databases run on the servers you control. company does not provide a managed database service that hosts your data for you.",
-	preview: [
-		{ name: "postgresql", engine: "PostgreSQL", status: "Running", detail: "production-01 · volume 8 GB" },
-		{ name: "valkey", engine: "Redis", status: "Running", detail: "production-01 · cache" },
-		{ name: "aether-db-backup", engine: "Backup", status: "Scheduled", detail: "Daily · 02:00 UTC" },
-	],
-	docs: { href: links.docs.databases, label: "Database documentation", external: true },
-	backupDocs: { href: links.docs.backups, label: "Backup documentation", external: true },
+	cta: { label: "Discover our mission", href: "/company/mission" },
 } as const;
 
-/* -------------------------------------------------------------------------- */
-/* Infrastructure management                                                  */
-/* -------------------------------------------------------------------------- */
-
-export const infrastructureSection = {
-	eyebrow: "Infrastructure",
-	title: "One platform. Multiple servers.",
-	description:
-		"Run company on a single server, connect remote servers over SSH, or join nodes to a Docker Swarm cluster as your infrastructure grows.",
-	points: [
-		{ title: "Local + remote", description: "Run the control plane locally and add servers over SSH." },
-		{ title: "Docker hosts", description: "Inspect and manage containers on every server." },
-		{ title: "Swarm clusters", description: "Join additional nodes for replication across servers." },
-		{ title: "Per-server view", description: "Track resources and choose deployment destinations." },
-	] satisfies HomePoint[],
-	capabilities: [
-		"Local server for the company control plane and applications",
-		"Remote servers managed over SSH",
-		"Docker hosts and container management",
-		"Docker Swarm clusters for replication",
-		"Resource monitoring per server",
-		"Deployment destinations per application",
-	],
-	servers: [
-		{ name: "production-01", role: "company server", cpu: "38%", memory: "6.2 / 16 GB", storage: "94 / 240 GB", services: 7 },
-		{ name: "production-02", role: "Remote server", cpu: "52%", memory: "9.8 / 16 GB", storage: "71 / 240 GB", services: 5 },
-		{ name: "staging-01", role: "Remote server", cpu: "14%", memory: "2.1 / 8 GB", storage: "32 / 120 GB", services: 3 },
-		{ name: "development-01", role: "Remote server", cpu: "9%", memory: "1.4 / 8 GB", storage: "18 / 120 GB", services: 2 },
-	],
-	note: "Illustrative values. company manages servers you provide; it does not sell physical servers, virtual machines or cloud regions.",
-	docs: { href: links.docs.deploymentOptions, label: "Deployment options", external: true },
-	serversDocs: { href: links.docs.remoteServers, label: "Remote servers", external: true },
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Networking and security                                                    */
-/* -------------------------------------------------------------------------- */
-
-export const networkingSection = {
-	eyebrow: "Networking and security",
-	title: "Connect and secure your applications.",
-	description:
-		"Route custom domains to your services with Traefik, get TLS certificates automatically, and keep services connected over private networks.",
-	points: [
-		{ title: "Custom domains", description: "Attach domains to applications and Compose services." },
-		{ title: "Automatic HTTPS", description: "Issue Let's Encrypt certificates or upload your own." },
-		{ title: "Traefik routing", description: "Generated configuration routes traffic to your services." },
-		{ title: "Private networks", description: "Keep services connected over private Docker networks." },
-	] satisfies HomePoint[],
-	flow: [
-		{ label: "app.example.com", detail: "Custom domain" },
-		{ label: "Traefik", detail: "Reverse proxy and TLS" },
-		{ label: "aether-web", detail: "Application container" },
-		{ label: "postgresql", detail: "Database service" },
-	],
-	capabilities: [
-		"Custom domains for applications and Compose services",
-		"HTTPS with automatic Let's Encrypt certificates",
-		"Upload custom TLS certificates",
-		"Traefik routing with generated configuration",
-		"Private Docker networks between services",
-		"Roles and permissions for team access",
-	],
-	exampleDomain: "app.example.com",
-	docs: { href: links.docs.domains, label: "Domains documentation", external: true },
-	certificatesDocs: { href: links.docs.certificates, label: "Certificates documentation", external: true },
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Observability                                                              */
-/* -------------------------------------------------------------------------- */
-
-export const observabilitySection = {
-	eyebrow: "Monitor and observe",
-	title: "Understand what's running.",
-	description:
-		"See resource usage and service status for each server, read container and deployment logs, and receive notifications when something changes.",
-	capabilities: [
-		"CPU, memory, disk and network usage",
-		"Container logs per service",
-		"Deployment logs and history",
-		"Service status across servers",
-		"Email, chat and webhook notifications",
-	],
-	metrics: [
-		{ label: "CPU", value: "38%", detail: "production-01" },
-		{ label: "Memory", value: "6.2 GB", detail: "of 16 GB" },
-		{ label: "Disk", value: "94 GB", detail: "of 240 GB" },
-		{ label: "Network", value: "12.4 MB/s", detail: "current throughput" },
-	],
-	services: [
-		{ name: "aether-web", status: "Running", uptime: "4d 6h" },
-		{ name: "aether-api", status: "Running", uptime: "4d 6h" },
-		{ name: "postgresql", status: "Running", uptime: "11d 2h" },
-		{ name: "valkey", status: "Running", uptime: "11d 2h" },
-	],
-	events: [
-		{ text: "aether-web · deployment succeeded", time: "now" },
-		{ text: "postgresql · backup completed", time: "2m" },
-		{ text: "aether-web · certificate renewed", time: "9m" },
-		{ text: "aether-api · CPU above 80% for 5m", time: "14m" },
-	],
-	note: "Illustrative values from an example project.",
-	docs: { href: links.docs.monitoring, label: "Monitoring documentation", external: true },
-	logsDocs: { href: links.docs.logs, label: "Logs and metrics", external: true },
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Developer tools                                                            */
-/* -------------------------------------------------------------------------- */
-
-export const developerToolsSection = {
-	eyebrow: "Developer tools",
-	title: "company in your workflow.",
-	description:
-		"Manage company from the dashboard, the CLI, the HTTP API or your CI pipeline. Every client uses the same API.",
-	tabs: [
+export const valuesSection = {
+	label: "Our convictions",
+	accent: "#60a5fa",
+	title: "What we believe in.",
+	cta: { label: "Explore our values", href: "/company/values" },
+	items: [
 		{
-			id: "cli",
-			label: "CLI",
-			description: "Every API action from your terminal or CI pipeline.",
-			file: "terminal",
-			install: "npm install -g @company/cli",
-			example: `npm install -g @company/cli
-
-# Authenticate with your instance
-company auth -u https://panel.example.com -t YOUR_API_KEY
-
-# Deploy an application
-company application deploy --applicationId app123`,
-			docs: { href: links.docs.cli, label: "CLI documentation", external: true },
-		},
-		{
-			id: "api",
-			label: "API",
-			description: "Every dashboard action is available over the HTTP API.",
-			file: "deploy.sh",
-			install: "curl -X POST https://your-domain.com/api/application.deploy",
-			example: `curl -X POST 'https://your-domain.com/api/application.deploy' \\
-  -H 'x-api-key: YOUR-API-KEY' \\
-  -H 'Content-Type: application/json' \\
-  -d '{"applicationId":"app123"}'`,
-			docs: { href: links.docs.api, label: "API reference", external: true },
-		},
-		{
-			id: "webhooks",
-			label: "Webhooks",
-			description: "Trigger a deployment on push through your Git provider.",
-			file: "webhook",
-			install: "Deployments → menu → Copy webhook URL",
-			example: `# Settings → Source
-# Enable "Autodeploy" for the service.
-#
-# Deployments → menu
-# Copy the webhook URL and add it to your
-# Git provider with content type application/json.`,
-			docs: { href: links.docs.autoDeploy, label: "Auto deploy documentation", external: true },
-		},
-		{
-			id: "github-actions",
-			label: "GitHub Actions",
-			description: "Run deployment steps from a GitHub Actions workflow.",
-			file: ".github/workflows/deploy.yml",
-			install: "uses: actions/checkout@v4",
-			example: `- name: Trigger company deployment
-  run: |
-    curl -X POST "$company_WEBHOOK_URL" \\
-      -H "Content-Type: application/json"`,
-			docs: { href: links.githubActions, label: "Workflow examples on GitHub", external: true },
-		},
-	],
-	tools: [
-		{ label: "VS Code Extension", href: links.vscode, external: true },
-		{ label: "Git Providers", href: links.docs.gitProviders, external: true },
-		{ label: "Container Registries", href: links.docs.registry, external: true },
-	],
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Templates                                                                  */
-/* -------------------------------------------------------------------------- */
-
-export const templatesSection = {
-	eyebrow: "Templates",
-	title: "Deploy your favourite applications.",
-	description:
-		"One-click Docker Compose blueprints for open-source applications, ready to deploy on your own server. Read the file, change it, own it.",
-	categories: ["All", "Automation", "Media", "Observability", "Analytics", "Security"],
-	templates: [
-		{ name: "n8n", category: "Automation", description: "Low-code workflow automation and integrations." },
-		{ name: "Activepieces", category: "Automation", description: "Open-source automation and workflow builder." },
-		{ name: "Immich", category: "Media", description: "Self-hosted photo and video library." },
-		{ name: "Jellyfin", category: "Media", description: "Media server for films, series and music." },
-		{ name: "Audiobookshelf", category: "Media", description: "Audiobook and podcast library server." },
-		{ name: "Grafana", category: "Observability", description: "Dashboards and metrics visualisation." },
-		{ name: "Uptime Kuma", category: "Observability", description: "Uptime and service availability monitoring." },
-		{ name: "Beszel", category: "Observability", description: "Lightweight server monitoring." },
-		{ name: "Plausible", category: "Analytics", description: "Privacy-friendly web analytics." },
-		{ name: "Umami", category: "Analytics", description: "Simple, privacy-focused web analytics." },
-		{ name: "Vaultwarden", category: "Security", description: "Self-hosted password manager." },
-		{ name: "Authentik", category: "Security", description: "Identity provider and single sign-on." },
-	],
-	exploreAll: { href: links.templates, label: "Explore all templates", external: true },
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Deployment options                                                         */
-/* -------------------------------------------------------------------------- */
-
-export const finalCta = {
-	eyebrow: "Start here",
-	title: "Ready to deploy?",
-	description: "Start managing your applications and infrastructure with company.",
-	primary: { href: "/get-started", label: "Get started" },
-	secondary: { href: links.docs.home, label: "Read the documentation", external: true },
-} as const;
-
-export const deploymentOptionsSection = {
-	eyebrow: "Deployment options",
-	title: "Choose how you run company.",
-	description:
-		"company Self-Hosted and company Cloud use the same platform. The difference is who hosts the control plane.",
-	options: [
-		{
-			id: "self-hosted",
-			name: "company Self-Hosted",
+			number: "01",
+			title: "Digital Sovereignty",
 			description:
-				"Run company on your own infrastructure with full control over your servers and deployments.",
-			points: [
-				"Open-source software under Apache-2.0",
-				"Runs on your own server or VPS",
-				"Docker-first deployment",
-				"Full control over your infrastructure",
-				"Community resources on GitHub and Discord",
-			],
-			primary: { href: "/#install", label: "Install company" },
-			secondary: { href: links.docs.installation, label: "Installation guide", external: true },
+				"People and organizations should retain meaningful control over their technology, infrastructure and data.",
 		},
 		{
-			id: "cloud",
-			name: "company Cloud",
+			number: "02",
+			title: "Open Technology",
 			description:
-				"Use a hosted company control plane to manage your deployments without maintaining the platform yourself.",
-			points: [
-				"The control plane (dashboard and management layer) is hosted by company",
-				"Applications run on servers you bring or on managed servers",
-				"Suitable when you do not want to operate the dashboard yourself",
-				"Same platform and API as Self-Hosted",
-			],
-			primary: { href: links.app, label: "Open company Cloud", external: true },
-			secondary: { href: links.docs.cloud, label: "About company Cloud", external: true },
+				"We support open standards, transparent development and collaboration through open-source technologies.",
+		},
+		{
+			number: "03",
+			title: "Privacy & Security",
+			description:
+				"We aim to integrate privacy and security into the design and development of our products.",
+		},
+		{
+			number: "04",
+			title: "Human-Centered Innovation",
+			description:
+				"We develop technology to help people learn, create, collaborate and solve meaningful problems.",
+		},
+		{
+			number: "05",
+			title: "Freedom of Choice",
+			description:
+				"We promote interoperability, portability and freedom to choose between different deployment models.",
+		},
+		{
+			number: "06",
+			title: "Long-Term Thinking",
+			description:
+				"We value sustainable engineering, maintainability and responsible technological development.",
 		},
 	],
-	note: "Hosting the company control plane is separate from hosting your applications. Choose a server for your applications independently.",
 } as const;
 
-/* -------------------------------------------------------------------------- */
-/* Open source                                                                */
-/* -------------------------------------------------------------------------- */
+export const europeSection = {
+	label: "European identity",
+	accent: "#34d399",
+	title: "European roots. Global ambitions.",
+	paragraphs: [
+		"Born in Belgium, Sky Genesis Enterprise is building a European technology ecosystem with a global perspective.",
+		"We believe Europe should have the ability to develop, operate and maintain its own digital infrastructure while contributing to an open and interconnected world.",
+	],
+	note: "European by origin. Open by conviction. Independent by design. Human at heart.",
+} as const;
 
 export const openSourceSection = {
-	eyebrow: "Open source",
-	title: "Open source. Built for your infrastructure.",
+	label: "Open source",
+	accent: "#818cf8",
+	title: "Built in the open.",
 	description:
-		"company is developed in the open by Sky Genesis Enterprise. Read the source, follow releases, report issues or contribute to the project.",
-	license: "Apache-2.0",
-	links: [
-		{ label: "Source code", href: links.github, description: "The full repository on GitHub", external: true },
-		{ label: "Releases", href: links.releases, description: "Versions, notes and assets", external: true },
-		{ label: "Issues", href: links.issues, description: "Bugs and feature requests", external: true },
-		{ label: "Governance", href: links.governance, description: "How the project is governed", external: true },
-		{ label: "Security policy", href: links.security, description: "How to report a vulnerability", external: true },
-		{ label: "Documentation", href: links.docs.home, description: "Guides and API reference", external: true },
-	],
-	github: { href: links.github, label: "View on GitHub", external: true },
+		"We believe great technology grows through transparency, collaboration and shared knowledge.",
+	github: { label: "View on GitHub", href: links.githubOrg },
 } as const;
 
-/* -------------------------------------------------------------------------- */
-/* Platform feature grid (Dokploy first-features pattern)                     */
-/* -------------------------------------------------------------------------- */
+export const peopleSection = {
+	label: "People and culture",
+	accent: "#f472b6",
+	title: "People behind technology.",
+	statement:
+		"We want people to have the freedom to think, create and innovate.",
+	values: [
+		"Curiosity",
+		"Ownership",
+		"Transparency",
+		"Excellence",
+		"Collaboration",
+		"Respect",
+		"Initiative",
+		"Ambition",
+	],
+} as const;
 
-export type HomeFeatureCategory = "Deploy" | "Scale" | "Operate" | "Secure";
-
-export const homeFeatures: { category: HomeFeatureCategory; title: string; description: string; href: string }[] = [
-	{
-		category: "Deploy",
-		title: "Flexible Application Deployment",
-		description: "Deploy from Git with Dockerfile, Nixpacks, Railpack or Buildpacks, or start from a container image.",
-		href: "/products/applications",
-	},
-	{
-		category: "Deploy",
-		title: "Native Docker Compose Support",
-		description: "Deploy multi-service Compose projects and Swarm stacks as one unit from a file in your repository.",
-		href: "/products/docker-compose",
-	},
-	{
-		category: "Deploy",
-		title: "Git Push Deployments",
-		description: "Connect GitHub, GitLab, Bitbucket or Gitea and deploy a branch on push or trigger a release by tag.",
-		href: "/products/deployments",
-	},
-	{
-		category: "Deploy",
-		title: "Open Source Templates",
-		description: "Start from Docker Compose blueprints for tools like n8n, Immich, Grafana, Plausible and Vaultwarden.",
-		href: "/templates",
-	},
-	{
-		category: "Deploy",
-		title: "API, CLI and Webhooks",
-		description: "Trigger deployments and manage resources from the HTTP API, the CLI, webhooks or GitHub Actions.",
-		href: "/products/deployments",
-	},
-	{
-		category: "Deploy",
-		title: "Build Logs and History",
-		description: "Follow every build, inspect the deployment history and roll back to a previous release when needed.",
-		href: "/products/logs",
-	},
-	{
-		category: "Scale",
-		title: "Remote Servers over SSH",
-		description: "Add remote servers over SSH and deploy your applications to the server you choose.",
-		href: "/products/servers",
-	},
-	{
-		category: "Scale",
-		title: "Docker Swarm Clusters",
-		description: "Join additional servers to a Docker Swarm cluster to replicate services across nodes.",
-		href: "/products/docker-swarm",
-	},
-	{
-		category: "Scale",
-		title: "Per-Server Monitoring",
-		description: "Track CPU, memory, disk and network usage for each local or remote server.",
-		href: "/products/monitoring",
-	},
-	{
-		category: "Scale",
-		title: "Deployment Destinations",
-		description: "Choose the target server or cluster for each application and each deployment.",
-		href: "/products/servers",
-	},
-	{
-		category: "Operate",
-		title: "Databases with Backups",
-		description: "Run PostgreSQL, MySQL, MariaDB, MongoDB and Redis on your servers, with scheduled backups and restore.",
-		href: "/products/databases",
-	},
-	{
-		category: "Operate",
-		title: "Container and Deployment Logs",
-		description: "Read container output per service and follow build and deployment logs from one view.",
-		href: "/products/logs",
-	},
-	{
-		category: "Operate",
-		title: "Notifications",
-		description: "Receive alerts over email, chat or webhooks when a deployment or service changes.",
-		href: "/products/notifications",
-	},
-	{
-		category: "Secure",
-		title: "Domains and Automatic HTTPS",
-		description: "Attach custom domains to applications and Compose services with Let's Encrypt certificates or uploaded TLS.",
-		href: "/products/domains",
-	},
-	{
-		category: "Secure",
-		title: "Traefik and Private Networks",
-		description: "Route traffic with Traefik and keep services connected over private Docker networks.",
-		href: "/products/networks",
-	},
-	{
-		category: "Secure",
-		title: "Access Control and Audit Logs",
-		description: "Manage roles and permissions for team access and record changes in the organisation.",
-		href: "/products/access-control",
-	},
-];
-
-/* -------------------------------------------------------------------------- */
-/* Verified facts (Dokploy stats pattern)                                     */
-/* -------------------------------------------------------------------------- */
-
-export const homeStats = [
-	{
-		value: 782,
-		suffix: "",
-		title: "Docker Compose blueprints in the repository",
-		href: links.templates,
-	},
-	{
-		value: 5,
-		suffix: "",
-		title: "Database engines supported",
-		href: links.docs.databases,
-	},
-	{
-		value: 4,
-		suffix: "",
-		title: "Git providers supported",
-		href: links.docs.gitProviders,
-	},
-	{
-		value: 2,
-		suffix: "",
-		title: "Deployment options: Self-Hosted and Cloud",
-		href: links.docs.deploymentOptions,
-	},
-] as const;
-
-/* -------------------------------------------------------------------------- */
-/* FAQ                                                                        */
-/* -------------------------------------------------------------------------- */
-
-export const homeFaqs: FaqEntry[] = [
-	{
-		question: "What is company?",
-		answer:
-			"company is an open-source platform for deploying and managing Docker applications, databases, Docker Compose projects and servers from one dashboard or API.",
-	},
-	{
-		question: "Is company open source?",
-		answer:
-			"Yes. The core platform is licensed under Apache-2.0. The source code is available on GitHub at github.com/skygenesisenterprise/company.",
-	},
-	{
-		question: "Can I install company on my own server?",
-		answer:
-			"Yes. Run the installation command on a Linux server and open the dashboard in your browser to complete setup. company can also run on remote servers and Docker Swarm clusters.",
-	},
-	{
-		question: "What are the installation requirements?",
-		answer:
-			"A supported Linux server with root access, ports 80 and 443 available, and enough memory for the applications you build. Docker is installed automatically if it is missing. See the installation guide for the recommended resources.",
-	},
-	{
-		question: "Does company support Docker Compose?",
-		answer:
-			"Yes. company can deploy Docker Compose projects and Docker Swarm stacks from a Compose file in your repository.",
-	},
-	{
-		question: "Can I connect multiple servers?",
-		answer:
-			"Yes. You can manage remote servers over SSH and join additional servers to a Docker Swarm cluster for replication across nodes.",
-	},
-	{
-		question: "Can I deploy applications from GitHub?",
-		answer:
-			"Yes. company supports GitHub, GitLab, Bitbucket, Gitea and other Git sources, as well as container images. Pushes can trigger automatic deployments.",
-	},
-	{
-		question: "How does company handle domains and HTTPS?",
-		answer:
-			"Add a domain to an application or Compose service and Traefik routes traffic to it. company can issue Let's Encrypt certificates automatically or use certificates you upload.",
-	},
-	{
-		question: "Can I manage databases with company?",
-		answer:
-			"Yes. company supports PostgreSQL, MySQL, MariaDB, MongoDB and Redis, with persistent storage and scheduled backups. Databases run on your own servers.",
-	},
-	{
-		question: "What is the difference between Self-Hosted and Cloud?",
-		answer:
-			"With Self-Hosted, you run the company control plane on your own infrastructure. With company Cloud, the control plane is hosted for you while your applications run on servers you bring or manage.",
-	},
-	{
-		question: "Do I need a Sky Genesis Enterprise account?",
-		answer:
-			"No. Self-Hosted company is independent and does not require an account with Sky Genesis Enterprise.",
-	},
-	{
-		question: "Where can I find the documentation?",
-		answer:
-			"The documentation is available at docs.company.com. It covers installation, applications, Docker Compose, databases, servers, domains and the API.",
-	},
-];
-
-/* -------------------------------------------------------------------------- */
-/* Final call to action                                                       */
-/* -------------------------------------------------------------------------- */
-
+export const finalCta = {
+	title: "Let's build the future together.",
+	description:
+		"Explore our products, connect with the team or join us in the open on GitHub.",
+	primary: { label: "Explore our products", href: "/products" },
+	secondary: { label: "Contact us", href: "/contact-sales" },
+	tertiary: { label: "Explore GitHub", href: links.githubOrg, external: true },
+} as const;

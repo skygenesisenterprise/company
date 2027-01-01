@@ -8,7 +8,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMetadata({
 	title: "Company",
 	description:
-		"About company and Sky Genesis Enterprise: company information, careers, partners, contact and newsroom.",
+		"About Sky Genesis Enterprise: mission, values, digital sovereignty, research and innovation, careers, partners, contact and newsroom.",
 	path: "/company",
 });
 
@@ -17,8 +17,8 @@ export default function CompanyPage() {
 		<>
 			<PageHeader
 				eyebrow="Company"
-				title="company, built by Sky Genesis Enterprise"
-				description="A cloud infrastructure brand with European roots and global ambitions. This section covers the company, the partnership model and how to reach the right team."
+				title="Sky Genesis Enterprise"
+				description="An emerging Belgian technology company developing open software, infrastructure and digital services. European roots. Global ambitions."
 				breadcrumbs={[{ name: "Company", path: "/company" }]}
 			/>
 
@@ -40,24 +40,24 @@ export default function CompanyPage() {
 				</div>
 			</Section>
 
-			<Section title="What we publish, and what we do not">
+			<Section title="What we stand for">
 				<div className="grid gap-8 lg:grid-cols-2">
 					<div className="border border-border p-6">
-						<h3 className="font-display text-lg">Published</h3>
+						<h3 className="font-display text-lg">Our convictions</h3>
 						<ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-							<li>The legal entity behind the brand.</li>
-							<li>The distinction between owned and partner infrastructure.</li>
-							<li>Product availability, per region, from data.</li>
-							<li>The pricing publication state.</li>
+							<li>Digital sovereignty and meaningful control over technology.</li>
+							<li>Open standards, transparency and open-source collaboration.</li>
+							<li>Privacy and security integrated into product design.</li>
+							<li>Interoperability and freedom to choose deployment models.</li>
 						</ul>
 					</div>
 					<div className="border border-border p-6">
-						<h3 className="font-display text-lg">Not claimed</h3>
+						<h3 className="font-display text-lg">What we do not claim</h3>
 						<ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-							<li>Certifications or audit results.</li>
-							<li>Uptime percentages or SLA terms outside a contract.</li>
-							<li>Named customer outcomes.</li>
-							<li>Facility addresses before verification.</li>
+							<li>Certifications, audit results or regulatory approvals we do not hold.</li>
+							<li>Uptime percentages or service-level commitments outside a contract.</li>
+							<li>Named customers, financial licences or telecom authorisations.</li>
+							<li>Offices or infrastructure locations that are not verified.</li>
 						</ul>
 					</div>
 				</div>

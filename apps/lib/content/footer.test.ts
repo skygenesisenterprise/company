@@ -2,130 +2,63 @@ import { describe, expect, it } from "vitest";
 import {
 	collectFooterLinks,
 	filterFooterLinks,
+	footerBrand,
 	footerColumns,
 	footerLegal,
 	footerSocials,
 	footerStatus,
+	formatFooterRelease,
 	getStatusMeta,
 	getVisibleFooterColumns,
 	getVisibleFooterGroups,
 	parseReleaseVersion,
-	formatFooterRelease,
 } from "./footer";
 import { resolveThemePreference } from "../theme";
 import { AVAILABLE_INTERNAL_PATHS } from "@/lib/navigation/resolve";
 
-const VALID_INTERNAL_PATHS = AVAILABLE_INTERNAL_PATHS;
-
-const VALID_ANCHORS = new Set([
-	"deploy",
-	"compose",
-	"databases",
-	"infrastructure",
-	"networking",
-	"observability",
-	"deployments",
-	"install",
-	"developers",
-	"platform",
-	"templates",
-	"open-source",
-	"faq",
-]);
-
-const LEGACY_LABELS = [
-	"Project Galileo",
-	"Athenian Project",
-	"company for Campaigns",
-	"Project Fairshot",
-	"company Radar",
-	"App Innovation Report",
-	"Under attack?",
-	"Find a partner",
-	"GPU and AI infrastructure",
-	"Web application protection",
-	"Responsible AI",
-	"Transparency report",
-	"Investors",
-];
-
 describe("footer configuration", () => {
-	it("builds four navigation columns with two groups each", () => {
+	it("builds four corporate navigation columns", () => {
 		const columns = getVisibleFooterColumns();
 		expect(columns).toHaveLength(4);
 		for (const column of columns) {
-			expect(column.groups).toHaveLength(2);
+			expect(column.groups).toHaveLength(1);
 			for (const group of column.groups) {
 				expect(group.title.length).toBeGreaterThan(0);
 				expect(group.links.length).toBeGreaterThan(0);
 			}
 		}
 		expect(getVisibleFooterGroups().map((group) => group.title)).toEqual([
-			"Platform",
-			"company",
-			"Solutions",
-			"Open Source",
+			"Products",
 			"Developers",
-			"Security",
 			"Resources",
 			"Company",
 		]);
+		expect(footerBrand.name).toBe("Sky Genesis Enterprise");
+		expect(footerBrand.description).toContain("open technologies");
 	});
 
 	it("uses valid, non-placeholder destinations everywhere", () => {
 		const all = collectFooterLinks();
-		expect(all.length).toBeGreaterThan(35);
+		expect(all.length).toBeGreaterThan(20);
 		for (const entry of all) {
 			expect(entry.label.trim().length).toBeGreaterThan(0);
 			expect(entry.href).not.toBe("#");
 			expect(entry.href).not.toContain("TODO");
 			expect(entry.href).not.toContain("example.com");
-
-			if (entry.href.startsWith("mailto:")) {
-				expect(entry.href).toBe("mailto:security@skygenesisenterprise.com");
-				continue;
-			}
-
+			expect(entry.href).not.toContain("company.com");
 			if (/^https:\/\//.test(entry.href)) continue;
-
 			expect(entry.href.startsWith("/")).toBe(true);
-			const [path, anchor] = entry.href.split("#");
-			if (path) {
-				expect(VALID_INTERNAL_PATHS.has(path)).toBe(true);
-			}
-			if (anchor) {
-				expect(VALID_ANCHORS.has(anchor)).toBe(true);
-			}
+			expect(AVAILABLE_INTERNAL_PATHS.has(entry.href)).toBe(true);
 		}
 	});
 
 	it("filters disabled links and empty groups before rendering", () => {
-		const visible = getVisibleFooterColumns();
-		const labels = visible.flatMap((column) =>
-			column.groups.flatMap((group) => group.links.map((link) => link.label)),
-		);
-		expect(labels).not.toContain("Free Subdomains");
-		expect(labels).not.toContain("freemium");
-
-		// The future entry stays defined but disabled.
-		const rawSolutions = footerColumns
-			.flatMap((column) => column.groups)
-			.find((group) => group.title === "Solutions");
-		const freeDomains = rawSolutions?.links.find(
-			(link) => link.label === "Free Subdomains",
-		);
-		expect(freeDomains).toMatchObject({
-			href: "/products/domains",
-			badge: "Free",
-			enabled: false,
-		});
-
 		const custom = getVisibleFooterColumns([
 			{
 				groups: [
 					{ title: "Empty", links: [] },
-					{ title: "Disabled", links: [{ label: "Off", href: "/pricing", enabled: false }] },
-					{ title: "Kept", links: [{ label: "Pricing", href: "/pricing" }] },
+					{ title: "Disabled", links: [{ label: "Off", href: "/products", enabled: false }] },
+					{ title: "Kept", links: [{ label: "Products", href: "/products" }] },
 				],
 			},
 		]);
@@ -134,45 +67,24 @@ describe("footer configuration", () => {
 		expect(filterFooterLinks([{ label: "Hash", href: "#" }])).toHaveLength(0);
 	});
 
-	it("removes legacy cloud and public interest entries", () => {
-		const labels = collectFooterLinks().map((link) => link.label);
-		for (const legacy of LEGACY_LABELS) {
-			expect(labels).not.toContain(legacy);
-		}
-	});
-
-	it("keeps verified social links and copyright information", () => {
-		expect(footerSocials.map((social) => social.name)).toEqual([
-			"GitHub",
-			"Discord",
-			"X",
-			"Twitch",
-			"Slack",
-		]);
-		expect(
-			footerSocials
-				.filter((social) => social.href)
-				.every((social) => social.href?.startsWith("https://")),
-		).toBe(true);
-		expect(footerSocials.find((social) => social.name === "X")?.href).toBe(
-			"https://x.com/getcompany",
+	it("keeps verified social links and dynamic copyright holder", () => {
+		expect(footerSocials.map((social) => social.name)).toEqual(["GitHub", "Discord"]);
+		expect(footerSocials.every((social) => social.href?.startsWith("https://"))).toBe(true);
+		expect(footerSocials.find((social) => social.name === "GitHub")?.href).toBe(
+			"https://github.com/skygenesisenterprise",
 		);
 		expect(footerLegal.copyrightHolder).toBe("Sky Genesis Enterprise");
-		const labels = collectFooterLinks().map((link) => link.label);
-		expect(labels).not.toContain("LK7Cloud LLC.");
+	});
+
+	it("does not expose release data in the branding column", () => {
+		expect(footerColumns.flatMap((column) => column.groups).flatMap((group) => group.links).some((link) => link.label.toLowerCase().includes("release"))).toBe(false);
 	});
 });
 
-describe("footer status and release fallbacks", () => {
+describe("footer status and release helpers", () => {
 	it("returns a neutral label when status is unavailable or stale", () => {
-		expect(getStatusMeta(null)).toEqual({
-			label: "System Status",
-			tone: "neutral",
-		});
-		expect(getStatusMeta("something-else")).toEqual({
-			label: "System Status",
-			tone: "neutral",
-		});
+		expect(getStatusMeta(null)).toEqual({ label: "System Status", tone: "neutral" });
+		expect(getStatusMeta("something-else")).toEqual({ label: "System Status", tone: "neutral" });
 		expect(footerStatus.pageUrl).toBe("https://status.skygenesisenterprise.com");
 	});
 

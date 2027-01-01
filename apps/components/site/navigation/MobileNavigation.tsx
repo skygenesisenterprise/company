@@ -245,34 +245,22 @@ export function MobileNavigation() {
 
 						<div className="grid grid-cols-2 gap-2">
 							<LinkButton
-								href={headerActions.signIn.href}
+								href={headerActions.github.href}
 								variant="outline"
 								target="_blank"
 								rel="noopener noreferrer"
 								onClick={close}
 								className="h-10 w-full justify-center rounded-lg no-underline!"
 							>
-								{headerActions.signIn.label}
+								GitHub
 							</LinkButton>
 							<LinkButton
 								href={headerActions.contactSales.href}
-								variant="outline"
+								variant="primary"
 								onClick={close}
 								className="h-10 w-full justify-center rounded-lg no-underline!"
 							>
 								{headerActions.contactSales.label}
-							</LinkButton>
-							<LinkButton
-								href={headerActions.signUp.href}
-								variant="primary"
-								onClick={close}
-								className="group col-span-2 h-10 w-full justify-center gap-1 rounded-lg no-underline!"
-							>
-								{headerActions.signUp.label}
-								<ArrowRight
-									className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-									aria-hidden="true"
-								/>
 							</LinkButton>
 						</div>
 					</div>

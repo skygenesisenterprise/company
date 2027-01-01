@@ -1,2 +1,2 @@
-import { t as ClipboardText } from "../index-Nt0mo5J_.js";
+import { t as ClipboardText } from "../index-3qBC7_h5.js";
 export { ClipboardText };

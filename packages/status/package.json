@@ -5,11 +5,20 @@
 	"type": "module",
 	"license": "Apache-2.0",
 	"private": false,
-	"main": "./src/index.ts",
+	"main": "./dist/index.js",
 	"exports": {
-		".": "./src/index.ts",
-		"./api": "./src/api/index.ts",
-		"./client": "./src/integration/client.ts"
+		".": {
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./api": {
+			"import": "./dist/api/index.js",
+			"default": "./dist/api/index.js"
+		},
+		"./client": {
+			"import": "./dist/client.js",
+			"default": "./dist/client.js"
+		}
 	},
 	"files": [
 		"dist",

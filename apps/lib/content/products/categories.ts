@@ -2,24 +2,28 @@ import type { ProductCategoryDefinition } from "./types";
 
 export const productCategories: readonly ProductCategoryDefinition[] = [
 	{
-		id: "application-platform",
-		name: "Application Platform",
-		description: "Deploy applications, Compose stacks, databases and environments.",
+		id: "cloud-infrastructure",
+		name: "Cloud & Infrastructure",
+		description:
+			"Build, deploy and operate modern infrastructure.",
 	},
 	{
-		id: "infrastructure",
-		name: "Infrastructure",
-		description: "Connect Docker servers, clusters, containers, registries and storage.",
+		id: "software-development",
+		name: "Software & Development",
+		description:
+			"Create, communicate and collaborate with open technologies.",
 	},
 	{
-		id: "networking-security",
-		name: "Networking & Security",
-		description: "Route domains, certificates, networks, users and configuration.",
+		id: "business-services",
+		name: "Business & Services",
+		description:
+			"Explore new approaches to digital services and business tools.",
 	},
 	{
-		id: "operations",
-		name: "Operations",
-		description: "Monitor services, inspect logs, run backups and review releases.",
+		id: "media-entertainment",
+		name: "Media & Entertainment",
+		description:
+			"Discover new ways to connect, create and share.",
 	},
 ];
 

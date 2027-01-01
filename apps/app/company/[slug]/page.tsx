@@ -21,11 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 	const { slug } = await params;
 	const page = companyBySlug.get(slug);
 	if (!page) return { title: "Page not found", robots: { index: false } };
-	return pageMetadata({
-		title: page.title,
-		description: page.description,
-		path: page.path,
-	});
+	return pageMetadata({ title: page.title, description: page.description, path: page.path });
 }
 
 export default async function CompanyDetailPage({ params }: PageProps) {
@@ -53,17 +49,11 @@ export default async function CompanyDetailPage({ params }: PageProps) {
 			<Section>
 				<div className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,0.7fr)]">
 					<div className="space-y-8">
-						<p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
-							{page.intro}
-						</p>
+						<p className="max-w-3xl text-base leading-relaxed text-muted-foreground">{page.intro}</p>
 						{page.sections.map((section) => (
 							<div key={section.heading}>
-								<h2 className="font-display text-xl tracking-tight">
-									{section.heading}
-								</h2>
-								<p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-									{section.body}
-								</p>
+								<h2 className="font-display text-xl tracking-tight">{section.heading}</h2>
+								<p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{section.body}</p>
 							</div>
 						))}
 					</div>
@@ -78,31 +68,18 @@ export default async function CompanyDetailPage({ params }: PageProps) {
 							<h2 className="text-sm font-semibold">Direct channels</h2>
 							<ul className="mt-3 space-y-2 text-sm text-muted-foreground">
 								<li>
-									Sales:{" "}
-									<a href="mailto:sales@company.com" className="text-foreground underline underline-offset-4">
-										sales@company.com
+									<Link href="/contact-sales" className="text-foreground underline underline-offset-4">
+										Contact sales and partnerships
+									</Link>
+								</li>
+								<li>
+									<a href={links.githubOrg} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-4">
+										GitHub organisation
 									</a>
 								</li>
 								<li>
-									Status:{" "}
-									<a
-										href={links.status}
-										target="_blank"
-										rel="noreferrer"
-										className="text-foreground underline underline-offset-4"
-									>
-										status.company.com
-									</a>
-								</li>
-								<li>
-									Docs:{" "}
-									<a
-										href={links.docs.home}
-										target="_blank"
-										rel="noreferrer"
-										className="text-foreground underline underline-offset-4"
-									>
-										docs.company.com
+									<a href={links.status} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-4">
+										System status
 									</a>
 								</li>
 							</ul>
@@ -115,32 +92,23 @@ export default async function CompanyDetailPage({ params }: PageProps) {
 				<Section
 					id="contact-form"
 					title="Send a message"
-					description="The form validates on the server and is rate-limited. If mail delivery is not configured for a deployment, it says so instead of pretending to send."
+					description="The form validates on the server and uses rate limiting. If mail delivery is not configured for this deployment, it says so instead of pretending to send."
 				>
 					<div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)]">
 						<ContactSalesForm />
 						<div className="space-y-4 border border-border p-5 text-sm text-muted-foreground">
 							<h3 className="font-semibold text-foreground">What happens next</h3>
-							<p>
-								Your message is delivered to the sales team. You will not be
-								added to a marketing list.
-							</p>
-							<p>
-								A reply is not a commercial offer. Capacity, provider and
-								contract terms are confirmed separately in writing.
-							</p>
-							<p>
-								Do not include credentials, private keys or personal data that is
-								not needed to answer your request.
-							</p>
+							<p>Your message is routed to the right team by your inquiry category. You will not be added to a marketing list.</p>
+							<p>A reply is not a commercial offer. Capacity, availability and contractual terms are confirmed separately in writing.</p>
+							<p>Do not include credentials, private keys or personal data that is not needed to answer your request.</p>
 						</div>
 					</div>
 				</Section>
 			)}
 
 			<CtaBand
-				title="Commercial question?"
-				description="Use the sales route for new capacity, partnerships and enterprise procurement."
+				title="Have a question for Sky Genesis Enterprise?"
+				description="Use the contact or sales route for product, partnership and general inquiries."
 				primary={{ href: "/contact-sales", label: "Contact sales" }}
 				secondary={{ href: "/company", label: "Company overview" }}
 			/>

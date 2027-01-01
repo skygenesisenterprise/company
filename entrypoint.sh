@@ -35,7 +35,7 @@ logfile_maxbytes=0
 pidfile=/tmp/supervisord.pid
 
 [program:website-app]
-directory=/app/web/apps/website
+directory=/app/apps
 command=node server.js
 user=nextjs
 environment=NODE_ENV="production",NEXT_TELEMETRY_DISABLED="1",HOSTNAME="0.0.0.0",HOST="0.0.0.0",PORT="3001",HOME="/tmp"

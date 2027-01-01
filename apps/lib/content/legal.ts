@@ -23,19 +23,19 @@ export const legalDocuments: LegalDocument[] = [
 		slug: "terms",
 		title: "Terms of service",
 		description:
-			"The terms that govern use of the company website and services.",
+			"The terms that govern use of the Sky Genesis Enterprise website and services.",
 		updated: "2026-11-09",
 		status: "under-review",
 		sections: [
 			{
 				heading: "Scope",
 				paragraphs: [
-					"These terms cover the company public website and the services ordered through company. Service-specific terms, including capacity, availability and support scope, form part of the applicable order.",
+					"These terms cover the Sky Genesis Enterprise public website and the services ordered through Sky Genesis Enterprise. Service-specific terms, including capacity, availability and support scope, form part of the applicable order.",
 					"This page is a summary maintained by the website. The executed agreement and the order documents prevail over it.",
 				],
 			},
 			{
-				heading: "companys and access",
+				heading: "Accounts and access",
 				paragraphs: [
 					"Access to the console is provided through the dedicated identity service. You are responsible for protecting credentials issued to your organisation and for activity performed with them.",
 					"Public self-service onboarding is not open at the time of publication. Requesting access does not create a contract.",
@@ -71,7 +71,7 @@ export const legalDocuments: LegalDocument[] = [
 		slug: "privacy",
 		title: "Privacy policy",
 		description:
-			"How company handles personal data collected through the website and services.",
+			"How Sky Genesis Enterprise handles personal data collected through the website and services.",
 		updated: "2026-11-09",
 		status: "under-review",
 		sections: [
@@ -132,7 +132,7 @@ export const legalDocuments: LegalDocument[] = [
 			{
 				heading: "Managing storage",
 				paragraphs: [
-					"You can clear local storage through your browser settings. Clearing it resets the theme preference; it does not affect any company.",
+					"You can clear local storage through your browser settings. Clearing it resets the theme preference; it does not affect any account.",
 				],
 			},
 		],
@@ -141,13 +141,13 @@ export const legalDocuments: LegalDocument[] = [
 		slug: "acceptable-use",
 		title: "Acceptable use policy",
 		description:
-			"What may and may not be run on company infrastructure.",
+			"What may and may not be run on Sky Genesis Enterprise infrastructure.",
 		updated: "2026-11-09",
 		status: "under-review",
 		sections: [
 			{
 				heading: "Prohibited use",
-				paragraphs: ["The following are not permitted on company infrastructure:"],
+				paragraphs: ["The following are not permitted on Sky Genesis Enterprise infrastructure:"],
 				bullets: [
 					"Unlawful content or activity, including content that infringes third-party rights.",
 					"Unauthorised access, scanning or disruption of systems you do not own.",
@@ -171,6 +171,34 @@ export const legalDocuments: LegalDocument[] = [
 				heading: "Enforcement",
 				paragraphs: [
 					"Reported abuse is reviewed. Measures range from a request to remediate, to suspension of the affected resource, to termination of the contract where the breach is serious or repeated.",
+				],
+			},
+		],
+	},
+	{
+		slug: "legal-notice",
+		title: "Legal notice",
+		description: "Publisher and legal information for the Sky Genesis Enterprise website.",
+		updated: "2027-01-01",
+		status: "current",
+		sections: [
+			{
+				heading: "Publisher",
+				paragraphs: [
+					"Sky Genesis Enterprise is an emerging Belgian technology company. This website is its official corporate website.",
+					"No registered company number, VAT number or formal legal entity details are published until they are confirmed.",
+				],
+			},
+			{
+				heading: "Contact",
+				paragraphs: [
+					"Questions about this website can be sent through the contact form.",
+				],
+			},
+			{
+				heading: "Hosting and content",
+				paragraphs: [
+					"Content is maintained in the public repository. Product descriptions reflect the information available in public repositories and documentation.",
 				],
 			},
 		],

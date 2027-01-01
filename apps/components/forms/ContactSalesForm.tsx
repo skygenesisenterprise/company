@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { productDefinitions } from "@/lib/content/products";
 import {
 	CONTACT_INTERESTS,
 	contactSalesSchema,
@@ -25,7 +26,6 @@ export function ContactSalesForm() {
 		errors: {},
 		status: "idle",
 	});
-	const [fieldFocus, setFieldFocus] = React.useState<string | null>(null);
 
 	function update<K extends keyof ContactSalesFormValues>(
 		key: K,
@@ -45,9 +45,7 @@ export function ContactSalesForm() {
 			const errors = fieldErrors(parsed.error);
 			setState((current) => ({ ...current, errors, status: "idle" }));
 			const first = Object.keys(errors)[0];
-			if (first) {
-				document.getElementById(`contact-${first}`)?.focus();
-			}
+			if (first) document.getElementById(`contact-${first}`)?.focus();
 			return;
 		}
 
@@ -74,7 +72,7 @@ export function ContactSalesForm() {
 					status: "unavailable",
 					message:
 						payload.message ??
-						"The form backend is not configured for this deployment. Email sales@company.com instead.",
+						"Mail delivery is not configured for this deployment. Please use the contact page for other channels.",
 				}));
 				return;
 			}
@@ -84,29 +82,25 @@ export function ContactSalesForm() {
 				errors: payload.errors ?? {},
 				message:
 					payload.message ??
-					"The request could not be sent. Please try again or contact sales@company.com.",
+					"The request could not be sent. Please try again later or use the contact page.",
 			}));
 		} catch {
 			setState((current) => ({
 				...current,
 				status: "error",
 				message:
-					"The request could not be sent. Check your connection or email sales@company.com.",
+					"The request could not be sent. Check your connection and try again.",
 			}));
 		}
 	}
 
 	if (state.status === "success") {
 		return (
-			<div
-				role="status"
-				className="border border-success/40 bg-success/5 p-6"
-			>
-				<h2 className="font-display text-xl">Request received</h2>
+			<div role="status" className="border border-success/40 bg-success/5 p-6">
+				<h2 className="font-display text-xl">Message received</h2>
 				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Your message was delivered to the sales team. A reply is not a
-					commercial offer, and no capacity is reserved until a contract is
-					signed.
+					Your message was delivered to the Sky Genesis Enterprise team. A reply is not a
+					commercial offer, and no capacity is reserved until an agreement is signed.
 				</p>
 				<Button
 					variant="outline"
@@ -119,7 +113,7 @@ export function ContactSalesForm() {
 						})
 					}
 				>
-					Send another request
+					Send another message
 				</Button>
 			</div>
 		);
@@ -139,16 +133,10 @@ export function ContactSalesForm() {
 			)}
 
 			<div className="grid gap-5 sm:grid-cols-2">
-				<Field
-					id="contact-fullName"
-					label="Full name"
-					error={errorFor("fullName")}
-					focused={fieldFocus === "fullName"}
-				>
+				<Field id="contact-fullName" label="Full name" error={errorFor("fullName")}>
 					<Input
 						id="contact-fullName"
 						value={state.values.fullName}
-						onFocus={() => setFieldFocus("fullName")}
 						onChange={(event) => update("fullName", event.target.value)}
 						autoComplete="name"
 						aria-invalid={Boolean(errorFor("fullName"))}
@@ -156,17 +144,11 @@ export function ContactSalesForm() {
 					/>
 				</Field>
 
-				<Field
-					id="contact-email"
-					label="Work email"
-					error={errorFor("email")}
-					focused={fieldFocus === "email"}
-				>
+				<Field id="contact-email" label="Email" error={errorFor("email")}>
 					<Input
 						id="contact-email"
 						type="email"
 						value={state.values.email}
-						onFocus={() => setFieldFocus("email")}
 						onChange={(event) => update("email", event.target.value)}
 						autoComplete="email"
 						aria-invalid={Boolean(errorFor("email"))}
@@ -175,16 +157,10 @@ export function ContactSalesForm() {
 				</Field>
 			</div>
 
-			<Field
-				id="contact-company"
-				label="Organisation"
-				error={errorFor("company")}
-				focused={fieldFocus === "company"}
-			>
+			<Field id="contact-company" label="Organisation" error={errorFor("company")}>
 				<Input
 					id="contact-company"
 					value={state.values.company}
-					onFocus={() => setFieldFocus("company")}
 					onChange={(event) => update("company", event.target.value)}
 					autoComplete="organization"
 					aria-invalid={Boolean(errorFor("company"))}
@@ -193,7 +169,7 @@ export function ContactSalesForm() {
 			</Field>
 
 			<div className="grid gap-5 sm:grid-cols-2">
-				<Field id="contact-interest" label="Area of interest" error={errorFor("interest")}>
+				<Field id="contact-interest" label="Inquiry type" error={errorFor("interest")}>
 					<select
 						id="contact-interest"
 						value={state.values.interest}
@@ -210,27 +186,30 @@ export function ContactSalesForm() {
 					</select>
 				</Field>
 
-				<Field id="contact-region" label="Target region" error={errorFor("region")}>
+				<Field id="contact-product" label="Product or project (optional)" error={errorFor("product")}>
 					<select
-						id="contact-region"
-						value={state.values.region}
-						onChange={(event) =>
-							update("region", event.target.value as ContactSalesInput["region"])
-						}
+						id="contact-product"
+						value={state.values.product}
+						onChange={(event) => update("product", event.target.value)}
 						className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 					>
-						<option value="not-sure">Not sure yet</option>
-						<option value="eu-core">European Union — core</option>
-						<option value="global-partner">Partner network</option>
+						<option value="">Not specific</option>
+						{productDefinitions
+							.filter((product) => product.published)
+							.map((product) => (
+								<option key={product.slug} value={product.slug}>
+									{product.name}
+								</option>
+							))}
 					</select>
 				</Field>
 			</div>
 
 			<Field
 				id="contact-message"
-				label="What are you looking to run?"
+				label="Your message"
 				error={errorFor("message")}
-				hint="Include expected capacity, timeline and any isolation or networking requirements."
+				hint="Include enough context to route your request. Do not include passwords, keys or unnecessary personal data."
 			>
 				<textarea
 					id="contact-message"
@@ -263,15 +242,13 @@ export function ContactSalesForm() {
 						id="contact-consent"
 						type="checkbox"
 						checked={state.values.consent}
-						onChange={(event) =>
-							update("consent", event.target.checked)
-						}
+						onChange={(event) => update("consent", event.target.checked)}
 						aria-invalid={Boolean(errorFor("consent"))}
 						aria-describedby={errorFor("consent") ? "contact-consent-error" : undefined}
 						className="mt-0.5 h-4 w-4 rounded border-input accent-[var(--primary)]"
 					/>
 					<span>
-						I agree that company may use these details to answer this
+						I agree that Sky Genesis Enterprise may use these details to answer this
 						request, as described in the{" "}
 						<a href="/legal/privacy" className="text-foreground underline underline-offset-4">
 							privacy policy
@@ -289,14 +266,10 @@ export function ContactSalesForm() {
 			<div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
 				<p className="text-xs leading-relaxed text-muted-foreground">
 					Required fields are validated on the server. A submission does not
-					create an company or reserve capacity.
+					create an account or reserve capacity.
 				</p>
-				<Button
-					type="submit"
-					disabled={state.status === "submitting"}
-					className="shrink-0"
-				>
-					{state.status === "submitting" ? "Sending…" : "Send request"}
+				<Button type="submit" disabled={state.status === "submitting"} className="shrink-0">
+					{state.status === "submitting" ? "Sending…" : "Send message"}
 				</Button>
 			</div>
 		</form>
@@ -309,14 +282,12 @@ function Field({
 	error,
 	hint,
 	children,
-	focused,
 }: {
 	id: string;
 	label: string;
 	error?: string;
 	hint?: string;
 	children: React.ReactNode;
-	focused?: boolean;
 }) {
 	return (
 		<div>

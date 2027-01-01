@@ -1,8 +1,16 @@
 export type ProductCategory =
-	| "application-platform"
-	| "infrastructure"
-	| "networking-security"
-	| "operations";
+	| "cloud-infrastructure"
+	| "software-development"
+	| "business-services"
+	| "media-entertainment";
+
+export type ProductAvailability =
+	| "available"
+	| "beta"
+	| "preview"
+	| "in-development"
+	| "research"
+	| "planned";
 
 export interface ProductCapability {
 	id: string;
@@ -22,10 +30,23 @@ export interface ProductFaqItem {
 	answer: string;
 }
 
-export interface ProductAvailability {
-	selfHosted: string;
-	cloud: string;
-	note: string;
+export interface ProductRepository {
+	owner: string;
+	name: string;
+	primary?: boolean;
+	role?: string;
+}
+
+export interface ProductModule {
+	id: string;
+	name: string;
+	description: string;
+	repository?: string;
+}
+
+export interface ProductDemo {
+	title: string;
+	description: string;
 }
 
 export interface ProductDefinition {
@@ -40,18 +61,24 @@ export interface ProductDefinition {
 	heroTitle: string;
 	heroDescription: string;
 	capabilities: readonly ProductCapability[];
-	workflow: readonly ProductWorkflowStep[];
-	demos: readonly { title: string; description: string }[];
-	useCases: readonly string[];
-	integrations: readonly string[];
-	faq: readonly ProductFaqItem[];
+	workflow?: readonly ProductWorkflowStep[];
+	demos?: readonly ProductDemo[];
+	useCases?: readonly string[];
+	integrations?: readonly string[];
+	faq?: readonly ProductFaqItem[];
 	availability: ProductAvailability;
-	documentationUrl: string;
-	demoId: string;
+	availabilityNote: string;
+	documentationUrl?: string;
+	websiteUrl?: string;
+	repositories?: readonly ProductRepository[];
+	modules?: readonly ProductModule[];
+	demoId?: string;
 	relatedProducts: readonly string[];
 	searchAliases: readonly string[];
 	seo: { title: string; description: string };
 	published: boolean;
+	featured?: boolean;
+	navigationOrder?: number;
 }
 
 export interface ProductCategoryDefinition {

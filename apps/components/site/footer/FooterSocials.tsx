@@ -1,3 +1,5 @@
+"use client";
+
 import { Link } from "@company/react";
 import clsx from "clsx";
 import { footerSocials, type FooterSocialLink } from "@/lib/content/footer";
@@ -36,7 +38,7 @@ export function FooterSocials() {
 							variant="plain"
 							target="_blank"
 							rel="noopener noreferrer"
-							aria-label={`company on ${social.name}`}
+							aria-label={`Sky Genesis Enterprise on ${social.name}`}
 							title={social.name}
 							className={clsx(
 								BASE_CLASS,

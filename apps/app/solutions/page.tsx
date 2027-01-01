@@ -8,7 +8,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMetadata({
 	title: "Solutions",
 	description:
-		"company solutions by use case, organisation and deployment model for application deployment and infrastructure management.",
+		"Sky Genesis Enterprise solutions by organisation, industry, use case and deployment model.",
 	path: "/solutions",
 });
 
@@ -20,25 +20,22 @@ export default function SolutionsPage() {
 		<>
 			<PageHeader
 				eyebrow="Solutions"
-				title="How teams use company."
-				description="Find the company approach for your workload, your organisation and your deployment model."
+				title="Find the right fit for your organisation."
+				description="Explore Sky Genesis Enterprise approaches by organisation, industry, use case and deployment model."
 				breadcrumbs={[{ name: "Solutions", path: "/solutions" }]}
 			/>
 
 			{solutions.columns.map((column) => (
 				<Section key={column.heading} title={column.heading}>
-					<ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+					<ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
 						{column.items.map((item) => (
 							<li key={`${column.heading}-${item.href}`} className="bg-background">
 								<Link
 									href={item.href}
-									target={item.external ? "_blank" : undefined}
-									rel={item.external ? "noopener noreferrer" : undefined}
 									className="group flex h-full flex-col p-5 no-underline transition-colors hover:bg-muted/40"
 								>
 									<h3 className="text-base font-semibold text-foreground group-hover:text-primary">
 										{item.label}
-										{item.external ? " ↗" : ""}
 									</h3>
 									{item.description ? (
 										<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -53,10 +50,10 @@ export default function SolutionsPage() {
 			))}
 
 			<CtaBand
-				title="Find the right fit"
-				description="Tell us about your workload and how you want to run company."
-				primary={{ href: "/get-started", label: "Get started" }}
-				secondary={{ href: "/contact-sales", label: "Contact sales" }}
+				title="Discuss your context"
+				description="Tell us about your organisation and what you want to achieve."
+				primary={{ href: "/contact-sales", label: "Contact sales" }}
+				secondary={{ href: "/products", label: "Explore products" }}
 			/>
 		</>
 	);

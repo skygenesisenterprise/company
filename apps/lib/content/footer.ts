@@ -1,9 +1,7 @@
 import { links } from "./site";
-import { destinationHref } from "@/lib/navigation/resolve";
 
 /**
  * Central, strongly typed footer configuration.
- *
  * Every destination is defined once and validated by tests. Disabled links
  * and empty groups stay in this file for future features, then get filtered
  * before anything renders.
@@ -43,90 +41,28 @@ export type FooterStatusValue =
 	| "unknown";
 
 export const footerBrand = {
-	name: "company",
+	name: "Sky Genesis Enterprise",
 	description:
-		"Open-source application deployment and infrastructure management platform built for Docker.",
+		"Building open technologies for a more independent digital future.",
 } as const;
 
 export const footerSocials: FooterSocialLink[] = [
-	{ name: "GitHub", href: links.github, icon: "github" },
+	{ name: "GitHub", href: links.githubOrg, icon: "github" },
 	{ name: "Discord", href: links.discord, icon: "discord" },
-	{ name: "X", href: "https://x.com/getcompany", icon: "x" },
-	{ name: "Twitch", icon: "twitch" },
-	{ name: "Slack", icon: "slack" },
 ];
 
 export const footerColumns: FooterColumn[] = [
 	{
 		groups: [
 			{
-				title: "Platform",
+				title: "Products",
 				links: [
-					{ label: "Applications", href: destinationHref("applications") },
-					{ label: "Docker Compose", href: destinationHref("docker-compose") },
-					{ label: "Databases", href: destinationHref("databases") },
-					{ label: "Servers", href: destinationHref("servers") },
-					{ label: "Networking", href: destinationHref("networking") },
-					{ label: "Monitoring", href: destinationHref("monitoring") },
-					{
-						label: "Backups",
-						href: destinationHref("backups"),
-						external: true,
-					},
-					{ label: "Pricing", href: "/pricing" },
-				],
-			},
-			{
-				title: "company",
-				links: [
-					{ label: "About company", href: "/company/about" },
-					{ label: "Deployment options", href: "/#deployments" },
-					{ label: "Contact sales", href: "/contact-sales" },
-					{ label: "Partners", href: "/company/partners" },
-				],
-			},
-		],
-	},
-	{
-		groups: [
-			{
-				title: "Solutions",
-				links: [
-					{ label: "Self-Hosted", href: destinationHref("self-hosted") },
-					{ label: "company Cloud", href: destinationHref("cloud") },
-					{ label: "For Developers", href: destinationHref("solution-developers") },
-					{ label: "For Startups", href: destinationHref("solution-startups") },
-					{ label: "For Enterprises", href: destinationHref("solution-enterprise") },
-					{
-						label: "Free Subdomains",
-						href: "/products/domains",
-						badge: "Free",
-						enabled: false,
-					},
-				],
-			},
-			{
-				title: "Open Source",
-				links: [
-					{ label: "GitHub", href: links.github, external: true },
-					{ label: "Releases", href: links.releases, external: true },
-					{
-						label: "Contributing",
-						href: `${links.github}/blob/main/.github/CONTRIBUTING.md`,
-						external: true,
-					},
-					{
-						label: "Discussions",
-						href: `${links.github}/discussions`,
-						external: true,
-					},
-					{ label: "Issues", href: links.issues, external: true },
-					{
-						label: "Licence",
-						href: `${links.github}/blob/main/LICENSE`,
-						external: true,
-						badge: "Apache-2.0",
-					},
+					{ label: "Notploy", href: "/products/notploy" },
+					{ label: "Aether Office", href: "/products/aether-office" },
+					{ label: "ZenthCloud", href: "/products/zenthcloud" },
+					{ label: "Giteria", href: "/products/giteria" },
+					{ label: "Nocker", href: "/products/nocker" },
+					{ label: "View all products", href: "/products" },
 				],
 			},
 		],
@@ -136,40 +72,11 @@ export const footerColumns: FooterColumn[] = [
 			{
 				title: "Developers",
 				links: [
-					{ label: "Documentation", href: links.docs.home, external: true },
-					{ label: "Getting started", href: links.docs.core, external: true },
-					{
-						label: "Installation",
-						href: links.docs.installation,
-						external: true,
-					},
-					{ label: "API reference", href: links.docs.api, external: true },
-					{ label: "CLI", href: links.docs.cli, external: true },
-					{
-						label: "GitHub Actions",
-						href: links.githubActions,
-						external: true,
-					},
-					{ label: "VS Code extension", href: links.vscode, external: true },
-					{ label: "Integrations", href: destinationHref("integration-git-providers"), external: true },
-					{ label: "Webhooks", href: links.docs.autoDeploy, external: true },
-				],
-			},
-			{
-				title: "Security",
-				links: [
-					{ label: "Security policy", href: links.security, external: true },
-					{
-						label: "Report a vulnerability",
-						href: "mailto:security@skygenesisenterprise.com",
-						external: true,
-					},
-					{
-						label: "Security advisories",
-						href: `${links.github}/security/advisories`,
-						external: true,
-					},
-					{ label: "Report abuse", href: "/resources/support" },
+					{ label: "Documentation", href: "/developers/documentation" },
+					{ label: "GitHub", href: links.githubOrg, external: true },
+					{ label: "Open Source", href: "/open-source" },
+					{ label: "Developer Tools", href: "/developers/cli-tools" },
+					{ label: "Contributing", href: "/developers/contributing" },
 				],
 			},
 		],
@@ -180,18 +87,23 @@ export const footerColumns: FooterColumn[] = [
 				title: "Resources",
 				links: [
 					{ label: "Blog", href: "/resources/blog" },
-					{ label: "Templates", href: links.templates, external: true },
-					{ label: "Tutorials", href: "/resources/tutorials" },
-					{ label: "Community", href: links.discord, external: true },
-					{ label: "Support", href: "/resources/support" },
+					{ label: "Support", href: "/resources/help" },
+					{ label: "Community", href: "/resources/community" },
+					{ label: "System Status", href: "/resources/status" },
+					{ label: "Security", href: "/resources/security" },
 				],
 			},
+		],
+	},
+	{
+		groups: [
 			{
 				title: "Company",
 				links: [
-					{ label: "Sky Genesis Enterprise", href: links.skyGenesis, external: true },
+					{ label: "About", href: "/company/about" },
+					{ label: "Mission", href: "/company/mission" },
+					{ label: "Values", href: "/company/values" },
 					{ label: "Careers", href: "/company/careers" },
-					{ label: "Press", href: "/company/newsroom" },
 					{ label: "Contact", href: "/company/contact" },
 				],
 			},
@@ -200,6 +112,7 @@ export const footerColumns: FooterColumn[] = [
 ];
 
 export const footerLegalLinks: FooterLink[] = [
+	{ label: "Legal Notice", href: "/legal/legal-notice" },
 	{ label: "Terms of Service", href: "/legal/terms" },
 	{ label: "Privacy Policy", href: "/legal/privacy" },
 	{ label: "Cookie Policy", href: "/legal/cookies" },
@@ -211,7 +124,7 @@ export const footerLegal = {
 } as const;
 
 export const footerStatus = {
-	pageUrl: "https://status.skygenesisenterprise.com",
+	pageUrl: links.status,
 	endpoint: "https://status.skygenesisenterprise.com/api/v1/pages/company/status",
 	fallbackLabel: "System Status",
 } as const;
@@ -225,13 +138,8 @@ const STATUS_META: Record<FooterStatusValue, { label: string; tone: FooterTone }
 	unknown: { label: footerStatus.fallbackLabel, tone: "neutral" },
 };
 
-export function getStatusMeta(status?: string | null): {
-	label: string;
-	tone: FooterTone;
-} {
-	if (status && status in STATUS_META) {
-		return STATUS_META[status as FooterStatusValue];
-	}
+export function getStatusMeta(status?: string | null): { label: string; tone: FooterTone } {
+	if (status && status in STATUS_META) return STATUS_META[status as FooterStatusValue];
 	return STATUS_META.unknown;
 }
 
@@ -248,9 +156,9 @@ export function formatFooterRelease(version: string | null): string {
 }
 
 export const footerRelease = {
-	latestUrl: `${links.releases}/latest`,
+	latestUrl: `${links.notployRepo}/releases/latest`,
 	label: "Latest release",
-	applicationPackagePath: "apps/company/package.json",
+	applicationPackagePath: "apps/package.json",
 } as const;
 
 /** Remove disabled links and links with no valid destination. */
@@ -296,23 +204,7 @@ export function collectFooterLinks(
 		...groups.flatMap((group) => group.links),
 		...footerLegalLinks,
 		...footerSocials
-			.filter((social): social is FooterSocialLink & { href: string } =>
-				Boolean(social.href),
-			)
-			.map((social) => ({
-				label: social.name,
-				href: social.href,
-				external: true,
-			})),
-		{
-			label: footerStatus.fallbackLabel,
-			href: footerStatus.pageUrl,
-			external: true,
-		},
-		{
-			label: footerRelease.label,
-			href: footerRelease.latestUrl,
-			external: true,
-		},
+			.filter((social): social is FooterSocialLink & { href: string } => Boolean(social.href))
+			.map((social) => ({ label: social.name, href: social.href, external: true })),
 	];
 }

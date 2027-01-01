@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
 import { SiteFrame } from "@/components/site/SiteFrame";
 import { openSourceSection } from "@/lib/content/home";
+import { links } from "@/lib/content/site";
 import { LinesPanel, type Line } from "./landing/LinesPanel";
 import { Eyebrow, PanelHeader, SectionBg } from "./landing/primitives";
 
@@ -17,68 +18,65 @@ type OpenSourceItem = {
 
 const ITEMS: OpenSourceItem[] = [
 	{
-		key: "self-hosted",
-		title: "Self-hosted by design",
-		text: "Your apps and data stay on servers you control.",
+		key: "notploy",
+		title: "Flagship project",
+		text: "Notploy is our open-source platform for deploying applications and managing servers.",
 		panel: {
-			title: "Install · production-01",
-			badge: "Your server",
+			title: "github.com/skygenesisenterprise/notploy",
+			badge: "Open source",
 			lines: [
-				{ mark: "$", text: "Installing company on production-01" },
-				{ mark: "·", text: "Installing Docker" },
-				{ mark: "·", text: "Starting Traefik and PostgreSQL" },
-				{ mark: "·", text: "Starting company" },
-				{ mark: "✓", text: "company is running", meta: "http://server:3000" },
-				{ mark: "→", text: "Apps, databases and backups", meta: "stay on production-01" },
-				{ mark: "→", text: "Reverse proxy", meta: "Traefik" },
+				{ mark: "→", text: "Source code", meta: "public on GitHub" },
+				{ mark: "→", text: "Documentation", meta: "docs.notploy.com" },
+				{ mark: "→", text: "Website", meta: "notploy.com" },
+				{ mark: "✓", text: "Releases and issues", meta: "in the repository" },
+				{ mark: "→", text: "Automation", meta: "notploy-actions" },
 			],
 		},
 	},
 	{
-		key: "open-source",
-		title: "Open source",
-		text: "Every line of code is public and licensed under Apache-2.0.",
+		key: "organisation",
+		title: "Open organisation",
+		text: "Explore public repositories across the Sky Genesis Enterprise ecosystem.",
 		panel: {
-			title: "github.com/skygenesisenterprise/company",
-			badge: "Apache-2.0",
+			title: "github.com/skygenesisenterprise",
+			badge: "GitHub",
 			lines: [
-				{ mark: "$", text: "git clone https://github.com/skygenesisenterprise/company" },
-				{ mark: "·", text: "License: Apache-2.0" },
-				{ mark: "→", text: "Releases", meta: "versions, notes and assets" },
-				{ mark: "→", text: "Issues", meta: "bugs and feature requests" },
-				{ mark: "✓", text: "Governance", meta: "Governance.md" },
-				{ mark: "✓", text: "Security policy", meta: "SECURITY.md" },
+				{ mark: "$", text: "git clone https://github.com/skygenesisenterprise/notploy" },
+				{ mark: "→", text: "Notploy", meta: "application platform" },
+				{ mark: "→", text: "Aether Office", meta: "collaboration ecosystem" },
+				{ mark: "→", text: "Nocker", meta: "container technology" },
+				{ mark: "✓", text: "16 product families", meta: "documented on this site" },
 			],
 		},
 	},
 	{
-		key: "security",
-		title: "Security policy",
-		text: "A public process to report and handle vulnerabilities.",
+		key: "contributing",
+		title: "Contributing",
+		text: "Review the code, open issues and contribute through the public repositories.",
 		panel: {
-			title: "Security · SECURITY.md",
-			badge: "Public policy",
+			title: "Contributing · GitHub",
+			badge: "Open development",
 			lines: [
-				{ mark: "→", text: "Read SECURITY.md", meta: "in the repository" },
-				{ mark: "→", text: "Report a vulnerability", meta: "as described in the policy" },
-				{ mark: "·", text: "Maintainers review the report" },
-				{ mark: "✓", text: "Policy is public", meta: "for everyone to audit" },
+				{ mark: "→", text: "Read project README", meta: "before opening an issue" },
+				{ mark: "→", text: "Discuss large changes", meta: "as an issue first" },
+				{ mark: "·", text: "Respect each project's guidance" },
+				{ mark: "✓", text: "Contributions welcome", meta: "where guidance exists" },
 			],
 		},
 	},
 	{
-		key: "docs",
-		title: "Documentation",
-		text: "Guides for installation, applications, Compose, databases and the API.",
+		key: "transparency",
+		title: "Transparency",
+		text: "Each product page links to its repositories and states the project's real development stage.",
 		panel: {
-			title: "docs.company.com",
-			badge: "Docs",
+			title: "Sky Genesis Enterprise · Products",
+			badge: "Honest status",
 			lines: [
-				{ mark: "→", text: "Installation", meta: "/docs/core/installation" },
-				{ mark: "→", text: "Applications", meta: "/docs/core/applications" },
-				{ mark: "→", text: "Docker Compose", meta: "/docs/core/docker-compose" },
-				{ mark: "→", text: "Databases", meta: "/docs/core/databases" },
-				{ mark: "✓", text: "API reference", meta: "/api" },
+				{ mark: "→", text: "Notploy", meta: "flagship platform" },
+				{ mark: "→", text: "ZenthCloud", meta: "cloud infrastructure management" },
+				{ mark: "→", text: "Aether Office", meta: "collaboration ecosystem" },
+				{ mark: "→", text: "Astron Collection", meta: "Discord community tools" },
+				{ mark: "✓", text: "No invented availability", meta: "status reflects the projects" },
 			],
 		},
 	},
@@ -87,7 +85,7 @@ const ITEMS: OpenSourceItem[] = [
 const CYCLE_MS = 5500;
 
 export function OpenSourceSection() {
-	const accent = "#818cf8";
+	const accent = openSourceSection.accent;
 	const [active, setActive] = useState(0);
 	const [paused, setPaused] = useState(false);
 	const [cycle, setCycle] = useState(0);
@@ -118,21 +116,19 @@ export function OpenSourceSection() {
 			<SiteFrame className="relative z-[1] flex flex-col gap-12">
 				<div className="flex flex-wrap items-end justify-between gap-6">
 					<div className="flex max-w-[640px] flex-col gap-5">
-						<Eyebrow label="Open source" accent={accent} />
+						<Eyebrow label={openSourceSection.label} accent={accent} />
 						<h2
 							id="open-source-title"
 							className="text-balance font-sans text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[52px]"
 						>
-							Your infrastructure.
-							<br />
-							Your data. Your rules.
+							{openSourceSection.title}
 						</h2>
 						<p className="text-lg leading-relaxed text-muted-foreground">
 							{openSourceSection.description}
 						</p>
 					</div>
 					<a
-						href={openSourceSection.github.href}
+						href={links.githubOrg}
 						target="_blank"
 						rel="noreferrer"
 						className="group inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground/25 hover:bg-muted"
@@ -148,14 +144,14 @@ export function OpenSourceSection() {
 					onMouseLeave={() => setPaused(false)}
 				>
 					<div className="flex min-h-[380px] min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card">
-						<PanelHeader title={item.panel.title} badge={item.panel.badge} live={item.key === "open-source"} />
+						<PanelHeader title={item.panel.title} badge={item.panel.badge} live={item.key === "organisation"} />
 						<div key={item.key} className="lp-fu min-h-0 flex-1 overflow-hidden">
 							<LinesPanel lines={item.panel.lines} />
 						</div>
 					</div>
 					<div
 						role="tablist"
-						aria-label="Open source features"
+						aria-label="Open source at Sky Genesis Enterprise"
 						className="grid min-w-0 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2"
 					>
 						{ITEMS.map((entry, index) => {
@@ -172,20 +168,10 @@ export function OpenSourceSection() {
 										on ? "bg-card" : "bg-background hover:bg-card/60",
 									)}
 								>
-									<span
-										className={clsx(
-											"text-[15px] font-medium transition-colors",
-											on ? "text-foreground" : "text-muted-foreground",
-										)}
-									>
+									<span className={clsx("text-[15px] font-medium transition-colors", on ? "text-foreground" : "text-muted-foreground")}>
 										{entry.title}
 									</span>
-									<span
-										className={clsx(
-											"text-sm leading-normal transition-colors",
-											on ? "text-muted-foreground" : "text-muted-foreground/60",
-										)}
-									>
+									<span className={clsx("text-sm leading-normal transition-colors", on ? "text-muted-foreground" : "text-muted-foreground/60")}>
 										{entry.text}
 									</span>
 									{on ? (

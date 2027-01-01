@@ -1,3 +1,3 @@
 "use client";
-import { t as Pagination } from "../chunks/pagination-cif6ux7bgvjs7gz8.js";
+import { t as Pagination } from "../chunks/pagination-ctxydot5qiyu1dbj.js";
 export { Pagination };

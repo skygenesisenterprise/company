@@ -6,11 +6,6 @@ import { Resend } from "resend";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/**
- * In-memory rate limiter. It is per-instance and resets on deploy, which is
- * acceptable for a marketing form behind a reverse proxy but not a substitute
- * for edge-level limiting. Documented in docs/operations/deployment.md.
- */
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 5;
 const attempts = new Map<string, number[]>();
@@ -21,7 +16,6 @@ function isRateLimited(key: string): boolean {
 	recent.push(now);
 	attempts.set(key, recent);
 	if (attempts.size > 5000) {
-		// Keep the map bounded on long-running instances.
 		for (const [entryKey, times] of attempts) {
 			if (times.every((time) => now - time >= WINDOW_MS)) attempts.delete(entryKey);
 		}
@@ -37,7 +31,7 @@ function clientKey(request: NextRequest): string {
 
 function sameOrigin(request: NextRequest): boolean {
 	const origin = request.headers.get("origin");
-	if (!origin) return true; // Non-browser clients omit Origin; other checks still apply.
+	if (!origin) return true;
 	try {
 		return new URL(origin).host === request.headers.get("host");
 	} catch {
@@ -52,7 +46,7 @@ export async function POST(request: NextRequest) {
 
 	if (isRateLimited(clientKey(request))) {
 		return NextResponse.json(
-			{ message: "Too many requests. Try again later or email sales@company.com." },
+			{ message: "Too many requests. Try again later." },
 			{ status: 429, headers: { "Retry-After": "600" } },
 		);
 	}
@@ -81,25 +75,26 @@ export async function POST(request: NextRequest) {
 	}
 
 	const apiKey = process.env.RESEND_API_KEY;
-	if (!apiKey) {
-		// Never simulate success when there is no delivery backend.
+	const from = process.env.RESEND_FROM;
+	const recipients = (process.env.CONTACT_RECIPIENTS ?? process.env.SALES_RECIPIENTS ?? "")
+		.split(",")
+		.map((value) => value.trim())
+		.filter(Boolean);
+
+	if (!apiKey || !from || recipients.length === 0) {
+		// Never simulate success when delivery configuration is incomplete.
 		return NextResponse.json(
 			{
 				code: "FORM_BACKEND_NOT_CONFIGURED",
 				message:
-					"Mail delivery is not configured for this deployment. Please email sales@company.com directly.",
+					"Mail delivery is not configured for this deployment. Set RESEND_API_KEY, RESEND_FROM and CONTACT_RECIPIENTS to enable the form.",
 			},
 			{ status: 503 },
 		);
 	}
 
 	const resend = new Resend(apiKey);
-	const { fullName, email, company, interest, region, message } = parsed.data;
-	const from = process.env.RESEND_FROM ?? "company website <website@company.com>";
-	const recipients = (process.env.SALES_RECIPIENTS ?? "sales@company.com")
-		.split(",")
-		.map((value) => value.trim())
-		.filter(Boolean);
+	const { fullName, email, company, interest, product, message } = parsed.data;
 
 	try {
 		const result = await resend.emails.send({
@@ -111,33 +106,27 @@ export async function POST(request: NextRequest) {
 				`Name: ${fullName}`,
 				`Email: ${email}`,
 				`Organisation: ${company}`,
-				`Interest: ${interest}`,
-				`Region: ${region}`,
+				`Inquiry type: ${interest}`,
+				`Product: ${product || "Not specific"}`,
 				"",
 				message,
 				"",
 				"---",
-				"Sent from the company.com contact-sales form.",
+				"Sent from the skygenesisenterprise.com contact form.",
 			].join("\n"),
 		});
 
 		if (result.error) {
 			console.error("contact-sales: provider error", result.error);
 			return NextResponse.json(
-				{
-					message:
-						"The message could not be delivered. Please email sales@company.com.",
-				},
+				{ message: "The message could not be delivered. Please try again later." },
 				{ status: 502 },
 			);
 		}
 	} catch (error) {
 		console.error("contact-sales: unexpected error", error);
 		return NextResponse.json(
-			{
-				message:
-					"The message could not be delivered. Please email sales@company.com.",
-			},
+			{ message: "The message could not be delivered. Please try again later." },
 			{ status: 502 },
 		);
 	}

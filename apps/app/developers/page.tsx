@@ -10,7 +10,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMetadata({
 	title: "Developers",
 	description:
-		"Developer hub for company: documentation, API, CLI, integrations and open-source resources.",
+		"Developer hub for Sky Genesis Enterprise: documentation, API reference, tooling, integrations and open-source projects.",
 	path: "/developers",
 });
 
@@ -22,18 +22,20 @@ export default function DevelopersPage() {
 		<>
 			<PageHeader
 				eyebrow="Developers"
-				title="Build and automate with company."
-				description="Use the documentation, API, CLI, webhooks and integrations to manage deployments from your own workflow."
+				title="Build in the open with Sky Genesis Enterprise."
+				description="Documentation, tools, integrations and public repositories across our ecosystem."
 				breadcrumbs={[{ name: "Developers", path: "/developers" }]}
 				actions={
 					<>
 						<Button asChild>
-							<a href={links.docs.home} target="_blank" rel="noopener noreferrer">
-								Read documentation ↗
+							<a href={links.notployDocs} target="_blank" rel="noopener noreferrer">
+								Notploy documentation ↗
 							</a>
 						</Button>
 						<Button variant="outline" asChild>
-							<Link href={links.github}>GitHub repository ↗</Link>
+							<a href={links.githubOrg} target="_blank" rel="noopener noreferrer">
+								GitHub organisation ↗
+							</a>
 						</Button>
 					</>
 				}
@@ -41,7 +43,7 @@ export default function DevelopersPage() {
 
 			{developers.columns.map((column) => (
 				<Section key={column.heading} title={column.heading}>
-					<ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+					<ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
 						{column.items.map((item) => (
 							<li key={`${column.heading}-${item.href}`} className="bg-background">
 								<Link
@@ -67,10 +69,10 @@ export default function DevelopersPage() {
 			))}
 
 			<CtaBand
-				title="Start with company"
-				description="Install company on your own server or discover the hosted Cloud experience."
-				primary={{ href: "/get-started", label: "Get started" }}
-				secondary={{ href: links.docs.home, label: "Documentation", external: true }}
+				title="Start with our flagship platform"
+				description="Read the official Notploy documentation or explore the source code on GitHub."
+				primary={{ href: links.notployDocs, label: "Documentation", external: true }}
+				secondary={{ href: "/open-source", label: "Open source at SGE" }}
 			/>
 		</>
 	);

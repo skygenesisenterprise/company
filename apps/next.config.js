@@ -7,8 +7,8 @@ const isStaticExport = process.env.NEXT_OUTPUT === "export";
 const basePath = process.env.NEXT_BASE_PATH ?? "";
 
 // The monorepo has a single pnpm workspace at the repository root, so the
-// standalone trace root is the repo root (not web/apps/website).
-const tracingRoot = path.join(__dirname, "../../..");
+// standalone trace root is the repository root (parent of apps/).
+const tracingRoot = path.join(__dirname, "..");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -21,9 +21,9 @@ const nextConfig = {
 				outputFileTracingRoot: tracingRoot,
 				outputFileTracingIncludes: {
 					"/**": [
-						// Relative to `dir` (web/apps/website): Next resolves includes with
+						// Relative to `dir` (apps/): Next resolves includes with
 						// path.join(dir, file), so absolute paths would be mangled.
-						"../../node_modules/.pnpm/@swc+helpers@*/node_modules/@swc/helpers/**",
+						"../node_modules/.pnpm/@swc+helpers@*/node_modules/@swc/helpers/**",
 					],
 				},
 				async redirects() {
@@ -34,7 +34,7 @@ const nextConfig = {
 					 */
 					return [
 						{ source: "/self", destination: "/products", permanent: true },
-						{ source: "/products/security", destination: "/products/security-identity", permanent: true },
+						{ source: "/products/security", destination: "/products", permanent: true },
 						{ source: "/products/email-hosting", destination: "/products", permanent: true },
 						{ source: "/platform", destination: "/products", permanent: true },
 						{ source: "/capabilities", destination: "/products", permanent: true },
@@ -52,13 +52,21 @@ const nextConfig = {
 						{ source: "/features", destination: "/products", permanent: true },
 						{ source: "/features/:slug", destination: "/products", permanent: true },
 						{ source: "/comparison", destination: "/products", permanent: true },
-						{ source: "/integrations", destination: "/resources/api", permanent: true },
+						{ source: "/integrations", destination: "/developers/api", permanent: true },
 						{ source: "/community", destination: "/company/contact", permanent: true },
-						{ source: "/deploy-ai", destination: "/solutions/ai-research", permanent: true },
-						{ source: "/sandbox-software", destination: "/solutions/developers", permanent: true },
+						{ source: "/deploy-ai", destination: "/solutions", permanent: true },
+						{ source: "/sandbox-software", destination: "/solutions/technology", permanent: true },
 						{ source: "/self-hosted-paas", destination: "/products", permanent: true },
 						{ source: "/lp/deployment-platform", destination: "/products", permanent: true },
 						{ source: "/dokploy-vs-:slug", destination: "/products", permanent: true },
+						{ source: "/pricing", destination: "/products", permanent: true },
+						{ source: "/templates", destination: "/products", permanent: true },
+						{ source: "/templates/:path*", destination: "/products", permanent: true },
+						{ source: "/infrastructure", destination: "/products", permanent: true },
+						{ source: "/infrastructure/:slug", destination: "/products", permanent: true },
+						{ source: "/cloud", destination: "/products/zenthcloud", permanent: true },
+						{ source: "/self-hosted", destination: "/products", permanent: true },
+						{ source: "/get-started", destination: "/products", permanent: true },
 					];
 				},
 			}),
